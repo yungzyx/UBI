@@ -101,8 +101,8 @@ export function BotonMicrofono({
         .then((r) => (r.ok ? r.json() : null))
         .then((datos: { disponible?: boolean } | null) => {
           if (montado.current && datos && datos.disponible === false) {
-            setEstado("no_disponible");
             setMotivoNoDisponible(MENSAJES_ERROR_VOZ.sin_clave);
+            setEstado((actual) => (actual === "listo" ? "no_disponible" : actual));
           }
         })
         .catch(() => undefined);
