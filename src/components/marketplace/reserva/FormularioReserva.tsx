@@ -8,7 +8,7 @@ import s from "./reserva.module.css";
 
 interface Props {
   avisoId: string;
-  giro?: string;
+  giro: string;
   montoCLP: number;
 }
 
@@ -35,10 +35,15 @@ export function FormularioReserva({ avisoId, giro, montoCLP }: Props) {
           mensaje: datos.get("mensaje") || undefined,
         }),
       });
-      if (!r.ok) throw new Error(r.status === 400 ? "Revisa tus datos de contacto." : `Error ${r.status}`);
+      if (!r.ok) {
+        const mensajes: Record<number, string> = {
+          400: "Revisa tus datos de contacto.",
+          409: "El Sello UBI de este local no permite tu giro.",
+        };
+        throw new Error(mensajes[r.status] ?? `Error ${r.status}`);
+      }
       const reserva = (await r.json()) as Reserva;
-      const qs = new URLSearchParams({ codigo: reserva.codigo });
-      if (giro) qs.set("giro", giro);
+      const qs = new URLSearchParams({ codigo: reserva.codigo, giro });
       router.push(`/reserva/${encodeURIComponent(avisoId)}/confirmada?${qs}`);
     } catch (e) {
       setError(e instanceof Error ? e.message : "No pudimos registrar la reserva.");

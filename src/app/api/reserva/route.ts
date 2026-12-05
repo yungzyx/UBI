@@ -1,10 +1,10 @@
 import { z } from "zod";
-import { cargarAvisos } from "@/components/marketplace/avisos";
+import { buscarAvisoConSello } from "@/components/marketplace/avisos";
 import { MONTO_RESERVA_CLP, type Reserva } from "@/lib/pagos";
 
 const solicitud = z.object({
   avisoId: z.string().min(1),
-  giro: z.string().optional(),
+  giro: z.string().trim().min(1),
   nombre: z.string().trim().min(2),
   email: z.email(),
   telefono: z.string().trim().min(8),
@@ -20,8 +20,15 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return Response.json({ error: "Datos de contacto inválidos", detalle: z.flattenError(parsed.error) }, { status: 400 });
   }
-  if (!cargarAvisos().some((a) => a.id === parsed.data.avisoId)) {
+  const aviso = buscarAvisoConSello(parsed.data.avisoId, { giro: parsed.data.giro });
+  if (!aviso) {
     return Response.json({ error: "Aviso no encontrado" }, { status: 404 });
+  }
+  if (!aviso.sello.girosPermitidos.includes(parsed.data.giro)) {
+    return Response.json(
+      { error: "El Sello UBI de este local no permite el giro", zonaPRC: aviso.sello.zonaPRC },
+      { status: 409 },
+    );
   }
   const reserva: Reserva = {
     codigo: codigoDemo(),

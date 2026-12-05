@@ -221,6 +221,17 @@
   margin-top: 2px;
 }
 
+.bloqueo {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #f3b4ab;
+  border-radius: 10px;
+  background: #fdeeec;
+  color: #b42318;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
 .error {
   margin: 0;
   color: #b42318;

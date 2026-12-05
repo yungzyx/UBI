@@ -20,6 +20,8 @@ export default async function PaginaReserva({ params, searchParams }: Props) {
   const consulta = leerConsulta(await searchParams);
   const aviso = buscarAvisoConSello(decodeURIComponent(avisoId), consulta);
   if (!aviso) notFound();
+  const giro = consulta.giro;
+  const permitido = giro ? aviso.sello.girosPermitidos.includes(giro) : false;
 
   return (
     <main className={s.pagina}>
@@ -39,7 +41,15 @@ export default async function PaginaReserva({ params, searchParams }: Props) {
               <li>Se descuenta del primer arriendo si cierras el contrato.</li>
               <li>El propietario o corredor recibe tu contacto y el informe UBI de este local.</li>
             </ul>
-            <FormularioReserva avisoId={aviso.id} giro={consulta.giro} montoCLP={MONTO_RESERVA_CLP} />
+            {giro && permitido ? (
+              <FormularioReserva avisoId={aviso.id} giro={giro} montoCLP={MONTO_RESERVA_CLP} />
+            ) : (
+              <p className={s.bloqueo} role="alert">
+                {giro
+                  ? `El Sello UBI de este local no permite tu giro (zona ${aviso.sello.zonaPRC}): no se puede reservar.`
+                  : "Falta tu giro: vuelve a los resultados y elige el local desde tu análisis."}
+              </p>
+            )}
           </section>
         </div>
       </div>
