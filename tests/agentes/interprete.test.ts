@@ -10,11 +10,11 @@ import {
 import { ErrorLLM } from "@/lib/agentes/llm";
 import { llmFalso, llmQueFalla } from "./llm-falso";
 
-const TEXTO = "Quiero abrir una cafetería de especialidad para familias jóvenes, con un arriendo de hasta 1,8 millones y unos 60 m2.";
+const TEXTO = "Quiero abrir un restaurante de comida peruana para familias jóvenes en Providencia, con un arriendo de hasta 1,8 millones y unos 60 m2.";
 
 const salidaValida = {
-  giro: "cafeteria",
-  descripcionGiro: "Cafetería de especialidad",
+  giro: "restaurante",
+  descripcionGiro: "Restaurante de comida peruana",
   publicoObjetivo: ["familias_jovenes"],
   presupuestoArriendoMensualCLP: 1_800_000,
   superficieMinM2: 60,
@@ -30,7 +30,7 @@ describe("interpretar con LLM", () => {
     expect(r.origen).toBe("llm");
     expect(PerfilSchema.parse(r.perfil)).toEqual(r.perfil);
     expect(r.perfil).toMatchObject({
-      giro: "cafeteria",
+      giro: "restaurante",
       publicoObjetivo: ["familias_jovenes"],
       presupuestoArriendoMensualCLP: 1_800_000,
       superficieMinM2: 60,
@@ -48,7 +48,7 @@ describe("interpretar con LLM", () => {
   });
 
   it("descarta cifras que el LLM inventa cuando el texto no trae ninguna", async () => {
-    const texto = "Quiero una cafetería para oficinistas";
+    const texto = "Quiero un restaurante para oficinistas";
     const r = await interpretar(texto, { llm: llmFalso(JSON.stringify(salidaValida)) });
     expect(r.perfil.presupuestoArriendoMensualCLP).toBeUndefined();
     expect(r.perfil.superficieMinM2).toBeUndefined();
@@ -61,10 +61,10 @@ describe("interpretar con LLM", () => {
   });
 
   it("descarta la cifra inventada aunque el texto traiga otra cifra", async () => {
-    const r1 = await interpretar("Quiero una cafetería de 60 m2", { llm: llmFalso(JSON.stringify(salidaValida)) });
+    const r1 = await interpretar("Quiero un restaurante de 60 m2", { llm: llmFalso(JSON.stringify(salidaValida)) });
     expect(r1.perfil.presupuestoArriendoMensualCLP).toBeUndefined();
     expect(r1.perfil.superficieMinM2).toBe(60);
-    const r2 = await interpretar("Cafetería con arriendo de 700 mil", { llm: llmFalso(JSON.stringify(salidaValida)) });
+    const r2 = await interpretar("Restaurante con arriendo de 700 mil", { llm: llmFalso(JSON.stringify(salidaValida)) });
     expect(r2.perfil.presupuestoArriendoMensualCLP).toBe(700_000);
     expect(r2.perfil.superficieMinM2).toBeUndefined();
   });
@@ -81,7 +81,7 @@ describe("fallback determinista", () => {
     const r = await interpretar(TEXTO, { llm: null });
     expect(r).toMatchObject({ origen: "fallback", motivoFallback: "sin-llm" });
     expect(r.perfil).toMatchObject({
-      giro: "cafeteria",
+      giro: "restaurante",
       publicoObjetivo: ["familias_jovenes"],
       presupuestoArriendoMensualCLP: 1_800_000,
       superficieMinM2: 60,
@@ -96,32 +96,60 @@ describe("fallback determinista", () => {
 
   it.each([
     ["no es JSON", "lo siento, no puedo"],
-    ["JSON roto", "{ giro: cafeteria"],
+    ["JSON roto", "{ giro: restaurante"],
     ["giro fuera del catálogo", JSON.stringify({ ...salidaValida, giro: "ferreteria" })],
     ["pesos negativos", JSON.stringify({ ...salidaValida, pesos: { ...salidaValida.pesos, costo: -1 } })],
-    ["falta un campo", JSON.stringify({ giro: "cafeteria" })],
+    ["falta un campo", JSON.stringify({ giro: "restaurante" })],
   ])("cae al fallback si la salida no valida: %s", async (_caso, respuesta) => {
     const r = await interpretar(TEXTO, { llm: llmFalso(respuesta) });
     expect(r).toMatchObject({ origen: "fallback", motivoFallback: "salida-invalida" });
-    expect(r.perfil.giro).toBe("cafeteria");
+    expect(r.perfil.giro).toBe("restaurante");
   });
 
-  it("detecta otro giro del catálogo y el público por defecto del giro", () => {
-    const p = interpretarSinLLM("Quiero abrir un jardín infantil");
+  it("usa por defecto la comuna y el giro del demo (YUN-3)", () => {
+    expect(CONFIG_DEMO).toMatchObject({ comuna: "Providencia", giroPorDefecto: "restaurante" });
+    expect(interpretarSinLLM("Busco un local para mi negocio").giro).toBe("restaurante");
+  });
+
+  const configVariosGiros: ConfigDemo = {
+    ...CONFIG_DEMO,
+    giroPorDefecto: "panaderia",
+    giros: {
+      ...CONFIG_DEMO.giros,
+      panaderia: {
+        codigo: "panaderia",
+        nombre: "panadería",
+        descripcion: "Panadería",
+        palabrasClave: ["panaderia"],
+        publicoPorDefecto: ["residentes"],
+        pesosPorDefecto: { demanda: 0.5, competencia: 0.2, costo: 0.2, accesibilidad: 0.1 },
+      },
+      jardin_infantil: {
+        codigo: "jardin_infantil",
+        nombre: "jardín infantil",
+        descripcion: "Jardín infantil",
+        palabrasClave: ["jardin infantil", "sala cuna"],
+        publicoPorDefecto: ["familias_jovenes"],
+        pesosPorDefecto: { demanda: 0.45, competencia: 0.2, costo: 0.15, accesibilidad: 0.2 },
+      },
+    },
+  };
+
+  it("con un catálogo parametrizado detecta el giro y su público por defecto", () => {
+    const p = interpretarSinLLM("Quiero abrir un jardín infantil", configVariosGiros);
     expect(p.giro).toBe("jardin_infantil");
     expect(p.publicoObjetivo).toEqual(["familias_jovenes"]);
   });
 
   it("sin palabras clave usa el giro por defecto de la configuración", () => {
-    const config: ConfigDemo = { ...CONFIG_DEMO, giroPorDefecto: "panaderia" };
-    const p = interpretarSinLLM("Busco un local para mi negocio", config);
+    const p = interpretarSinLLM("Busco un local para mi negocio", configVariosGiros);
     expect(p.giro).toBe("panaderia");
-    expect(p.pesos).toEqual(config.giros.panaderia.pesosPorDefecto);
+    expect(p.pesos).toEqual(configVariosGiros.giros.panaderia.pesosPorDefecto);
   });
 
   it("sube el peso de las prioridades que nombra el usuario y los pesos suman 1", () => {
-    const base = interpretarSinLLM("Una cafetería");
-    const p = interpretarSinLLM("Una cafetería barata, cerca del metro");
+    const base = interpretarSinLLM("Un restaurante");
+    const p = interpretarSinLLM("Un restaurante barato, cerca del metro");
     expect(p.pesos.costo).toBeGreaterThan(base.pesos.costo);
     expect(p.pesos.accesibilidad).toBeGreaterThan(base.pesos.accesibilidad);
     expect(sumaPesos(p.pesos)).toBeCloseTo(1, 10);
@@ -153,7 +181,7 @@ describe("extraerCifras", () => {
   });
 
   it("no confunde una distancia en metros con la superficie", () => {
-    expect(extraerCifras("Quiero una cafetería a 200 metros del metro, con arriendo de 700 mil")).toEqual({
+    expect(extraerCifras("Quiero un restaurante a 200 metros del metro Manuel Montt, con arriendo de 700 mil")).toEqual({
       presupuesto: 700_000,
       superficie: undefined,
     });

@@ -22,29 +22,13 @@ export interface ConfigDemo {
 }
 
 export const GIROS: Record<string, GiroDemo> = {
-  cafeteria: {
-    codigo: "cafeteria",
-    nombre: "cafetería",
-    descripcion: "Cafetería",
-    palabrasClave: ["cafeteria", "cafe", "coffee", "barista", "pasteleria"],
+  restaurante: {
+    codigo: "restaurante",
+    nombre: "restaurante",
+    descripcion: "Restaurante",
+    palabrasClave: ["restaurante", "restaurantes", "restoran", "comida", "almuerzos", "almuerzo", "cenas", "menu", "cocina", "picada", "bistro"],
     publicoPorDefecto: ["trabajadores_oficina", "residentes"],
-    pesosPorDefecto: { demanda: 0.35, competencia: 0.25, costo: 0.2, accesibilidad: 0.2 },
-  },
-  panaderia: {
-    codigo: "panaderia",
-    nombre: "panadería",
-    descripcion: "Panadería de barrio",
-    palabrasClave: ["panaderia", "pan", "amasanderia", "hallulla", "marraqueta"],
-    publicoPorDefecto: ["residentes", "familias_jovenes"],
-    pesosPorDefecto: { demanda: 0.4, competencia: 0.25, costo: 0.2, accesibilidad: 0.15 },
-  },
-  jardin_infantil: {
-    codigo: "jardin_infantil",
-    nombre: "jardín infantil",
-    descripcion: "Jardín infantil",
-    palabrasClave: ["jardin infantil", "jardin", "sala cuna", "parvulos", "kinder"],
-    publicoPorDefecto: ["familias_jovenes"],
-    pesosPorDefecto: { demanda: 0.45, competencia: 0.2, costo: 0.15, accesibilidad: 0.2 },
+    pesosPorDefecto: { demanda: 0.4, competencia: 0.2, costo: 0.2, accesibilidad: 0.2 },
   },
 };
 
@@ -59,8 +43,8 @@ export const PUBLICOS: PublicoObjetivo[] = [
 ];
 
 export const CONFIG_DEMO: ConfigDemo = {
-  comuna: process.env.UBI_COMUNA_DEMO?.trim() || "Ñuñoa",
-  giroPorDefecto: process.env.UBI_GIRO_DEMO?.trim() || "cafeteria",
+  comuna: process.env.UBI_COMUNA_DEMO?.trim() || "Providencia",
+  giroPorDefecto: process.env.UBI_GIRO_DEMO?.trim() || "restaurante",
   giros: GIROS,
   publicos: PUBLICOS,
 };
