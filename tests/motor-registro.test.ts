@@ -103,7 +103,7 @@ describe("caso whoa de punta a punta: restaurante en Providencia (fixture)", () 
     for (const z of ranking.top) expect(whoa.puntajeSinFiltro).toBeGreaterThan(z.puntajeFinal);
   });
 
-  it("la zona ZUSP queda «ambiguo»: sigue en el ranking sin penalización y derivada a la DOM", () => {
+  it("la zona ZUSP queda «ambiguo»: sigue en `todas` sin penalización, derivada a la DOM, pero no entra al top", () => {
     expect(ranking.descartadas.map((d) => d.zona)).not.toContain(ZONA_ZUSP);
     const zusp = ranking.todas.find((z) => z.zona === ZONA_ZUSP);
     expect(zusp).toBeDefined();
@@ -111,12 +111,13 @@ describe("caso whoa de punta a punta: restaurante en Providencia (fixture)", () 
     expect(zusp!.normativa.razon).toMatch(/DOM/);
     expect(zusp!.normativa.articulo).toBeUndefined();
     expect(zusp!.puntajeFinal).toBe(puntajeDe(ZONA_ZUSP));
-    expect(ranking.top[0].zona).toBe(ZONA_ZUSP);
+    expect(ranking.todas[0].zona).toBe(ZONA_ZUSP);
+    expect(ranking.top.map((z) => z.zona)).not.toContain(ZONA_ZUSP);
   });
 
-  it("todas las zonas quedan en el ranking o en descartadas, y el top son las permitidas o ambiguas mejor puntuadas", () => {
+  it("todas las zonas quedan en `todas` o en descartadas, y el top son solo las permitidas mejor puntuadas", () => {
     expect(ranking.todas.length + ranking.descartadas.length).toBe(ZONAS_PROVIDENCIA.length);
-    expect(ranking.top.map((z) => z.zona)).toEqual([ZONA_ZUSP, "fixture-prov-c1", "fixture-prov-c2"]);
-    expect(ranking.top.slice(1).every((z) => z.normativa.permitido === true)).toBe(true);
+    expect(ranking.top.map((z) => z.zona)).toEqual(["fixture-prov-c1", "fixture-prov-c2", "fixture-prov-c3"]);
+    expect(ranking.top.every((z) => z.normativa.permitido === true)).toBe(true);
   });
 });

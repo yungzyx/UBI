@@ -87,7 +87,8 @@ export function esResultadoNormativa(r: ResultadoEvaluador): r is ResultadoNorma
 /**
  * Ranking de zonas.
  * - Normativa es filtro duro: permitido === false → `descartadas`, con `puntajeSinFiltro`.
- * - permitido === "ambiguo" sigue en el ranking sin penalización; su `normativa` indica derivar a la DOM.
+ * - permitido === "ambiguo" sigue en `todas` sin penalización (el mapa la colorea) y su `normativa`
+ *   indica derivar a la DOM, pero nunca entra a `top`: solo se recomiendan zonas con permitido === true.
  * - Zona sin resultado normativo válido: se trata como "ambiguo" (nunca se afirma que está permitido).
  * - Puntajes fuera de 0-100 se acotan; puntajes no finitos cuentan como dimensión faltante.
  * - Si llegan varios resultados para la misma zona y dimensión, vale el primero.
@@ -96,7 +97,8 @@ export function esResultadoNormativa(r: ResultadoEvaluador): r is ResultadoNorma
  * - Resultados de zonas que no están en `zonas` se ignoran.
  * - `todas` va ordenada por puntajeFinal desc; empates: primero permitido sobre ambiguo,
  *   luego id de zona ascendente. `descartadas` va por puntajeSinFiltro desc y luego id.
- * - `top` son las primeras 3 de `todas` (o menos si hay menos zonas).
+ * - `top` son las primeras 3 de `todas` con permitido === true. Si hay menos de 3 permitidas, el top
+ *   queda más corto: no se rellena con zonas ambiguas.
  */
 export function calcularRanking(
   perfil: Perfil,
@@ -146,7 +148,8 @@ export function calcularRanking(
   );
   descartadas.sort((a, b) => b.puntajeSinFiltro - a.puntajeSinFiltro || compararId(a.zona, b.zona));
 
-  return { top: todas.slice(0, TAMANO_TOP), todas, descartadas };
+  const top = todas.filter((z) => z.normativa.permitido === true).slice(0, TAMANO_TOP);
+  return { top, todas, descartadas };
 }
 
 /** Evalúa las zonas con el registro de evaluadores y entrega el ranking del motor. */

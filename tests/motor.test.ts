@@ -107,6 +107,18 @@ describe("calcularRanking: normativa ambigua", () => {
     expect(r.todas[0].puntajeFinal).toBe(81.8);
   });
 
+  it("una zona ambigua no entra al top aunque tenga el mejor puntaje; el top no se rellena con ambiguas", () => {
+    const r = calcularRanking(perfil(), [zona("a"), zona("b"), zona("c"), zona("d")], [
+      ...evaluada("a", COMPLETOS, "ambiguo"),
+      ...evaluada("b", { demanda: 50, competencia: 50, costo: 50, accesibilidad: 50 }),
+      ...evaluada("c", { demanda: 40, competencia: 40, costo: 40, accesibilidad: 40 }, "ambiguo"),
+      ...evaluada("d", { demanda: 30, competencia: 30, costo: 30, accesibilidad: 30 }),
+    ]);
+    expect(r.todas.map((z) => z.zona)).toEqual(["a", "b", "c", "d"]);
+    expect(r.top.map((z) => z.zona)).toEqual(["b", "d"]);
+    expect(r.top.every((z) => z.normativa.permitido === true)).toBe(true);
+  });
+
   it("sin resultado normativo para una zona, la trata como ambigua (nunca la da por permitida)", () => {
     const r = calcularRanking(perfil(), [zona("a")], [
       resultado("a", "demanda", 70),
@@ -264,7 +276,7 @@ describe("calcularRanking: empates y determinismo", () => {
       ...evaluada("d", iguales, "ambiguo"),
     ]);
     expect(r.todas.map((z) => z.zona)).toEqual(["b", "c", "a", "d"]);
-    expect(r.top.map((z) => z.zona)).toEqual(["b", "c", "a"]);
+    expect(r.top.map((z) => z.zona)).toEqual(["b", "c"]);
   });
 
   it("el resultado no depende del orden de entrada", () => {
