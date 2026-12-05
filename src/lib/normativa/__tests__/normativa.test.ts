@@ -28,6 +28,7 @@ describe("evaluarNormativa (fixture inventado)", () => {
     const [r] = evaluar(perfil("cafeteria"), [zona("b", "ZF-2")]);
     expect(r).toMatchObject({ permitido: false, puntaje: 0, articulo: "Art. 2 (inventado)" });
     expect(r.razon).toContain("prohibido");
+    expect(r.evidencia[1]).toMatchObject({ dato: "Razón normativa", valor: r.razon });
     expect(r.fuente[0]).toEqual({ nombre: "PRC Comuna Ficticia, Plano ZF-2 (INVENTADO)", fecha: "2026-02-01", detalle: "Art. 2 (inventado)" });
   });
 
@@ -38,6 +39,7 @@ describe("evaluarNormativa (fixture inventado)", () => {
     expect(r.puntaje).toBeLessThan(100);
     expect(r.razon).toContain("DOM");
     expect(r.articulo).toBeUndefined();
+    expect(r.evidencia[1]).toEqual({ dato: "Razón normativa", valor: r.razon, fuente: r.fuente[0] });
   });
 
   it("giro sin regla en la zona: ambiguo, nunca true", () => {

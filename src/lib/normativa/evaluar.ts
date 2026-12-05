@@ -22,6 +22,7 @@ export function crearEvaluadorNormativa(tabla: TablaUsos) {
             valor: ETIQUETA[String(d.permitido) as keyof typeof ETIQUETA],
             fuente: d.fuente,
           },
+          { dato: "Razón normativa", valor: d.razon, fuente: d.fuente },
         ],
         fuente: [d.fuente],
       };
