@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { analizar, type DependenciasAnalisis } from "./analizar";
-import { buscarCaso, CASOS_DEMO, type CasoDemo } from "./plan-b";
+import { buscarCaso, CASOS_DEMO, casoExacto, type CasoDemo } from "./plan-b";
 
 const CuerpoSchema = z.object({
   texto: z.string().trim().min(1).max(2000),
@@ -46,7 +46,7 @@ export async function atenderAnalizar(
     const { resultado, interprete, explicador } = await analizar(texto, deps);
     const llmCaido = interprete.motivoFallback === "sin-llm" || interprete.motivoFallback === "error-llm";
     if (llmCaido) {
-      const caso = buscarCaso(texto, casos);
+      const caso = casoExacto(texto, casos);
       if (caso) return servirCaso(caso, "llm-caido");
     }
     if (interprete.detalle || explicador.problemas.length > 0) {
@@ -61,7 +61,7 @@ export async function atenderAnalizar(
     });
   } catch (e) {
     console.error("[analizar] error en el pipeline", e);
-    const caso = buscarCaso(texto, casos) ?? casos[0];
+    const caso = casoExacto(texto, casos);
     if (caso) return servirCaso(caso, "error");
     return Response.json({ error: "No se pudo completar el análisis." }, { status: 500, headers: SIN_CACHE });
   }

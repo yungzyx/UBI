@@ -59,6 +59,7 @@ describe("atenderAnalizar", () => {
     expect(r.top).toHaveLength(3);
     expect(r.explicacion.porZona.map((p) => p.zona)).toEqual(r.top.map((z) => z.zona));
     expect(r.explicacion.descartadaDestacada?.zona).toBe(r.descartadas[0].zona);
+    expect(r.descartadas[0].puntajeSinFiltro).toBeGreaterThan(0);
   });
 
   it("las zonas con normativa ambigua quedan en todas pero no en el top", async () => {
@@ -112,14 +113,33 @@ describe("atenderAnalizar", () => {
     expect(res.headers.get("x-ubi-caso")).toBe(CASOS_DEMO_TEXTOS[2].id);
   });
 
-  it("si el pipeline revienta sirve la caché", async () => {
+  it("si el pipeline revienta con un texto de demo sirve su caché", async () => {
     const analizarZonas = () => {
       throw new Error("evaluador roto");
     };
     vi.spyOn(console, "error").mockImplementation(() => {});
-    const res = await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps({ llm: llmFalso(respuestaFalsa), analizarZonas }));
+    const res = await atenderAnalizar(pedir({ texto: CASO.texto }), deps({ llm: llmFalso(respuestaFalsa), analizarZonas }));
     await leer(res);
     expect(res.headers.get("x-ubi-plan-b")).toBe("error");
+    expect(res.headers.get("x-ubi-caso")).toBe(CASO.id);
+  });
+
+  it("si el pipeline revienta con un texto que no es de demo responde 500, no otro caso", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const analizarZonas = () => {
+      throw new Error("evaluador roto");
+    };
+    const res = await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps({ analizarZonas }));
+    expect(res.status).toBe(500);
+  });
+
+  it("sin LLM, un texto de demo con otras cifras corre en vivo y respeta sus restricciones", async () => {
+    const texto = CASO.texto.replace("2,5 millones", "1,2 millones");
+    expect(texto).not.toBe(CASO.texto);
+    const res = await atenderAnalizar(pedir({ texto }), deps());
+    const r = await leer(res);
+    expect(res.headers.get("x-ubi-plan-b")).toBeNull();
+    expect(r.perfil).toMatchObject({ textoOriginal: texto, presupuestoArriendoMensualCLP: 1_200_000 });
   });
 
   it("si el pipeline revienta y no hay caché responde 500", async () => {
@@ -127,7 +147,7 @@ describe("atenderAnalizar", () => {
     const analizarZonas = () => {
       throw new Error("evaluador roto");
     };
-    const res = await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps({ analizarZonas }), { casos: [] });
+    const res = await atenderAnalizar(pedir({ texto: CASO.texto }), deps({ analizarZonas }), { casos: [] });
     expect(res.status).toBe(500);
   });
 

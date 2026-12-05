@@ -1,7 +1,7 @@
 {
   "id": "restaurante-barato",
   "texto": "Restaurante de almuerzos barato para estudiantes, máximo 1,2 millones de arriendo.",
-  "generadoEn": "2026-12-05T23:51:21.871Z",
+  "generadoEn": "2026-12-05T23:56:48.845Z",
   "origen": {
     "perfil": "fallback",
     "explicacion": "plantilla"
@@ -1395,7 +1395,7 @@
           "razon": "La zona ZR-1 es residencial exclusiva: el PRC no permite comercio ni locales de alimentos, así que una cafetería no puede obtener patente aquí.",
           "articulo": "Art. 12, Ordenanza Local PRC Ñuñoa (dato de ejemplo)"
         },
-        "puntajeSinFiltro": 0
+        "puntajeSinFiltro": 88.7
       }
     ],
     "explicacion": {

@@ -7,6 +7,7 @@ import type {
   ZonaDescartada,
   ZonaRankeada,
 } from "@/lib/types";
+import { resultadoAnalisisMock } from "@/lib/mock";
 import { evaluarConMockEsqueleto } from "./evaluacion-mock";
 
 const DIMENSIONES: DimensionPonderada[] = ["demanda", "competencia", "costo", "accesibilidad"];
@@ -14,7 +15,12 @@ const DIMENSIONES: DimensionPonderada[] = ["demanda", "competencia", "costo", "a
 type Ranking = { top: ZonaRankeada[]; todas: ZonaRankeada[]; descartadas: ZonaDescartada[] };
 
 export function analizarZonasStub(perfil: Perfil, zonas: Zona[]): Ranking {
-  return calcularRankingStub(perfil, zonas, evaluarConMockEsqueleto(perfil, zonas));
+  const ranking = calcularRankingStub(perfil, zonas, evaluarConMockEsqueleto(perfil, zonas));
+  const sinFiltroMock = new Map(resultadoAnalisisMock.descartadas.map((d) => [d.zona, d.puntajeSinFiltro]));
+  const descartadas = ranking.descartadas
+    .map((d) => ({ ...d, puntajeSinFiltro: sinFiltroMock.get(d.zona) ?? d.puntajeSinFiltro }))
+    .sort((a, b) => b.puntajeSinFiltro - a.puntajeSinFiltro || a.zona.localeCompare(b.zona));
+  return { ...ranking, descartadas };
 }
 
 function calcularRankingStub(

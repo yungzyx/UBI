@@ -1,7 +1,7 @@
 {
   "id": "restaurante-metro",
   "texto": "Busco un local para un restaurante familiar cerca del Metro Manuel Montt, con poca competencia y unos 80 m2.",
-  "generadoEn": "2026-12-05T23:51:21.868Z",
+  "generadoEn": "2026-12-05T23:56:48.843Z",
   "origen": {
     "perfil": "fallback",
     "explicacion": "plantilla"
@@ -1396,7 +1396,7 @@
           "razon": "La zona ZR-1 es residencial exclusiva: el PRC no permite comercio ni locales de alimentos, así que una cafetería no puede obtener patente aquí.",
           "articulo": "Art. 12, Ordenanza Local PRC Ñuñoa (dato de ejemplo)"
         },
-        "puntajeSinFiltro": 0
+        "puntajeSinFiltro": 88.7
       }
     ],
     "explicacion": {

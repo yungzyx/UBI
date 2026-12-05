@@ -1,7 +1,7 @@
 {
   "id": "restaurante-oficinas",
   "texto": "Quiero abrir un restaurante de comida peruana en Providencia para trabajadores de oficina, con un arriendo de hasta 2,5 millones.",
-  "generadoEn": "2026-12-05T23:51:21.866Z",
+  "generadoEn": "2026-12-05T23:56:48.842Z",
   "origen": {
     "perfil": "fallback",
     "explicacion": "plantilla"
@@ -1395,7 +1395,7 @@
           "razon": "La zona ZR-1 es residencial exclusiva: el PRC no permite comercio ni locales de alimentos, así que una cafetería no puede obtener patente aquí.",
           "articulo": "Art. 12, Ordenanza Local PRC Ñuñoa (dato de ejemplo)"
         },
-        "puntajeSinFiltro": 0
+        "puntajeSinFiltro": 88.7
       }
     ],
     "explicacion": {

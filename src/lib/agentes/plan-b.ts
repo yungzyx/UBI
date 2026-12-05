@@ -31,6 +31,18 @@ function similitud(a: Set<string>, b: Set<string>): number {
   return union === 0 ? 0 : comunes / union;
 }
 
+function clave(texto: string): string {
+  return normalizarTexto(texto)
+    .replace(/[^a-z0-9,]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function casoExacto(texto: string, casos: CasoDemo[] = CASOS_DEMO): CasoDemo | undefined {
+  const objetivo = clave(texto);
+  return casos.find((caso) => clave(caso.texto) === objetivo);
+}
+
 export function buscarCaso(texto: string, casos: CasoDemo[] = CASOS_DEMO): CasoDemo | undefined {
   const objetivo = palabras(texto);
   let mejor: CasoDemo | undefined;
