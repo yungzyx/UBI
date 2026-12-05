@@ -73,6 +73,7 @@ export interface Explicacion {
 
 export interface ResultadoAnalisis {
   perfil: Perfil;
+  zonas: Zona[];                                // geometrías de todas las zonas evaluadas (para el mapa)
   top: ZonaRankeada[];                          // las 3 mejores
   todas: ZonaRankeada[];                        // para colorear el mapa
   descartadas: ZonaDescartada[];
