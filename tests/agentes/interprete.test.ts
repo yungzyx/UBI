@@ -196,6 +196,10 @@ describe("extraerCifras", () => {
     expect(extraerCifras("un local de 60 metros").superficie).toBe(60);
     expect(extraerCifras("local de 60 mts, a unos 300 metros del metro").superficie).toBe(60);
     expect(extraerCifras("a 300 metros del metro, local de 60 metros").superficie).toBe(60);
+    expect(extraerCifras("busco un local en un radio de 300 metros").superficie).toBeUndefined();
+    expect(extraerCifras("300 metros hasta la estación, local de 60 metros").superficie).toBe(60);
+    expect(extraerCifras("un local de unos 70 metros").superficie).toBe(70);
+    expect(extraerCifras("un local de 8 metros de frente").superficie).toBeUndefined();
   });
 
   it("ignora números chicos que no son plata", () => {

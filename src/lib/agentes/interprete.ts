@@ -198,6 +198,10 @@ const NUMEROS: Record<string, number> = {
 };
 const PALABRAS = Object.keys(NUMEROS).join("|");
 
+const PISTA_SUPERFICIE =
+  /(?:^|[^a-z])(?:local|locales|superficie|espacio|tamano|bodega|oficina|propiedad)\s+(?:de\s+)?(?:(?:unos|al menos|minimo|como)\s+)?$/;
+const MEDIDA_LINEAL = /^\s*(?:de\s+)?(?:frente|fondo|largo|ancho|altura)/;
+
 export function extraerCifras(texto: string): { presupuesto?: number; superficie?: number } {
   let t = normalizarTexto(texto).replace(/m²/g, "m2");
   let superficie: number | undefined;
@@ -207,9 +211,7 @@ export function extraerCifras(texto: string): { presupuesto?: number; superficie
     const antes = t.slice(0, m.index);
     const despues = t.slice(m.index + m[0].length);
     const esUnidadAmbigua = m[2] === "metros" || m[2] === "mts";
-    const esDistancia =
-      /(?:^|[^a-z])(?:a|a unos|a menos de|a mas de|cerca de|hasta)\s*$/.test(antes) || /^\s*(?:de|del|desde)\s/.test(despues);
-    if (esUnidadAmbigua && esDistancia) continue;
+    if (esUnidadAmbigua && !(PISTA_SUPERFICIE.test(antes) && !MEDIDA_LINEAL.test(despues))) continue;
     superficie = aDecimal(m[1]);
     t = antes + " " + despues;
     break;
