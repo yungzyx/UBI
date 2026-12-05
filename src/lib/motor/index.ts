@@ -1,1 +1,185 @@
-export {};
+import type {
+  DimensionPonderada,
+  Perfil,
+  ResultadoEvaluador,
+  ResultadoNormativa,
+  Zona,
+  ZonaDescartada,
+  ZonaRankeada,
+} from "@/lib/types";
+
+export const DIMENSIONES_PONDERADAS: readonly DimensionPonderada[] = [
+  "demanda",
+  "competencia",
+  "costo",
+  "accesibilidad",
+];
+
+export const TAMANO_TOP = 3;
+
+export const RAZON_SIN_NORMATIVA =
+  "No hay evaluación normativa para esta zona: no se puede afirmar que el giro esté permitido. Confirmar con la DOM.";
+
+export interface RankingMotor {
+  top: ZonaRankeada[];
+  todas: ZonaRankeada[];
+  descartadas: ZonaDescartada[];
+}
+
+/**
+ * Normaliza los pesos del perfil para que sumen 1.
+ * - Pesos negativos, NaN o infinitos cuentan como 0.
+ * - Si ningún peso es positivo, se reparte en partes iguales entre las 4 dimensiones.
+ */
+export function normalizarPesos(
+  pesos: Partial<Record<DimensionPonderada, number>>,
+): Record<DimensionPonderada, number> {
+  const limpios = Object.fromEntries(
+    DIMENSIONES_PONDERADAS.map((d) => {
+      const peso = pesos[d];
+      return [d, typeof peso === "number" && Number.isFinite(peso) && peso > 0 ? peso : 0];
+    }),
+  ) as Record<DimensionPonderada, number>;
+  const suma = DIMENSIONES_PONDERADAS.reduce((acc, d) => acc + limpios[d], 0);
+  if (suma === 0) {
+    const igual = 1 / DIMENSIONES_PONDERADAS.length;
+    return Object.fromEntries(DIMENSIONES_PONDERADAS.map((d) => [d, igual])) as Record<
+      DimensionPonderada,
+      number
+    >;
+  }
+  return Object.fromEntries(DIMENSIONES_PONDERADAS.map((d) => [d, limpios[d] / suma])) as Record<
+    DimensionPonderada,
+    number
+  >;
+}
+
+/**
+ * Suma ponderada 0-100, redondeada a 1 decimal.
+ * Dimensión faltante: si una zona no trae puntaje para una dimensión, esa dimensión
+ * no entra al cálculo y su peso se reparte proporcionalmente entre las dimensiones
+ * presentes (se renormaliza sobre las presentes). Así cortar una dimensión completa
+ * (ej. Accesibilidad) no castiga a ninguna zona. Si no queda ninguna dimensión con
+ * peso positivo, el puntaje es 0.
+ */
+export function sumaPonderada(
+  puntajes: Partial<Record<DimensionPonderada, number>>,
+  pesos: Record<DimensionPonderada, number>,
+): number {
+  let pesoPresente = 0;
+  let acumulado = 0;
+  for (const d of DIMENSIONES_PONDERADAS) {
+    const puntaje = puntajes[d];
+    if (puntaje === undefined) continue;
+    pesoPresente += pesos[d];
+    acumulado += pesos[d] * puntaje;
+  }
+  if (pesoPresente === 0) return 0;
+  return redondear(acumulado / pesoPresente);
+}
+
+export function esResultadoNormativa(r: ResultadoEvaluador): r is ResultadoNormativa {
+  const permitido = (r as Partial<ResultadoNormativa>).permitido;
+  return r.dimension === "normativa" && (permitido === true || permitido === false || permitido === "ambiguo");
+}
+
+/**
+ * Ranking de zonas.
+ * - Normativa es filtro duro: permitido === false → `descartadas`, con `puntajeSinFiltro`.
+ * - permitido === "ambiguo" sigue en el ranking sin penalización; su `normativa` indica derivar a la DOM.
+ * - Zona sin resultado normativo válido: se trata como "ambiguo" (nunca se afirma que está permitido).
+ * - Puntajes fuera de 0-100 se acotan; puntajes no finitos cuentan como dimensión faltante.
+ * - Si llegan varios resultados para la misma zona y dimensión, vale el primero.
+ * - `resultados` de cada zona trae solo las dimensiones ponderadas usadas, en orden fijo
+ *   (demanda, competencia, costo, accesibilidad); la normativa va aparte en `normativa`.
+ * - Resultados de zonas que no están en `zonas` se ignoran.
+ * - `todas` va ordenada por puntajeFinal desc; empates: primero permitido sobre ambiguo,
+ *   luego id de zona ascendente. `descartadas` va por puntajeSinFiltro desc y luego id.
+ * - `top` son las primeras 3 de `todas` (o menos si hay menos zonas).
+ */
+export function calcularRanking(
+  perfil: Perfil,
+  zonas: Zona[],
+  resultados: ResultadoEvaluador[],
+): RankingMotor {
+  const pesos = normalizarPesos(perfil.pesos);
+  const porZona = new Map<string, ResultadoEvaluador[]>();
+  for (const z of zonas) porZona.set(z.id, []);
+  for (const r of resultados) porZona.get(r.zona)?.push(r);
+
+  const todas: ZonaRankeada[] = [];
+  const descartadas: ZonaDescartada[] = [];
+
+  for (const [zona, propios] of porZona) {
+    const normativa = propios.find(esResultadoNormativa) ?? normativaFaltante(zona);
+    const presentes: Partial<Record<DimensionPonderada, number>> = {};
+    const usados: ResultadoEvaluador[] = [];
+    for (const r of propios) {
+      if (r.dimension === "normativa" || presentes[r.dimension] !== undefined) continue;
+      if (typeof r.puntaje !== "number" || !Number.isFinite(r.puntaje)) continue;
+      presentes[r.dimension] = acotar(r.puntaje);
+      usados.push(r);
+    }
+    usados.sort(
+      (a, b) =>
+        DIMENSIONES_PONDERADAS.indexOf(a.dimension as DimensionPonderada) -
+        DIMENSIONES_PONDERADAS.indexOf(b.dimension as DimensionPonderada),
+    );
+    const puntajeFinal = sumaPonderada(presentes, pesos);
+
+    if (normativa.permitido === false) {
+      descartadas.push({ zona, normativa, puntajeSinFiltro: puntajeFinal });
+      continue;
+    }
+    const puntajes = Object.fromEntries(
+      DIMENSIONES_PONDERADAS.map((d) => [d, presentes[d] ?? 0]),
+    ) as Record<DimensionPonderada, number>;
+    todas.push({ zona, puntajeFinal, puntajes, normativa, resultados: usados });
+  }
+
+  todas.sort(
+    (a, b) =>
+      b.puntajeFinal - a.puntajeFinal ||
+      rangoNormativa(a.normativa) - rangoNormativa(b.normativa) ||
+      compararId(a.zona, b.zona),
+  );
+  descartadas.sort((a, b) => b.puntajeSinFiltro - a.puntajeSinFiltro || compararId(a.zona, b.zona));
+
+  return { top: todas.slice(0, TAMANO_TOP), todas, descartadas };
+}
+
+function normativaFaltante(zona: string): ResultadoNormativa {
+  return {
+    zona,
+    dimension: "normativa",
+    puntaje: 0,
+    evidencia: [],
+    fuente: [],
+    permitido: "ambiguo",
+    razon: RAZON_SIN_NORMATIVA,
+  };
+}
+
+function rangoNormativa(n: ResultadoNormativa): number {
+  return n.permitido === true ? 0 : 1;
+}
+
+function compararId(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function acotar(puntaje: number): number {
+  return Math.min(100, Math.max(0, puntaje));
+}
+
+function redondear(valor: number): number {
+  return Math.round(Number((valor * 10).toFixed(6))) / 10;
+}
+
+export {
+  crearEvaluadorMock,
+  crearEvaluadorNormativaMock,
+  evaluadoresMock,
+  evaluarConMocks,
+  FUENTE_MOCK,
+} from "./evaluadores-mock";
