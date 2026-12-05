@@ -169,16 +169,19 @@ async function modoCroma() {
   const hechos = new Set(roles.map((r) => `${r.manzana}-${r.predio}`));
   const paso = Math.max(1, Math.floor(maxManzana / llamadas));
   let usadas = 0;
-  for (let manzana = 1; manzana <= maxManzana && usadas < llamadas; manzana += paso) {
-    if (hechos.has(`${manzana}-1`)) continue;
-    roles.push(await consultarRol(key, manzana, 1));
-    usadas++;
-    if (usadas % 25 === 0) {
-      await writeFile(ROLES, JSON.stringify(roles, null, 1));
-      console.log(`${usadas} consultas, ${roles.filter((r) => r.encontrado).length} roles encontrados`);
+  try {
+    for (let manzana = 1; manzana <= maxManzana && usadas < llamadas; manzana += paso) {
+      if (hechos.has(`${manzana}-1`)) continue;
+      roles.push(await consultarRol(key, manzana, 1));
+      usadas++;
+      if (usadas % 25 === 0) {
+        await writeFile(ROLES, JSON.stringify(roles, null, 1));
+        console.log(`${usadas} consultas, ${roles.filter((r) => r.encontrado).length} roles encontrados`);
+      }
     }
+  } finally {
+    await writeFile(ROLES, JSON.stringify(roles, null, 1));
   }
-  await writeFile(ROLES, JSON.stringify(roles, null, 1));
   return referenciasDesdeCroma(roles);
 }
 
