@@ -3,10 +3,10 @@
  "comuna": "Providencia",
  "datoDeEjemplo": false,
  "fuente": {
-  "nombre": "Censo 2024 INE",
-  "detalle": "Base manzana-entidad (publicada el 16-12-2025). Cada manzana se reparte entre sus trozos de zona PRC en proporción a la superficie",
-  "url": "https://censo2024.ine.gob.cl/ine-publica-bases-de-datos-a-nivel-de-manzana-y-cartografia-del-censo-de-poblacion-y-vivienda-2024/",
-  "fecha": "2025-12-16"
+  "nombre": "Censo 2024 INE (réplica SENAPRED ArcGIS)",
+  "detalle": "Base manzana-entidad del INE (publicada el 16-12-2025), leída del servicio https://visor-grd.senapred.gob.cl/arcgis/rest/services/SIIE/censo2024/MapServer/4. Cada manzana se reparte entre sus trozos de zona PRC en proporción a la superficie",
+  "url": "https://visor-grd.senapred.gob.cl/arcgis/rest/services/SIIE/censo2024/MapServer/4",
+  "fecha": "2026-12-05"
  },
  "variables": [
   {

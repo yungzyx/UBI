@@ -185,7 +185,9 @@ for (const mz of manzanas) {
     );
     const valores: Record<string, number> = {};
     for (const v of VARIABLES) {
-      const x = Number(mz.properties[v.columna]);
+      const crudo = mz.properties[v.columna];
+      if (crudo === null || crudo === undefined || crudo === "") continue;
+      const x = Number(crudo);
       if (Number.isFinite(x) && x >= 0) valores[v.codigo] = Math.round(x * fraccion * 10) / 10;
     }
     demanda.push({ zona: id, valores });
@@ -204,7 +206,12 @@ await writeFile(
       zonaPRC:
         "Uso de suelo del PRC del trozo de manzana (intersección con la capa MINVU 2019). Sin zonaPRC: área patrimonial (edificación IP, regida por las ZUSP del art. 6.2.03), código de la capa que no existe en la ordenanza vigente (ej. UpR), área verde o espacio público; el filtro la trata como ambigua.",
       fuentes: [
-        { nombre: "Censo 2024 INE", detalle: "Cartografía manzana-entidad", url: "https://censo2024.ine.gob.cl/resultados/", fecha: FECHA_DESCARGA },
+        {
+          nombre: "Censo 2024 INE (réplica SENAPRED ArcGIS)",
+          detalle: "Cartografía manzana-entidad del INE, servicio https://visor-grd.senapred.gob.cl/arcgis/rest/services/SIIE/censo2024/MapServer/4",
+          url: "https://visor-grd.senapred.gob.cl/arcgis/rest/services/SIIE/censo2024/MapServer/4",
+          fecha: FECHA_DESCARGA,
+        },
         { nombre: "PRC Providencia, capa MINVU", detalle: "Interpretación del PRC, MINVU 2019", url: "https://ideserver.sma.gob.cl/arcgis/rest/services/IDE/MINVU/MapServer/425", fecha: FECHA_DESCARGA },
         { nombre: "OpenStreetMap", detalle: "Nombres de calles (Overpass)", url: "https://www.openstreetmap.org", fecha: FECHA_DESCARGA },
       ],
@@ -233,10 +240,11 @@ await writeFile(
       comuna: "Providencia",
       datoDeEjemplo: false,
       fuente: {
-        nombre: "Censo 2024 INE",
-        detalle: "Base manzana-entidad (publicada el 16-12-2025). Cada manzana se reparte entre sus trozos de zona PRC en proporción a la superficie",
-        url: "https://censo2024.ine.gob.cl/ine-publica-bases-de-datos-a-nivel-de-manzana-y-cartografia-del-censo-de-poblacion-y-vivienda-2024/",
-        fecha: "2025-12-16",
+        nombre: "Censo 2024 INE (réplica SENAPRED ArcGIS)",
+        detalle:
+          "Base manzana-entidad del INE (publicada el 16-12-2025), leída del servicio https://visor-grd.senapred.gob.cl/arcgis/rest/services/SIIE/censo2024/MapServer/4. Cada manzana se reparte entre sus trozos de zona PRC en proporción a la superficie",
+        url: "https://visor-grd.senapred.gob.cl/arcgis/rest/services/SIIE/censo2024/MapServer/4",
+        fecha: FECHA_DESCARGA,
       },
       variables: VARIABLES.map(({ codigo, nombre, unidad, columna }) => ({ codigo, nombre, unidad, detalle: `Columna ${columna}` })),
       zonas: demanda,

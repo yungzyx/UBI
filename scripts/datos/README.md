@@ -15,7 +15,7 @@ pnpm test scripts/datos           # valida los archivos
 | `data/zonas.geojson` | 1.523 zonas de análisis: cada manzana del Censo 2024 de Providencia (881) se parte según las zonas de uso del PRC que la cruzan. Las propiedades son las de `Zona` (`id`, `nombre`, `centroide`, `zonaPRC`) más `zonaMinvu`, `manzana` y `fraccionManzana`. | Censo 2024 INE (cartografía manzana-entidad), capa MINVU del PRC y calles de OSM para el `nombre` |
 | `data/prc-zonas.geojson` | Los 478 polígonos del PRC con `zonaMinvu` (código de la capa) y `zonaPRC` (sigla de la ordenanza). | [MINVU, IDE SMA, capa 425](https://ideserver.sma.gob.cl/arcgis/rest/services/IDE/MINVU/MapServer/425) |
 | `data/prc-usos.json` | Usos permitidos y prohibidos por zona para restaurante, cafetería, jardín infantil, bar, botillería y panadería. Escrito a mano. | [Ordenanza Local Refundida PRCP 2007, mayo 2025](https://providencia.cl/provi/site/docs/20260105/20260105103237/ordenanza_refundida.pdf), cuadros 32 a 38 |
-| `data/demanda-ine.json` | Población y hogares por zona. | [Censo 2024 INE, base manzana-entidad](https://censo2024.ine.gob.cl/ine-publica-bases-de-datos-a-nivel-de-manzana-y-cartografia-del-censo-de-poblacion-y-vivienda-2024/), leída del [servicio ArcGIS de SENAPRED](https://visor-grd.senapred.gob.cl/arcgis/rest/services/SIIE/censo2024/MapServer/4) |
+| `data/demanda-ine.json` | Población y hogares por zona. | Censo 2024 INE (réplica SENAPRED ArcGIS): la [base manzana-entidad del INE](https://censo2024.ine.gob.cl/ine-publica-bases-de-datos-a-nivel-de-manzana-y-cartografia-del-censo-de-poblacion-y-vivienda-2024/), leída del [servicio de SENAPRED](https://visor-grd.senapred.gob.cl/arcgis/rest/services/SIIE/censo2024/MapServer/4) y no del archivo oficial del INE |
 
 ## Criterios
 
@@ -40,6 +40,10 @@ pnpm test scripts/datos           # valida los archivos
 ## Momento whoa
 
 En Dr. Manuel Barros Borgoño 252 (lng -70.6178, lat -33.4311), a unos 200 m del Metro Manuel Montt, la capa MINVU devuelve el polígono **OBJECTID 186**, zona **`UpR y Er/EA7 pa`**; la zona de análisis es `mz-13123021005011`. El art. 6.2.14, cuadro 34 prohíbe ahí los «restaurantes diurnos y nocturnos, excepto cuando sean complemento de hoteles». El frente de la misma cuadra hacia Av. Manuel Montt (-70.6182, -33.4318; OBJECTID 311, `UpR y ECr/EC2+A8`) sí permite restaurantes.
+
+## Contraste del total del censo
+
+La suma de `n_per` de las 881 manzanas de la réplica da **142.742 personas**. El Reporte Comunal 2026 de la BCN, que cita el Censo 2024, informa **143.974** para Providencia ([BCN](https://www.bcn.cl/siit/reportescomunales/reporpdf.html?anno=2026&idcom=13123)). La diferencia es de 1.232 personas (0,9 %). Puede venir de que una cifra cuente población censada y la otra residentes, o de manzanas innominadas o enmascaradas por secreto estadístico. No está resuelta. Para el evaluador de Demanda no cambia nada, porque normaliza dentro de la comuna.
 
 ## Tramos de edad del Censo 2024
 
