@@ -200,6 +200,7 @@ describe("extraerCifras", () => {
     expect(extraerCifras("300 metros hasta la estación, local de 60 metros").superficie).toBe(60);
     expect(extraerCifras("un local de unos 70 metros").superficie).toBe(70);
     expect(extraerCifras("un local de 8 metros de frente").superficie).toBeUndefined();
+    expect(extraerCifras("busco un local de 300 metros de la estación").superficie).toBeUndefined();
   });
 
   it("ignora números chicos que no son plata", () => {
