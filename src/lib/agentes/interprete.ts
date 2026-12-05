@@ -201,7 +201,7 @@ const PALABRAS = Object.keys(NUMEROS).join("|");
 const PISTA_SUPERFICIE =
   /(?:^|[^a-z])(?:local|locales|superficie|espacio|tamano|bodega|oficina|propiedad)\s+(?:de\s+)?(?:(?:unos|al menos|minimo|como)\s+)?$/;
 const NO_ES_SUPERFICIE =
-  /^\s*(?:(?:de\s+)?(?:frente|fondo|largo|ancho|altura)|(?:de|del|desde)\s|(?:a|hasta)\s+(?:la|el|los|las|pasos|cuadras|minutos|metros|km)\s)/;
+  /^\s*(?:(?:de\s+)?(?:frente|fondo|largo|ancho|altura)|(?:de|del|desde)\s|(?:a|hasta)\s+(?:(?:la|el|los|las)\s|(?:[a-z0-9.,]+\s+)?(?:cuadras?|pasos?|minutos?|metros|kms?|kilometros?)(?![a-z])))/;
 
 export function extraerCifras(texto: string): { presupuesto?: number; superficie?: number } {
   let t = normalizarTexto(texto).replace(/m²/g, "m2");
