@@ -7,6 +7,7 @@ import type {
   ZonaDescartada,
   ZonaRankeada,
 } from "@/lib/types";
+import { evaluadores, evaluarZonas, type RegistroEvaluadores } from "./registro";
 
 export const DIMENSIONES_PONDERADAS: readonly DimensionPonderada[] = [
   "demanda",
@@ -148,6 +149,15 @@ export function calcularRanking(
   return { top: todas.slice(0, TAMANO_TOP), todas, descartadas };
 }
 
+/** Evalúa las zonas con el registro de evaluadores y entrega el ranking del motor. */
+export function analizarZonas(
+  perfil: Perfil,
+  zonas: Zona[],
+  registro: RegistroEvaluadores = evaluadores,
+): RankingMotor {
+  return calcularRanking(perfil, zonas, evaluarZonas(perfil, zonas, registro));
+}
+
 function normativaFaltante(zona: string): ResultadoNormativa {
   return {
     zona,
@@ -177,9 +187,19 @@ function redondear(valor: number): number {
 }
 
 export {
+  DIMENSIONES,
+  evaluadores,
+  evaluarZonas,
+  type EvaluadorNormativa,
+  type RegistroEvaluadores,
+} from "./registro";
+
+export {
   crearEvaluadorMock,
   crearEvaluadorNormativaMock,
   evaluadoresMock,
   evaluarConMocks,
   FUENTE_MOCK,
+  type OpcionesNormativaMock,
+  type ReglaNormativaMock,
 } from "./evaluadores-mock";
