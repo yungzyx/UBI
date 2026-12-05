@@ -46,7 +46,7 @@ function evaluarPublico(tabla: DemandaIne, publico: string, zonaId: string): Eva
     puntaje: PUNTAJE_NEUTRO,
     evidencia: { dato: dato + sufijo(tabla), valor: "sin dato", fuente: fuenteDe(tabla, `${detalle}; puntaje neutro ${PUNTAJE_NEUTRO}`) },
   });
-  const codigos = MAPEO_PUBLICOS[publico];
+  const codigos = Object.hasOwn(MAPEO_PUBLICOS, publico) ? MAPEO_PUBLICOS[publico] : undefined;
   if (!codigos) return neutro(`Público "${publico}" sin variable del censo asociada`, "Sin mapeo a variables del censo");
   const variables = codigos.map((c) => tabla.variables.find((v) => v.codigo === c));
   if (variables.some((v) => v === undefined)) {
@@ -56,7 +56,7 @@ function evaluarPublico(tabla: DemandaIne, publico: string, zonaId: string): Eva
   const nombre = vars.map((v) => v.nombre).join(" + ");
   const detalle = vars.map((v) => v.detalle ?? v.codigo).join(" + ");
   const suma = (valores: Record<string, number>) =>
-    codigos.every((c) => c in valores) ? codigos.reduce((s, c) => s + valores[c], 0) : undefined;
+    codigos.every((c) => Object.hasOwn(valores, c)) ? codigos.reduce((s, c) => s + valores[c], 0) : undefined;
   const sumas = tabla.zonas.map((z) => suma(z.valores)).filter((s): s is number => s !== undefined);
   const propia = tabla.zonas.find((z) => z.zona === zonaId);
   const valor = propia ? suma(propia.valores) : undefined;

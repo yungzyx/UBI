@@ -41,6 +41,14 @@ describe("evaluarDemanda (fixture inventado)", () => {
     expect(r.evidencia[0].fuente.detalle).toContain("Sin mapeo");
   });
 
+  it("públicos con nombre de propiedad heredada: neutros, sin lanzar", () => {
+    for (const p of ["constructor", "toString", "__proto__"]) {
+      const [r] = evaluar(perfil([p]), [zona("z-alta")]);
+      expect(r.puntaje).toBe(PUNTAJE_NEUTRO);
+      expect(r.evidencia[0].fuente.detalle).toContain("Sin mapeo");
+    }
+  });
+
   it("promedia los públicos, el sin mapeo cuenta como neutro", () => {
     expect(puntajes(["familias_jovenes", "trabajadores_oficina"], ["z-alta", "z-baja"])).toEqual({ "z-alta": 75, "z-baja": 25 });
     expect(puntajes(["familias_jovenes", "adultos_mayores"], ["z-baja"])).toEqual({ "z-baja": 50 });
