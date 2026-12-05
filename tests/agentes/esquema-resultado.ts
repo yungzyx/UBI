@@ -1,0 +1,45 @@
+import { z } from "zod";
+import type { ResultadoAnalisis } from "@/lib/types";
+import { PerfilSchema } from "@/lib/agentes/interprete";
+
+const fuente = z.strictObject({
+  nombre: z.string().min(1),
+  detalle: z.string().optional(),
+  url: z.string().optional(),
+  fecha: z.string().min(1),
+});
+const dimension = z.enum(["normativa", "demanda", "competencia", "costo", "accesibilidad"]);
+const puntaje = z.number().min(0).max(100);
+const evidencia = z.strictObject({
+  dato: z.string(),
+  valor: z.union([z.number(), z.string()]),
+  unidad: z.string().optional(),
+  fuente,
+});
+const resultadoShape = { zona: z.string(), dimension, puntaje, evidencia: z.array(evidencia), fuente: z.array(fuente) };
+const resultadoEvaluador = z.strictObject(resultadoShape);
+const resultadoNormativa = z.strictObject({
+  ...resultadoShape,
+  dimension: z.literal("normativa"),
+  permitido: z.union([z.literal(true), z.literal(false), z.literal("ambiguo")]),
+  razon: z.string(),
+  articulo: z.string().optional(),
+});
+const pesos = z.strictObject({ demanda: z.number(), competencia: z.number(), costo: z.number(), accesibilidad: z.number() });
+const zonaRankeada = z.strictObject({
+  zona: z.string(),
+  puntajeFinal: puntaje,
+  puntajes: pesos,
+  normativa: resultadoNormativa,
+  resultados: z.array(resultadoEvaluador),
+});
+const zonaDescartada = z.strictObject({ zona: z.string(), normativa: resultadoNormativa, puntajeSinFiltro: puntaje });
+const cita = z.strictObject({ zona: z.string(), texto: z.string().min(1), citas: z.array(fuente).min(1) });
+
+export const ResultadoAnalisisSchema = z.strictObject({
+  perfil: PerfilSchema,
+  top: z.array(zonaRankeada).max(3),
+  todas: z.array(zonaRankeada),
+  descartadas: z.array(zonaDescartada),
+  explicacion: z.strictObject({ porZona: z.array(cita), descartadaDestacada: cita.optional() }),
+}) satisfies z.ZodType<ResultadoAnalisis>;
