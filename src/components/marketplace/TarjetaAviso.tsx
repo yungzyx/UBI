@@ -1,0 +1,105 @@
+"use client";
+
+import Link from "next/link";
+import type { AvisoConSello, Perfil } from "@/lib/types";
+import { calcularCalce, giroPermitido } from "./calce";
+import { DatoDeEjemplo } from "./DatoDeEjemplo";
+import { FotoAviso } from "./FotoAviso";
+import { formatoCLP, formatoM2 } from "./formato";
+import { SelloUBI } from "./SelloUBI";
+import { urlReserva } from "./urls";
+import s from "./marketplace.module.css";
+
+type PerfilCalce = Pick<Perfil, "presupuestoArriendoMensualCLP" | "superficieMinM2">;
+
+interface Props {
+  aviso: AvisoConSello;
+  giro: string;
+  perfil?: PerfilCalce;
+}
+
+function textoPrecio(precio: number | null, aviso: AvisoConSello, perfil?: PerfilCalce) {
+  if (precio === null || !perfil?.presupuestoArriendoMensualCLP) return null;
+  const exceso = Math.round((aviso.precioArriendoMensualCLP / perfil.presupuestoArriendoMensualCLP - 1) * 100);
+  return exceso <= 0 ? "Arriendo dentro de tu presupuesto" : `Arriendo ${exceso}% sobre tu presupuesto`;
+}
+
+function textoSuperficie(superficie: number | null, aviso: AvisoConSello, perfil?: PerfilCalce) {
+  if (superficie === null || !perfil?.superficieMinM2) return null;
+  return aviso.superficieM2 >= perfil.superficieMinM2
+    ? `Cumple tu mínimo de ${formatoM2(perfil.superficieMinM2)}`
+    : `Bajo tu mínimo de ${formatoM2(perfil.superficieMinM2)}`;
+}
+
+export function TarjetaAviso({ aviso, giro, perfil }: Props) {
+  const desglose = calcularCalce(aviso, perfil ?? {}, giroPermitido(aviso.sello, giro));
+  const permitido = desglose.giroPermitido !== false;
+  const motivos = [
+    { texto: textoPrecio(desglose.precio, aviso, perfil), ok: desglose.precio === 100 },
+    { texto: textoSuperficie(desglose.superficie, aviso, perfil), ok: desglose.superficie === 100 },
+  ].filter((m): m is { texto: string; ok: boolean } => m.texto !== null);
+  const nivel = aviso.calce >= 75 ? s.calceAlto : aviso.calce >= 40 ? s.calceMedio : s.calceBajo;
+
+  return (
+    <article className={`${s.tarjeta} ${permitido ? "" : s.tarjetaBloqueada}`}>
+      <FotoAviso src={aviso.fotos[0]} alt={`Foto del local en ${aviso.direccion}`} />
+      <div className={s.tarjetaCuerpo}>
+        <div className={s.tarjetaTitulo}>
+          <div>
+            <h3 className={s.direccion}>{aviso.direccion}</h3>
+            <p className={s.uso}>
+              {aviso.usoActual}
+              {aviso.rolSII ? ` · Rol SII ${aviso.rolSII}` : ""}
+            </p>
+          </div>
+          <div className={`${s.calce} ${nivel}`} title="Calce con tu perfil, de 0 a 100">
+            <span className={s.calceValor}>{aviso.calce}</span>
+            <span className={s.calceEtiqueta}>calce</span>
+          </div>
+        </div>
+
+        <dl className={s.datos}>
+          <div>
+            <dt>Superficie</dt>
+            <dd>{formatoM2(aviso.superficieM2)}</dd>
+          </div>
+          <div>
+            <dt>
+              Arriendo mensual <DatoDeEjemplo />
+            </dt>
+            <dd>{formatoCLP(aviso.precioArriendoMensualCLP)}</dd>
+          </div>
+        </dl>
+
+        {permitido && motivos.length > 0 && (
+          <ul className={s.motivos}>
+            {motivos.map((m) => (
+              <li key={m.texto} className={m.ok ? s.motivoOk : s.motivoAlerta}>
+                {m.texto}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <SelloUBI sello={aviso.sello} giro={giro} />
+
+        <p className={s.contacto}>
+          Contacto: {aviso.contacto} <DatoDeEjemplo />
+        </p>
+
+        {permitido ? (
+          <Link className={s.boton} href={urlReserva(aviso.id, giro, perfil)}>
+            Reservar visita
+          </Link>
+        ) : (
+          <div className={s.bloqueo}>
+            <button className={s.boton} type="button" disabled>
+              Reservar visita
+            </button>
+            <p>El Plan Regulador no permite tu giro aquí: no podrías obtener patente.</p>
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
