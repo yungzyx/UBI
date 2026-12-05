@@ -66,6 +66,8 @@ describe("evaluarDemanda (fixture inventado)", () => {
 
   it("todas las zonas iguales: neutro, sin dividir por cero", () => {
     expect(puntajes(["escolares"], ["z-baja", "z-alta"])).toEqual({ "z-baja": 50, "z-alta": 50 });
+    const [r] = evaluar(perfil(["escolares"]), [zona("z-alta")]);
+    expect(r.evidencia[0].valor).toBe(80);
   });
 
   it("perfil sin públicos: neutro con evidencia", () => {

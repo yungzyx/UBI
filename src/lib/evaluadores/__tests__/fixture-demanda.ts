@@ -12,12 +12,13 @@ export const DEMANDA_INVENTADA = {
   variables: [
     { codigo: "personas_0_5", nombre: "Personas de 0 a 5 años", unidad: "personas", detalle: "Columna EDAD_0A5 (inventada)" },
     { codigo: "personas_6_13", nombre: "Personas de 6 a 13 años", unidad: "personas" },
+    { codigo: "personas_14_17", nombre: "Personas de 14 a 17 años", unidad: "personas" },
     { codigo: "personas_60_mas", nombre: "Personas de 60 años o más", unidad: "personas" },
   ],
   zonas: [
-    { zona: "z-baja", valores: { personas_0_5: 10, personas_6_13: 40, personas_60_mas: 300 } },
-    { zona: "z-media", valores: { personas_0_5: 60, personas_6_13: 40, personas_60_mas: 100 } },
-    { zona: "z-alta", valores: { personas_0_5: 110, personas_6_13: 40, personas_60_mas: 50 } },
+    { zona: "z-baja", valores: { personas_0_5: 10, personas_6_13: 40, personas_14_17: 40, personas_60_mas: 300 } },
+    { zona: "z-media", valores: { personas_0_5: 60, personas_6_13: 40, personas_14_17: 40, personas_60_mas: 100 } },
+    { zona: "z-alta", valores: { personas_0_5: 110, personas_6_13: 40, personas_14_17: 40, personas_60_mas: 50 } },
     { zona: "z-incompleta", valores: { personas_60_mas: 80 } },
   ],
 };
