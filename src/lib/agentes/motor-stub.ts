@@ -7,14 +7,21 @@ import type {
   ZonaDescartada,
   ZonaRankeada,
 } from "@/lib/types";
+import { evaluarConMockEsqueleto } from "./evaluacion-mock";
 
 const DIMENSIONES: DimensionPonderada[] = ["demanda", "competencia", "costo", "accesibilidad"];
 
-export function calcularRankingStub(
+type Ranking = { top: ZonaRankeada[]; todas: ZonaRankeada[]; descartadas: ZonaDescartada[] };
+
+export function analizarZonasStub(perfil: Perfil, zonas: Zona[]): Ranking {
+  return calcularRankingStub(perfil, zonas, evaluarConMockEsqueleto(perfil, zonas));
+}
+
+function calcularRankingStub(
   perfil: Perfil,
   zonas: Zona[],
   resultados: ResultadoEvaluador[],
-): { top: ZonaRankeada[]; todas: ZonaRankeada[]; descartadas: ZonaDescartada[] } {
+): Ranking {
   const todas: ZonaRankeada[] = [];
   const descartadas: ZonaDescartada[] = [];
   for (const { id } of zonas) {
@@ -34,5 +41,5 @@ export function calcularRankingStub(
   }
   todas.sort((a, b) => b.puntajeFinal - a.puntajeFinal || a.zona.localeCompare(b.zona));
   descartadas.sort((a, b) => b.puntajeSinFiltro - a.puntajeSinFiltro || a.zona.localeCompare(b.zona));
-  return { top: todas.slice(0, 3), todas, descartadas };
+  return { top: todas.filter((z) => z.normativa.permitido === true).slice(0, 3), todas, descartadas };
 }

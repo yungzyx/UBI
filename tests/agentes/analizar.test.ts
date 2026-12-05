@@ -61,6 +61,19 @@ describe("atenderAnalizar", () => {
     expect(r.explicacion.descartadaDestacada?.zona).toBe(r.descartadas[0].zona);
   });
 
+  it("las zonas con normativa ambigua quedan en todas pero no en el top", async () => {
+    const analizarZonas: DependenciasAnalisis["analizarZonas"] = (perfil, zonas) => {
+      const r = dependenciasDemo().analizarZonas(perfil, zonas);
+      const [primera, ...resto] = r.todas;
+      const ambigua = { ...primera, normativa: { ...primera.normativa, permitido: "ambiguo" as const } };
+      return { ...r, todas: [ambigua, ...resto], top: resto.slice(0, 3) };
+    };
+    const r = await leer(await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps({ analizarZonas })));
+    expect(r.top.every((z) => z.normativa.permitido === true)).toBe(true);
+    expect(r.todas.some((z) => z.normativa.permitido === "ambiguo")).toBe(true);
+    expect(r.explicacion.porZona.map((p) => p.zona)).toEqual(r.top.map((z) => z.zona));
+  });
+
   it("sin LLM y con un texto nuevo corre el fallback completo", async () => {
     const res = await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps());
     const r = await leer(res);
@@ -100,21 +113,21 @@ describe("atenderAnalizar", () => {
   });
 
   it("si el pipeline revienta sirve la caché", async () => {
-    const evaluar = () => {
+    const analizarZonas = () => {
       throw new Error("evaluador roto");
     };
     vi.spyOn(console, "error").mockImplementation(() => {});
-    const res = await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps({ llm: llmFalso(respuestaFalsa), evaluar }));
+    const res = await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps({ llm: llmFalso(respuestaFalsa), analizarZonas }));
     await leer(res);
     expect(res.headers.get("x-ubi-plan-b")).toBe("error");
   });
 
   it("si el pipeline revienta y no hay caché responde 500", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    const evaluar = () => {
+    const analizarZonas = () => {
       throw new Error("evaluador roto");
     };
-    const res = await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps({ evaluar }), { casos: [] });
+    const res = await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps({ analizarZonas }), { casos: [] });
     expect(res.status).toBe(500);
   });
 
