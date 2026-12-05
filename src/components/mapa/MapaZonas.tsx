@@ -1,0 +1,377 @@
+"use client";
+
+import "maplibre-gl/dist/maplibre-gl.css";
+import type { Feature, FeatureCollection, MultiPolygon, Polygon, Position } from "geojson";
+import {
+  Map as MapaMapLibre,
+  Marker,
+  NavigationControl,
+  setWorkerUrl,
+  type GeoJSONSource,
+  type LngLatBoundsLike,
+} from "maplibre-gl";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { formatearNumero } from "@/components/porque/formato";
+import type { ResultadoAnalisis, Zona } from "@/lib/types";
+import { colorPara, crearEscala } from "./escala";
+import { LeyendaMapa } from "./LeyendaMapa";
+import estilos from "./MapaZonas.module.css";
+
+export interface MapaZonasProps {
+  zonas: Zona[];
+  resultado: ResultadoAnalisis | null;
+  seleccion: string | null;
+  onSeleccionar: (zona: string) => void;
+  cargando?: boolean;
+}
+
+interface PropiedadesZona {
+  id: string;
+  nombre: string;
+  tipo: "rankeada" | "descartada";
+  color: string;
+  puesto: number;
+  ambigua: boolean;
+  puntaje: number;
+}
+
+interface Marca {
+  id: string;
+  centroide: [number, number];
+  tipo: "top" | "descartada";
+  etiqueta: string;
+  nombre: string;
+}
+
+type Coleccion = FeatureCollection<Polygon | MultiPolygon, PropiedadesZona>;
+type Filtro = Parameters<MapaMapLibre["setFilter"]>[1];
+
+setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).href);
+
+const CENTRO_POR_DEFECTO: [number, number] = [-70.6483, -33.4569];
+const RAYADO = "rayado-descartada";
+const CAPAS_CLIC = ["zonas-relleno", "descartadas-relleno"];
+
+function limitesDe(geometrias: (Polygon | MultiPolygon)[]): LngLatBoundsLike | null {
+  let oeste = Infinity;
+  let sur = Infinity;
+  let este = -Infinity;
+  let norte = -Infinity;
+  const visitar = (p: Position) => {
+    const [lng, lat] = p;
+    if (lng === undefined || lat === undefined) return;
+    oeste = Math.min(oeste, lng);
+    este = Math.max(este, lng);
+    sur = Math.min(sur, lat);
+    norte = Math.max(norte, lat);
+  };
+  for (const g of geometrias) {
+    if (g.type === "Polygon") g.coordinates.forEach((anillo) => anillo.forEach(visitar));
+    else g.coordinates.forEach((poligono) => poligono.forEach((anillo) => anillo.forEach(visitar)));
+  }
+  if (!Number.isFinite(oeste)) return null;
+  return [
+    [oeste, sur],
+    [este, norte],
+  ];
+}
+
+function crearRayado() {
+  const lado = 16;
+  const datos = new Uint8Array(lado * lado * 4);
+  for (let y = 0; y < lado; y++) {
+    for (let x = 0; x < lado; x++) {
+      const i = (y * lado + x) * 4;
+      if ((x + y) % 8 < 3) {
+        datos[i] = 220;
+        datos[i + 1] = 38;
+        datos[i + 2] = 38;
+        datos[i + 3] = 235;
+      }
+    }
+  }
+  return { width: lado, height: lado, data: datos };
+}
+
+function construirCapa(zonas: Zona[], resultado: ResultadoAnalisis | null) {
+  const porId = new Map(zonas.map((z) => [z.id, z]));
+  const vacia: Coleccion = { type: "FeatureCollection", features: [] };
+  if (!resultado) return { coleccion: vacia, escala: [], marcas: [] as Marca[], hayAmbiguas: false };
+
+  const escala = crearEscala(resultado.todas.map((z) => z.puntajeFinal));
+  const puestos = new Map(resultado.top.map((z, i) => [z.zona, i + 1]));
+  const features: Feature<Polygon | MultiPolygon, PropiedadesZona>[] = [];
+  const marcas: Marca[] = [];
+
+  for (const rankeada of resultado.todas) {
+    const zona = porId.get(rankeada.zona);
+    if (!zona) continue;
+    const puesto = puestos.get(rankeada.zona) ?? 0;
+    const nombre = zona.nombre ?? zona.id;
+    features.push({
+      type: "Feature",
+      geometry: zona.geometria,
+      properties: {
+        id: zona.id,
+        nombre,
+        tipo: "rankeada",
+        color: colorPara(rankeada.puntajeFinal, escala),
+        puesto,
+        ambigua: rankeada.normativa.permitido === "ambiguo",
+        puntaje: rankeada.puntajeFinal,
+      },
+    });
+    if (puesto > 0)
+      marcas.push({ id: zona.id, centroide: zona.centroide, tipo: "top", etiqueta: String(puesto), nombre });
+  }
+
+  for (const descartada of resultado.descartadas) {
+    const zona = porId.get(descartada.zona);
+    if (!zona) continue;
+    const nombre = zona.nombre ?? zona.id;
+    features.push({
+      type: "Feature",
+      geometry: zona.geometria,
+      properties: {
+        id: zona.id,
+        nombre,
+        tipo: "descartada",
+        color: "#9ca3af",
+        puesto: 0,
+        ambigua: descartada.normativa.permitido === "ambiguo",
+        puntaje: descartada.puntajeSinFiltro,
+      },
+    });
+    marcas.push({ id: zona.id, centroide: zona.centroide, tipo: "descartada", etiqueta: "✕", nombre });
+  }
+
+  return {
+    coleccion: { type: "FeatureCollection", features } satisfies Coleccion,
+    escala,
+    marcas,
+    hayAmbiguas: features.some((f) => f.properties.ambigua),
+  };
+}
+
+export default function MapaZonas({ zonas, resultado, seleccion, onSeleccionar, cargando }: MapaZonasProps) {
+  const contenedorRef = useRef<HTMLDivElement>(null);
+  const mapaRef = useRef<MapaMapLibre | null>(null);
+  const seleccionarRef = useRef(onSeleccionar);
+  const elementosMarcaRef = useRef(new Map<string, HTMLElement>());
+  const limitesInicialesRef = useRef(limitesDe(zonas.map((z) => z.geometria)));
+  const limitesResultadoRef = useRef<LngLatBoundsLike | null>(null);
+  const [listo, setListo] = useState(false);
+  const [sobre, setSobre] = useState<string | null>(null);
+
+  useEffect(() => {
+    seleccionarRef.current = onSeleccionar;
+  }, [onSeleccionar]);
+
+  const { coleccion, escala, marcas, hayAmbiguas } = useMemo(() => construirCapa(zonas, resultado), [zonas, resultado]);
+
+  useEffect(() => {
+    const contenedor = contenedorRef.current;
+    if (!contenedor) return;
+    const limites = limitesInicialesRef.current;
+    const mapa = new MapaMapLibre({
+      container: contenedor,
+      style: {
+        version: 8,
+        sources: {
+          osm: {
+            type: "raster",
+            tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+            tileSize: 256,
+            maxzoom: 19,
+            attribution:
+              '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Colaboradores de OpenStreetMap</a>',
+          },
+        },
+        layers: [{ id: "osm", type: "raster", source: "osm", paint: { "raster-saturation": -0.65 } }],
+      },
+      ...(limites ? { bounds: limites, fitBoundsOptions: { padding: 40 } } : { center: CENTRO_POR_DEFECTO, zoom: 12 }),
+      attributionControl: { compact: false },
+      locale: {
+        "NavigationControl.ZoomIn": "Acercar",
+        "NavigationControl.ZoomOut": "Alejar",
+        "AttributionControl.ToggleAttribution": "Mostrar atribución",
+      },
+    });
+    mapa.addControl(new NavigationControl({ showCompass: false }), "top-right");
+
+    mapa.on("load", () => {
+      mapa.addImage(RAYADO, crearRayado());
+      mapa.addSource("zonas", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      mapa.addLayer({
+        id: "zonas-relleno",
+        type: "fill",
+        source: "zonas",
+        filter: ["==", ["get", "tipo"], "rankeada"],
+        paint: { "fill-color": ["get", "color"], "fill-opacity": 0.68 },
+      });
+      mapa.addLayer({
+        id: "descartadas-base",
+        type: "fill",
+        source: "zonas",
+        filter: ["==", ["get", "tipo"], "descartada"],
+        paint: { "fill-color": "#9ca3af", "fill-opacity": 0.45 },
+      });
+      mapa.addLayer({
+        id: "descartadas-relleno",
+        type: "fill",
+        source: "zonas",
+        filter: ["==", ["get", "tipo"], "descartada"],
+        paint: { "fill-pattern": RAYADO },
+      });
+      mapa.addLayer({
+        id: "zonas-borde",
+        type: "line",
+        source: "zonas",
+        filter: ["==", ["get", "tipo"], "rankeada"],
+        paint: {
+          "line-color": ["case", [">", ["get", "puesto"], 0], "#0f172a", "#ffffff"],
+          "line-width": ["case", [">", ["get", "puesto"], 0], 2.5, 1.2],
+        },
+      });
+      mapa.addLayer({
+        id: "ambiguas-borde",
+        type: "line",
+        source: "zonas",
+        filter: ["==", ["get", "ambigua"], true],
+        paint: { "line-color": "#b45309", "line-width": 3, "line-dasharray": [2, 1.5] },
+      });
+      mapa.addLayer({
+        id: "descartadas-borde",
+        type: "line",
+        source: "zonas",
+        filter: ["all", ["==", ["get", "tipo"], "descartada"], ["!=", ["get", "ambigua"], true]],
+        paint: { "line-color": "#dc2626", "line-width": 3.5 },
+      });
+      mapa.addLayer({
+        id: "seleccion-halo",
+        type: "line",
+        source: "zonas",
+        filter: ["==", ["get", "id"], ""],
+        paint: { "line-color": "#ffffff", "line-width": 9 },
+      });
+      mapa.addLayer({
+        id: "seleccion-borde",
+        type: "line",
+        source: "zonas",
+        filter: ["==", ["get", "id"], ""],
+        paint: { "line-color": "#f97316", "line-width": 4.5 },
+      });
+
+      for (const capa of CAPAS_CLIC) {
+        mapa.on("click", capa, (evento) => {
+          const id = evento.features?.[0]?.properties?.id;
+          if (typeof id === "string") seleccionarRef.current(id);
+        });
+        mapa.on("mousemove", capa, (evento) => {
+          const id = evento.features?.[0]?.properties?.id;
+          mapa.getCanvas().style.cursor = "pointer";
+          setSobre(typeof id === "string" ? id : null);
+        });
+        mapa.on("mouseleave", capa, () => {
+          mapa.getCanvas().style.cursor = "";
+          setSobre(null);
+        });
+      }
+      setListo(true);
+    });
+
+    let espera: ReturnType<typeof setTimeout> | undefined;
+    const observador = new ResizeObserver(() => {
+      mapa.resize();
+      clearTimeout(espera);
+      espera = setTimeout(() => {
+        const limitesResultado = limitesResultadoRef.current;
+        if (limitesResultado) mapa.fitBounds(limitesResultado, { padding: 48, duration: 400, maxZoom: 15 });
+      }, 150);
+    });
+    observador.observe(contenedor);
+    mapaRef.current = mapa;
+    return () => {
+      clearTimeout(espera);
+      observador.disconnect();
+      mapa.remove();
+      mapaRef.current = null;
+      setListo(false);
+    };
+  }, []);
+
+  useEffect(() => {
+    const mapa = mapaRef.current;
+    if (!mapa || !listo) return;
+    (mapa.getSource("zonas") as GeoJSONSource | undefined)?.setData(coleccion);
+    const limites = limitesDe(coleccion.features.map((f) => f.geometry));
+    limitesResultadoRef.current = limites;
+    mapa.resize();
+    if (limites) mapa.fitBounds(limites, { padding: 48, duration: 900, maxZoom: 15 });
+
+    const elementos = elementosMarcaRef.current;
+    const creadas = marcas.map((marca) => {
+      const elemento = document.createElement("button");
+      elemento.type = "button";
+      elemento.className = marca.tipo === "top" ? estilos.marcaTop : estilos.marcaDescartada;
+      elemento.textContent = marca.etiqueta;
+      elemento.setAttribute(
+        "aria-label",
+        marca.tipo === "top" ? `Recomendación ${marca.etiqueta}: ${marca.nombre}` : `Descartada: ${marca.nombre}`,
+      );
+      elemento.addEventListener("click", (evento) => {
+        evento.stopPropagation();
+        seleccionarRef.current(marca.id);
+      });
+      elementos.set(marca.id, elemento);
+      return new Marker({ element: elemento }).setLngLat(marca.centroide).addTo(mapa);
+    });
+    return () => {
+      creadas.forEach((m) => m.remove());
+      elementos.clear();
+    };
+  }, [coleccion, marcas, listo]);
+
+  useEffect(() => {
+    const mapa = mapaRef.current;
+    if (!mapa || !listo) return;
+    const filtro: Filtro = ["==", ["get", "id"], seleccion ?? ""];
+    mapa.setFilter("seleccion-halo", filtro);
+    mapa.setFilter("seleccion-borde", filtro);
+    elementosMarcaRef.current.forEach((elemento, id) => {
+      elemento.classList.toggle(estilos.marcaActiva, id === seleccion);
+    });
+  }, [seleccion, listo, marcas]);
+
+  const infoSobre = sobre ? coleccion.features.find((f) => f.properties.id === sobre)?.properties : undefined;
+
+  return (
+    <div className={estilos.envoltorio}>
+      <div className={estilos.lienzo}>
+        <div ref={contenedorRef} className={estilos.mapa} />
+        {infoSobre ? (
+          <div className={estilos.tooltip}>
+            <strong>{infoSobre.nombre}</strong>
+            <span>
+              {infoSobre.tipo === "descartada"
+                ? `Descartada por el PRC · habría sacado ${formatearNumero(infoSobre.puntaje)}`
+                : `${formatearNumero(infoSobre.puntaje)}/100${infoSobre.puesto ? ` · n.º ${infoSobre.puesto}` : ""}`}
+            </span>
+          </div>
+        ) : null}
+        {!resultado && !cargando ? (
+          <div className={estilos.aviso}>Describe tu negocio y aquí verás las mejores zonas para instalarte.</div>
+        ) : null}
+        {cargando ? (
+          <div className={estilos.cargando} role="status">
+            <span className={estilos.spinner} aria-hidden />
+            Analizando zonas…
+          </div>
+        ) : null}
+      </div>
+      {resultado && escala.length > 0 ? (
+        <LeyendaMapa escala={escala} hayDescartadas={resultado.descartadas.length > 0} hayAmbiguas={hayAmbiguas} />
+      ) : null}
+    </div>
+  );
+}

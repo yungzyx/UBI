@@ -1,0 +1,235 @@
+.envoltorio {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.lienzo {
+  position: relative;
+  flex: 1;
+  min-height: 320px;
+  background: #dfe5ec;
+}
+
+.mapa {
+  position: absolute;
+  inset: 0;
+}
+
+.marcaTop,
+.marcaDescartada {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  font-weight: 900;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+  transition: transform 0.15s;
+}
+
+.marcaTop {
+  background: #0f172a;
+  color: #fff;
+}
+
+.marcaDescartada {
+  background: #dc2626;
+  color: #fff;
+  animation: pulso 1.8s ease-out infinite;
+}
+
+.marcaActiva {
+  transform: scale(1.22);
+  border-color: #f97316;
+}
+
+@keyframes pulso {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(220, 38, 38, 0.55),
+      0 2px 8px rgba(15, 23, 42, 0.35);
+  }
+  100% {
+    box-shadow:
+      0 0 0 18px rgba(220, 38, 38, 0),
+      0 2px 8px rgba(15, 23, 42, 0.35);
+  }
+}
+
+.tooltip {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #fff;
+  font-size: 0.9rem;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tooltip span {
+  color: #cbd5e1;
+  font-size: 0.82rem;
+}
+
+.leyenda {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.4rem;
+  padding: 0.6rem 1rem;
+  background: var(--panel);
+  border-top: 1px solid var(--borde);
+  font-size: 0.82rem;
+}
+
+.leyendaTitulo {
+  margin: 0;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.leyendaEscala {
+  display: grid;
+  grid-template-columns: repeat(5, 3.4rem);
+  gap: 2px;
+}
+
+.leyendaClase {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-suave);
+  text-align: center;
+}
+
+.leyendaColor {
+  height: 0.75rem;
+  border-radius: 2px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.leyendaSimbolos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+
+.leyendaSimbolos li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.leyendaTop {
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: #0f172a;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.7rem;
+}
+
+.leyendaDescartada,
+.leyendaAmbigua,
+.leyendaSeleccion {
+  width: 1.2rem;
+  height: 0.85rem;
+  border-radius: 2px;
+}
+
+.leyendaDescartada {
+  border: 2px solid #dc2626;
+  background: repeating-linear-gradient(135deg, #dc2626 0 2px, #c3c7cd 2px 5px);
+}
+
+.leyendaAmbigua {
+  border: 2px dashed #b45309;
+  background: #fffbeb;
+}
+
+.leyendaSeleccion {
+  border: 3px solid #f97316;
+  background: #fff;
+}
+
+.leyendaFuente {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--tinta-tenue);
+}
+
+.aviso {
+  position: absolute;
+  left: 50%;
+  top: 1rem;
+  transform: translateX(-50%);
+  z-index: 2;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #fff;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  max-width: calc(100% - 2rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cargando {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: rgba(238, 241, 245, 0.6);
+  backdrop-filter: blur(1.5px);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.spinner {
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  border: 3px solid rgba(29, 78, 216, 0.25);
+  border-top-color: var(--acento);
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .aviso {
+    white-space: normal;
+    border-radius: 12px;
+    text-align: center;
+  }
+}
