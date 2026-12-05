@@ -85,7 +85,7 @@ export function PanelAvisos({ zonas, giro, perfil, titulo = "Locales disponibles
         </div>
       )}
       <p className={s.nota}>
-        Direcciones de predios; precio, fotos y contacto son datos de ejemplo. No se publican avisos de portales.
+        Direcciones reales de predios (OpenStreetMap); superficie, uso, precio, fotos y contacto son datos de ejemplo. No se publican avisos de portales.
       </p>
     </section>
   );

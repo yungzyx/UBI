@@ -1,16 +1,16 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { Aviso, AvisoConSello, Perfil, Zona } from "@/lib/types";
+import type { AvisoConSello, Perfil, Zona } from "@/lib/types";
 import { avisosMock } from "@/lib/mock";
 import { calcularCalce, giroPermitido } from "./calce";
-import { parsearAvisosGeojson } from "./avisosGeojson";
+import { parsearAvisosGeojson, type AvisoFuente } from "./avisosGeojson";
 import { calcularSello } from "./selloMock";
-import { asignarZona, cargarZonas } from "./zonas";
+import { asignarZona, cargarZonas, hayZonasReales } from "./zonas";
 
 const RUTA_AVISOS_GEOJSON = path.join(process.cwd(), "data", "avisos.geojson");
 
-export function cargarAvisos(): Aviso[] {
-  if (existsSync(RUTA_AVISOS_GEOJSON)) {
+export function cargarAvisos(): AvisoFuente[] {
+  if (hayZonasReales() && existsSync(RUTA_AVISOS_GEOJSON)) {
     return parsearAvisosGeojson(JSON.parse(readFileSync(RUTA_AVISOS_GEOJSON, "utf8")));
   }
   return avisosMock.map(({ zona: _zona, sello: _sello, calce: _calce, ...aviso }) => aviso);
@@ -22,13 +22,13 @@ export interface ConsultaAvisos {
   perfil?: Pick<Perfil, "presupuestoArriendoMensualCLP" | "superficieMinM2">;
 }
 
-export function construirAvisosConSello(avisos: Aviso[], zonas: Zona[], consulta: ConsultaAvisos): AvisoConSello[] {
+export function construirAvisosConSello(avisos: AvisoFuente[], zonas: Zona[], consulta: ConsultaAvisos): AvisoConSello[] {
   const filtroZonas = consulta.zonas && consulta.zonas.length > 0 ? new Set(consulta.zonas) : null;
   const resultado: AvisoConSello[] = [];
-  for (const aviso of avisos) {
+  for (const { zonaPRC, ...aviso } of avisos) {
     const zona = asignarZona(aviso.coordenadas, zonas);
     if (!zona || (filtroZonas && !filtroZonas.has(zona.id))) continue;
-    const sello = calcularSello(zona);
+    const sello = calcularSello(zonaPRC ?? zona.zonaPRC);
     const { calce } = calcularCalce(aviso, consulta.perfil ?? {}, giroPermitido(sello, consulta.giro));
     resultado.push({ ...aviso, zona: zona.id, sello, calce });
   }

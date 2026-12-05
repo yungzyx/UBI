@@ -14,11 +14,15 @@ export function ResumenAviso({ aviso, giro }: { aviso: AvisoConSello; giro?: str
         <h2 className={s.direccion}>{aviso.direccion}</h2>
         <dl className={s.datos}>
           <div>
-            <dt>Superficie</dt>
+            <dt>
+              Superficie <DatoDeEjemplo />
+            </dt>
             <dd>{formatoM2(aviso.superficieM2)}</dd>
           </div>
           <div>
-            <dt>Uso actual</dt>
+            <dt>
+              Uso actual <DatoDeEjemplo />
+            </dt>
             <dd>{aviso.usoActual}</dd>
           </div>
           <div>

@@ -1,6 +1,8 @@
 import { z } from "zod";
 import type { Aviso } from "@/lib/types";
 
+export type AvisoFuente = Aviso & { zonaPRC?: string };
+
 const propiedadesAviso = z.object({
   id: z.string().min(1),
   direccion: z.string().min(1),
@@ -11,6 +13,7 @@ const propiedadesAviso = z.object({
   fotos: z.array(z.string()),
   contacto: z.string().min(1),
   datoDeEjemplo: z.literal(true),
+  zonaPRC: z.string().min(1).optional(),
 });
 
 const featureAviso = z.object({
@@ -24,7 +27,7 @@ export const esquemaAvisosGeojson = z.object({
   features: z.array(featureAviso),
 });
 
-export function parsearAvisosGeojson(json: unknown): Aviso[] {
+export function parsearAvisosGeojson(json: unknown): AvisoFuente[] {
   return esquemaAvisosGeojson
     .parse(json)
     .features.map((f) => ({ ...f.properties, coordenadas: f.geometry.coordinates }));

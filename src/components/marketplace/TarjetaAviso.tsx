@@ -49,7 +49,7 @@ export function TarjetaAviso({ aviso, giro, perfil }: Props) {
             <h3 className={s.direccion}>{aviso.direccion}</h3>
             <p className={s.uso}>
               {aviso.usoActual}
-              {aviso.rolSII ? ` · Rol SII ${aviso.rolSII}` : ""}
+              {aviso.rolSII ? ` · Rol SII ${aviso.rolSII}` : ""} <DatoDeEjemplo />
             </p>
           </div>
           <div className={`${s.calce} ${nivel}`} title="Calce con tu perfil, de 0 a 100">
@@ -60,7 +60,9 @@ export function TarjetaAviso({ aviso, giro, perfil }: Props) {
 
         <dl className={s.datos}>
           <div>
-            <dt>Superficie</dt>
+            <dt>
+              Superficie <DatoDeEjemplo />
+            </dt>
             <dd>{formatoM2(aviso.superficieM2)}</dd>
           </div>
           <div>

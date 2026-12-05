@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import type { Aviso, Zona } from "@/lib/types";
 import { construirAvisosConSello } from "@/components/marketplace/avisos";
 import { parsearAvisosGeojson } from "@/components/marketplace/avisosGeojson";
-import { asignarZona } from "@/components/marketplace/zonas";
+import { readFileSync } from "node:fs";
+import { calcularSello } from "@/components/marketplace/selloMock";
+import { asignarZona, parsearZonasGeojson } from "@/components/marketplace/zonas";
 import { avisosMock, zonasMock } from "@/lib/mock";
-import plantilla from "@/components/marketplace/avisos.plantilla.json";
 
 function cuadrado(id: string, zonaPRC: string, lng: number, lat: number): Zona {
   const d = 0.01;
@@ -76,10 +77,45 @@ describe("construirAvisosConSello", () => {
   });
 });
 
-describe("plantilla de data/avisos.geojson", () => {
-  it("cumple el formato que lee el endpoint", () => {
-    const avisos = parsearAvisosGeojson(plantilla);
-    expect(avisos.length).toBeGreaterThan(0);
-    for (const a of avisos) expect(a.datoDeEjemplo).toBe(true);
+describe("Sello por zona PRC del predio", () => {
+  it("usa la zona PRC del aviso antes que la de la zona de análisis", () => {
+    const avisos = [{ ...aviso("predio", [-70.615, -33.465], 1_000_000, 80), zonaPRC: "UpR y Er" }];
+    const [r] = construirAvisosConSello(avisos, zonas, { giro: "restaurante" });
+    expect(r.zona).toBe("z-comercial");
+    expect(r.sello.zonaPRC).toBe("UpR y Er");
+    expect(r.calce).toBe(0);
+  });
+});
+
+describe("parsearZonasGeojson", () => {
+  it("lee id, zona PRC y calcula el centroide si falta", () => {
+    const [z] = parsearZonasGeojson({
+      type: "FeatureCollection",
+      features: [{ type: "Feature", properties: { id: "m-1", zonaPRC: "UpEC", otra: 1 }, geometry: zonas[0].geometria }],
+    });
+    expect(z.id).toBe("m-1");
+    expect(z.zonaPRC).toBe("UpEC");
+    expect(z.centroide[0]).toBeCloseTo(-70.615);
+    expect(z.centroide[1]).toBeCloseTo(-33.465);
+  });
+});
+
+describe("data/avisos.geojson", () => {
+  const avisos = parsearAvisosGeojson(JSON.parse(readFileSync("data/avisos.geojson", "utf8")));
+
+  it("trae entre 10 y 20 avisos únicos marcados como dato de ejemplo", () => {
+    expect(avisos.length).toBeGreaterThanOrEqual(10);
+    expect(avisos.length).toBeLessThanOrEqual(20);
+    expect(new Set(avisos.map((a) => a.id)).size).toBe(avisos.length);
+    for (const a of avisos) {
+      expect(a.datoDeEjemplo).toBe(true);
+      expect(a.zonaPRC).toBeTruthy();
+    }
+  });
+
+  it("deja 2 o 3 avisos con Sello negativo para restaurante y el resto positivo", () => {
+    const negativos = avisos.filter((a) => !calcularSello(a.zonaPRC).girosPermitidos.includes("restaurante"));
+    expect(negativos.length).toBeGreaterThanOrEqual(2);
+    expect(negativos.length).toBeLessThanOrEqual(3);
   });
 });
