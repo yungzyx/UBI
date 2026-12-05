@@ -1,29 +1,50 @@
-# Hack Infra Futuro 2026
+# UBI · Hack Infra Futuro 2026
 
 Repositorio del equipo para [Hack Infra Futuro](https://hackinfrafuturo.cl), la hackathon presencial de 24 horas organizada por Velum Labs, indies.cl y Alianza Emprende.
 
 - **Fecha:** 5 y 6 de diciembre de 2026
 - **Sede:** Universidad del Desarrollo, Las Condes, Santiago
 - **Tema:** agentes de IA que funcionan con sistemas reales
+- **Track:** Sociedad, Ciudades y Territorio (CCHC)
 
-## Track
-
-**Sociedad, Ciudades y Territorio (CCHC).**
-
-Otros tracks de la hackathon:
-
-- **Gobierno listo para agentes:** datos y sistemas públicos que un agente pueda consultar y usar.
-- **Infraestructura para agentes:** herramientas para armar, publicar y correr agentes.
-- Tracks de sponsors: Flyra y Payku.
+Otros tracks de la hackathon: Gobierno listo para agentes, Infraestructura para agentes y los tracks de sponsors (Flyra y Payku).
 
 ## Proyecto
 
-> Por definir: problema y solución.
+UBI es una plataforma donde cualquier empresa describe lo que quiere lograr y un sistema de agentes le recomienda el mejor lugar para instalarse, explica con datos reales por qué y la conecta con locales disponibles donde su giro está permitido. El contexto completo está en [AGENTS.md](AGENTS.md) y los contratos entre módulos en [docs/CONTRATOS.md](docs/CONTRATOS.md).
+
+## Cómo correrlo
+
+Requisitos: Node 24 y pnpm 12 (`corepack enable` toma la versión de `packageManager`).
+
+```bash
+pnpm install
+cp .env.example .env   # completa las claves; .env nunca se commitea
+pnpm dev               # http://localhost:3000
+```
+
+| Comando | Qué hace |
+| --- | --- |
+| `pnpm dev` | Servidor de desarrollo |
+| `pnpm typecheck` | TypeScript estricto (`tsc --noEmit`) |
+| `pnpm test` | Vitest |
+| `pnpm build` | Build de producción de Next.js |
+
+CI (GitHub Actions) corre `install`, `typecheck`, `test` y `build` en cada PR.
+
+## Estructura
+
+- `src/lib/types.ts`: tipos compartidos, copia literal de [docs/CONTRATOS.md](docs/CONTRATOS.md). Solo los cambia Big Boss (UBIA-6).
+- `data/mock/`: datos de ejemplo tipados para trabajar en paralelo mientras los módulos reales no existen: `resultado-analisis.json` (8 zonas hexagonales ficticias en Ñuñoa, top 3 y una zona descartada por normativa; Ñuñoa y «cafetería» son solo relleno mientras la comuna y el giro del demo siguen por confirmar), `zonas.json` (geometrías de esas zonas) y `avisos.json` (5 avisos con Sello). Todo es «dato de ejemplo» y sus fuentes van marcadas como mock. `tests/mocks.test.ts` los valida contra los tipos con Zod.
+- `src/lib/mock.ts`: los mocks importados con sus tipos.
+- `POST /api/analizar` y `GET /api/avisos`: stubs que devuelven los mocks.
+- `src/app/(ui)/page.tsx`: página `/` provisoria (título y JSON del mock); la reemplaza el módulo de Mapa, Marketplace y UX.
+- Cada carpeta de la tabla de dueños existe con un `index.ts` o `.gitkeep` vacío.
+
+## Deploy
+
+Pendiente: el deploy a Vercel aún no está configurado. Para activarlo, importa el repo en Vercel (framework Next.js, `pnpm install` y `pnpm build` se detectan solos) y carga las variables de `.env.example` en el proyecto.
 
 ## Equipo
 
 - [@yungzyx](https://github.com/yungzyx)
-
-## Cómo correrlo
-
-> Por definir.

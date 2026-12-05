@@ -1,0 +1,167 @@
+[
+  {
+    "id": "aviso-01",
+    "direccion": "Av. Irarrázaval 3010, Ñuñoa (dato de ejemplo)",
+    "rolSII": "03100-012",
+    "coordenadas": [
+      -70.613414,
+      -33.4565
+    ],
+    "superficieM2": 72,
+    "precioArriendoMensualCLP": 1650000,
+    "usoActual": "Local comercial vacío",
+    "fotos": [
+      "https://placehold.co/800x600?text=Aviso+1+(dato+de+ejemplo)"
+    ],
+    "contacto": "corredora1@ejemplo.cl",
+    "datoDeEjemplo": true,
+    "zona": "hex-nunoa-02",
+    "sello": {
+      "girosPermitidos": [
+        "cafeteria",
+        "restaurante",
+        "comercio_menor"
+      ],
+      "zonaPRC": "Z-2",
+      "fuente": {
+        "nombre": "PRC Ñuñoa, Ordenanza Local (mock) dato de ejemplo",
+        "detalle": "Zona Z-2, cuadro de usos de suelo",
+        "fecha": "2026-12-05"
+      },
+      "advertencia": "La confirmación final corresponde a la DOM"
+    },
+    "calce": 82
+  },
+  {
+    "id": "aviso-02",
+    "direccion": "Av. Pedro de Valdivia 4120, Ñuñoa (dato de ejemplo)",
+    "rolSII": "03107-013",
+    "coordenadas": [
+      -70.613414,
+      -33.46351
+    ],
+    "superficieM2": 95,
+    "precioArriendoMensualCLP": 1750000,
+    "usoActual": "Ex minimarket",
+    "fotos": [
+      "https://placehold.co/800x600?text=Aviso+2+(dato+de+ejemplo)"
+    ],
+    "contacto": "corredora2@ejemplo.cl",
+    "datoDeEjemplo": true,
+    "zona": "hex-nunoa-01",
+    "sello": {
+      "girosPermitidos": [
+        "cafeteria",
+        "restaurante",
+        "comercio_menor"
+      ],
+      "zonaPRC": "Z-3",
+      "fuente": {
+        "nombre": "PRC Ñuñoa, Ordenanza Local (mock) dato de ejemplo",
+        "detalle": "Zona Z-3, cuadro de usos de suelo",
+        "fecha": "2026-12-05"
+      },
+      "advertencia": "La confirmación final corresponde a la DOM"
+    },
+    "calce": 81
+  },
+  {
+    "id": "aviso-03",
+    "direccion": "Av. José Pedro Alessandri 1250, Ñuñoa (dato de ejemplo)",
+    "rolSII": "03114-014",
+    "coordenadas": [
+      -70.613414,
+      -33.44949
+    ],
+    "superficieM2": 64,
+    "precioArriendoMensualCLP": 1400000,
+    "usoActual": "Local comercial vacío",
+    "fotos": [
+      "https://placehold.co/800x600?text=Aviso+3+(dato+de+ejemplo)"
+    ],
+    "contacto": "corredora3@ejemplo.cl",
+    "datoDeEjemplo": true,
+    "zona": "hex-nunoa-03",
+    "sello": {
+      "girosPermitidos": [
+        "cafeteria",
+        "restaurante",
+        "comercio_menor"
+      ],
+      "zonaPRC": "Z-4",
+      "fuente": {
+        "nombre": "PRC Ñuñoa, Ordenanza Local (mock) dato de ejemplo",
+        "detalle": "Zona Z-4, cuadro de usos de suelo",
+        "fecha": "2026-12-05"
+      },
+      "advertencia": "La confirmación final corresponde a la DOM"
+    },
+    "calce": 77
+  },
+  {
+    "id": "aviso-04",
+    "direccion": "Av. Grecia 2890, Ñuñoa (dato de ejemplo)",
+    "rolSII": "03121-015",
+    "coordenadas": [
+      -70.606138,
+      -33.460005
+    ],
+    "superficieM2": 120,
+    "precioArriendoMensualCLP": 2100000,
+    "usoActual": "Ex restaurante",
+    "fotos": [
+      "https://placehold.co/800x600?text=Aviso+4+(dato+de+ejemplo)"
+    ],
+    "contacto": "corredora4@ejemplo.cl",
+    "datoDeEjemplo": true,
+    "zona": "hex-nunoa-04",
+    "sello": {
+      "girosPermitidos": [
+        "cafeteria",
+        "restaurante",
+        "comercio_menor"
+      ],
+      "zonaPRC": "Z-3",
+      "fuente": {
+        "nombre": "PRC Ñuñoa, Ordenanza Local (mock) dato de ejemplo",
+        "detalle": "Zona Z-3, cuadro de usos de suelo",
+        "fecha": "2026-12-05"
+      },
+      "advertencia": "La confirmación final corresponde a la DOM"
+    },
+    "calce": 70
+  },
+  {
+    "id": "aviso-05",
+    "direccion": "Av. Manuel Montt 2105, Ñuñoa (dato de ejemplo)",
+    "rolSII": "03128-016",
+    "coordenadas": [
+      -70.606138,
+      -33.452995
+    ],
+    "superficieM2": 80,
+    "precioArriendoMensualCLP": 1300000,
+    "usoActual": "Oficina en primer piso",
+    "fotos": [
+      "https://placehold.co/800x600?text=Aviso+5+(dato+de+ejemplo)"
+    ],
+    "contacto": "corredora5@ejemplo.cl",
+    "datoDeEjemplo": true,
+    "zona": "hex-nunoa-05",
+    "sello": {
+      "girosPermitidos": [
+        "cafeteria",
+        "restaurante",
+        "comercio_menor"
+      ],
+      "zonaPRC": "Z-5",
+      "fuente": {
+        "nombre": "PRC Ñuñoa, Ordenanza Local (mock) dato de ejemplo",
+        "detalle": "Zona Z-5, cuadro de usos de suelo",
+        "fecha": "2026-12-05"
+      },
+      "advertencia": "La confirmación final corresponde a la DOM"
+    },
+    "calce": 68
+  }
+]
