@@ -6,7 +6,11 @@ Repositorio del equipo para [Hack Infra Futuro](https://hackinfrafuturo.cl), la 
 - **Sede:** Universidad del Desarrollo, Las Condes, Santiago
 - **Tema:** agentes de IA que funcionan con sistemas reales
 
-## Tracks
+## Track
+
+**Sociedad, Ciudades y Territorio (CCHC).**
+
+Otros tracks de la hackathon:
 
 - **Gobierno listo para agentes:** datos y sistemas públicos que un agente pueda consultar y usar.
 - **Infraestructura para agentes:** herramientas para armar, publicar y correr agentes.
@@ -14,7 +18,7 @@ Repositorio del equipo para [Hack Infra Futuro](https://hackinfrafuturo.cl), la 
 
 ## Proyecto
 
-> Por definir: problema, solución y track elegido.
+> Por definir: problema y solución.
 
 ## Equipo
 
