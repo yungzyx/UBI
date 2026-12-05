@@ -1,0 +1,37 @@
+import type { Perfil, Zona } from "../../types";
+
+/**
+ * FIXTURE INVENTADO, solo para tests. Las cifras no provienen del censo
+ * ni de ninguna comuna real.
+ */
+export const DEMANDA_INVENTADA = {
+  version: 1,
+  comuna: "Comuna Ficticia (fixture inventado)",
+  datoDeEjemplo: true,
+  fuente: { nombre: "Censo ficticio (INVENTADO)", url: "https://example.org/censo-ficticio", fecha: "2024-01-01" },
+  variables: [
+    { codigo: "personas_0_5", nombre: "Personas de 0 a 5 años", unidad: "personas", detalle: "Columna EDAD_0A5 (inventada)" },
+    { codigo: "personas_6_14", nombre: "Personas de 6 a 14 años", unidad: "personas" },
+    { codigo: "personas_65_mas", nombre: "Personas de 65 años o más", unidad: "personas" },
+  ],
+  zonas: [
+    { zona: "z-baja", valores: { personas_0_5: 10, personas_6_14: 40, personas_65_mas: 300 } },
+    { zona: "z-media", valores: { personas_0_5: 60, personas_6_14: 40, personas_65_mas: 100 } },
+    { zona: "z-alta", valores: { personas_0_5: 110, personas_6_14: 40, personas_65_mas: 50 } },
+    { zona: "z-incompleta", valores: { personas_65_mas: 80 } },
+  ],
+};
+
+export const zona = (id: string): Zona => ({
+  id,
+  geometria: { type: "Polygon", coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] },
+  centroide: [0.5, 0.5],
+});
+
+export const perfil = (publicoObjetivo: string[]): Perfil => ({
+  giro: "cafeteria",
+  descripcionGiro: "Cafetería",
+  publicoObjetivo,
+  pesos: { demanda: 0.25, competencia: 0.25, costo: 0.25, accesibilidad: 0.25 },
+  textoOriginal: "fixture",
+});
