@@ -1,6 +1,5 @@
 import { z } from "zod";
 import type {
-  Dimension,
   DimensionPonderada,
   Evidencia,
   Explicacion,
@@ -18,9 +17,9 @@ export const ZONAS_EXPLICADAS = 3;
 export const AVISO_DOM = "La confirmación final corresponde a la DOM.";
 const MARCA_EJEMPLO = "dato de ejemplo";
 const MAX_LARGO_TEXTO = 900;
+const EVIDENCIAS_POR_DIMENSION = 2;
 
-const ETIQUETA: Record<Dimension, string> = {
-  normativa: "Normativa",
+const ETIQUETA: Record<DimensionPonderada, string> = {
   demanda: "Demanda",
   competencia: "Competencia",
   costo: "Costo",
@@ -31,12 +30,11 @@ const GRUPOS_FUENTES: string[][] = [
   ["ine", "censo"],
   ["sii", "avaluo"],
   ["osm", "openstreetmap"],
-  ["prc", "plan regulador", "ordenanza"],
-  ["oguc"],
-  ["lguc"],
-  ["minvu"],
   ["gtfs", "red movilidad", "dtpm"],
 ];
+
+const TERMINOS_NORMATIVOS =
+  /(^|[^a-z])(permit\w*|prohib\w*|autoriz\w*|normativ\w*|prc|plan regulador|ordenanza|uso de suelo|zonificacion|oguc|lguc|minvu|dom)([^a-z]|$)/;
 
 export interface EntradaExplicador {
   perfil: Perfil;
@@ -53,18 +51,16 @@ export interface ResultadoExplicador {
 
 interface EvidenciaRef {
   id: string;
-  dimension: Dimension;
+  dimension: DimensionPonderada;
   evidencia: Evidencia;
 }
 
 interface ContextoZona {
   zona: string;
   nombre: string;
-  puesto?: number;
+  puesto: number;
   normativa: ResultadoNormativa;
   evidencias: EvidenciaRef[];
-  corpus: string;
-  permitidos: number[];
 }
 
 interface Entrada {
@@ -73,12 +69,10 @@ interface Entrada {
   citas: Fuente[];
 }
 
-const SalidaLLMSchema = z.object({
-  porZona: z.array(z.object({ zona: z.string(), texto: z.string(), citas: z.array(z.string()) })),
-  descartadaDestacada: z.object({ zona: z.string(), texto: z.string(), citas: z.array(z.string()) }).nullish(),
-});
+const BorradorSchema = z.object({ zona: z.string(), texto: z.string(), citas: z.array(z.string()) });
+const SalidaLLMSchema = z.object({ porZona: z.array(BorradorSchema) });
 
-type BorradorLLM = z.infer<typeof SalidaLLMSchema>["porZona"][number];
+type BorradorLLM = z.infer<typeof BorradorSchema>;
 
 export function elegirDescartadaDestacada(descartadas: ZonaDescartada[]): ZonaDescartada | undefined {
   return descartadas
@@ -90,7 +84,7 @@ export async function explicar(entrada: EntradaExplicador, opciones: { llm: LLM 
   const contextos = construirContextos(entrada);
   const problemas: string[] = [];
   let salida: z.infer<typeof SalidaLLMSchema> | undefined;
-  if (opciones.llm) {
+  if (opciones.llm && contextos.length > 0) {
     try {
       const respuesta = await opciones.llm.completar({
         sistema: PROMPT_SISTEMA,
@@ -103,83 +97,60 @@ export async function explicar(entrada: EntradaExplicador, opciones: { llm: LLM 
     } catch (e) {
       problemas.push(`LLM: ${(e as Error).message}`);
     }
-  } else {
+  } else if (!opciones.llm) {
     problemas.push("LLM: sin configurar");
   }
 
   let usadasLLM = 0;
-  const resolver = (ctx: ContextoZona, borrador: BorradorLLM | null | undefined, descartada: boolean): Entrada => {
+  const porZona = contextos.map((ctx) => {
+    const borrador = salida?.porZona.find((p) => p.zona === ctx.zona);
     if (borrador) {
-      const errores = validarBorrador(borrador, ctx, descartada);
+      const errores = validarBorrador(borrador, ctx);
       if (errores.length === 0) {
         usadasLLM += 1;
-        return finalizar(ctx, borrador.texto, borrador.citas, descartada);
+        return finalizar(ctx, borrador.texto, borrador.citas);
       }
       problemas.push(...errores.map((e) => `${ctx.zona}: ${e}`));
     }
-    return descartada ? plantillaDescartada(ctx) : plantillaZona(ctx, entrada.perfil);
-  };
+    return plantillaZona(ctx, entrada.perfil);
+  });
 
-  const porZona = contextos.top.map((ctx) =>
-    resolver(ctx, salida?.porZona.find((p) => p.zona === ctx.zona), false),
-  );
   const explicacion: Explicacion = { porZona };
-  if (contextos.descartada) {
-    const borrador = salida?.descartadaDestacada?.zona === contextos.descartada.zona ? salida.descartadaDestacada : null;
-    explicacion.descartadaDestacada = resolver(contextos.descartada, borrador, true);
-  }
-  const total = porZona.length + (contextos.descartada ? 1 : 0);
-  const origen = usadasLLM === 0 ? "plantilla" : usadasLLM === total ? "llm" : "mixto";
+  const descartada = descartadaDestacada(entrada);
+  if (descartada) explicacion.descartadaDestacada = descartada;
+  const origen = usadasLLM === 0 ? "plantilla" : usadasLLM === porZona.length ? "llm" : "mixto";
   return { explicacion, origen, problemas };
 }
 
 export function explicarConPlantilla(entrada: EntradaExplicador): Explicacion {
-  const contextos = construirContextos(entrada);
-  const explicacion: Explicacion = { porZona: contextos.top.map((ctx) => plantillaZona(ctx, entrada.perfil)) };
-  if (contextos.descartada) explicacion.descartadaDestacada = plantillaDescartada(contextos.descartada);
+  const explicacion: Explicacion = {
+    porZona: construirContextos(entrada).map((ctx) => plantillaZona(ctx, entrada.perfil)),
+  };
+  const descartada = descartadaDestacada(entrada);
+  if (descartada) explicacion.descartadaDestacada = descartada;
   return explicacion;
 }
 
-function construirContextos(entrada: EntradaExplicador): { top: ContextoZona[]; descartada?: ContextoZona } {
-  const nombres = new Map((entrada.zonas ?? []).map((z) => [z.id, z.nombre ?? z.id]));
-  let siguiente = 1;
-  const refs = (dimension: Dimension, evidencias: Evidencia[]): EvidenciaRef[] =>
-    evidencias.map((evidencia) => ({ id: `E${siguiente++}`, dimension, evidencia }));
-
-  const contexto = (zona: string, normativa: ResultadoNormativa, evidencias: EvidenciaRef[], puesto?: number): ContextoZona => {
-    const nombre = nombres.get(zona) ?? zona;
-    const corpus = [
-      zona,
-      nombre,
-      normativa.razon,
-      normativa.articulo ?? "",
-      ...evidencias.flatMap(({ evidencia: e }) => [e.dato, String(e.valor), e.unidad ?? "", ...textoFuente(e.fuente)]),
-      ...normativa.fuente.flatMap(textoFuente),
-    ].join(" | ");
-    const permitidos = [
-      ...extraerNumeros(corpus).flatMap((n) => n.valores),
-      ...evidencias.flatMap(({ evidencia: e }) => (typeof e.valor === "number" ? [e.valor] : [])),
-      ...(puesto ? [puesto] : []),
-    ];
-    return { zona, nombre, puesto, normativa, evidencias, corpus, permitidos };
-  };
-
-  const top = entrada.top.slice(0, ZONAS_EXPLICADAS).map((z, i) => {
-    const evidencias = [
-      ...refs("normativa", z.normativa.evidencia),
-      ...z.resultados.filter((r) => r.dimension !== "normativa").flatMap((r) => refs(r.dimension, r.evidencia)),
-    ];
-    return contexto(z.zona, z.normativa, evidencias, i + 1);
-  });
-  const destacada = elegirDescartadaDestacada(entrada.descartadas);
-  const descartada = destacada
-    ? contexto(destacada.zona, destacada.normativa, refs("normativa", destacada.normativa.evidencia))
-    : undefined;
-  return { top, descartada };
+function nombresDeZonas(entrada: EntradaExplicador): Map<string, string> {
+  return new Map((entrada.zonas ?? []).map((z) => [z.id, z.nombre ?? z.id]));
 }
 
-function textoFuente(f: Fuente): string[] {
-  return [f.nombre, f.detalle ?? "", f.fecha];
+function construirContextos(entrada: EntradaExplicador): ContextoZona[] {
+  const nombres = nombresDeZonas(entrada);
+  let siguiente = 1;
+  return entrada.top.slice(0, ZONAS_EXPLICADAS).map((z, i) => ({
+    zona: z.zona,
+    nombre: nombres.get(z.zona) ?? z.zona,
+    puesto: i + 1,
+    normativa: z.normativa,
+    evidencias: z.resultados
+      .filter((r): r is typeof r & { dimension: DimensionPonderada } => r.dimension !== "normativa")
+      .flatMap((r) => r.evidencia.map((evidencia) => ({ id: `E${siguiente++}`, dimension: r.dimension, evidencia }))),
+  }));
+}
+
+function textoEvidencia(e: Evidencia): string {
+  return [e.dato, String(e.valor), e.unidad ?? "", e.fuente.nombre, e.fuente.detalle ?? "", e.fuente.fecha].join(" | ");
 }
 
 interface NumeroEnTexto {
@@ -222,42 +193,60 @@ function limpiarTexto(texto: string): string {
     .trim();
 }
 
-export function validarBorrador(borrador: BorradorLLM, ctx: ContextoZona, descartada: boolean): string[] {
+function menciona(textoNormalizado: string, termino: string): boolean {
+  return new RegExp(`(^|[^a-z0-9])${termino}([^a-z0-9]|$)`).test(textoNormalizado);
+}
+
+function validarBorrador(borrador: BorradorLLM, ctx: ContextoZona): string[] {
   const errores: string[] = [];
   const texto = limpiarTexto(borrador.texto);
   if (!texto) errores.push("texto vacío");
   if (texto.length > MAX_LARGO_TEXTO) errores.push("texto demasiado largo");
   if (borrador.citas.length === 0) errores.push("sin citas");
-  const ids = new Set(ctx.evidencias.map((e) => e.id));
-  for (const id of borrador.citas) if (!ids.has(id)) errores.push(`cita fuera de la evidencia: ${id}`);
-  if (descartada && !borrador.citas.some((id) => ctx.evidencias.find((e) => e.id === id)?.dimension === "normativa")) {
-    errores.push("la descartada no cita la normativa");
+  const citadas: EvidenciaRef[] = [];
+  for (const id of borrador.citas) {
+    const ref = ctx.evidencias.find((e) => e.id === id);
+    if (ref) citadas.push(ref);
+    else errores.push(`cita fuera de la evidencia: ${id}`);
   }
+  const respaldo = [ctx.zona, ctx.nombre, ...citadas.map((r) => textoEvidencia(r.evidencia))].join(" | ");
+  const permitidos = [
+    ...extraerNumeros(respaldo).flatMap((n) => n.valores),
+    ...citadas.flatMap(({ evidencia: e }) => (typeof e.valor === "number" ? [e.valor] : [])),
+    ctx.puesto,
+  ];
   for (const n of extraerNumeros(texto)) {
-    if (!cifraPermitida(n, ctx.permitidos)) errores.push(`cifra fuera de la evidencia: ${n.token}`);
+    if (!cifraPermitida(n, permitidos)) errores.push(`cifra fuera de la evidencia citada: ${n.token}`);
   }
   const textoN = normalizarTexto(texto);
-  const corpusN = normalizarTexto(ctx.corpus);
-  const menciona = (t: string, termino: string) => new RegExp(`(^|[^a-z0-9])${termino}([^a-z0-9]|$)`).test(t);
+  const respaldoN = normalizarTexto(respaldo);
   for (const grupo of GRUPOS_FUENTES) {
     const usado = grupo.find((termino) => menciona(textoN, termino));
-    if (usado && !grupo.some((termino) => menciona(corpusN, termino))) {
-      errores.push(`fuente fuera de la evidencia: ${usado}`);
+    if (usado && !grupo.some((termino) => menciona(respaldoN, termino))) {
+      errores.push(`fuente fuera de la evidencia citada: ${usado}`);
     }
   }
+  if (TERMINOS_NORMATIVOS.test(textoN)) errores.push("habla de normativa: la agrega el código");
   return errores;
 }
 
-function finalizar(ctx: ContextoZona, textoBruto: string, ids: string[], descartada: boolean): Entrada {
-  let texto = limpiarTexto(textoBruto);
-  const requiereDOM = descartada || ctx.normativa.permitido === "ambiguo";
-  if (requiereDOM && !/\bDOM\b/.test(texto)) texto = `${texto} ${AVISO_DOM}`;
+function frasesNormativa(n: ResultadoNormativa): string {
+  const articulo = n.articulo ? ` (${n.articulo})` : "";
+  const razon = n.razon.trim().replace(/\.$/, "");
+  if (n.permitido === "ambiguo") return `Normativa: ${razon}${articulo}. La norma es ambigua: ${AVISO_DOM}`;
+  return `Normativa: ${razon}${articulo}.`;
+}
+
+function finalizar(ctx: ContextoZona, cuerpo: string, ids: string[]): Entrada {
+  let texto = `${limpiarTexto(cuerpo)} ${frasesNormativa(ctx.normativa)}`;
   const refs = ids.map((id) => ctx.evidencias.find((e) => e.id === id)).filter((e): e is EvidenciaRef => !!e);
-  const citas = deduplicar(refs.map((r) => r.evidencia.fuente));
-  if (citas.some((f) => normalizarTexto(f.nombre).includes(MARCA_EJEMPLO)) && !normalizarTexto(texto).includes(MARCA_EJEMPLO)) {
-    texto = `${texto} (${MARCA_EJEMPLO})`;
-  }
-  return { zona: ctx.zona, texto, citas };
+  const citas = deduplicar([...refs.map((r) => r.evidencia.fuente), ...ctx.normativa.fuente]);
+  return { zona: ctx.zona, texto: marcarEjemplo(texto, citas), citas };
+}
+
+function marcarEjemplo(texto: string, citas: Fuente[]): string {
+  const hayEjemplo = citas.some((f) => normalizarTexto(f.nombre).includes(MARCA_EJEMPLO));
+  return hayEjemplo && !normalizarTexto(texto).includes(MARCA_EJEMPLO) ? `${texto} (${MARCA_EJEMPLO})` : texto;
 }
 
 function deduplicar(fuentes: Fuente[]): Fuente[] {
@@ -279,68 +268,64 @@ function fraseEvidencia(e: Evidencia): string {
   return `${e.dato}: ${formatearValor(e.valor)}${unidad} (${e.fuente.nombre})`;
 }
 
-const EVIDENCIAS_POR_DIMENSION = 2;
-
-function plantillaZona(ctx: ContextoZona, perfil: Perfil): Entrada {
-  const n = ctx.normativa;
+function cuerpoPlantilla(ctx: ContextoZona, perfil: Perfil): { cuerpo: string; ids: string[] } {
   const partes = [`${ctx.nombre} es la opción #${ctx.puesto}.`];
-  const articulo = n.articulo ? ` (${n.articulo})` : "";
-  const razon = n.razon.trim().replace(/\.$/, "");
-  partes.push(
-    n.permitido === "ambiguo"
-      ? `Normativa: ${razon}${articulo}. La norma es ambigua: ${AVISO_DOM}`
-      : `Normativa: ${razon}${articulo}.`,
-  );
-  const usadas: EvidenciaRef[] = ctx.evidencias.filter((e) => e.dimension === "normativa");
+  const ids: string[] = [];
   const orden = (Object.keys(perfil.pesos) as DimensionPonderada[]).sort((a, b) => perfil.pesos[b] - perfil.pesos[a]);
   for (const d of orden) {
     const deDimension = ctx.evidencias.filter((e) => e.dimension === d).slice(0, EVIDENCIAS_POR_DIMENSION);
     if (deDimension.length === 0) continue;
-    usadas.push(...deDimension);
+    ids.push(...deDimension.map((e) => e.id));
     partes.push(`${ETIQUETA[d]}: ${deDimension.map((e) => fraseEvidencia(e.evidencia)).join("; ")}.`);
   }
-  return finalizar(ctx, partes.join(" ").replace(/\.\./g, "."), usadas.map((e) => e.id), false);
+  return { cuerpo: partes.join(" ").replace(/\.\./g, "."), ids };
 }
 
-function plantillaDescartada(ctx: ContextoZona): Entrada {
-  const n = ctx.normativa;
+function plantillaZona(ctx: ContextoZona, perfil: Perfil): Entrada {
+  const { cuerpo, ids } = cuerpoPlantilla(ctx, perfil);
+  return finalizar(ctx, cuerpo, ids);
+}
+
+function descartadaDestacada(entrada: EntradaExplicador): Entrada | undefined {
+  const d = elegirDescartadaDestacada(entrada.descartadas);
+  if (!d) return undefined;
+  const n = d.normativa;
+  const nombre = nombresDeZonas(entrada).get(d.zona) ?? d.zona;
   const norma = n.articulo ? `el ${n.articulo}` : `la normativa (${n.fuente[0]?.nombre ?? "PRC"})`;
-  const evidencia = ctx.evidencias.map((e) => fraseEvidencia(e.evidencia)).join("; ");
-  const texto = `${ctx.nombre} parecía una buena opción, pero ${norma} no permite el giro aquí: ${n.razon}${evidencia ? ` ${evidencia}.` : ""} ${AVISO_DOM}`;
-  return finalizar(ctx, texto.replace(/\.\./g, "."), ctx.evidencias.map((e) => e.id), true);
+  const razon = n.razon.trim().replace(/\.$/, "");
+  const evidencia = n.evidencia.map(fraseEvidencia).join("; ");
+  const texto = `${nombre} parecía una buena opción, pero ${norma} no permite el giro aquí: ${razon}.${evidencia ? ` ${evidencia}.` : ""} ${AVISO_DOM}`;
+  const citas = deduplicar([...n.evidencia.map((e) => e.fuente), ...n.fuente]);
+  return { zona: d.zona, texto: marcarEjemplo(texto.replace(/\.\./g, "."), citas), citas };
 }
 
-const PROMPT_SISTEMA = `Eres el Explicador de UBI. Redactas, en español de Chile y en tono claro para el dueño de una pyme, por qué cada zona quedó donde quedó.
-Recibes un JSON con las zonas recomendadas ("zonas", en orden) y una zona descartada por el Plan Regulador ("descartada"). Cada una trae su evidencia con un id (E1, E2, ...).
+const PROMPT_SISTEMA = `Eres el Explicador de UBI. Redactas, en español de Chile y en tono claro para el dueño de una pyme, por qué cada zona recomendada es buena para su negocio.
+Recibes un JSON con las zonas recomendadas ("zonas", en orden). Cada una trae su evidencia con un id (E1, E2, ...).
 Responde SOLO con un objeto JSON, sin texto adicional:
-{ "porZona": [{ "zona": string, "texto": string, "citas": string[] }], "descartadaDestacada": { "zona": string, "texto": string, "citas": string[] } | null }
+{ "porZona": [{ "zona": string, "texto": string, "citas": string[] }] }
 Reglas estrictas:
-- Usa SOLO la evidencia entregada para cada zona. No agregues datos, normas, fuentes ni cifras que no estén ahí. No menciones puntajes.
-- Toda cifra que escribas debe copiarse tal cual de la evidencia de esa misma zona.
-- En "citas" pon los ids de la evidencia que usaste (al menos uno). No pongas los ids dentro del texto.
-- 2 a 4 oraciones por zona. Nombra la zona por su nombre.
-- Si la normativa de una zona es "ambiguo", dilo y deriva a la DOM.
-- Para la descartada: explica que parecía buena, pero el PRC (cita el artículo de la evidencia) no permite el giro, y que la confirmación final corresponde a la DOM.
+- Usa SOLO la evidencia entregada para cada zona. No agregues datos, fuentes ni cifras que no estén ahí. No menciones puntajes.
+- Toda cifra que escribas debe copiarse tal cual de la evidencia que citas.
+- En "citas" pon los ids de TODA la evidencia que usaste (al menos uno). No pongas los ids dentro del texto.
+- No hables de normativa, permisos, Plan Regulador ni DOM: esa parte la agrega el sistema.
+- 2 a 3 oraciones por zona. Nombra la zona por su nombre.
 - Si una fuente dice "dato de ejemplo", dilo.`;
 
-function promptUsuario(perfil: Perfil, contextos: { top: ContextoZona[]; descartada?: ContextoZona }) {
-  const zona = (ctx: ContextoZona) => ({
-    zona: ctx.zona,
-    nombre: ctx.nombre,
-    ...(ctx.puesto ? { puesto: ctx.puesto } : {}),
-    normativa: { permitido: ctx.normativa.permitido, razon: ctx.normativa.razon, articulo: ctx.normativa.articulo },
-    evidencia: ctx.evidencias.map(({ id, dimension, evidencia: e }) => ({
-      id,
-      dimension,
-      dato: e.dato,
-      valor: e.valor,
-      unidad: e.unidad,
-      fuente: [e.fuente.nombre, e.fuente.detalle, e.fuente.fecha].filter(Boolean).join(", "),
-    })),
-  });
+function promptUsuario(perfil: Perfil, contextos: ContextoZona[]) {
   return {
     negocio: { giro: perfil.giro, descripcion: perfil.descripcionGiro, publicoObjetivo: perfil.publicoObjetivo },
-    zonas: contextos.top.map(zona),
-    descartada: contextos.descartada ? zona(contextos.descartada) : null,
+    zonas: contextos.map((ctx) => ({
+      zona: ctx.zona,
+      nombre: ctx.nombre,
+      puesto: ctx.puesto,
+      evidencia: ctx.evidencias.map(({ id, dimension, evidencia: e }) => ({
+        id,
+        dimension,
+        dato: e.dato,
+        valor: e.valor,
+        unidad: e.unidad,
+        fuente: [e.fuente.nombre, e.fuente.detalle, e.fuente.fecha].filter(Boolean).join(", "),
+      })),
+    })),
   };
 }

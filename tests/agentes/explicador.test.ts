@@ -25,15 +25,15 @@ interface ZonaPrompt {
   evidencia: { id: string; dimension: string; dato: string; valor: number | string; unidad?: string; fuente: string }[];
 }
 
-function leerPrompt(p: PeticionLLM): { zonas: ZonaPrompt[]; descartada: ZonaPrompt | null } {
+function leerPrompt(p: PeticionLLM): { zonas: ZonaPrompt[] } {
   return JSON.parse(p.usuario);
 }
 
 function redactorHonesto(modificar?: (zona: string, borrador: { texto: string; citas: string[] }) => void) {
   return llmFalso((p) => {
-    const { zonas, descartada } = leerPrompt(p);
+    const { zonas } = leerPrompt(p);
     const redactar = (z: ZonaPrompt) => {
-      const [e] = z.evidencia.filter((x) => x.dimension !== "normativa").concat(z.evidencia);
+      const [e] = z.evidencia;
       const borrador = {
         texto: `${z.nombre} destaca por ${e.dato.toLowerCase()}: ${e.valor} ${e.unidad ?? ""} según ${e.fuente}.`,
         citas: [e.id],
@@ -41,7 +41,7 @@ function redactorHonesto(modificar?: (zona: string, borrador: { texto: string; c
       modificar?.(z.zona, borrador);
       return { zona: z.zona, ...borrador };
     };
-    return JSON.stringify({ porZona: zonas.map(redactar), descartadaDestacada: descartada ? redactar(descartada) : null });
+    return JSON.stringify({ porZona: zonas.map(redactar) });
   });
 }
 
@@ -56,10 +56,13 @@ describe("explicar con LLM", () => {
     expect(r.origen).toBe("llm");
     expect(r.explicacion.porZona.map((p) => p.zona)).toEqual(TOP_IDS);
     expect(r.explicacion.descartadaDestacada?.zona).toBe(DESCARTADA);
-    for (const p of r.explicacion.porZona) {
-      expect(p.citas.length).toBeGreaterThan(0);
+    resultadoAnalisisMock.top.forEach((z, i) => {
+      const p = r.explicacion.porZona[i];
       expect(p.texto).toContain("dato de ejemplo");
-    }
+      expect(p.texto).toContain(z.normativa.articulo!);
+      expect(p.citas).toEqual(expect.arrayContaining(z.normativa.fuente));
+      expect(p.citas.length).toBeGreaterThan(z.normativa.fuente.length);
+    });
     expect(r.explicacion.descartadaDestacada?.texto).toContain(AVISO_DOM);
     expect(llm.llamadas[0].sistema).toMatch(/SOLO la evidencia/);
   });
@@ -71,7 +74,7 @@ describe("explicar con LLM", () => {
       }),
     });
     expect(r.origen).toBe("mixto");
-    expect(r.problemas).toContain(`${TOP_IDS[0]}: cifra fuera de la evidencia: 9.999`);
+    expect(r.problemas).toContain(`${TOP_IDS[0]}: cifra fuera de la evidencia citada: 9.999`);
     expect(r.explicacion.porZona[0].texto).not.toContain("9.999");
     expect(r.explicacion.porZona[0].texto).toMatch(/es la opción #1/);
   });
@@ -106,14 +109,44 @@ describe("explicar con LLM", () => {
     expect(r.problemas.some((p) => p.includes("fuente fuera de la evidencia"))).toBe(true);
   });
 
-  it("rechaza una descartada sin citas", async () => {
+  it("rechaza una fuente o cifra respaldada solo por evidencia que no cita", async () => {
     const r = await explicar(entrada, {
-      llm: redactorHonesto((zona, b) => {
-        if (zona === DESCARTADA) b.citas = [];
+      llm: llmFalso((p) => {
+        const { zonas } = leerPrompt(p);
+        return JSON.stringify({
+          porZona: zonas.map((z) => {
+            const censo = z.evidencia.find((e) => e.dimension === "demanda")!;
+            const otra = z.evidencia.find((e) => e.dimension === "costo")!;
+            return { zona: z.zona, texto: `Según el Censo 2024 INE, hay ${censo.valor} hogares.`, citas: [otra.id] };
+          }),
+        });
       }),
     });
-    expect(r.problemas).toContain(`${DESCARTADA}: sin citas`);
-    expect(r.explicacion.descartadaDestacada?.texto).toMatch(/parecía una buena opción/);
+    expect(r.origen).toBe("plantilla");
+    expect(r.problemas.some((p) => /fuente fuera de la evidencia citada: (ine|censo)/.test(p))).toBe(true);
+    expect(r.problemas.some((p) => p.includes("cifra fuera de la evidencia citada"))).toBe(true);
+  });
+
+  it("rechaza que el LLM opine de normativa: el dictamen lo pone el código", async () => {
+    const [primera, ...resto] = entrada.top;
+    const ambigua = { ...primera, normativa: { ...primera.normativa, permitido: "ambiguo" as const } };
+    const r = await explicar(
+      { ...entrada, top: [ambigua, ...resto] },
+      {
+        llm: redactorHonesto((zona, b) => {
+          if (zona === TOP_IDS[0]) b.texto += " El PRC permite el giro aquí.";
+        }),
+      },
+    );
+    expect(r.problemas).toContain(`${TOP_IDS[0]}: habla de normativa: la agrega el código`);
+    expect(r.explicacion.porZona[0].texto).not.toContain("permite el giro aquí");
+    expect(r.explicacion.porZona[0].texto).toContain("ambigua");
+    expect(r.explicacion.porZona[0].texto).toContain(AVISO_DOM);
+  });
+
+  it("la descartada destacada la redacta siempre el código", async () => {
+    const r = await explicar(entrada, { llm: redactorHonesto() });
+    expect(r.explicacion.descartadaDestacada).toEqual(explicarConPlantilla(entrada).descartadaDestacada);
   });
 
   it("quita los ids de evidencia que el LLM deja en el texto", async () => {
@@ -165,8 +198,7 @@ describe("plantilla sin LLM", () => {
     const r = await explicar(entrada, {
       llm: llmFalso(() =>
         JSON.stringify({
-          porZona: explicacion.porZona.map((p, i) => ({ zona: p.zona, texto: p.texto, citas: idsDe(i) })),
-          descartadaDestacada: { zona: DESCARTADA, texto: explicacion.descartadaDestacada!.texto, citas: idsDescartada() },
+          porZona: explicacion.porZona.map((p, i) => ({ zona: p.zona, texto: p.texto.split(" Normativa:")[0], citas: idsDe(i) })),
         }),
       ),
     });
@@ -191,18 +223,13 @@ function idsDe(i: number): string[] {
   let n = 0;
   const ids: string[] = [];
   entrada.top.slice(0, 3).forEach((z, j) => {
-    const total = z.normativa.evidencia.length + z.resultados.filter((r) => r.dimension !== "normativa").flatMap((r) => r.evidencia).length;
+    const total = z.resultados.filter((r) => r.dimension !== "normativa").flatMap((r) => r.evidencia).length;
     for (let k = 0; k < total; k++) {
       n += 1;
       if (j === i) ids.push(`E${n}`);
     }
   });
   return ids;
-}
-
-function idsDescartada(): string[] {
-  const usados = [0, 1, 2].flatMap(idsDe).length;
-  return resultadoAnalisisMock.descartadas[0].normativa.evidencia.map((_, k) => `E${usados + k + 1}`);
 }
 
 describe("elegirDescartadaDestacada", () => {
