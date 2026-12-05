@@ -214,7 +214,7 @@ export function PanelPorque({
           nombre={nombreDe(infoZonas, seleccionada.datos.zona)}
           zonaPRC={infoZonas[seleccionada.datos.zona]?.zonaPRC}
           explicacion={destacada}
-          puestoSinFiltro={puestoSinFiltro(resultado, seleccionada.datos.puntajeSinFiltro)}
+          puestoSinFiltro={puestoSinFiltro(resultado, seleccionada.datos)}
         />
       ) : seleccionada ? (
         <DetalleRankeada

@@ -34,6 +34,11 @@ export function buscarZona(resultado: ResultadoAnalisis, zona: string): ZonaSele
   };
 }
 
-export function puestoSinFiltro(resultado: ResultadoAnalisis, puntajeSinFiltro: number): number {
-  return resultado.todas.filter((z) => z.puntajeFinal > puntajeSinFiltro).length + 1;
+export function puestoSinFiltro(resultado: ResultadoAnalisis, descartada: ZonaDescartada): number {
+  const puntaje = descartada.puntajeSinFiltro;
+  const admitidasArriba = resultado.todas.filter((z) => z.puntajeFinal > puntaje).length;
+  const descartadasArriba = resultado.descartadas.filter(
+    (z) => z.zona !== descartada.zona && z.puntajeSinFiltro > puntaje,
+  ).length;
+  return admitidasArriba + descartadasArriba + 1;
 }
