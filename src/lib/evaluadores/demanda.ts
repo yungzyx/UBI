@@ -1,20 +1,22 @@
 import datos from "../../../data/demanda-ine.json";
 import type { Evaluador, Evidencia, Fuente, Perfil, ResultadoEvaluador, Zona } from "../types";
-import { parsearDemandaIne, type DemandaIne } from "./demanda-esquema";
+import { parsearDemandaIne, type DemandaIne, type VariableCenso } from "./demanda-esquema";
 
 /**
- * Público objetivo (Perfil.publicoObjetivo) → variables del censo cuya suma lo representa.
+ * Público objetivo (Perfil.publicoObjetivo) → variables del Censo 2024 (tramos de edad del INE) cuya suma lo representa.
  * Solo variables de residentes: el censo no mide población flotante, así que públicos
  * como "trabajadores_oficina" no tienen mapeo y quedan neutros.
  */
-export const MAPEO_PUBLICOS: Record<string, readonly string[]> = {
+export const MAPEO_PUBLICOS: Record<string, readonly VariableCenso[]> = {
   familias_jovenes: ["personas_0_5"],
-  ninos: ["personas_0_5", "personas_6_14"],
-  escolares: ["personas_6_14"],
-  jovenes: ["personas_15_29"],
-  estudiantes: ["personas_15_29"],
-  adultos: ["personas_30_64"],
-  adultos_mayores: ["personas_65_mas"],
+  ninos: ["personas_0_5", "personas_6_13"],
+  escolares: ["personas_6_13", "personas_14_17"],
+  adolescentes: ["personas_14_17"],
+  jovenes: ["personas_18_24"],
+  estudiantes: ["personas_18_24"],
+  adultos_jovenes: ["personas_25_44"],
+  adultos: ["personas_25_44", "personas_45_59"],
+  adultos_mayores: ["personas_60_mas"],
   residentes: ["personas_total"],
 };
 

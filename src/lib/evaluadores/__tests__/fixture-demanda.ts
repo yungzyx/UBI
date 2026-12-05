@@ -11,14 +11,14 @@ export const DEMANDA_INVENTADA = {
   fuente: { nombre: "Censo ficticio (INVENTADO)", url: "https://example.org/censo-ficticio", fecha: "2024-01-01" },
   variables: [
     { codigo: "personas_0_5", nombre: "Personas de 0 a 5 años", unidad: "personas", detalle: "Columna EDAD_0A5 (inventada)" },
-    { codigo: "personas_6_14", nombre: "Personas de 6 a 14 años", unidad: "personas" },
-    { codigo: "personas_65_mas", nombre: "Personas de 65 años o más", unidad: "personas" },
+    { codigo: "personas_6_13", nombre: "Personas de 6 a 13 años", unidad: "personas" },
+    { codigo: "personas_60_mas", nombre: "Personas de 60 años o más", unidad: "personas" },
   ],
   zonas: [
-    { zona: "z-baja", valores: { personas_0_5: 10, personas_6_14: 40, personas_65_mas: 300 } },
-    { zona: "z-media", valores: { personas_0_5: 60, personas_6_14: 40, personas_65_mas: 100 } },
-    { zona: "z-alta", valores: { personas_0_5: 110, personas_6_14: 40, personas_65_mas: 50 } },
-    { zona: "z-incompleta", valores: { personas_65_mas: 80 } },
+    { zona: "z-baja", valores: { personas_0_5: 10, personas_6_13: 40, personas_60_mas: 300 } },
+    { zona: "z-media", valores: { personas_0_5: 60, personas_6_13: 40, personas_60_mas: 100 } },
+    { zona: "z-alta", valores: { personas_0_5: 110, personas_6_13: 40, personas_60_mas: 50 } },
+    { zona: "z-incompleta", valores: { personas_60_mas: 80 } },
   ],
 };
 

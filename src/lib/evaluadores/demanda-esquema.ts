@@ -9,8 +9,23 @@ export const FuenteSchema = z.object({
   fecha: FechaISO,
 });
 
+export const VARIABLES_CENSO = [
+  "personas_total",
+  "personas_0_5",
+  "personas_6_13",
+  "personas_14_17",
+  "personas_18_24",
+  "personas_25_44",
+  "personas_45_59",
+  "personas_60_mas",
+  "hogares_total",
+  "hogares_con_menores",
+] as const;
+
+export type VariableCenso = (typeof VARIABLES_CENSO)[number];
+
 export const VariableCensoSchema = z.object({
-  codigo: z.string().min(1),
+  codigo: z.enum(VARIABLES_CENSO),
   nombre: z.string().min(1),
   unidad: z.string().min(1),
   detalle: z.string().min(1).optional(),

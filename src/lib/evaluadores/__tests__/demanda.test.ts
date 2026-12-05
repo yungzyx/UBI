@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import datosReales from "../../../../data/demanda-ine.json";
-import { MAPEO_PUBLICOS, PUNTAJE_NEUTRO, crearEvaluadorDemanda, evaluarDemanda, parsearDemandaIne } from "..";
+import { MAPEO_PUBLICOS, PUNTAJE_NEUTRO, VARIABLES_CENSO, crearEvaluadorDemanda, evaluarDemanda, parsearDemandaIne } from "..";
 import { DEMANDA_INVENTADA, perfil, zona } from "./fixture-demanda";
 
 const tabla = parsearDemandaIne(DEMANDA_INVENTADA);
@@ -30,7 +30,7 @@ describe("evaluarDemanda (fixture inventado)", () => {
 
   it("suma varias variables de un público", () => {
     const [r] = evaluar(perfil(["ninos"]), [zona("z-alta")]);
-    expect(r.evidencia[0]).toMatchObject({ valor: 150, dato: expect.stringContaining("0 a 5 años + Personas de 6 a 14") });
+    expect(r.evidencia[0]).toMatchObject({ valor: 150, dato: expect.stringContaining("0 a 5 años + Personas de 6 a 13") });
     expect(r.puntaje).toBe(100);
   });
 
@@ -88,6 +88,19 @@ describe("esquema de data/demanda-ine.json", () => {
   it("el archivo del repo cumple el esquema y da neutro", () => {
     expect(() => parsearDemandaIne(datosReales)).not.toThrow();
     expect(evaluarDemanda(perfil(["familias_jovenes"]), [zona("x")])[0].puntaje).toBe(PUNTAJE_NEUTRO);
+  });
+
+  it("todo código de MAPEO_PUBLICOS es una variable declarada en el esquema", () => {
+    for (const [publico, codigos] of Object.entries(MAPEO_PUBLICOS)) {
+      expect(codigos.length, publico).toBeGreaterThan(0);
+      for (const c of codigos) expect(VARIABLES_CENSO, `${publico} → ${c}`).toContain(c);
+    }
+  });
+
+  it("rechaza códigos de variable fuera del esquema", () => {
+    const mala = structuredClone(DEMANDA_INVENTADA);
+    mala.variables[0].codigo = "personas_6_14";
+    expect(() => parsearDemandaIne(mala)).toThrow();
   });
 
   it("rechaza variables no declaradas, negativos y zonas duplicadas", () => {
