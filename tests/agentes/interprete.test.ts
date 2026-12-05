@@ -204,6 +204,8 @@ describe("extraerCifras", () => {
     expect(extraerCifras("busco un local de 300 metros a la estación").superficie).toBeUndefined();
     expect(extraerCifras("busco un local de 60 metros a 400 mil al mes")).toEqual({ presupuesto: 400_000, superficie: 60 });
     expect(extraerCifras("un local de 60 metros hasta 500 mil").superficie).toBe(60);
+    expect(extraerCifras("local de 60 mts a 300 metros del metro").superficie).toBe(60);
+    expect(extraerCifras("un local de 60 metros hasta 300 metros del metro").superficie).toBe(60);
     expect(extraerCifras("un local de 300 metros a una cuadra del metro").superficie).toBeUndefined();
     expect(extraerCifras("un local de 300 metros a 2 cuadras del metro").superficie).toBeUndefined();
     expect(extraerCifras("un local de 300 metros a cinco minutos del metro").superficie).toBeUndefined();
