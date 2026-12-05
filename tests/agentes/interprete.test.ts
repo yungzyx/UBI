@@ -60,6 +60,15 @@ describe("interpretar con LLM", () => {
     expect(r.perfil.presupuestoArriendoMensualCLP).toBe(1_800_000);
   });
 
+  it("descarta la cifra inventada aunque el texto traiga otra cifra", async () => {
+    const r1 = await interpretar("Quiero una cafetería de 60 m2", { llm: llmFalso(JSON.stringify(salidaValida)) });
+    expect(r1.perfil.presupuestoArriendoMensualCLP).toBeUndefined();
+    expect(r1.perfil.superficieMinM2).toBe(60);
+    const r2 = await interpretar("Cafetería con arriendo de 700 mil", { llm: llmFalso(JSON.stringify(salidaValida)) });
+    expect(r2.perfil.presupuestoArriendoMensualCLP).toBe(700_000);
+    expect(r2.perfil.superficieMinM2).toBeUndefined();
+  });
+
   it("filtra públicos fuera del catálogo", async () => {
     const salida = { ...salidaValida, publicoObjetivo: ["familias_jovenes", "marcianos"] };
     const r = await interpretar(TEXTO, { llm: llmFalso(JSON.stringify(salida)) });
@@ -131,6 +140,9 @@ describe("extraerCifras", () => {
     ["$1.200.000 mensuales", 1_200_000],
     ["presupuesto de 750.000", 750_000],
     ["un millón y medio", 1_500_000],
+    ["hasta 1 millón y medio", 1_500_000],
+    ["2 millones y medio", 2_500_000],
+    ["dos millones", 2_000_000],
     ["medio millón", 500_000],
   ])("presupuesto en «%s»", (texto, esperado) => {
     expect(extraerCifras(texto).presupuesto).toBe(esperado);
@@ -138,6 +150,14 @@ describe("extraerCifras", () => {
 
   it("separa superficie de presupuesto", () => {
     expect(extraerCifras("local de 45 m² con arriendo de 700 mil")).toEqual({ presupuesto: 700_000, superficie: 45 });
+  });
+
+  it("no confunde una distancia en metros con la superficie", () => {
+    expect(extraerCifras("Quiero una cafetería a 200 metros del metro, con arriendo de 700 mil")).toEqual({
+      presupuesto: 700_000,
+      superficie: undefined,
+    });
+    expect(extraerCifras("un local de 80 metros cuadrados").superficie).toBe(80);
   });
 
   it("ignora números chicos que no son plata", () => {

@@ -85,15 +85,13 @@ export function perfilDesdeLLM(salida: unknown, texto: string, config: ConfigDem
   const codigosPublico = new Set(config.publicos.map((p) => p.codigo));
   const publico = [...new Set(s.publicoObjetivo.filter((p) => codigosPublico.has(p)))];
   const cifras = extraerCifras(texto);
-  const textoTieneCifras = /\d|millon|mil\b|lucas/.test(normalizarTexto(texto));
   return PerfilSchema.parse(
     limpiar({
       giro: giro.codigo,
       descripcionGiro: s.descripcionGiro,
       publicoObjetivo: publico.length > 0 ? publico : detectarPublico(texto, config, giro),
-      presupuestoArriendoMensualCLP:
-        cifras.presupuesto ?? (textoTieneCifras ? (s.presupuestoArriendoMensualCLP ?? undefined) : undefined),
-      superficieMinM2: cifras.superficie ?? (textoTieneCifras ? (s.superficieMinM2 ?? undefined) : undefined),
+      presupuestoArriendoMensualCLP: cifras.presupuesto,
+      superficieMinM2: cifras.superficie,
       pesos: normalizarPesos(s.pesos),
       textoOriginal: texto,
     }),
@@ -187,10 +185,26 @@ function aDecimal(token: string): number {
   return Number(token.replace(",", "."));
 }
 
+const NUMEROS: Record<string, number> = {
+  un: 1,
+  uno: 1,
+  dos: 2,
+  tres: 3,
+  cuatro: 4,
+  cinco: 5,
+  seis: 6,
+  siete: 7,
+  ocho: 8,
+  nueve: 9,
+  diez: 10,
+};
+const PALABRAS = Object.keys(NUMEROS).join("|");
+
 export function extraerCifras(texto: string): { presupuesto?: number; superficie?: number } {
   let t = normalizarTexto(texto).replace(/m²/g, "m2");
   let superficie: number | undefined;
-  const reSuperficie = /(\d+(?:[.,]\d+)?)\s*(?:m2|mt2|mts2|mts|metros cuadrados|metros)(?![a-z0-9])/;
+  const reSuperficie =
+    /(\d+(?:[.,]\d+)?)\s*(?:m2|mt2|mts2|metros2|metros cuadrados|mts cuadrados|metros de superficie|metros utiles)(?![a-z0-9])/;
   const mSup = reSuperficie.exec(t);
   if (mSup) {
     superficie = aDecimal(mSup[1]);
@@ -198,10 +212,11 @@ export function extraerCifras(texto: string): { presupuesto?: number; superficie
   }
 
   const candidatos: [RegExp, (m: RegExpExecArray) => number][] = [
+    [/(\d+(?:[.,]\d+)?)\s*(?:millones|millon)\s+y\s+medio/, (m) => (aDecimal(m[1]) + 0.5) * 1_000_000],
+    [new RegExp(`(?<![a-z])(${PALABRAS})\\s+(?:millones|millon)\\s+y\\s+medio`), (m) => (NUMEROS[m[1]] + 0.5) * 1_000_000],
     [/(\d+(?:[.,]\d+)?)\s*(?:millones|millon|palos|mm)(?![a-z])/, (m) => aDecimal(m[1]) * 1_000_000],
-    [/millon y medio/, () => 1_500_000],
+    [new RegExp(`(?<![a-z])(${PALABRAS})\\s+(?:millones|millon|palos)(?![a-z])`), (m) => NUMEROS[m[1]] * 1_000_000],
     [/medio millon/, () => 500_000],
-    [/un millon/, () => 1_000_000],
     [/(\d+(?:[.,]\d+)?)\s*(?:mil|lucas|k)(?![a-z])/, (m) => aDecimal(m[1]) * 1_000],
     [/\$\s*(\d{1,3}(?:[.,]\d{3})+|\d+)/, (m) => aNumero(m[1].replace(/,/g, "."))],
     [/(?<![\d.,])(\d{1,3}(?:\.\d{3})+)(?![\d.,])/, (m) => aNumero(m[1])],
@@ -230,8 +245,6 @@ Convierte lo que cuenta el usuario en un perfil estructurado. Responde SOLO con 
   "giro": string,                         // uno de los códigos de la lista de giros
   "descripcionGiro": string,              // descripción breve del negocio, en español, con las palabras del usuario
   "publicoObjetivo": string[],            // códigos de la lista de públicos
-  "presupuestoArriendoMensualCLP": number | null, // solo si el usuario dio una cifra; en pesos chilenos
-  "superficieMinM2": number | null,       // solo si el usuario dio una cifra
   "pesos": { "demanda": number, "competencia": number, "costo": number, "accesibilidad": number } // entre 0 y 1, suman 1
 }
 Giros disponibles (si el negocio no calza exactamente, usa el más cercano):
@@ -240,5 +253,5 @@ Públicos disponibles: ${publicos}
 Reglas:
 - Los pesos reflejan las prioridades del usuario: demanda = que viva o circule su público; competencia = pocos negocios similares cerca; costo = arriendo bajo; accesibilidad = transporte público y vías.
 - Si el usuario no menciona prioridades, usa pesos equilibrados con algo más de peso en demanda.
-- Nunca inventes cifras: si no dio presupuesto o superficie, usa null.`;
+- No incluyas cifras: el presupuesto y la superficie los extrae otro componente.`;
 }
