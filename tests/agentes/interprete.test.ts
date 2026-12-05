@@ -69,6 +69,13 @@ describe("interpretar con LLM", () => {
     expect(r2.perfil.superficieMinM2).toBeUndefined();
   });
 
+  it("no descarta un perfil válido porque el LLM agregue cifras con otro formato", async () => {
+    const salida = { ...salidaValida, presupuestoArriendoMensualCLP: "1.800.000", superficieMinM2: 0 };
+    const r = await interpretar(TEXTO, { llm: llmFalso(JSON.stringify(salida)) });
+    expect(r.origen).toBe("llm");
+    expect(r.perfil.presupuestoArriendoMensualCLP).toBe(1_800_000);
+  });
+
   it("filtra públicos fuera del catálogo", async () => {
     const salida = { ...salidaValida, publicoObjetivo: ["familias_jovenes", "marcianos"] };
     const r = await interpretar(TEXTO, { llm: llmFalso(JSON.stringify(salida)) });
@@ -186,6 +193,9 @@ describe("extraerCifras", () => {
       superficie: undefined,
     });
     expect(extraerCifras("un local de 80 metros cuadrados").superficie).toBe(80);
+    expect(extraerCifras("un local de 60 metros").superficie).toBe(60);
+    expect(extraerCifras("local de 60 mts, a unos 300 metros del metro").superficie).toBe(60);
+    expect(extraerCifras("a 300 metros del metro, local de 60 metros").superficie).toBe(60);
   });
 
   it("ignora números chicos que no son plata", () => {

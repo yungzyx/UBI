@@ -29,8 +29,6 @@ const SalidaLLMSchema = z.object({
   giro: z.string(),
   descripcionGiro: z.string().trim().min(1).max(200),
   publicoObjetivo: z.array(z.string()).max(8),
-  presupuestoArriendoMensualCLP: z.number().positive().nullish(),
-  superficieMinM2: z.number().positive().nullish(),
   pesos: z.object({
     demanda: z.number().min(0),
     competencia: z.number().min(0),
@@ -204,11 +202,17 @@ export function extraerCifras(texto: string): { presupuesto?: number; superficie
   let t = normalizarTexto(texto).replace(/m²/g, "m2");
   let superficie: number | undefined;
   const reSuperficie =
-    /(\d+(?:[.,]\d+)?)\s*(?:m2|mt2|mts2|metros2|metros cuadrados|mts cuadrados|metros de superficie|metros utiles)(?![a-z0-9])/;
-  const mSup = reSuperficie.exec(t);
-  if (mSup) {
-    superficie = aDecimal(mSup[1]);
-    t = t.replace(mSup[0], " ");
+    /(\d+(?:[.,]\d+)?)\s*(m2|mt2|mts2|metros2|metros cuadrados|mts cuadrados|metros de superficie|metros utiles|metros|mts)(?![a-z0-9])/g;
+  for (const m of t.matchAll(reSuperficie)) {
+    const antes = t.slice(0, m.index);
+    const despues = t.slice(m.index + m[0].length);
+    const esUnidadAmbigua = m[2] === "metros" || m[2] === "mts";
+    const esDistancia =
+      /(?:^|[^a-z])(?:a|a unos|a menos de|a mas de|cerca de|hasta)\s*$/.test(antes) || /^\s*(?:de|del|desde)\s/.test(despues);
+    if (esUnidadAmbigua && esDistancia) continue;
+    superficie = aDecimal(m[1]);
+    t = antes + " " + despues;
+    break;
   }
 
   const candidatos: [RegExp, (m: RegExpExecArray) => number][] = [
