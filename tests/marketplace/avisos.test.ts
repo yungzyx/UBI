@@ -3,7 +3,7 @@ import type { Aviso, Zona } from "@/lib/types";
 import { construirAvisosConSello } from "@/components/marketplace/avisos";
 import { parsearAvisosGeojson } from "@/components/marketplace/avisosGeojson";
 import { readFileSync } from "node:fs";
-import { calcularSello } from "@/components/marketplace/selloMock";
+import { calcularSello, tablaUsos } from "@/lib/normativa";
 import { asignarZona, parsearZonasGeojson } from "@/components/marketplace/zonas";
 import { avisosMock, zonasMock } from "@/lib/mock";
 
@@ -20,7 +20,7 @@ function cuadrado(id: string, zonaPRC: string, lng: number, lat: number): Zona {
   };
 }
 
-const zonas = [cuadrado("z-comercial", "Z-3", -70.62, -33.47), cuadrado("z-residencial", "ZR-1", -70.6, -33.47)];
+const zonas = [cuadrado("z-comercial", "UpEC", -70.62, -33.47), cuadrado("z-residencial", "UR", -70.6, -33.47)];
 
 function aviso(id: string, coordenadas: [number, number], precio: number, superficie: number): Aviso {
   return {
@@ -59,20 +59,21 @@ describe("construirAvisosConSello", () => {
   const perfil = { presupuestoArriendoMensualCLP: 1_600_000, superficieMinM2: 60 };
 
   it("ordena por calce descendente, con el Sello y la zona de cada aviso", () => {
-    const r = construirAvisosConSello(avisos, zonas, { giro: "cafeteria", perfil });
+    const r = construirAvisosConSello(avisos, zonas, { giro: "restaurante", perfil });
     expect(r.map((a) => [a.id, a.zona, a.calce])).toEqual([
       ["ideal", "z-comercial", 100],
       ["caro", "z-comercial", 75],
       ["prohibido", "z-residencial", 0],
     ]);
-    expect(r[0].sello.girosPermitidos).toContain("cafeteria");
-    expect(r[2].sello.girosPermitidos).not.toContain("cafeteria");
-    expect(r[2].sello.zonaPRC).toBe("ZR-1");
+    expect(r[0].sello.girosPermitidos).toContain("restaurante");
+    expect(r[2].sello.girosPermitidos).not.toContain("restaurante");
+    expect(r[2].sello.zonaPRC).toBe("UR");
+    expect(r[2].sello.fuente.nombre).toMatch(/Providencia/);
     for (const a of r) expect(a.sello.advertencia).toBe("La confirmación final corresponde a la DOM");
   });
 
   it("filtra por las zonas pedidas", () => {
-    const r = construirAvisosConSello(avisos, zonas, { giro: "cafeteria", zonas: ["z-residencial"], perfil });
+    const r = construirAvisosConSello(avisos, zonas, { giro: "restaurante", zonas: ["z-residencial"], perfil });
     expect(r.map((a) => a.id)).toEqual(["prohibido"]);
   });
 });
@@ -114,7 +115,7 @@ describe("data/avisos.geojson", () => {
   });
 
   it("deja 2 o 3 avisos con Sello negativo para restaurante y el resto positivo", () => {
-    const negativos = avisos.filter((a) => !calcularSello(a.zonaPRC).girosPermitidos.includes("restaurante"));
+    const negativos = avisos.filter((a) => !calcularSello({ zonaPRC: a.zonaPRC }, tablaUsos).girosPermitidos.includes("restaurante"));
     expect(negativos.length).toBeGreaterThanOrEqual(2);
     expect(negativos.length).toBeLessThanOrEqual(3);
   });

@@ -4,7 +4,7 @@ import type { AvisoConSello, Perfil, Zona } from "@/lib/types";
 import { avisosMock } from "@/lib/mock";
 import { calcularCalce, giroPermitido } from "./calce";
 import { parsearAvisosGeojson, type AvisoFuente } from "./avisosGeojson";
-import { calcularSello } from "./selloMock";
+import { calcularSello, tablaUsos } from "@/lib/normativa";
 import { asignarZona, cargarZonas, hayZonasReales } from "./zonas";
 
 const RUTA_AVISOS_GEOJSON = path.join(process.cwd(), "data", "avisos.geojson");
@@ -28,7 +28,8 @@ export function construirAvisosConSello(avisos: AvisoFuente[], zonas: Zona[], co
   for (const { zonaPRC, ...aviso } of avisos) {
     const zona = asignarZona(aviso.coordenadas, zonas);
     if (!zona || (filtroZonas && !filtroZonas.has(zona.id))) continue;
-    const sello = calcularSello(zonaPRC ?? zona.zonaPRC);
+    // Sello real: el mismo filtro del PRC que usa el evaluador de Normativa. Primero la zona del predio.
+    const sello = calcularSello({ zonaPRC: zonaPRC ?? zona.zonaPRC }, tablaUsos);
     const { calce } = calcularCalce(aviso, consulta.perfil ?? {}, giroPermitido(sello, consulta.giro));
     resultado.push({ ...aviso, zona: zona.id, sello, calce });
   }
