@@ -3,8 +3,8 @@ import { POST } from "@/app/api/analizar/route";
 import type { DependenciasAnalisis } from "@/lib/agentes/analizar";
 import { CASOS_DEMO_TEXTOS } from "@/lib/agentes/casos-demo";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
-import { zonasMock } from "@/lib/mock";
 import { zonasProvidencia } from "@/lib/zonas";
+import { analizarZonas } from "@/lib/motor";
 import { atenderAnalizar } from "@/lib/agentes/endpoint";
 import { ErrorLLM, type PeticionLLM } from "@/lib/agentes/llm";
 import { buscarCaso, CASOS_DEMO } from "@/lib/agentes/plan-b";
@@ -182,8 +182,21 @@ describe("Plan B: data/demo-cache", () => {
     for (const caso of CASOS_DEMO) {
       const r = ResultadoAnalisisSchema.parse(caso.resultado);
       expect(r.perfil.textoOriginal).toBe(caso.texto);
-      expect(r.zonas.map((z) => z.id)).toEqual(zonasMock.map((z) => z.id));
       expect(r.explicacion.porZona.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("usa las zonas reales de Providencia y coincide con el motor actual (si falla: bun data/demo-cache/generar.ts)", () => {
+    const ids = new Set(zonasProvidencia().map((z) => z.id));
+    const resumen = (zs: { zona: string; puntajeFinal: number }[]) => zs.map((z) => [z.zona, z.puntajeFinal]);
+    for (const { resultado: r } of CASOS_DEMO) {
+      expect(r.zonas.every((z) => ids.has(z.id))).toBe(true);
+      const actual = analizarZonas(r.perfil, r.zonas);
+      expect(resumen(r.top)).toEqual(resumen(actual.top));
+      expect(resumen(r.todas)).toEqual(resumen(actual.todas));
+      expect(r.descartadas.map((d) => [d.zona, d.puntajeSinFiltro])).toEqual(
+        actual.descartadas.map((d) => [d.zona, d.puntajeSinFiltro]),
+      );
     }
   });
 

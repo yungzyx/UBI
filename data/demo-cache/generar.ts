@@ -16,6 +16,6 @@ for (const caso of CASOS_DEMO_TEXTOS) {
     origen: { perfil: interprete.origen, explicacion: explicador.origen },
     resultado,
   };
-  writeFileSync(archivo, JSON.stringify(contenido, null, 2) + "\n");
+  writeFileSync(archivo, JSON.stringify(contenido) + "\n");
   console.log(`${caso.id}: perfil ${interprete.origen}, explicación ${explicador.origen}`);
 }
