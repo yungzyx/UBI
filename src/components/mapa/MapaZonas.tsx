@@ -20,7 +20,7 @@ import type { FactorId, ResultadoAnalisis } from "@/lib/types";
 import type { EstadoVeto, FaseVeto } from "@/components/veto/SecuenciaVeto";
 import { animarRevelado, dibujarComparacion, MS_HASTA_ALZA, rebote } from "@/components/vivo/revelado";
 import type { ResultadoParcial } from "@/components/vivo/useAnalisisEnVivo";
-import { PALETA_PUNTAJE } from "./escala";
+import { colorPara, crearEscala, PALETA_PUNTAJE, type ClaseEscala } from "./escala";
 import { COLOR_MEDALLA, NOMBRE_MEDALLA } from "./medallas";
 import estilos from "./MapaZonas.module.css";
 import type { PasoPintura } from "./usePinturaFactores";
@@ -97,6 +97,11 @@ const ESTILO_RESPALDO: StyleSpecification = {
 const ESPERA_ESTILO_MS = 6000;
 const RAYADO = "rayado-descartada";
 const CAPAS_CLIC = ["zonas-relleno", "descartadas-relleno", "zonas-3d"];
+/** Capas que reaccionan al cursor: el top y cada manzana del mapa de calor (nombre y puntaje). */
+const CAPAS_SOBRE = [...CAPAS_CLIC, "zonas-calor"];
+/** Mapa de calor: las manzanas elegibles laten despacio entre estas dos opacidades. */
+const CALOR_OPACIDAD = [0.42, 0.66] as const;
+const MS_LATIDO = 1700;
 /**
  * Vista 3D de cada resultado: la cámara se inclina y gira despacio, el top 3 se levanta como columnas
  * (más altas cuanto mejor puntaje) y de cerca aparecen los edificios con su altura real.
@@ -111,9 +116,13 @@ const MS_ORBITA = 18000;
 const MS_VUELO = 1800;
 const MS_ALZA = 1300;
 
-/** Altura de las columnas del top: de lejos, 7 m por punto (se ven en toda la comuna); de cerca, a escala de los edificios. */
+/**
+ * Altura de las columnas del top: de lejos, más metros por punto (se ven en toda la comuna). De cerca bajan
+ * hasta el suelo, para que los edificios queden por encima y la zona se lea como su manzana remarcada.
+ */
 function alturaColumnas(alza: number): ExpressionSpecification {
-  return ["interpolate", ["linear"], ["zoom"], 13, ["*", ["get", "puntaje"], 7 * alza], 16, ["*", ["get", "puntaje"], 0.7 * alza]];
+  const metros = (porPunto: number): ExpressionSpecification => ["*", ["get", "puntaje"], porPunto * alza];
+  return ["interpolate", ["linear"], ["zoom"], 11.5, metros(16), 13, metros(7), 14.6, metros(1.5), 15.3, 0];
 }
 
 /**
@@ -146,6 +155,8 @@ function programarOrbita(mapa: MapaMapLibre, esperaMs: number): () => void {
  */
 const OPACIDAD_FINAL: [capa: string, propiedad: "fill-opacity" | "line-opacity", valor: number][] = [
   ["zonas-relleno", "fill-opacity", 0.6],
+  ["zonas-calor", "fill-opacity", CALOR_OPACIDAD[1]],
+  ["zonas-calor-borde", "line-opacity", 0.55],
   ["descartadas-base", "fill-opacity", 0.45],
   ["descartadas-relleno", "fill-opacity", 1],
   ["zonas-borde", "line-opacity", 1],
@@ -236,22 +247,24 @@ function crearRayado() {
 
 
 /**
- * Con resultado, el mapa muestra solo el top 3 elegible por el Plan Regulador, cada zona con su medalla
- * (sin mapa de calor del resto), y las comunas donde caen esas zonas.
+ * Con resultado, el mapa pinta cada zona elegible por el Plan Regulador con el color de su puntaje (mapa
+ * de calor por manzana) y destaca el top 3 con su medalla. Las descartadas y las ambiguas no se pintan.
  */
 export function construirCapa(resultado: ResultadoAnalisis | null) {
   const vacia: Coleccion = { type: "FeatureCollection", features: [] };
-  if (!resultado) return { coleccion: vacia, marcas: [] as Marca[], comunas: [] as string[] };
+  if (!resultado) return { coleccion: vacia, escala: [] as ClaseEscala[], marcas: [] as Marca[], comunas: [] as string[] };
   const porId = new Map(resultado.zonas.map((z) => [z.id, z]));
-  const top = resultado.top.filter((z) => z.normativa.permitido === true).slice(0, 3);
+  const elegibles = resultado.todas.filter((z) => z.normativa.permitido === true);
+  const escala = crearEscala(elegibles.map((z) => z.puntajeFinal));
+  const puestos = new Map(resultado.top.filter((z) => z.normativa.permitido === true).slice(0, 3).map((z, i) => [z.zona, i + 1]));
   const features: Feature<Polygon | MultiPolygon, PropiedadesZona>[] = [];
   const marcas: Marca[] = [];
   const comunas: string[] = [];
 
-  top.forEach((rankeada, i) => {
+  for (const rankeada of elegibles) {
     const zona = porId.get(rankeada.zona);
-    if (!zona) return;
-    const puesto = i + 1;
+    if (!zona) continue;
+    const puesto = puestos.get(rankeada.zona) ?? 0;
     const nombre = zona.nombre ?? zona.id;
     features.push({
       type: "Feature",
@@ -260,19 +273,21 @@ export function construirCapa(resultado: ResultadoAnalisis | null) {
         id: zona.id,
         nombre,
         tipo: "rankeada",
-        color: COLOR_MEDALLA[i],
+        color: puesto > 0 ? COLOR_MEDALLA[puesto - 1] : colorPara(rankeada.puntajeFinal, escala),
         puesto,
         ambigua: false,
         puntaje: rankeada.puntajeFinal,
         ...percentiles(rankeada.puntajes),
       },
     });
+    if (puesto === 0) continue;
     marcas.push({ id: zona.id, centroide: zona.centroide, etiqueta: String(puesto), nombre });
     const comuna = comunaDeZona(zona.id);
     if (!comunas.includes(comuna)) comunas.push(comuna);
-  });
+  }
+  marcas.sort((x, y) => Number(x.etiqueta) - Number(y.etiqueta));
 
-  return { coleccion: { type: "FeatureCollection", features } satisfies Coleccion, marcas, comunas };
+  return { coleccion: { type: "FeatureCollection", features } satisfies Coleccion, escala, marcas, comunas };
 }
 
 export default function MapaZonas({
@@ -307,9 +322,17 @@ export default function MapaZonas({
   const [enfocada, setEnfocada] = useState(false);
   const seleccionPreviaRef = useRef<{ zonas: ResultadoAnalisis["zonas"] | undefined; seleccion: string | null }>({ zonas: undefined, seleccion: null });
   const habiaResultadoRef = useRef(false);
+  // El tooltip sigue al cursor sin volver a renderizar el mapa en cada movimiento.
+  const tooltipRef = useRef<HTMLDivElement | null>(null);
+  const puntoSobreRef = useRef<[number, number]>([0, 0]);
+  const colocarTooltip = () => {
+    const [x, y] = puntoSobreRef.current;
+    if (tooltipRef.current) tooltipRef.current.style.transform = `translate(${x + 14}px, ${y + 14}px)`;
+  };
   const reveladoDesdeRef = useRef<number | null>(null);
   const pararOrbitaRef = useRef<() => void>(() => {});
   const zonasResultado = resultado?.zonas;
+  const factorPintado = pintura?.factor ?? null;
 
   useEffect(() => {
     seleccionarRef.current = onSeleccionar;
@@ -319,7 +342,7 @@ export default function MapaZonas({
     saltarPinturaRef.current = onSaltarPintura;
   }, [onSaltarPintura]);
 
-  const { coleccion, marcas, comunas: comunasTop } = useMemo(() => construirCapa(resultado), [resultado]);
+  const { coleccion, escala, marcas, comunas: comunasTop } = useMemo(() => construirCapa(resultado), [resultado]);
   const cobertura = useMemo(() => {
     const ids = (contornos?.features ?? []).map((f) => f.properties.comuna);
     const verificadas = ids.filter(esComunaVerificada).length;
@@ -458,11 +481,30 @@ export default function MapaZonas({
         }
       }
       mapa.addSource("zonas", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      // Mapa de calor: cada manzana elegible con el color de su puntaje. La opacidad late despacio (ver el efecto).
+      agregar({
+        id: "zonas-calor",
+        type: "fill",
+        source: "zonas",
+        filter: ["all", ["==", ["get", "tipo"], "rankeada"], ["==", ["get", "puesto"], 0]],
+        paint: {
+          "fill-color": ["get", "color"],
+          "fill-opacity": 0,
+          "fill-opacity-transition": { duration: MS_LATIDO, delay: 0 },
+        },
+      });
+      agregar({
+        id: "zonas-calor-borde",
+        type: "line",
+        source: "zonas",
+        filter: ["all", ["==", ["get", "tipo"], "rankeada"], ["==", ["get", "puesto"], 0]],
+        paint: { "line-color": "#ffffff", "line-width": 0.7, "line-opacity": 0.55 },
+      });
       agregar({
         id: "zonas-relleno",
         type: "fill",
         source: "zonas",
-        filter: ["==", ["get", "tipo"], "rankeada"],
+        filter: ["all", ["==", ["get", "tipo"], "rankeada"], [">", ["get", "puesto"], 0]],
         paint: { "fill-color": ["get", "color"], "fill-opacity": 0.6 },
       });
       agregar({
@@ -483,7 +525,7 @@ export default function MapaZonas({
         id: "zonas-borde",
         type: "line",
         source: "zonas",
-        filter: ["==", ["get", "tipo"], "rankeada"],
+        filter: ["all", ["==", ["get", "tipo"], "rankeada"], [">", ["get", "puesto"], 0]],
         paint: {
           "line-color": ["get", "color"],
           "line-width": 2.5,
@@ -501,7 +543,7 @@ export default function MapaZonas({
           paint: {
             "fill-extrusion-color": "#e9e4da",
             "fill-extrusion-height": ["coalesce", ["get", "height"], 8],
-            "fill-extrusion-opacity": ["interpolate", ["linear"], ["zoom"], 14, 0, 15, 0.85],
+            "fill-extrusion-opacity": ["interpolate", ["linear"], ["zoom"], 14, 0, 15, 0.92],
           },
         });
       }
@@ -510,11 +552,11 @@ export default function MapaZonas({
         id: "zonas-3d",
         type: "fill-extrusion",
         source: "zonas",
-        filter: ["==", ["get", "tipo"], "rankeada"],
+        filter: ["all", ["==", ["get", "tipo"], "rankeada"], [">", ["get", "puesto"], 0]],
         paint: {
           "fill-extrusion-color": ["get", "color"],
           "fill-extrusion-height": alturaColumnas(0),
-          "fill-extrusion-opacity": ["interpolate", ["linear"], ["zoom"], 13, 0.92, 16, 0.6],
+          "fill-extrusion-opacity": 0.92,
         },
       });
       agregar({
@@ -574,6 +616,14 @@ export default function MapaZonas({
           "line-opacity-transition": { duration: 600, delay: 0 },
         },
       });
+      // La manzana bajo el cursor se remarca.
+      agregar({
+        id: "sobre-borde",
+        type: "line",
+        source: "zonas",
+        filter: ["==", ["get", "id"], ""],
+        paint: { "line-color": "#0f172a", "line-width": 2.5 },
+      });
       agregar({
         id: "seleccion-halo",
         type: "line",
@@ -594,9 +644,13 @@ export default function MapaZonas({
           const id = evento.features?.[0]?.properties?.id;
           if (typeof id === "string") seleccionarRef.current(id);
         });
+      }
+      for (const capa of CAPAS_SOBRE) {
         mapa.on("mousemove", capa, (evento) => {
           const id = evento.features?.[0]?.properties?.id;
-          mapa.getCanvas().style.cursor = "pointer";
+          mapa.getCanvas().style.cursor = CAPAS_CLIC.includes(capa) ? "pointer" : "default";
+          puntoSobreRef.current = [evento.point.x, evento.point.y];
+          colocarTooltip();
           setSobre(typeof id === "string" ? id : null);
         });
         mapa.on("mouseleave", capa, () => {
@@ -648,7 +702,7 @@ export default function MapaZonas({
     const mapa = mapaRef.current;
     if (!mapa || !listo) return;
     (mapa.getSource("zonas") as GeoJSONSource | undefined)?.setData(coleccion);
-    // Se encuadran las zonas del top 3, de cerca: así se ven en 3D entre los edificios. Su comuna queda remarcada.
+    // Se encuadran todas las zonas pintadas (el mapa de calor), con el top 3 adentro.
     const limites = limitesDe(coleccion.features.map((f) => f.geometry));
     limitesResultadoRef.current = limites;
     mapa.resize();
@@ -736,6 +790,32 @@ export default function MapaZonas({
     });
   }, [seleccion, listo, marcas]);
 
+  useEffect(() => {
+    const mapa = mapaRef.current;
+    if (!mapa || !listo) return;
+    mapa.setFilter("sobre-borde", ["==", ["get", "id"], sobre ?? ""]);
+  }, [sobre, listo]);
+
+  // Latido del mapa de calor: la opacidad va y viene despacio con la transición de la capa. Durante la
+  // pintura por departamento no corre (esas capas quedan en 0), y con movimiento reducido queda fija.
+  const hayCalor = coleccion.features.length > marcas.length;
+  useEffect(() => {
+    const mapa = mapaRef.current;
+    if (!mapa || !listo || !hayCalor || factorPintado) return;
+    const poner = (opacidad: number) => mapa.setPaintProperty("zonas-calor", "fill-opacity", opacidad);
+    if (movimientoReducido()) {
+      poner(CALOR_OPACIDAD[1]);
+      return;
+    }
+    let alta = true;
+    poner(CALOR_OPACIDAD[1]);
+    const latido = setInterval(() => {
+      alta = !alta;
+      poner(CALOR_OPACIDAD[alta ? 1 : 0]);
+    }, MS_LATIDO);
+    return () => clearInterval(latido);
+  }, [hayCalor, factorPintado, listo]);
+
   // Elegir otra zona (su medalla o su fila del ranking) acerca el mapa a ella, girando hasta verla en 3D
   // entre sus edificios. La primera vista de un resultado no se toca: muestra el top completo en su comuna.
   useEffect(() => {
@@ -777,7 +857,6 @@ export default function MapaZonas({
     setEnfocada(false);
   };
 
-  const factorPintado = pintura?.factor ?? null;
   useEffect(() => {
     const mapa = mapaRef.current;
     if (!mapa || !listo) return;
@@ -866,7 +945,13 @@ export default function MapaZonas({
           </div>
         ) : null}
         {infoSobre && !pintura ? (
-          <div className={estilos.tooltip}>
+          <div
+            className={estilos.tooltip}
+            ref={(elemento) => {
+              tooltipRef.current = elemento;
+              colocarTooltip();
+            }}
+          >
             <strong>{infoSobre.nombre}</strong>
             <span>
               {infoSobre.tipo === "descartada"
@@ -880,8 +965,16 @@ export default function MapaZonas({
         ) : null}
         {resultado && enfocada && !cargando && !enVivo && !pintura ? (
           <button type="button" className={estilos.verTop} onClick={verTop}>
-            {marcas.length > 1 ? `Ver las ${marcas.length} zonas` : "Ver toda la comuna"}
+            Ver todo el mapa
           </button>
+        ) : null}
+        {resultado && escala.length > 1 && !cargando && !enVivo && !pintura ? (
+          <div className={estilos.leyendaCalor} role="note" aria-label="Color de cada manzana según su puntaje UBI, de menor a mayor">
+            <span>Puntaje</span>
+            {formatearNumero(Math.round(escala[0].desde))}
+            <i style={{ background: `linear-gradient(90deg, ${escala.map((clase) => clase.color).join(", ")})` }} aria-hidden />
+            {formatearNumero(Math.round(escala[escala.length - 1].hasta))}
+          </div>
         ) : null}
         {!resultado && !cargando && !enVivo && entradaLista && cobertura.pendientes > 0 ? (
           <div className={estilos.leyendaRegion} role="note">

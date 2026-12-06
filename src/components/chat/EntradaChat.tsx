@@ -8,10 +8,10 @@ import estilos from "./EntradaChat.module.css";
 /** Nombre corto de cada caso de ejemplo; el texto que entra al campo es el exacto del caso. */
 const ETIQUETA_EJEMPLO: Record<string, string> = {
   "zapateria-abierta": "Tienda de zapatos",
-  "veterinaria-abierta": "Veterinaria",
-  "restaurante-metro": "Restaurante · Manuel Montt",
-  "restaurante-oficinas": "Restaurante · oficinas",
-  "restaurante-barato": "Almuerzos baratos",
+  "veterinaria-abierta": "Clínica veterinaria",
+  "restaurante-metro": "Restaurante cerca del Metro",
+  "restaurante-oficinas": "Restaurante para oficinas",
+  "restaurante-barato": "Almuerzos para estudiantes",
 };
 const EJEMPLOS = [...CASOS_DEMO_TEXTOS].sort(
   (a, b) => Object.keys(ETIQUETA_EJEMPLO).indexOf(a.id) - Object.keys(ETIQUETA_EJEMPLO).indexOf(b.id),
@@ -37,6 +37,8 @@ export interface EntradaChatProps {
   aviso?: AvisoChat | null;
   /** Ya hay un resultado y el usuario quiere cambiar algo: el campo pide el cambio, no el negocio. */
   refinando?: boolean;
+  /** Con un resultado a la vista, en vez de ejemplos de otros negocios: cambios de un toque sobre esta búsqueda. */
+  ajustes?: readonly { etiqueta: string; texto: string }[];
 }
 
 export function EntradaChat({
@@ -49,6 +51,7 @@ export function EntradaChat({
   slotMicrofono,
   aviso,
   refinando = false,
+  ajustes,
 }: EntradaChatProps) {
   const pregunta = aviso?.tipo === "pregunta";
   const campoRef = useRef<HTMLTextAreaElement>(null);
@@ -128,7 +131,15 @@ export function EntradaChat({
           )}
         </button>
       </div>
-      {pregunta || refinando ? null : (
+      {pregunta ? null : ajustes ? (
+        <div className={estilos.ejemplos} role="group" aria-label="Cambiar esta búsqueda">
+          {ajustes.map((ajuste) => (
+            <button key={ajuste.etiqueta} type="button" className={estilos.ejemplo} title={ajuste.texto} disabled={cargando} onClick={() => onEnviar(ajuste.texto)}>
+              {ajuste.etiqueta}
+            </button>
+          ))}
+        </div>
+      ) : refinando ? null : (
       <div className={estilos.ejemplos} role="group" aria-label="Ejemplos para probar">
         {EJEMPLOS.map((caso) => (
           <button

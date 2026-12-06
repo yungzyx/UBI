@@ -16,3 +16,14 @@ export function otrasComunas(zonaTop?: string): OtraComuna[] {
 
 /** Mensaje que se envía al elegir otra comuna: se suma al historial, igual que si lo escribiera el usuario. */
 export const mensajeOtraComuna = (nombre: string) => `Prefiero buscar en ${nombre}`;
+
+/**
+ * Cambios de un toque sobre un resultado. Cada uno se envía como un mensaje más del usuario (con el
+ * historial): el Intérprete sube el peso de esa prioridad y el motor vuelve a calcular.
+ */
+export const AJUSTES_RAPIDOS = [
+  { etiqueta: "Más cerca del Metro", texto: "Prefiero estar más cerca del Metro" },
+  { etiqueta: "Menos competencia", texto: "Prefiero una zona con poca competencia" },
+  { etiqueta: "Suelo más barato", texto: "Prefiero zonas con el suelo más barato" },
+  { etiqueta: "Más gente en la calle", texto: "Prefiero zonas con más movimiento de gente en la calle" },
+] as const;

@@ -3,7 +3,7 @@
 import { AnimatePresence, MotionConfig } from "motion/react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { mensajeOtraComuna, otrasComunas } from "@/components/chat/ajustar";
+import { AJUSTES_RAPIDOS, mensajeOtraComuna, otrasComunas } from "@/components/chat/ajustar";
 import { EntradaChat, type SlotMicrofono } from "@/components/chat/EntradaChat";
 import { PerfilInterpretado } from "@/components/perfil/PerfilInterpretado";
 import type { InfoZona } from "@/components/porque/modelo";
@@ -226,6 +226,7 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
             slotMicrofono={slotMicrofono}
             aviso={aviso}
             refinando={ajustando}
+            ajustes={resultado ? AJUSTES_RAPIDOS : undefined}
           />
           {/* Con un resultado a la vista se puede seguir iterando: otra comuna de un toque o un cambio escrito. */}
           {resultado && !cargando ? (
