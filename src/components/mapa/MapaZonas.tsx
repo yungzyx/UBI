@@ -189,9 +189,9 @@ function construirCapa(resultado: ResultadoAnalisis | null) {
         ...percentiles(descartada.puntajes),
       },
     });
-    // Solo las descartadas que más habrían puntuado llevan ✕; el resto se ve por su rayado.
+    // Solo las descartadas que más habrían puntuado llevan cruz; el resto se ve por su rayado.
     if (i < MARCAS_DESCARTADAS)
-      marcas.push({ id: zona.id, centroide: zona.centroide, tipo: "descartada", etiqueta: "✕", nombre });
+      marcas.push({ id: zona.id, centroide: zona.centroide, tipo: "descartada", etiqueta: "", nombre });
   }
 
   return {
@@ -431,7 +431,11 @@ export default function MapaZonas({
       const elemento = document.createElement("button");
       elemento.type = "button";
       elemento.className = marca.tipo === "top" ? estilos.marcaTop : estilos.marcaDescartada;
-      elemento.textContent = marca.etiqueta;
+      if (marca.tipo === "top") elemento.textContent = marca.etiqueta;
+      // Descartada: la misma cruz de trazo fino que el ícono «prohibido» del panel.
+      else
+        elemento.innerHTML =
+          '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
       elemento.setAttribute(
         "aria-label",
         marca.tipo === "top" ? `Recomendación ${marca.etiqueta}: ${marca.nombre}` : `Descartada: ${marca.nombre}`,

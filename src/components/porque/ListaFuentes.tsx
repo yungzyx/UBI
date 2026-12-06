@@ -1,6 +1,7 @@
 import type { Fuente } from "@/lib/types";
 import { formatearFecha, fuentesUnicas } from "./formato";
 import estilos from "./PanelPorque.module.css";
+import { Icono } from "@/components/ui/Icono";
 
 export function LineaFuente({ fuente }: { fuente: Fuente }) {
   return (
@@ -12,7 +13,7 @@ export function LineaFuente({ fuente }: { fuente: Fuente }) {
         <>
           {" · "}
           <a className={estilos.fuenteEnlace} href={fuente.url} target="_blank" rel="noopener noreferrer">
-            Ver fuente ↗
+            Ver fuente <Icono nombre="afuera" />
           </a>
         </>
       ) : null}

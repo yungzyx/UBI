@@ -19,6 +19,7 @@ import {
 } from "./formato";
 import { buscarZona, puestoSinFiltro, type InfoZona } from "./modelo";
 import estilos from "./PanelPorque.module.css";
+import { Icono } from "@/components/ui/Icono";
 
 export interface PanelPorqueProps {
   resultado: ResultadoAnalisis | null;
@@ -70,7 +71,9 @@ function ResumenRanking({
               <span className={estilos.rankingNombre}>
                 {nombreDe(infoZonas, zona.zona)}
                 {zona.normativa.permitido === "ambiguo" ? (
-                  <small className={estilos.rankingAmbigua}>⚠ Consultar con la DOM</small>
+                  <small className={estilos.rankingAmbigua}>
+                    <Icono nombre="alerta" /> Consultar con la DOM
+                  </small>
                 ) : null}
               </span>
               <span className={estilos.rankingPuntaje}>{formatearNumero(zona.puntajeFinal)}</span>
@@ -92,7 +95,7 @@ function ResumenRanking({
             title={`${nombre}: ${ambigua ? "consultar con la DOM" : "descartada por el Plan Regulador"}`}
           >
             <span className={`${estilos.rankingDescartadaIcono} ${ambigua ? estilos.iconoAmbigua : ""}`} aria-hidden>
-              {ambigua ? "!" : "✕"}
+              <Icono nombre={ambigua ? "alerta" : "prohibido"} />
             </span>
             <span className={estilos.rankingDescartadaNombre}>{nombre}</span>
             <span className={estilos.rankingHabria}>
@@ -152,7 +155,7 @@ function DetalleRankeada({
 
       <div className={estilos[`normativa_${estado.tono}`]}>
         <strong>
-          {estado.tono === "permitido" ? "✓ " : estado.tono === "ambiguo" ? "⚠ " : "✕ "}
+          <Icono nombre={estado.tono === "permitido" ? "check" : estado.tono === "ambiguo" ? "alerta" : "prohibido"} />{" "}
           {estado.titulo}
         </strong>
         <span>

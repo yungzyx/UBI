@@ -1,14 +1,16 @@
 "use client";
 
 import type { Deliberacion as DatosDeliberacion, Dimension, Perfil, Postura } from "@/lib/types";
+import type { NombreIcono } from "@/components/ui/Icono";
 import { ListaFuentes } from "./ListaFuentes";
 import { ETIQUETA_DIMENSION, formatearPorcentaje } from "./formato";
 import estilos from "./Deliberacion.module.css";
+import { Icono } from "@/components/ui/Icono";
 
-const POSTURA: Record<Postura, { etiqueta: string; icono: string }> = {
-  a_favor: { etiqueta: "A favor", icono: "▲" },
-  en_contra: { etiqueta: "En contra", icono: "▼" },
-  neutral: { etiqueta: "Neutral", icono: "●" },
+const POSTURA: Record<Postura, { etiqueta: string; icono: NombreIcono }> = {
+  a_favor: { etiqueta: "A favor", icono: "aFavor" },
+  en_contra: { etiqueta: "En contra", icono: "enContra" },
+  neutral: { etiqueta: "Neutral", icono: "neutral" },
 };
 
 const MAX_PALABRAS = 30;
@@ -83,7 +85,7 @@ export function DeliberacionZona({ deliberacion, perfil, zona, nombreGanadora, o
                   {peso ? <span className={estilos.peso}>{peso}</span> : null}
                 </span>
                 <span className={estilos.postura}>
-                  <span aria-hidden>{postura.icono}</span> {postura.etiqueta}
+                  <Icono nombre={postura.icono} /> {postura.etiqueta}
                 </span>
               </div>
               <p className={estilos.texto}>{argumento.primera}</p>

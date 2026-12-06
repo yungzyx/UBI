@@ -3,6 +3,7 @@ import { EvidenciaEvaluador } from "./EvidenciaEvaluador";
 import { ListaFuentes } from "./ListaFuentes";
 import { estadoNormativa, formatearNumero } from "./formato";
 import estilos from "./PanelPorque.module.css";
+import { Icono } from "@/components/ui/Icono";
 
 interface Props {
   descartada: ZonaDescartada;
@@ -19,7 +20,8 @@ export function TarjetaDescartada({ descartada, nombre, zonaPRC, explicacion, pu
   return (
     <section className={ambigua ? estilos.descartadaAmbigua : estilos.descartada} aria-labelledby="titulo-descartada">
       <p className={estilos.descartadaSello}>
-        {ambigua ? "⚠ Consultar con la DOM" : "✕ Descartada por el Plan Regulador"}
+        <Icono nombre={ambigua ? "alerta" : "prohibido"} />{" "}
+        {ambigua ? "Consultar con la DOM" : "Descartada por el Plan Regulador"}
       </p>
       <h2 id="titulo-descartada" className={estilos.descartadaNombre}>
         {nombre}

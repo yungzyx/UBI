@@ -8,6 +8,7 @@ import s from "@/components/marketplace/reserva/reserva.module.css";
 import { SelloUBI } from "@/components/marketplace/SelloUBI";
 import { MONTO_RESERVA_CLP } from "@/lib/pagos";
 import { leerConsulta, type ParamsBusqueda } from "../../consulta";
+import { Icono } from "@/components/ui/Icono";
 
 export const metadata: Metadata = { title: "Reserva confirmada · UBI" };
 
@@ -30,7 +31,7 @@ export default async function PaginaConfirmada({ params, searchParams }: Props) 
         <BannerDemo />
         <section className={s.confirmacion}>
           <div className={s.check} aria-hidden>
-            ✓
+            <Icono nombre="check" />
           </div>
           <h1 className={s.titulo}>Reserva de visita confirmada</h1>
           <p className={s.bajada}>

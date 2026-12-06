@@ -4,6 +4,7 @@ import { PanelAvisos } from "@/components/marketplace";
 import type { InfoZona } from "@/components/porque/modelo";
 import type { Perfil } from "@/lib/types";
 import estilos from "./PantallaPrincipal.module.css";
+import { Icono } from "@/components/ui/Icono";
 
 /** Los avisos de ejemplo son pocos: se muestran también los cercanos a la zona, cada uno con su propio Sello. */
 export const RADIO_LOCALES_M = 800;
@@ -25,7 +26,7 @@ export function SlotMarketplace({ zonaIds, giro, perfil, infoZonas, alternativas
       <header className={estilos.marketplaceCabecera}>
         <h2>Locales en {nombres} o a {RADIO_LOCALES_M} m o menos</h2>
         <button type="button" className={estilos.cerrar} onClick={onCerrar} aria-label="Cerrar locales">
-          ✕
+          <Icono nombre="cerrar" />
         </button>
       </header>
       <PanelAvisos

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { EstadoCondicion, PasoTramite, Perfil, PlanTramites as DatosPlan } from "@/lib/types";
 import { ListaFuentes, LineaFuente } from "./ListaFuentes";
 import estilos from "./PlanTramites.module.css";
+import { Icono } from "@/components/ui/Icono";
 
 const ETIQUETA_CONDICION: Record<string, string> = {
   vende_alcohol: "Vende alcohol",
@@ -64,7 +65,7 @@ function Paso({ paso, n }: { paso: PasoTramite; n: number }) {
             <>
               {" · "}
               <a href={paso.dondeSeHace.url} target="_blank" rel="noopener noreferrer">
-                Dónde se hace ↗
+                Dónde se hace <Icono nombre="afuera" />
               </a>
             </>
           ) : null}
@@ -112,7 +113,13 @@ function CopiarConsulta({ texto }: { texto: string }) {
         );
       }}
     >
-      {copiado ? "Copiado ✓" : "Copiar consulta"}
+      {copiado ? (
+        <>
+          Copiado <Icono nombre="check" />
+        </>
+      ) : (
+        "Copiar consulta"
+      )}
     </button>
   );
 }

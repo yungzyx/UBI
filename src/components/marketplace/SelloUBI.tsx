@@ -2,6 +2,7 @@ import type { SelloUBI as Sello } from "@/lib/types";
 import { formatoFecha } from "./formato";
 import { etiquetaGiro } from "./giros";
 import s from "./marketplace.module.css";
+import { Icono } from "@/components/ui/Icono";
 
 interface Props {
   sello: Sello;
@@ -15,7 +16,7 @@ export function SelloUBI({ sello, giro }: Props) {
     <section className={`${s.sello} ${estado}`} aria-label="Sello UBI">
       <header className={s.selloCabecera}>
         <span className={s.selloIcono} aria-hidden>
-          {permitido === false ? "✕" : "✓"}
+          <Icono nombre={permitido === false ? "prohibido" : "check"} />
         </span>
         <div>
           <p className={s.selloMarca}>Sello UBI</p>

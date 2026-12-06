@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { formatearNumero } from "@/components/porque/formato";
 import type { ResultadoAnalisis, ZonaDescartada } from "@/lib/types";
 import estilos from "./SecuenciaVeto.module.css";
+import { Icono } from "@/components/ui/Icono";
 
 /** brillo: la zona se ilumina con el puesto que habría tenido · veto: se apaga en rojo con su artículo · final: estado quieto. */
 export type FaseVeto = "brillo" | "veto" | "final";
@@ -112,9 +113,12 @@ export function TarjetaVeto({ resultado, descartada, fase, tarjetaRef, onRepetir
   return (
     <div ref={tarjetaRef} className={estilos.tarjeta} data-fase={fase ?? "espera"} role="status" aria-live="polite">
       <button type="button" className={estilos.cerrar} aria-label="Cerrar aviso" onClick={onCerrar}>
-        ×
+        <Icono nombre="cerrar" />
       </button>
-      <p className={estilos.sello}>{vetada ? "✕ Prohibido por el Plan Regulador" : "★ Sin mirar el Plan Regulador…"}</p>
+      <p className={estilos.sello}>
+        <Icono nombre={vetada ? "prohibido" : "estrella"} />{" "}
+        {vetada ? "Prohibido por el Plan Regulador" : "Sin mirar el Plan Regulador…"}
+      </p>
       <p className={estilos.nombre}>
         {nombre}
         {zona?.zonaPRC ? <span className={estilos.chip}>Zona PRC {zona.zonaPRC}</span> : null}
@@ -134,7 +138,7 @@ export function TarjetaVeto({ resultado, descartada, fase, tarjetaRef, onRepetir
             Ver detalle
           </button>
           <button type="button" onClick={onRepetir}>
-            ↻ Ver de nuevo
+            <Icono nombre="repetir" /> Ver de nuevo
           </button>
         </div>
       ) : null}
