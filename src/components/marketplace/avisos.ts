@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { distance } from "@turf/turf";
 import type { AvisoConSello, Perfil, Zona } from "@/lib/types";
 import { avisosMock } from "@/lib/mock";
 import { calcularCalce, giroPermitido } from "./calce";
@@ -19,15 +20,21 @@ export function cargarAvisos(): AvisoFuente[] {
 export interface ConsultaAvisos {
   giro?: string;
   zonas?: string[];
+  /** Con `zonas`: incluye también los avisos a esta distancia (m) o menos del centroide de alguna de ellas. */
+  radioM?: number;
   perfil?: Pick<Perfil, "presupuestoArriendoMensualCLP" | "superficieMinM2">;
 }
 
 export function construirAvisosConSello(avisos: AvisoFuente[], zonas: Zona[], consulta: ConsultaAvisos): AvisoConSello[] {
   const filtroZonas = consulta.zonas && consulta.zonas.length > 0 ? new Set(consulta.zonas) : null;
+  const radioM = consulta.radioM ?? 0;
+  const centroides = filtroZonas && radioM > 0 ? zonas.filter((z) => filtroZonas.has(z.id)).map((z) => z.centroide) : [];
+  const cerca = (coordenadas: [number, number]) =>
+    centroides.some((c) => distance(c, coordenadas, { units: "meters" }) <= radioM);
   const resultado: AvisoConSello[] = [];
   for (const { zonaPRC, ...aviso } of avisos) {
     const zona = asignarZona(aviso.coordenadas, zonas);
-    if (!zona || (filtroZonas && !filtroZonas.has(zona.id))) continue;
+    if (!zona || (filtroZonas && !filtroZonas.has(zona.id) && !cerca(aviso.coordenadas))) continue;
     // Sello real: el mismo filtro del PRC que usa el evaluador de Normativa. Primero la zona del predio.
     const sello = calcularSello({ zonaPRC: zonaPRC ?? zona.zonaPRC }, tablaUsos);
     const { calce } = calcularCalce(aviso, consulta.perfil ?? {}, giroPermitido(sello, consulta.giro));

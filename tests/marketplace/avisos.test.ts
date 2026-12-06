@@ -76,6 +76,14 @@ describe("construirAvisosConSello", () => {
     const r = construirAvisosConSello(avisos, zonas, { giro: "restaurante", zonas: ["z-residencial"], perfil });
     expect(r.map((a) => a.id)).toEqual(["prohibido"]);
   });
+
+  it("con radio incluye los avisos cercanos a las zonas pedidas", () => {
+    // Los avisos comerciales quedan a ~1,6–1,9 km del centroide residencial: 800 m no alcanza, 2.500 m sí.
+    const ids = (radioM: number) =>
+      construirAvisosConSello(avisos, zonas, { giro: "restaurante", zonas: ["z-residencial"], radioM, perfil }).map((a) => a.id);
+    expect(ids(800)).toEqual(["prohibido"]);
+    expect(ids(2500).sort()).toEqual(["caro", "ideal", "prohibido"]);
+  });
 });
 
 describe("Sello por zona PRC del predio", () => {

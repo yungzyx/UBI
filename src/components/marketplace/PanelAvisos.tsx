@@ -12,6 +12,8 @@ export interface PanelAvisosProps {
   giro: string;
   perfil?: Pick<Perfil, "presupuestoArriendoMensualCLP" | "superficieMinM2">;
   titulo?: string;
+  /** Incluye los avisos a esta distancia (m) o menos de las zonas, no solo los que caen dentro. */
+  radioM?: number;
 }
 
 type Estado =
@@ -19,10 +21,11 @@ type Estado =
   | { tipo: "error"; mensaje: string }
   | { tipo: "listo"; avisos: AvisoConSello[] };
 
-export function PanelAvisos({ zonas, giro, perfil, titulo = "Locales disponibles" }: PanelAvisosProps) {
+export function PanelAvisos({ zonas, giro, perfil, titulo = "Locales disponibles", radioM }: PanelAvisosProps) {
   const [estado, setEstado] = useState<Estado>({ tipo: "cargando" });
   const params = parametrosPerfil(giro, perfil);
   if (zonas.length > 0) params.set("zonas", zonas.join(","));
+  if (radioM) params.set("radio", String(radioM));
   const consulta = params.toString();
 
   useEffect(() => {

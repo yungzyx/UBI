@@ -12,6 +12,7 @@ const consulta = z.object({
   zonas: listaIds,
   presupuesto: montoOpcional,
   superficieMin: montoOpcional,
+  radio: montoOpcional,
 });
 
 export function GET(request: Request) {
@@ -22,11 +23,12 @@ export function GET(request: Request) {
   if (!parsed.success) {
     return Response.json({ error: "Parámetros inválidos", detalle: z.flattenError(parsed.error) }, { status: 400 });
   }
-  const { giro, zonas, presupuesto, superficieMin } = parsed.data;
+  const { giro, zonas, presupuesto, superficieMin, radio } = parsed.data;
   return Response.json(
     buscarAvisosConSello({
       giro,
       zonas,
+      radioM: radio,
       perfil: { presupuestoArriendoMensualCLP: presupuesto, superficieMinM2: superficieMin },
     }),
   );

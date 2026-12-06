@@ -103,15 +103,6 @@
   font-weight: 700;
 }
 
-.marketplacePlaceholder {
-  margin-top: 0.7rem;
-  padding: 1.4rem;
-  border: 2px dashed var(--borde-fuerte);
-  border-radius: var(--radio);
-  color: var(--tinta-tenue);
-  text-align: center;
-}
-
 @media (max-width: 1100px) {
   .pantalla {
     height: auto;

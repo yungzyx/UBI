@@ -57,7 +57,6 @@ El proveedor es **Inkling 2 Mini** de Velum Labs, compatible con la API de OpenA
 - `src/lib/zonas.ts`: carga las 1.523 zonas de `data/zonas.geojson`.
 - `data/`: datos precargados (zonas, PRC, censo, OSM, costo). `data/demo-cache/`: los 3 casos del plan B y su generador.
 - `data/mock/` y `src/lib/mock.ts`: datos **ficticios** (8 hexágonos en Ñuñoa) solo para tests y para la UI sin backend. `tests/mocks.test.ts` los valida contra los tipos.
-- **Todavía provisorio en `main`:** `src/app/(ui)/page.tsx` muestra el JSON del mock y `GET /api/avisos` devuelve `avisosMock`. Las versiones reales están en las ramas `ui/pantalla-principal` y `ui/marketplace` (pendientes 1 y 2 de AGENTS.md).
 
 ### Plan B
 Si falla el LLM o el pipeline, `POST /api/analizar` sirve uno de los 3 casos de `data/demo-cache/` cuando el texto coincide exacto. Para forzarlo, usa `UBI_PLAN_B=1` en `.env`, `?planB=1`, el header `x-ubi-plan-b: 1` o `planB: true` en el body. Los textos de los casos están en la sección 4 de AGENTS.md.

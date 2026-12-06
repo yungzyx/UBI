@@ -6,6 +6,7 @@ import { EntradaChat, type SlotMicrofono } from "@/components/chat/EntradaChat";
 import { PerfilInterpretado } from "@/components/perfil/PerfilInterpretado";
 import type { InfoZona } from "@/components/porque/modelo";
 import { PanelPorque } from "@/components/porque/PanelPorque";
+import { BotonMicrofono } from "@/components/voz";
 import type { MultiPolygon, Polygon } from "geojson";
 import type { ResultadoAnalisis } from "@/lib/types";
 import { SlotMarketplace } from "./SlotMarketplace";
@@ -50,7 +51,17 @@ async function describirError(respuesta: Response): Promise<string> {
   return `El servidor respondió con el código ${respuesta.status}.`;
 }
 
-export function PantallaPrincipal({ contornoComuna, slotMicrofono }: PantallaPrincipalProps) {
+const microfonoPorDefecto: SlotMicrofono = ({ setTexto, enviar, deshabilitado }) => (
+  <BotonMicrofono
+    deshabilitado={deshabilitado}
+    onTranscripcion={(t) => {
+      setTexto(t);
+      enviar(t);
+    }}
+  />
+);
+
+export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPorDefecto }: PantallaPrincipalProps) {
   const [texto, setTexto] = useState("");
   const [resultado, setResultado] = useState<ResultadoAnalisis | null>(null);
   const [cargando, setCargando] = useState(false);
@@ -148,6 +159,7 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono }: PantallaPri
             <SlotMarketplace
               zonaIds={zonasLocales}
               giro={resultado.perfil.giro}
+              perfil={resultado.perfil}
               infoZonas={infoZonas}
               onCerrar={() => setZonasLocales(null)}
             />

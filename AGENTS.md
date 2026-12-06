@@ -216,7 +216,7 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
 
 ---
 
-## 9. Estado y pendientes (actualizado: sáb 22:20)
+## 9. Estado y pendientes (actualizado: sáb 23:40)
 
 ### Hecho (en `main`)
 - **Datos base:** 1.523 zonas, PRC, Censo, OSM y costo.
@@ -225,12 +225,13 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
 - **`feat/cableado-final` integrada:** casos de demo con ubicación y recorte de evidencia sin ubicación (respuesta bajo el límite de Vercel), con los finalistas como shortlist.
 - **Agentes:** Intérprete (con ubicación) y Explicador validado.
 - **API:** `POST /api/analizar` completo con datos reales, plan B con 3 casos regenerados con LLM, CI.
+- **UI integrada (#11, #4, #16):** `/` con chat, perfil, mapa y panel del porqué contra `/api/analizar`; «Ver locales» abre el marketplace (`/api/avisos` con `data/avisos.geojson`, Sello real del PRC, avisos dentro de la zona o a 800 m o menos con `radio`) y la reserva simulada; micrófono ElevenLabs en el chat.
 
 ### Pendientes, por prioridad y por persona
 | # | Pendiente | Persona | Hecho cuando |
 | --- | --- | --- | --- |
-| 1 | Integrar `ui/pantalla-principal` (chat, perfil, mapa, panel del porqué) y conectarla a `/api/analizar` real | 3 · UI | `/` muestra el flujo real; la página provisoria desaparece |
-| 2 | Integrar `ui/marketplace`: `/api/avisos` real con Sello, `data/avisos.geojson`, reserva simulada | 3 · UI | `/api/avisos` deja de devolver `avisosMock` |
+| 1 | ✅ Hecho: `ui/pantalla-principal` integrada y conectada a `/api/analizar` | 3 · UI | — |
+| 2 | ✅ Hecho: `ui/marketplace` integrada, Sello real y panel montado en «Ver locales» | 3 · UI | — |
 | 3 | ✅ Hecho: `feat/cableado-final` integrada (recorte con `finalistas`, plan B regenerado con LLM) | 2 · Agentes | — |
 | 4 | **Deliberación:** tipo `Deliberacion` en `types.ts` (ver CONTRATOS), módulo `agentes/deliberacion.ts`, campo en `ResultadoAnalisis`, mock en `data/mock/` y casos de plan B regenerados | 2 · Agentes | `/api/analizar` devuelve la deliberación del top, con respaldo sin LLM |
 | 5 | UI de la deliberación: tarjetas por departamento que entran en secuencia (Motion) | 3 · UI | Se ve con el mock y con la API real |
@@ -238,7 +239,7 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
 | 7 | Mapa animado: las zonas se pintan por departamento antes del color final | 3 · UI | Animación de menos de 3 s, desactivable |
 | 8 | Secuencia del veto con GSAP: la mejor `puntajeSinFiltro` se ilumina, se apaga en rojo y aparece el artículo | 3 · UI | Funciona con el caso `restaurante-metro` |
 | 9 | Deploy en Vercel con las variables de entorno | 4 · Entrega | URL pública que se actualiza con cada push a `main` |
-| 10 | Integrar `ui/voz` (ElevenLabs) | 4 · Entrega | Botón de micrófono funcionando; si falla, queda el chat |
+| 10 | ✅ Hecho: `ui/voz` integrada; el micrófono va en el chat por defecto. Falta `ELEVENLABS_API_KEY` en el deploy | 4 · Entrega | — |
 | 11 | Pitch: `pitch/guion.md`, slides (problema, usuario, demo, diferenciador, ingresos) y tabla de competencia | 4 · Entrega | Ensayado en menos de 3 min |
 | 12 | QA del flujo en el deploy con los 3 casos y video de respaldo | 4 · Entrega | Video grabado antes de las 09:00 |
 
