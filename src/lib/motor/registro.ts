@@ -7,6 +7,7 @@ import type {
   ResultadoNormativa,
   Zona,
 } from "@/lib/types";
+import { evaluarAccesibilidad, evaluarCompetencia, evaluarCosto } from "@/lib/evaluadores";
 import { crearEvaluadorMock, crearEvaluadorNormativaMock } from "./evaluadores-mock";
 
 /**
@@ -28,16 +29,16 @@ export const DIMENSIONES: readonly Dimension[] = [
 ];
 
 /**
- * Registro de evaluadores del motor, uno por dimensión. Hoy apunta a los mocks; para
- * pasar a los evaluadores reales de UBIA-11 (src/lib/evaluadores/ y src/lib/normativa/)
- * se cambia la línea de cada dimensión.
+ * Registro de evaluadores del motor, uno por dimensión. Competencia, costo y accesibilidad
+ * usan los evaluadores reales de src/lib/evaluadores/; normativa y demanda siguen en los mocks
+ * hasta que lleguen a main (src/lib/normativa/ y src/lib/evaluadores/demanda).
  */
 export const evaluadores: RegistroEvaluadores = {
   normativa: crearEvaluadorNormativaMock(),
   demanda: crearEvaluadorMock("demanda"),
-  competencia: crearEvaluadorMock("competencia"),
-  costo: crearEvaluadorMock("costo"),
-  accesibilidad: crearEvaluadorMock("accesibilidad"),
+  competencia: evaluarCompetencia,
+  costo: evaluarCosto,
+  accesibilidad: evaluarAccesibilidad,
 };
 
 /**
