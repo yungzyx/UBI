@@ -7,7 +7,7 @@ import {
 } from "@/lib/motor";
 
 /**
- * FIXTURE DE TEST: caso «whoa» del demo (Providencia, giro restaurante, YUN-3).
+ * FIXTURE DE TEST: caso «whoa» del demo (Providencia, giro restaurante).
  * Geometrías, puntajes y zonas FIX-* son datos de ejemplo para probar el motor; no son
  * datos de la comuna y no deben usarse en data/ ni en el demo. Lo único tomado de la
  * norma es la regla de UpR/Er (Art. 6.2.14, cuadro 34) y que ZUSP se deriva a la DOM.

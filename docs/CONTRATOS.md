@@ -1,20 +1,20 @@
 # UBI: contratos entre módulos y reparto del repo
 
-Fuente de verdad del proyecto: [AGENTS.md](../AGENTS.md). Este archivo fija **cómo se hablan los módulos**, de modo que los 3 captains de desarrollo trabajen en paralelo sin pisarse. Estos tipos viven en `src/lib/types.ts`. Para cambiarlos hay que pedírselo a Big Boss (UBIA-6), nunca editarlos por cuenta propia.
+Fuente de verdad del proyecto: [AGENTS.md](../AGENTS.md). Este archivo fija **cómo se hablan los módulos**, de modo que los 3 módulos de desarrollo trabajen en paralelo sin pisarse. Estos tipos viven en `src/lib/types.ts`. Para cambiarlos hay que pedírselo al responsable de integración, nunca editarlos por cuenta propia.
 
 ## Stack (fijado)
 Next.js (App Router) + TypeScript, MapLibre GL, Turf.js, Vitest, Zod (esquema del Intérprete), datos precargados en `data/` (GeoJSON/JSON). Deploy en Vercel.
 
 ## Quién es dueño de cada carpeta
-| Carpeta | Dueño (captain) |
+| Carpeta | Dueño |
 | --- | --- |
-| `data/`, `scripts/datos/`, `src/lib/evaluadores/`, `src/lib/normativa/` (filtro PRC + Sello) | **Datos y Evaluadores**: UBIA-9 |
-| `src/lib/motor/`, `src/lib/agentes/`, `src/app/api/analizar/` | **Motor y Agentes**: UBIA-2 |
-| `src/app/(ui)`, `src/components/`, `src/app/api/avisos/`, `data/avisos.geojson`, `src/app/api/voz/`, `src/app/api/reserva/`, `src/lib/voz/`, `src/lib/pagos/` | **Mapa, Marketplace y UX** (incluye voz y pago sandbox): UBIA-8 |
-| `pitch/` (no es código: guion, slides, investigación de competencia) | **Pitch e Investigación**: UBIA-7 |
-| `src/lib/types.ts`, `package.json`, config, `AGENTS.md`, `README.md` | **Big Boss**: UBIA-6 (integración) |
+| `data/`, `scripts/datos/`, `src/lib/evaluadores/`, `src/lib/normativa/` (filtro PRC + Sello) | **Datos y Evaluadores** |
+| `src/lib/motor/`, `src/lib/agentes/`, `src/app/api/analizar/` | **Motor y Agentes** |
+| `src/app/(ui)`, `src/components/`, `src/app/api/avisos/`, `data/avisos.geojson`, `src/app/api/voz/`, `src/app/api/reserva/`, `src/lib/voz/`, `src/lib/pagos/` | **Mapa, Marketplace y UX** (incluye voz y pago sandbox) |
+| `pitch/` (no es código: guion, slides, investigación de competencia) | **Pitch e Investigación** |
+| `src/lib/types.ts`, `package.json`, config, `AGENTS.md`, `README.md` | **Integración** |
 
-Si un módulo necesita tocar una carpeta ajena, el PR va igual, pero hay que avisarle a Big Boss.
+Si un módulo necesita tocar una carpeta ajena, el PR va igual, pero hay que avisarle al responsable de integración.
 
 ## Flujo de datos
 `POST /api/analizar { texto }` → Intérprete → `Perfil` → evaluadores por `Zona` → motor → `ResultadoAnalisis` (con `zonas` y `explicacion`).

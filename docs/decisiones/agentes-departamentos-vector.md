@@ -1,6 +1,6 @@
 # Propuesta: departamentos de agentes, vector por zona y UI animada
 
-Estado: **propuesta**, 2026-12-06. Complementa [agentes-consenso.md](agentes-consenso.md) (rama `docs-agentes-consenso`) y no la reemplaza. Lo que cambia tipos o la regla 4 de [AGENTS.md](../../AGENTS.md) («el código calcula, el modelo explica») lo decide Big Boss (UBIA-6) con Producto (YUN-5) y UIUX.
+Estado: **propuesta**, 2026-12-06. Complementa [agentes-consenso.md](agentes-consenso.md) (rama `docs-agentes-consenso`) y no la reemplaza. Lo que cambia tipos o la regla 4 de [AGENTS.md](../../AGENTS.md) («el código calcula, el modelo explica») lo decide el responsable de integración con Producto y UIUX.
 
 ## La idea del equipo
 Por cada factor de decisión hay un «departamento de agentes» que discute si cada zona es recomendable para el giro. Cada departamento entrega un valor, esos valores forman un **vector por zona** y con ese vector se arma el «top-fit»: las mejores ubicaciones, en orden.
@@ -36,7 +36,7 @@ UI: mapa + radar del vector por zona + deliberación + zona vetada en rojo
 ### Opción A (recomendada, respeta la regla 4)
 La deliberación **no cambia ningún número**: solo explica las tensiones del vector («Costo: 30% más caro» frente a «Demanda: el doble de familias jóvenes»). Es lo mismo que propone `agentes-consenso.md`.
 
-### Opción B (requiere aprobación de Big Boss: rompe la regla 4)
+### Opción B (requiere aprobación del responsable de integración: rompe la regla 4)
 Sobre la shortlist, cada departamento puede **ajustar su valor dentro de ±15%** con una razón y una `Fuente` de la evidencia, por factores que el código no capta. Para que siga siendo auditable:
 - el ajuste está acotado y se aplica en código (clamp);
 - el valor base y el ajustado se muestran los dos;
@@ -56,5 +56,5 @@ Costo aproximado: 4 departamentos × 1-2 rondas sobre la shortlist ≈ 8-12 llam
 
 ## Impacto por módulo
 - **Evaluadores y motor:** ninguno, porque el vector ya existe.
-- **Explicador y agentes LLM:** campo de deliberación por agente sobre la shortlist (cambio de tipos, lo aprueba Big Boss). La opción B además necesita `puntajeAjustado` y su justificación.
+- **Explicador y agentes LLM:** campo de deliberación por agente sobre la shortlist (cambio de tipos, lo aprueba el responsable de integración). La opción B además necesita `puntajeAjustado` y su justificación.
 - **UI:** radar por zona, panel de deliberación y secuencia del veto con Motion y GSAP. Requiere agregar las dependencias `motion` y `gsap`.
