@@ -14,7 +14,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatearNumero } from "@/components/porque/formato";
 import { ETIQUETA_FACTOR, FACTORES } from "@/lib/factores";
-import { comunaDeZona } from "@/lib/comunas";
+import { COMUNAS_PREDETERMINADAS, comunaDeZona } from "@/lib/comunas";
 import type { FactorId, ResultadoAnalisis } from "@/lib/types";
 import type { EstadoVeto, FaseVeto } from "@/components/veto/SecuenciaVeto";
 import { animarRevelado, dibujarComparacion } from "@/components/vivo/revelado";
@@ -314,9 +314,12 @@ export default function MapaZonas({
       if (comunas.length > 0) {
         mapa.addSource("comunas", { type: "geojson", data: { type: "FeatureCollection", features: comunas } });
         // Una capa por comuna, para que aparezcan una tras otra (cada una con su retardo de transición).
+        // La cascada completa dura ~1,6 s aunque haya muchas comunas.
+        const paso = Math.min(220, 1600 / comunas.length);
         comunas.forEach((f, i) => {
           const filtro: ExpressionSpecification = ["==", ["get", "comuna"], f.properties.comuna];
-          const transicion = { duration: reducido ? 0 : 700, delay: reducido ? 0 : 250 + i * 220 };
+          const principal = esPrincipal(f.properties.comuna);
+          const transicion = { duration: reducido ? 0 : 700, delay: reducido ? 0 : 250 + i * paso };
           mapa.addLayer({
             id: `comuna-relleno-${f.properties.comuna}`,
             type: "fill",
@@ -331,7 +334,7 @@ export default function MapaZonas({
             filter: filtro,
             paint: {
               "line-color": "#1e3a8a",
-              "line-width": 2.5,
+              "line-width": principal ? 2.5 : 1.2,
               "line-opacity": 0,
               "line-opacity-transition": transicion,
               "line-dasharray": [3, 2],
@@ -340,12 +343,18 @@ export default function MapaZonas({
         });
         etiquetasComunaRef.current = comunas.map((f, i) => {
           const etiqueta = document.createElement("div");
-          etiqueta.className = estilos.etiquetaComuna;
+          etiqueta.className = esPrincipal(f.properties.comuna)
+            ? estilos.etiquetaComuna
+            : `${estilos.etiquetaComuna} ${estilos.etiquetaMenor}`;
           etiqueta.textContent = f.properties.nombre;
-          etiqueta.style.animationDelay = `${reducido ? 0 : 450 + i * 220}ms`;
+          etiqueta.style.animationDelay = `${reducido ? 0 : 450 + i * paso}ms`;
           new Marker({ element: etiqueta }).setLngLat(centroDe(f.geometry)).addTo(mapa);
           return etiqueta;
         });
+        // Con muchas comunas los nombres chocan: se ocultan los que tapan a otro (las principales van primero).
+        const ordenarEtiquetas = () => evitarChoques(etiquetasComunaRef.current);
+        requestAnimationFrame(ordenarEtiquetas);
+        mapa.on("moveend", ordenarEtiquetas);
       }
       mapa.addSource("zonas", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       mapa.addLayer({
@@ -701,13 +710,32 @@ function comunaMostrada(resultado: ResultadoAnalisis): string | null {
 }
 
 /** Sin resultado se ven todas las comunas; con resultado, la mostrada queda marcada y las demás se atenúan. */
+/** Las comunas que se analizan sin nombrar ninguna: borde y nombre más marcados. */
+function esPrincipal(comuna: string): boolean {
+  return (COMUNAS_PREDETERMINADAS as string[]).includes(comuna);
+}
+
+/** Oculta los nombres que se superponen con uno anterior en la lista (que va por prioridad). */
+function evitarChoques(etiquetas: HTMLElement[]) {
+  const puestas: DOMRect[] = [];
+  for (const etiqueta of etiquetas) {
+    const caja = etiqueta.getBoundingClientRect();
+    const choca = puestas.some(
+      (o) => caja.left < o.right + 4 && caja.right > o.left - 4 && caja.top < o.bottom + 2 && caja.bottom > o.top - 2,
+    );
+    etiqueta.classList.toggle(estilos.etiquetaChoca, choca);
+    if (!choca) puestas.push(caja);
+  }
+}
+
 function resaltarComuna(mapa: MapaMapLibre, comunas: Feature<Polygon | MultiPolygon, ContornoComuna>[], activa: string | null) {
   for (const f of comunas) {
     const id = f.properties.comuna;
     if (!mapa.getLayer(`comuna-borde-${id}`)) continue;
-    const esActiva = activa === null || activa === id;
-    mapa.setPaintProperty(`comuna-borde-${id}`, "line-opacity", esActiva ? 0.85 : 0.3);
-    mapa.setPaintProperty(`comuna-relleno-${id}`, "fill-opacity", activa === null ? 0.05 : 0);
+    const principal = esPrincipal(id);
+    const opacidad = activa === null ? (principal ? 0.85 : 0.5) : activa === id ? 0.85 : 0.25;
+    mapa.setPaintProperty(`comuna-borde-${id}`, "line-opacity", opacidad);
+    mapa.setPaintProperty(`comuna-relleno-${id}`, "fill-opacity", activa === null ? (principal ? 0.06 : 0.02) : 0);
   }
 }
 

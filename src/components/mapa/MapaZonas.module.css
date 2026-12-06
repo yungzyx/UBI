@@ -369,6 +369,20 @@
     visibility 0s linear 0.35s;
 }
 
+.etiquetaMenor {
+  padding: 0.15rem 0.5rem;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: none;
+  color: #334155;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.etiquetaChoca {
+  opacity: 0 !important;
+  visibility: hidden;
+}
+
 @keyframes aparecerComuna {
   from {
     opacity: 0;
