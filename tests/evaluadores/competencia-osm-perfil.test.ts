@@ -18,6 +18,16 @@ describe("competencia OSM con el perfil del motor", () => {
     expect(efectoDelPerfil(perfil("clinica_veterinaria", ["amenity=veterinary"], "evitar"))).toMatchObject({ efecto: "penaliza", origen: "ia" });
   });
 
+  it("si el usuario pide poca competencia (o estar junto a otros), su pedido manda sobre la tabla", () => {
+    const conTexto = (giro: string, etiquetas: string[], sentido: "evitar" | "agrupar", textoOriginal: string) =>
+      ({ ...(perfil(giro, etiquetas, sentido) as object), textoOriginal }) as never;
+    expect(efectoDelPerfil(conTexto("restaurante", ["amenity=restaurant"], "evitar", "Un restaurante cerca del Metro, con poca competencia"))).toMatchObject({ efecto: "penaliza", origen: "usuario" });
+    expect(efectoDelPerfil(conTexto("tienda_de_zapatos", ["shop=shoes"], "evitar", "Zapatería sin competencia cerca"))).toMatchObject({ efecto: "penaliza", origen: "usuario" });
+    expect(efectoDelPerfil(conTexto("veterinaria", ["amenity=veterinary"], "agrupar", "Un bar donde haya otros bares"))).toMatchObject({ efecto: "favorece", origen: "usuario" });
+    // Sin pedido explícito sigue mandando la tabla.
+    expect(efectoDelPerfil(conTexto("tienda_de_zapatos", ["shop=shoes"], "evitar", "¿Dónde instalo mi tienda de zapatos?"))).toMatchObject({ efecto: "favorece", origen: "tabla" });
+  });
+
   it("sin giros que contar, la zona queda sin dato", () => {
     const r = evaluarCompetenciaZona(perfil("algo_raro", ["shop=inexistente"]), zonasProvidencia()[0]);
     expect(r.sinDato).toBe(true);

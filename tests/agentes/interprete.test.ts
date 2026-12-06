@@ -12,7 +12,7 @@ import { factoresElegidos } from "@/lib/factores";
 import { pesosCon } from "../helpers/perfil";
 import { llmFalso, llmQueFalla } from "./llm-falso";
 
-const TEXTO = "Quiero abrir un restaurante de comida peruana para familias jóvenes en Providencia, con un arriendo de hasta 1,8 millones y unos 60 m2.";
+const TEXTO = "Quiero abrir un restaurante de comida peruana para familias jóvenes en Providencia, con poca competencia, un arriendo de hasta 1,8 millones y unos 60 m2.";
 
 const salidaValida = {
   giro: "restaurante",
@@ -88,7 +88,22 @@ describe("interpretar con LLM", () => {
     expect(zapatos.perfil.giro).toBe("tienda_de_zapatos");
     expect(zapatos.perfil.factores.giroNormativa).toBeUndefined();
     expect(factoresElegidos(zapatos.perfil.pesos)).toEqual(["atractores", "competencia", "acceso_metro"]);
-    expect(zapatos.perfil.factores.parametros.competencia).toEqual({ etiquetas: ["shop=shoes"], radioM: 500, sentido: "evitar" });
+    // Sin pedido explícito manda la tabla de aglomeración (las zapaterías se agrupan) y el perfil muestra su razón.
+    expect(zapatos.perfil.factores.parametros.competencia).toEqual({ etiquetas: ["shop=shoes"], radioM: 500, sentido: "agrupar" });
+    expect(zapatos.perfil.factores.justificacion.competencia).not.toBe("Mejor lejos de otras zapaterías.");
+  });
+
+  it("si el usuario pide poca competencia, el sentido «evitar» de la IA se mantiene aunque la tabla diga agruparse", async () => {
+    const r = await interpretar("Una tienda de zapatos sin competencia cerca", {
+      llm: llmFalso(
+        conFactores(
+          { competencia: { peso: 1, justificacion: "Pediste estar lejos de otras zapaterías.", etiquetas: ["shop=shoes"], radioM: 500, sentido: "evitar" } },
+          { giro: "tienda de zapatos", descripcionGiro: "Tienda de zapatos", giroNormativa: null },
+        ),
+      ),
+    });
+    expect(r.perfil.factores.parametros.competencia?.sentido).toBe("evitar");
+    expect(r.perfil.factores.justificacion.competencia).toBe("Pediste estar lejos de otras zapaterías.");
   });
 
   it("descarta etiquetas inventadas, acota radios y deja fuera el factor que queda sin etiquetas", async () => {

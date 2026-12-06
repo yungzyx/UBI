@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { REGLA_DATOS_NO_INSTRUCCIONES } from "./seguridad";
 import { MAPEO_PUBLICOS, RADIO_DEMANDA_M } from "@/lib/evaluadores";
+import { efectoDelPerfil } from "@/lib/evaluadores/competencia-osm";
 import { acotarRadio, CONTEO_ETIQUETAS_OSM, esEtiquetaOsm, FACTORES, pesosIguales } from "@/lib/factores";
 import type { PerfilConUbicacion } from "@/lib/motor";
 import type { FactorId, FactoresPerfil, ParametrosFactores } from "@/lib/types";
@@ -160,6 +161,17 @@ export function perfilDesdeLLM(
     if (f.justificacion?.trim()) justificacion[factor] = f.justificacion.trim();
   }
   if (!FACTORES.some((f) => pesos[f] > 0)) throw new Error("El análisis no eligió ningún factor válido");
+
+  // Si la tabla de aglomeración (con fuentes) decide el sentido, el perfil muestra ese mismo sentido y su
+  // razón: así la justificación que ve el usuario no contradice al departamento de Competencia.
+  if (parametros.competencia) {
+    const efecto = efectoDelPerfil({ giro: slugGiro(s.giro), factores: { parametros, justificacion, origen: "llm" }, textoOriginal: texto });
+    const sentido = efecto.efecto === "favorece" ? "agrupar" : "evitar";
+    if (efecto.origen === "tabla" && sentido !== parametros.competencia.sentido) {
+      parametros.competencia = { ...parametros.competencia, sentido };
+      if (efecto.razon) justificacion.competencia = efecto.razon;
+    }
+  }
 
   const giroNormativa = config.girosNormativa.find((g) => g.codigo === s.giroNormativa?.trim())?.codigo;
   const cifras = extraerCifras(texto);

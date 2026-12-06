@@ -67,7 +67,7 @@ function entorno(zona: Pick<Zona, "id" | "geometria">): Feature<Polygon | MultiP
 const girosPorEtiqueta = new Map<string, string[]>();
 for (const g of catalogo.giros) for (const t of g.osm ?? []) girosPorEtiqueta.set(t, [...(girosPorEtiqueta.get(t) ?? []), g.id]);
 
-type PerfilCompetencia = Pick<Perfil, "giro"> & Partial<Pick<Perfil, "factores">>;
+type PerfilCompetencia = Pick<Perfil, "giro"> & Partial<Pick<Perfil, "factores" | "textoOriginal">>;
 
 /**
  * Qué giros del catálogo cuentan como competencia: el giro del perfil si está en el catálogo; si no,
@@ -114,11 +114,24 @@ function densidadesReferencia(giros: string[]): number[] {
 const localesEnComuna = (giros: string[]) =>
   giros.length === 1 ? (localesOsm.conteo[giros[0]] ?? 0) : localesOsm.locales.filter((l) => l.giros.some((g) => giros.includes(g))).length;
 
+/** Lo que el usuario pidió con sus palabras sobre la competencia («poca competencia», «donde haya otros bares»). */
+const PIDE_EVITAR = /\b(poca|sin|menos|baja|nada de)\s+competencia\b|\bevitar\s+(la\s+)?competencia\b|\blejos\s+de\s+(la\s+)?competencia\b/i;
+const PIDE_AGRUPAR = /\b(donde|junto a|cerca de)\s+(haya\s+)?otr[oa]s\b/i;
+
 /**
- * Efecto de la aglomeración para el perfil: el de la tabla (con fuentes) si el giro está en ella; si no,
- * el sentido que eligió la IA ("agrupar" favorece, "evitar" penaliza); si no, el efecto por defecto.
+ * Efecto de la aglomeración para el perfil, en este orden:
+ * 1. lo que el usuario pidió con sus palabras (si el sentido de la IA coincide), para que el ranking no contradiga su pedido;
+ * 2. la tabla (con fuentes) si el giro está en ella;
+ * 3. el sentido que eligió la IA ("agrupar" favorece, "evitar" penaliza);
+ * 4. el efecto por defecto.
  */
-export function efectoDelPerfil(perfil: PerfilCompetencia): { efecto: EfectoAglomeracion; razon?: string; origen: "tabla" | "ia" | "defecto" } {
+export function efectoDelPerfil(perfil: PerfilCompetencia): { efecto: EfectoAglomeracion; razon?: string; origen: "usuario" | "tabla" | "ia" | "defecto" } {
+  const sentidoIa = perfil.factores?.parametros.competencia?.sentido;
+  const texto = perfil.textoOriginal ?? "";
+  if (sentidoIa === "evitar" && PIDE_EVITAR.test(texto))
+    return { efecto: "penaliza", razon: "Pediste poca competencia.", origen: "usuario" };
+  if (sentidoIa === "agrupar" && PIDE_AGRUPAR.test(texto))
+    return { efecto: "favorece", razon: "Pediste estar cerca de otros locales del rubro.", origen: "usuario" };
   // La tabla vale para el giro del perfil o, si no está en el catálogo, para los giros a los que
   // corresponden sus etiquetas OSM, siempre que todos tengan el mismo efecto en la tabla.
   const enTabla = [perfil.giro, ...girosCompetidores(perfil)].map((g) => aglomeracion.giros[g]);
@@ -195,7 +208,8 @@ export function evaluarCompetenciaZona(perfil: PerfilCompetencia, zona: Zona): R
 
   // "penaliza": menos competidores que el resto de las zonas → más puntaje.
   // "favorece": más locales del giro alrededor → más puntaje (la zona es un polo del rubro).
-  const { efecto, razon } = efectoDelPerfil(perfil);
+  const { efecto, razon, origen } = efectoDelPerfil(perfil);
+  const quien = origen === "usuario" ? "tu pedido" : "interpretación de UBI";
   const p = percentil(d, densidadesReferencia(giros));
   const puntaje = efecto === "favorece" ? p : 100 - p;
   evidencia.push(
@@ -208,8 +222,8 @@ export function evaluarCompetenciaZona(perfil: PerfilCompetencia, zona: Zona): R
       dato: "Efecto de la aglomeración para este giro",
       valor:
         efecto === "favorece"
-          ? `favorece (interpretación de UBI): ${razon} Más locales del giro cerca suben el puntaje.`
-          : `penaliza${razon ? ` (interpretación de UBI): ${razon}` : ""}: cada competidor cercano resta clientes; menos locales cerca suben el puntaje.`,
+          ? `favorece (${quien}): ${razon} Más locales del giro cerca suben el puntaje.`
+          : `penaliza${razon ? ` (${quien}): ${razon}` : ":"} Cada competidor cercano resta clientes; menos locales cerca suben el puntaje.`,
       fuente: aglomeracion.fuentes[0],
     },
   );

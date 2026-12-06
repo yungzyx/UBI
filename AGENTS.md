@@ -152,7 +152,7 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
 ### Cómo puntúa cada departamento
 - **Demanda:** suma las personas de los tramos de edad del Censo que representan a los públicos del factor y que viven **al radio del factor** (400 m por defecto) del centroide de la zona (no depende del tamaño del trozo de manzana), y escala con min-max dentro de la comuna. Si un público no se mide con el censo (por ejemplo, oficinistas), le pone 50 y lo anota en la evidencia.
 - **Atractores:** cuenta en `data/osm/negocios.json` los lugares con las etiquetas elegidas, al radio elegido; más atractores, más puntaje (percentil).
-- **Competencia:** igual, con las etiquetas del rubro; `sentido: "evitar"` → percentil inverso (menos es mejor), `"agrupar"` → percentil directo. Sin etiquetas, 50.
+- **Competencia:** igual, con las etiquetas del rubro; `sentido: "evitar"` → percentil inverso (menos es mejor), `"agrupar"` → percentil directo. Sin etiquetas, 50. El sentido se decide en este orden: lo que el usuario pide con sus palabras («poca competencia», «donde haya otros bares») → la tabla de aglomeración con fuentes (restaurantes y zapaterías se agrupan) → lo que eligió la IA. El Intérprete muestra el mismo sentido y la razón de la tabla, para que el perfil no contradiga al departamento.
 - **Costo:** valor por m² del SII (vía Croma), con los avisos como respaldo. Más barato, más puntaje. Sin referencias cerca: `sinDato` → percentil 50 (neutro). **El presupuesto del Perfil no entra aquí** (no hay arriendo real por zona): se aplica en el marketplace, en el `calce` de cada aviso.
 - **Acceso en Metro / bus / auto** (`acceso_metro`, `acceso_buses`, `acceso_vehicular`): Metro 100 a ≤ 300 m y baja lineal hasta 0 a 1.200 m; paraderos a 300 m (6 o más = 100); vía principal a ≤ 150 m (100 o 0).
 - **Normativa:** zona PRC de la zona → fila `giroNormativa` de `data/prc-usos.json` → permitido, prohibido o ambiguo, con el artículo. Sin `giroNormativa`, «ambiguo» → DOM.
@@ -242,7 +242,7 @@ export interface ParametrosFactores {
 
 ### Plan B
 - `data/demo-cache/` guarda 5 casos precalculados con datos reales y LLM:
-  - `restaurante-metro`: «Busco un local para un restaurante familiar cerca del Metro Manuel Montt, con poca competencia y unos 80 m2.»
+  - `restaurante-metro`: «Busco un local para un restaurante familiar cerca del Metro Manuel Montt, de unos 80 m2 y con un arriendo de hasta $1.500.000 al mes.» (sin «poca competencia»: si el usuario la pide, su pedido manda sobre la tabla de aglomeración y el restaurante se aleja del polo gastronómico de Manuel Montt)
   - `restaurante-oficinas`: «Quiero abrir un restaurante de comida peruana en Providencia para trabajadores de oficina, con un arriendo de hasta 2,5 millones.»
   - `restaurante-barato`: «Restaurante de almuerzos barato para estudiantes, máximo 1,2 millones de arriendo.»
   - `zapateria-abierta` (pregunta abierta, sin lugar → toda la comuna): «¿Dónde instalo mi tienda de zapatos en Providencia?» → `comercio_menor`.

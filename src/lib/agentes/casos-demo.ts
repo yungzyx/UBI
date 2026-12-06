@@ -12,7 +12,7 @@ export const CASOS_DEMO_TEXTOS: CasoDemoTexto[] = [
   {
     id: "restaurante-metro",
     texto:
-      "Busco un local para un restaurante familiar cerca del Metro Manuel Montt, con poca competencia, unos 80 m2 y un arriendo de hasta $1.500.000 al mes.",
+      "Busco un local para un restaurante familiar cerca del Metro Manuel Montt, de unos 80 m2 y con un arriendo de hasta $1.500.000 al mes.",
   },
   {
     id: "restaurante-barato",
