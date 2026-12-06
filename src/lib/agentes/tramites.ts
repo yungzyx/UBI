@@ -74,6 +74,55 @@ const IMPLICADAS_POR_GIRO: Record<string, CondicionNegocio[]> = {
   panaderia: ["elabora_alimentos"],
 };
 
+/**
+ * Condiciones que dependen del rubro: sin evidencia no se muestran como «puede aplicar». Una de estas
+ * queda en «si» o «a_confirmar» solo si el giro la implica, el giro la hace plausible (POSIBLES_POR_GIRO)
+ * o el usuario la menciona (PALABRAS_CONDICION); si no, el código la deja en «no». Así una cafetería no
+ * recibe la patente de alcoholes ni una zapatería la autorización sanitaria.
+ */
+const POSIBLES_POR_GIRO: Record<string, CondicionNegocio[]> = {
+  restaurante: ["vende_alcohol", "vende_alimentos_envasados"],
+  cafeteria: ["vende_alimentos_envasados"],
+  panaderia: ["vende_alimentos_envasados"],
+  bar: ["elabora_alimentos", "vende_alimentos_envasados"],
+  botilleria: ["vende_alimentos_envasados"],
+};
+
+const PALABRAS_CONDICION: Partial<Record<CondicionNegocio, string[]>> = {
+  vende_alcohol: [
+    "alcohol", "alcoholes", "alcoholica", "alcoholicas", "cerveza", "cervezas", "cerveceria", "chela", "chelas", "schop",
+    "vino", "vinos", "vinoteca", "bar", "pub", "licor", "licores", "trago", "tragos", "coctel", "cocteles", "cocteleria",
+    "copete", "copetes", "botilleria", "pisco", "destilados", "patente de alcoholes",
+  ],
+  elabora_alimentos: [
+    "comida", "comidas", "cocina", "cocinar", "almuerzo", "almuerzos", "menu", "platos", "sandwich", "sandwiches", "pan",
+    "pasteles", "pasteleria", "reposteria", "tortas", "helado", "helados", "heladeria", "cafe", "empanadas", "pizza",
+    "pizzas", "sushi", "alimentos", "colaciones", "desayuno", "desayunos", "once", "jugos", "food",
+  ],
+  vende_alimentos_envasados: [
+    "envasado", "envasados", "abarrotes", "almacen", "minimarket", "snack", "snacks", "golosinas", "bebidas", "despensa",
+    "kiosco", "alimentos", "productos alimenticios", "confites",
+  ],
+};
+
+function mencionaCondicion(id: CondicionNegocio, perfil: Perfil): boolean {
+  const palabras = PALABRAS_CONDICION[id];
+  if (!palabras) return true; // condiciones que no dependen del rubro (obras, publicidad, público)
+  const texto = normalizarTexto([perfil.textoOriginal, perfil.descripcionGiro, perfil.giro].join(" "));
+  return palabras.some((p) => new RegExp(`(^|[^a-z])${normalizarTexto(p)}([^a-z]|$)`).test(texto));
+}
+
+/** Baja a «no» las condiciones del rubro que ni el giro ni el texto respaldan (ver POSIBLES_POR_GIRO). */
+export function ajustarPorEvidencia(condiciones: PlanTramites["condiciones"], perfil: Perfil): PlanTramites["condiciones"] {
+  const giro = perfil.factores?.giroNormativa;
+  const respaldadas = new Set([...(giro ? (IMPLICADAS_POR_GIRO[giro] ?? []) : []), ...(giro ? (POSIBLES_POR_GIRO[giro] ?? []) : [])]);
+  return condiciones.map((c) =>
+    c.estado === "no" || respaldadas.has(c.id) || mencionaCondicion(c.id, perfil)
+      ? c
+      : { id: c.id, estado: "no", justificacion: `No es habitual en tu negocio (${nombreDelGiro(perfil).toLowerCase()}) y no lo mencionaste.` },
+  );
+}
+
 /** Palabras de plazo o costo: el LLM solo las usa si aparecen en los datos del trámite. */
 const TERMINOS_SENSIBLES = ["plazo", "dias", "dia", "semanas", "meses", "horas", "costo", "cuesta", "gratis", "gratuito", "uf", "utm", "pesos", "\\$"];
 
@@ -110,7 +159,7 @@ export function condicionesPlantilla(perfil: Perfil): PlanTramites["condiciones"
 }
 
 export function planConPlantilla(entrada: EntradaTramites): PlanTramites {
-  return armarPlan(entrada, condicionesPlantilla(entrada.perfil), undefined, []);
+  return armarPlan(entrada, ajustarPorEvidencia(condicionesPlantilla(entrada.perfil), entrada.perfil), undefined, []);
 }
 
 export async function planificarTramites(entrada: EntradaTramites, opciones: { llm: LLM | null }): Promise<ResultadoTramites> {
@@ -136,7 +185,7 @@ export async function planificarTramites(entrada: EntradaTramites, opciones: { l
     problemas.push("LLM: sin configurar");
   }
   if (!salida) return { plan: planConPlantilla(entrada), problemas };
-  const condiciones = condicionesDelLLM(salida, entrada, problemas);
+  const condiciones = ajustarPorEvidencia(condicionesDelLLM(salida, entrada, problemas), entrada.perfil);
   return { plan: armarPlan(entrada, condiciones, salida, problemas), problemas };
 }
 
@@ -389,7 +438,7 @@ Recibes un JSON con el texto del usuario ("texto_usuario"), el negocio, la zona 
 Responde SOLO con un objeto JSON, sin texto adicional:
 { "condiciones": [{ "id": string, "estado": "si" | "no" | "a_confirmar", "justificacion": string }], "explicaciones": [{ "id": string, "texto": string }], "soluciones": [{ "id": string, "propuesta": string }], "consultaDOM": string }
 Reglas estrictas:
-- "condiciones": una por cada id de "condiciones_posibles". "si" solo si el texto del usuario o el giro lo implican sin duda (un bar vende alcohol; un restaurante elabora alimentos). "no" solo si el texto lo descarta de forma explícita («sin alcohol»). Si hay duda, "a_confirmar". Las de "implicadas_por_giro" son "si". Justificación en 1 oración (máximo 200 caracteres).
+- "condiciones": una por cada id de "condiciones_posibles". "si" solo si el texto del usuario o el giro lo implican sin duda (un bar vende alcohol; un restaurante elabora alimentos). "no" solo si el texto lo descarta de forma explícita («sin alcohol»). "a_confirmar" solo si es una duda real: el giro suele hacerlo (las de "posibles_por_giro") o el usuario lo insinúa. Si el giro no lo suele hacer y el texto no lo menciona, "no" (una cafetería o una zapatería que no hablan de alcohol: "no"). Obras, cambio de destino y letreros dependen del local: "a_confirmar" si no se dicen. Las de "implicadas_por_giro" son "si". Justificación en 1 oración (máximo 200 caracteres).
 - "explicaciones": una por cada trámite de "tramites", con su mismo "id": explica en 1 o 2 oraciones (máximo 350 caracteres) para qué le sirve al emprendedor, usando SOLO los datos de ese trámite. No inventes requisitos, plazos, costos, montos, leyes ni instituciones. No escribas cifras, plazos ni costos que no estén en ese trámite. Sin URLs.
 - No agregues trámites que no estén en la tabla ni cambies cuáles aplican o su orden: eso lo decide el sistema.
 - "soluciones": una por cada problema de "problemas", con su mismo "id": una propuesta concreta en 1 o 2 oraciones (máximo 350 caracteres), usando solo los datos recibidos (las zonas alternativas, si las hay; si la lista está vacía, no las menciones). No cambies el dictamen normativo y no hables del sistema, de los datos «recibidos» o «entregados» ni del «dictamen»: escríbele directo al emprendedor.
@@ -416,6 +465,7 @@ function promptUsuario(entrada: EntradaTramites) {
     zonas_alternativas: nombresAlternativas(entrada),
     condiciones_posibles: CONDICIONES.map((id) => ({ id, significa: `el negocio ${ETIQUETA_CONDICION[id]}` })),
     implicadas_por_giro: giro ? (IMPLICADAS_POR_GIRO[giro] ?? []) : [],
+    posibles_por_giro: giro ? (POSIBLES_POR_GIRO[giro] ?? []) : [],
     tramites: candidatos.map((t) => ({
       id: t.id,
       nombre: t.nombre,

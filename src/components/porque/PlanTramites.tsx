@@ -136,6 +136,7 @@ function CopiarConsulta({ texto }: { texto: string }) {
 }
 
 function VistaPlan({ plan }: { plan: DatosPlan }) {
+  const noAplican = plan.condiciones.filter((c) => c.estado === "no");
   return (
     <div className={estilos.plan}>
       <p className={estilos.advertencia} role="note">
@@ -159,12 +160,20 @@ function VistaPlan({ plan }: { plan: DatosPlan }) {
       <section aria-label="Condiciones de tu negocio">
         <h4 className={estilos.subtitulo}>Lo que activa trámites en tu negocio</h4>
         <ul className={estilos.condiciones}>
-          {plan.condiciones.map((c) => (
-            <li key={c.id} className={estilos[`cond_${c.estado}`]} title={c.justificacion}>
-              {ETIQUETA_CONDICION[c.id] ?? c.id}: <strong>{ESTADO[c.estado]}</strong>
-            </li>
-          ))}
+          {plan.condiciones
+            .filter((c) => c.estado !== "no")
+            .map((c) => (
+              <li key={c.id} className={estilos[`cond_${c.estado}`]} title={c.justificacion}>
+                {ETIQUETA_CONDICION[c.id] ?? c.id}: <strong>{ESTADO[c.estado]}</strong>
+              </li>
+            ))}
         </ul>
+        {noAplican.length > 0 ? (
+          <p className={estilos.noAplican}>
+            No aplican a tu negocio: {noAplican.map((c) => ETIQUETA_CONDICION[c.id] ?? c.id).join(", ")}. Si no es así,
+            cuéntalo en tu descripción.
+          </p>
+        ) : null}
       </section>
 
       <section aria-label="Pasos en orden">

@@ -337,3 +337,43 @@ describe("POST /api/tramites en otra comuna", () => {
     expect(plan.pasos.some((p) => p.id === "inicio_actividades")).toBe(true);
   });
 });
+
+describe("trámites personalizados por rubro (ajustarPorEvidencia)", () => {
+  const ids = (p: PlanTramites) => p.pasos.map((x) => x.id);
+  const real = () => ({ tabla: cargarTablaTramites()! });
+  const plan = (giro: string, texto: string) => planConPlantilla(entrada(perfil(giro, texto), ZONA_PERMITIDA, real()));
+
+  it("una cafetería que no habla de alcohol no recibe la patente de alcoholes", () => {
+    const p = plan("cafeteria", "Quiero abrir una cafetería de especialidad");
+    expect(ids(p)).not.toContain("patente_alcoholes");
+    expect(p.condiciones.find((c) => c.id === "vende_alcohol")?.estado).toBe("no");
+    expect(ids(p)).toContain("autorizacion_sanitaria_alimentos");
+  });
+
+  it("si la cafetería menciona vino o cerveza, la patente de alcoholes puede aplicar", () => {
+    const p = plan("cafeteria", "Cafetería que también sirve vino y cerveza artesanal");
+    expect(p.pasos.find((x) => x.id === "patente_alcoholes")?.aplica).toBe("puede_aplicar");
+  });
+
+  it("un restaurante mantiene el alcohol como duda y un bar lo tiene seguro", () => {
+    expect(plan("restaurante", "Quiero abrir un restaurante familiar").pasos.find((x) => x.id === "patente_alcoholes")?.aplica).toBe(
+      "puede_aplicar",
+    );
+    expect(plan("bar", "Quiero abrir un bar").pasos.find((x) => x.id === "patente_alcoholes")?.aplica).toBe("si");
+  });
+
+  it("una zapatería no recibe trámites de alimentos ni de alcohol, pero sí los del local", () => {
+    const p = plan("comercio_menor", "¿Dónde instalo mi tienda de zapatos?");
+    expect(ids(p)).not.toContain("patente_alcoholes");
+    expect(ids(p)).not.toContain("autorizacion_sanitaria_alimentos");
+    expect(ids(p)).toContain("patente_comercial");
+    expect(p.pasos.find((x) => x.id === "permiso_publicidad")?.aplica).toBe("puede_aplicar");
+  });
+
+  it("el LLM no puede reponer una condición del rubro sin evidencia", async () => {
+    const { plan: p } = await planificarTramites(entrada(perfil("cafeteria", "Una cafetería"), ZONA_PERMITIDA, real()), {
+      llm: llmFalso(respuesta({ vende_alcohol: "a_confirmar", elabora_alimentos: "si" })),
+    });
+    expect(ids(p)).not.toContain("patente_alcoholes");
+  });
+});

@@ -289,3 +289,9 @@
   font-size: 0.78rem;
   color: var(--tinta-tenue);
 }
+
+.noAplican {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: var(--tinta-tenue);
+}
