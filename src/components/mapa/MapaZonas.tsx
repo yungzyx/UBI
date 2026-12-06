@@ -20,6 +20,7 @@ import type { EstadoVeto, FaseVeto } from "@/components/veto/SecuenciaVeto";
 import { animarRevelado, dibujarComparacion } from "@/components/vivo/revelado";
 import type { ResultadoParcial } from "@/components/vivo/useAnalisisEnVivo";
 import { PALETA_PUNTAJE } from "./escala";
+import { COLOR_MEDALLA, NOMBRE_MEDALLA } from "./medallas";
 import estilos from "./MapaZonas.module.css";
 import type { PasoPintura } from "./usePinturaFactores";
 
@@ -167,9 +168,6 @@ function crearRayado() {
   return { width: lado, height: lado, data: datos };
 }
 
-/** Oro, plata y bronce: el color de la medalla y de la zona de cada puesto del top. */
-export const COLOR_MEDALLA = ["#d4a017", "#9ca3af", "#b06a3b"] as const;
-const NOMBRE_MEDALLA = ["oro", "plata", "bronce"] as const;
 
 /**
  * Con resultado, el mapa muestra solo el top 3 elegible por el Plan Regulador, cada zona con su medalla

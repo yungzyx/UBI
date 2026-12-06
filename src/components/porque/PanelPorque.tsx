@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useState, type KeyboardEvent } from "react";
+import { useState, type CSSProperties, type KeyboardEvent } from "react";
 import type { ResultadoAnalisis } from "@/lib/types";
 import { EvidenciaPlegada, FilaFactor, fuenteCorta } from "./EvidenciaEvaluador";
 import { DeliberacionZona, partirArgumento } from "./Deliberacion";
@@ -21,6 +21,7 @@ import { buscarZona, type InfoZona } from "./modelo";
 import estilos from "./PanelPorque.module.css";
 import { CifraAnimada } from "@/components/ui/CifraAnimada";
 import { Icono } from "@/components/ui/Icono";
+import { COLOR_MEDALLA, NOMBRE_MEDALLA } from "@/components/mapa/medallas";
 import { useCascada } from "@/components/ui/useCascada";
 
 export interface PanelPorqueProps {
@@ -110,7 +111,13 @@ function ResumenRanking({
               {seleccion === zona.zona ? <IndicadorSeleccion /> : null}
               {/* La mejor opción lleva una luz que recorre su borde. */}
               {i === 0 ? <span className={estilos.aura} aria-hidden /> : null}
-              <span className={estilos.rankingNumero}>{i + 1}</span>
+              <span
+                className={`${estilos.rankingNumero} ${estilos.medalla}`}
+                style={{ "--medalla": COLOR_MEDALLA[i] } as CSSProperties}
+                aria-label={`Puesto ${i + 1}, medalla de ${NOMBRE_MEDALLA[i]}`}
+              >
+                {i + 1}
+              </span>
               <span className={estilos.rankingNombre}>
                 {nombreDe(infoZonas, zona.zona)}
               </span>
@@ -180,7 +187,12 @@ function DetalleRankeada({
     <section ref={cascada} className={estilos.detalle} aria-labelledby="titulo-detalle">
       <header className={estilos.detalleCabecera}>
         <div>
-          <p className={estilos.detallePuesto}>{enTop ? `#${enTop}` : `Puesto ${puesto} de ${total}`}</p>
+          <p
+            className={`${estilos.detallePuesto} ${enTop && enTop <= 3 ? estilos.medalla : ""}`}
+            style={enTop && enTop <= 3 ? ({ "--medalla": COLOR_MEDALLA[enTop - 1] } as CSSProperties) : undefined}
+          >
+            {enTop ? `#${enTop}` : `Puesto ${puesto} de ${total}`}
+          </p>
           <h2 id="titulo-detalle" className={estilos.detalleNombre}>
             {info?.nombre ?? zonaId}
           </h2>

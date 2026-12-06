@@ -840,3 +840,22 @@ div.factorPlegable {
     transform: none;
   }
 }
+
+/* Top 3 como medallas (oro, plata, bronce), igual que en el mapa; el color viene en --medalla. */
+.medalla,
+.rankingMejor .medalla {
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.7), transparent 50%), var(--medalla);
+  color: #1f2937;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 0 2px #fff,
+    0 0 0 3px var(--medalla),
+    0 4px 10px -4px rgba(15, 23, 42, 0.45);
+}
+
+.detallePuesto.medalla {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 0 1px var(--medalla);
+}

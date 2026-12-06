@@ -2,6 +2,7 @@ import type { Feature, FeatureCollection, MultiPolygon, Polygon } from "geojson"
 import type { ExpressionSpecification, GeoJSONSource, Map as MapaMapLibre } from "maplibre-gl";
 import type { ResultadoAnalisis } from "@/lib/types";
 import type { ResultadoParcial } from "./useAnalisisEnVivo";
+import { COLOR_MEDALLA } from "@/components/mapa/medallas";
 
 /**
  * Animación del análisis en vivo, sobre el mapa de MapaZonas. Todo lo que se anima es el ranking
@@ -24,8 +25,7 @@ interface Props {
 const FUENTE = "revelado";
 const CAPAS = ["revelado-relleno", "revelado-borde", "revelado-3d"] as const;
 const COLOR: Record<Tipo, string> = { candidata: "#38bdf8", descartada: "#ef4444", top: "#f97316" };
-/** Oro, plata y bronce, como las medallas del mapa (COLOR_MEDALLA en MapaZonas). */
-const COLOR_PUESTO = ["#d4a017", "#9ca3af", "#b06a3b"];
+const COLOR_PUESTO = COLOR_MEDALLA;
 
 const DUR_ONDAS = 1700;
 const DUR_VETO = 800;
