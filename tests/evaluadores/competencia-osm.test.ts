@@ -11,6 +11,7 @@ import {
 } from "@/lib/evaluadores/competencia-osm";
 import { catalogo } from "@/lib/normativa/giros";
 import { zonasProvidencia } from "@/lib/normativa/grilla";
+import { cajaComunas } from "../helpers/caja";
 import { consulta, girosDeElemento, indiceEtiquetas } from "../../scripts/datos/osm-providencia";
 
 describe("datos de OSM", () => {
@@ -28,12 +29,13 @@ describe("datos de OSM", () => {
     expect(localesOsm.fuente.nombre).toContain("OpenStreetMap");
   });
 
-  it("los locales caen dentro de Providencia o Ñuñoa (caja aproximada de ambas)", () => {
+  it("los locales caen dentro de las comunas cargadas (caja de sus manzanas más ~1 km)", () => {
+    const [oeste, sur, este, norte] = cajaComunas(0.01);
     for (const { coordenadas: [x, y] } of localesOsm.locales) {
-      expect(x).toBeGreaterThan(-70.65);
-      expect(x).toBeLessThan(-70.565);
-      expect(y).toBeGreaterThan(-33.48);
-      expect(y).toBeLessThan(-33.40);
+      expect(x).toBeGreaterThan(oeste);
+      expect(x).toBeLessThan(este);
+      expect(y).toBeGreaterThan(sur);
+      expect(y).toBeLessThan(norte);
     }
   });
 });

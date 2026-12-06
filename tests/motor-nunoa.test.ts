@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { analizar } from "@/lib/agentes/analizar";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
-import { comunaDeZona } from "@/lib/comunas";
+import { comunaDeZona, LISTA_COMUNAS } from "@/lib/comunas";
 import { evaluadores } from "@/lib/motor/registro";
 import { evaluarNormativa } from "@/lib/normativa";
 import { zonasDeComuna, zonasUBI } from "@/lib/zonas";
@@ -11,10 +11,10 @@ const sinLLM = () => ({ ...dependenciasDemo(), llm: null });
 describe("Ñuñoa conectada al motor", () => {
   const nunoa = zonasDeComuna("nunoa");
 
-  it("las zonas de ambas comunas se cargan, con ids únicos y la comuna correcta", () => {
+  it("las zonas de todas las comunas se cargan, con ids únicos y la comuna correcta", () => {
     const todas = zonasUBI();
     expect(nunoa.length).toBeGreaterThan(1_000);
-    expect(todas.length).toBe(zonasDeComuna("providencia").length + nunoa.length);
+    expect(todas.length).toBe(LISTA_COMUNAS.reduce((n, c) => n + zonasDeComuna(c).length, 0));
     expect(new Set(todas.map((z) => z.id)).size).toBe(todas.length);
     for (const z of nunoa) expect(comunaDeZona(z.id)).toBe("nunoa");
     expect(comunaDeZona("mz-13123011001001")).toBe("providencia");

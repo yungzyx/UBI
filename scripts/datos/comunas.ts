@@ -16,6 +16,7 @@ export interface Comuna {
 export const COMUNAS: Record<string, Comuna> = {
   providencia: { slug: "providencia", nombre: "Providencia", cut: 13123, sii: 15103 },
   nunoa: { slug: "nunoa", nombre: "Ñuñoa", cut: 13120, sii: 15105 },
+  "las-condes": { slug: "las-condes", nombre: "Las Condes", cut: 13114, sii: 15108 },
 };
 
 /** Comuna pedida con `--comuna <slug>`; Providencia por defecto. */

@@ -1,9 +1,9 @@
 {
   "fuente": {
     "nombre": "OpenStreetMap vía Overpass API",
-    "detalle": "Providencia y Ñuñoa (relaciones admin_level=8, códigos comunales 13123 y 13120) más 500 m alrededor de sus límites; © colaboradores de OpenStreetMap, ODbL",
+    "detalle": "Providencia y Ñuñoa y Las Condes (relaciones admin_level=8, códigos comunales 13123 y 13120 y 13114) más 500 m alrededor de sus límites; © colaboradores de OpenStreetMap, ODbL",
     "url": "https://www.openstreetmap.org/copyright",
-    "fecha": "2026-12-06T05:26:18Z"
+    "fecha": "2026-12-06T06:09:57Z"
   },
   "endpoint": "https://overpass-api.de/api/interpreter",
   "bufferMetros": 500,
@@ -17,14 +17,19 @@
       "slug": "nunoa",
       "nombre": "Ñuñoa",
       "cut": 13120
+    },
+    {
+      "slug": "las-condes",
+      "nombre": "Las Condes",
+      "cut": 13114
     }
   ],
-  "consulta": "[out:json][timeout:240];\n(\n  rel[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"name\"=\"Providencia\"][\"dpachile:id\"=\"13123\"];\n  rel[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"name\"=\"Ñuñoa\"][\"dpachile:id\"=\"13120\"];\n)->.r;\n.r map_to_area->.a;\n(\n  nwr[\"amenity\"~\"^(restaurant|fast_food|cafe|bar|pub|food_court)$\"](area.a);\n  nwr[\"amenity\"~\"^(restaurant|fast_food|cafe|bar|pub|food_court)$\"](around.r:500);\n  node[\"railway\"=\"subway_entrance\"](area.a);\n  node[\"railway\"=\"subway_entrance\"](around.r:500);\n  nwr[\"station\"=\"subway\"](area.a);\n  nwr[\"station\"=\"subway\"](around.r:500);\n  nwr[\"railway\"=\"station\"](area.a);\n  nwr[\"railway\"=\"station\"](around.r:500);\n  node[\"highway\"=\"bus_stop\"](area.a);\n  node[\"highway\"=\"bus_stop\"](around.r:500);\n  nwr[\"public_transport\"=\"platform\"][\"bus\"=\"yes\"](area.a);\n  nwr[\"public_transport\"=\"platform\"][\"bus\"=\"yes\"](around.r:500);\n)->.puntos;\n(\n  way[\"highway\"~\"^(trunk|primary|secondary)$\"](area.a);\n  way[\"highway\"~\"^(trunk|primary|secondary)$\"](around.r:500);\n)->.vias;\n.r out geom;\n.puntos out center tags;\n.vias out geom tags;",
+  "consulta": "[out:json][timeout:240];\n(\n  rel[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"name\"=\"Providencia\"][\"dpachile:id\"=\"13123\"];\n  rel[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"name\"=\"Ñuñoa\"][\"dpachile:id\"=\"13120\"];\n  rel[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"name\"=\"Las Condes\"][\"dpachile:id\"=\"13114\"];\n)->.r;\n.r map_to_area->.a;\n(\n  nwr[\"amenity\"~\"^(restaurant|fast_food|cafe|bar|pub|food_court)$\"](area.a);\n  nwr[\"amenity\"~\"^(restaurant|fast_food|cafe|bar|pub|food_court)$\"](around.r:500);\n  node[\"railway\"=\"subway_entrance\"](area.a);\n  node[\"railway\"=\"subway_entrance\"](around.r:500);\n  nwr[\"station\"=\"subway\"](area.a);\n  nwr[\"station\"=\"subway\"](around.r:500);\n  nwr[\"railway\"=\"station\"](area.a);\n  nwr[\"railway\"=\"station\"](around.r:500);\n  node[\"highway\"=\"bus_stop\"](area.a);\n  node[\"highway\"=\"bus_stop\"](around.r:500);\n  nwr[\"public_transport\"=\"platform\"][\"bus\"=\"yes\"](area.a);\n  nwr[\"public_transport\"=\"platform\"][\"bus\"=\"yes\"](around.r:500);\n)->.puntos;\n(\n  way[\"highway\"~\"^(trunk|primary|secondary)$\"](area.a);\n  way[\"highway\"~\"^(trunk|primary|secondary)$\"](around.r:500);\n)->.vias;\n.r out geom;\n.puntos out center tags;\n.vias out geom tags;",
   "archivos": {
-    "limite.json": 2,
-    "gastronomia.json": 1647,
-    "metro.json": 107,
-    "paraderos.json": 822,
-    "vias-principales.json": 1638
+    "limite.json": 3,
+    "gastronomia.json": 2235,
+    "metro.json": 131,
+    "paraderos.json": 1371,
+    "vias-principales.json": 2853
   }
 }

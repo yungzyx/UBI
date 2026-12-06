@@ -1,4 +1,4 @@
-// Genera data/demo-cache/lugares-<comuna>.json (hoy providencia y nunoa): el gazetteer con el que el
+// Genera data/demo-cache/lugares-<comuna>.json (hoy providencia, nunoa y las-condes): el gazetteer con el que el
 // Intérprete resuelve «cerca del Metro Manuel Montt» o «cerca de Plaza Ñuñoa» a coordenadas.
 // Estaciones de Metro desde data/osm/metro.json (cada estación una sola vez, asignada a la comuna que la
 // contiene según data/osm/limite.json, o a la más cercana si cae en el buffer); barrios, parques e hitos con
@@ -11,7 +11,7 @@ import type { Feature, FeatureCollection, MultiPolygon, Point } from "geojson";
 import { normalizarTexto } from "@/lib/agentes/config";
 import type { Fuente } from "@/lib/types";
 
-type SlugComuna = "providencia" | "nunoa";
+type SlugComuna = "providencia" | "nunoa" | "las-condes";
 
 interface Lugar {
   id: string;
@@ -69,6 +69,29 @@ const COMUNAS: Record<SlugComuna, ConfigComuna> = {
       "Plaza Sucre",
     ],
     aliasExtra: { "Estadio Nacional Julio Martínez Prádanos": ["estadio nacional"] },
+    aliasSinPrefijo: false,
+  },
+  "las-condes": {
+    nombre: "Las Condes",
+    cut: 13114,
+    hitos: [
+      "Parque Arauco",
+      "Cenco Alto Las Condes",
+      "Centro Comercial Apumanque",
+      "Mall Plaza Los Dominicos",
+      "Parque Araucano",
+      "Parque Padre Hurtado",
+      "Parque Juan Pablo II",
+      "Plaza Apoquindo",
+      "Plaza El Bosque",
+      "Estadio San Carlos de Apoquindo",
+    ],
+    aliasExtra: {
+      "Parque Arauco": ["mall parque arauco"],
+      "Cenco Alto Las Condes": ["alto las condes", "mall alto las condes"],
+      "Centro Comercial Apumanque": ["apumanque", "mall apumanque"],
+      "Mall Plaza Los Dominicos": ["plaza los dominicos", "mall los dominicos"],
+    },
     aliasSinPrefijo: false,
   },
 };

@@ -220,14 +220,14 @@ describe("Plan B: data/demo-cache", () => {
   it.runIf(cacheAlDia)("el caché usa los textos actuales: con ubicación, las zonas del radio; sin ella, toda la comuna", () => {
     for (const caso of CASOS_DEMO) {
       const r = ResultadoAnalisisSchema.parse(caso.resultado);
-      const esperadas = "ubicacion" in r.perfil ? zonasEnRadio(r.perfil, zonasProvidencia()) : zonasProvidencia();
+      const esperadas = "ubicacion" in r.perfil ? zonasEnRadio(r.perfil, zonasUBI()) : zonasProvidencia();
       expect(r.zonas.map((z) => z.id)).toEqual(esperadas.map((z) => z.id));
       expect(r.top.length).toBeGreaterThan(0);
     }
   });
 
-  it("usa las zonas reales de Providencia y coincide con el motor actual (si falla: bun data/demo-cache/generar.ts)", () => {
-    const ids = new Set(zonasProvidencia().map((z) => z.id));
+  it("usa las zonas reales de las comunas cargadas y coincide con el motor actual (si falla: bun data/demo-cache/generar.ts)", () => {
+    const ids = new Set(zonasUBI().map((z) => z.id));
     const resumen = (zs: { zona: string; puntajeFinal: number }[]) => zs.map((z) => [z.zona, z.puntajeFinal]);
     for (const { resultado: r } of CASOS_DEMO) {
       expect(r.zonas.every((z) => ids.has(z.id))).toBe(true);

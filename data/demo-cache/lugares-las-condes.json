@@ -1,0 +1,915 @@
+{
+  "comuna": "Las Condes",
+  "consultaOverpass": "[out:json][timeout:60];\nrel[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"name\"=\"Las Condes\"][\"dpachile:id\"=\"13114\"]->.r;\n.r map_to_area->.a;\n(\n  nwr[\"name\"~\"^(Parque Arauco|Cenco Alto Las Condes|Centro Comercial Apumanque|Mall Plaza Los Dominicos|Parque Araucano|Parque Padre Hurtado|Parque Juan Pablo II|Plaza Apoquindo|Plaza El Bosque|Estadio San Carlos de Apoquindo)$\"](area.a);\n  nwr[\"place\"~\"^(neighbourhood|quarter)$\"](area.a);\n);\nout center tags;",
+  "lugares": [
+    {
+      "id": "node/252527589",
+      "nombre": "Metro Escuela Militar",
+      "tipo": "metro",
+      "lng": -70.58268,
+      "lat": -33.413482,
+      "alias": [
+        "metro escuela militar",
+        "estacion escuela militar",
+        "estacion de metro escuela militar",
+        "estacion del metro escuela militar"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:09:57Z"
+      }
+    },
+    {
+      "id": "node/252527592",
+      "nombre": "Metro Alcántara",
+      "tipo": "metro",
+      "lng": -70.589991,
+      "lat": -33.415447,
+      "alias": [
+        "metro alcantara",
+        "estacion alcantara",
+        "estacion de metro alcantara",
+        "estacion del metro alcantara"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:09:57Z"
+      }
+    },
+    {
+      "id": "node/252527596",
+      "nombre": "Metro El Golf",
+      "tipo": "metro",
+      "lng": -70.596066,
+      "lat": -33.416683,
+      "alias": [
+        "metro el golf",
+        "estacion el golf",
+        "estacion de metro el golf",
+        "estacion del metro el golf"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:09:57Z"
+      }
+    },
+    {
+      "id": "node/390998417",
+      "nombre": "Metro Manquehue",
+      "tipo": "metro",
+      "lng": -70.569733,
+      "lat": -33.409464,
+      "alias": [
+        "metro manquehue",
+        "estacion manquehue",
+        "estacion de metro manquehue",
+        "estacion del metro manquehue"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:09:57Z"
+      }
+    },
+    {
+      "id": "node/390998425",
+      "nombre": "Metro Hernando de Magallanes",
+      "tipo": "metro",
+      "lng": -70.555845,
+      "lat": -33.407935,
+      "alias": [
+        "metro hernando de magallanes",
+        "estacion hernando de magallanes",
+        "estacion de metro hernando de magallanes",
+        "estacion del metro hernando de magallanes"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:09:57Z"
+      }
+    },
+    {
+      "id": "node/390998430",
+      "nombre": "Metro Los Dominicos",
+      "tipo": "metro",
+      "lng": -70.544994,
+      "lat": -33.407885,
+      "alias": [
+        "metro los dominicos",
+        "estacion los dominicos",
+        "estacion de metro los dominicos",
+        "estacion del metro los dominicos"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:09:57Z"
+      }
+    },
+    {
+      "id": "node/12067228405",
+      "nombre": "Barrio El Faro",
+      "tipo": "barrio",
+      "lat": -33.409134,
+      "lng": -70.567742,
+      "alias": [
+        "barrio el faro"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/14099764099",
+      "nombre": "Barrio El Pillán",
+      "tipo": "barrio",
+      "lat": -33.424835,
+      "lng": -70.55949,
+      "alias": [
+        "barrio el pillan"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/5719313435",
+      "nombre": "Barrio Génova",
+      "tipo": "barrio",
+      "lat": -33.393201,
+      "lng": -70.498377,
+      "alias": [
+        "barrio genova"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/12067228403",
+      "nombre": "Barrio La Capitanía",
+      "tipo": "barrio",
+      "lat": -33.413414,
+      "lng": -70.570255,
+      "alias": [
+        "barrio la capitania"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/12067228406",
+      "nombre": "Barrio Parque Araucano",
+      "tipo": "barrio",
+      "lat": -33.402594,
+      "lng": -70.575293,
+      "alias": [
+        "barrio parque araucano"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/14210212503",
+      "nombre": "Barrio Rotonda Atenas",
+      "tipo": "barrio",
+      "lat": -33.417968,
+      "lng": -70.553071,
+      "alias": [
+        "barrio rotonda atenas"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/12067228404",
+      "nombre": "Barrio San Pascual",
+      "tipo": "barrio",
+      "lat": -33.416606,
+      "lng": -70.578728,
+      "alias": [
+        "barrio san pascual"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/14099764098",
+      "nombre": "Barrio Sebastián Elcano",
+      "tipo": "barrio",
+      "lat": -33.427961,
+      "lng": -70.570037,
+      "alias": [
+        "barrio sebastian elcano"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "way/1286395719",
+      "nombre": "Bosque Apoquindo",
+      "tipo": "barrio",
+      "lat": -33.419155,
+      "lng": -70.52777,
+      "alias": [
+        "bosque apoquindo"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "way/23477423",
+      "nombre": "Cenco Alto Las Condes",
+      "tipo": "hito",
+      "lat": -33.390898,
+      "lng": -70.546056,
+      "alias": [
+        "cenco alto las condes",
+        "alto las condes",
+        "mall alto las condes"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "way/25107569",
+      "nombre": "Centro Comercial Apumanque",
+      "tipo": "hito",
+      "lat": -33.409913,
+      "lng": -70.567973,
+      "alias": [
+        "centro comercial apumanque",
+        "apumanque",
+        "mall apumanque"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/847219505",
+      "nombre": "Colón Oriente",
+      "tipo": "barrio",
+      "lat": -33.416273,
+      "lng": -70.533817,
+      "alias": [
+        "colon oriente"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/5719313431",
+      "nombre": "Comunidad Cerro Apoquindo",
+      "tipo": "barrio",
+      "lat": -33.424006,
+      "lng": -70.525879,
+      "alias": [
+        "comunidad cerro apoquindo"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "way/1213425567",
+      "nombre": "Condominio La Península",
+      "tipo": "barrio",
+      "lat": -33.41826,
+      "lng": -70.520469,
+      "alias": [
+        "condominio la peninsula"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/6703548035",
+      "nombre": "Condominio Los Algarrobos",
+      "tipo": "barrio",
+      "lat": -33.404686,
+      "lng": -70.511079,
+      "alias": [
+        "condominio los algarrobos"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/6703548034",
+      "nombre": "Condominio Los Arrayanes",
+      "tipo": "barrio",
+      "lat": -33.405557,
+      "lng": -70.510462,
+      "alias": [
+        "condominio los arrayanes"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/6703548033",
+      "nombre": "Condominio Los Bellotos",
+      "tipo": "barrio",
+      "lat": -33.406416,
+      "lng": -70.509926,
+      "alias": [
+        "condominio los bellotos"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/5719313436",
+      "nombre": "Cumbres de San Damián",
+      "tipo": "barrio",
+      "lat": -33.389638,
+      "lng": -70.497487,
+      "alias": [
+        "cumbres de san damian"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/847408877",
+      "nombre": "El Golf",
+      "tipo": "barrio",
+      "lat": -33.413938,
+      "lng": -70.592289,
+      "alias": [
+        "el golf"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/12790452481",
+      "nombre": "El Remanso",
+      "tipo": "barrio",
+      "lat": -33.418015,
+      "lng": -70.52139,
+      "alias": [
+        "el remanso"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/1393721013",
+      "nombre": "Estoril",
+      "tipo": "barrio",
+      "lat": -33.388276,
+      "lng": -70.533285,
+      "alias": [
+        "estoril"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/5719313433",
+      "nombre": "Gran Bretaña",
+      "tipo": "barrio",
+      "lat": -33.398656,
+      "lng": -70.542451,
+      "alias": [
+        "gran bretana"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/5719313434",
+      "nombre": "La Foresta",
+      "tipo": "barrio",
+      "lat": -33.406976,
+      "lng": -70.51976,
+      "alias": [
+        "la foresta"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/847408878",
+      "nombre": "La Hoyada",
+      "tipo": "barrio",
+      "lat": -33.364657,
+      "lng": -70.488067,
+      "alias": [
+        "la hoyada"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/7168372714",
+      "nombre": "Las Puertas",
+      "tipo": "barrio",
+      "lat": -33.3654,
+      "lng": -70.494143,
+      "alias": [
+        "las puertas"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "way/1285658779",
+      "nombre": "Lomas Del Remanso",
+      "tipo": "barrio",
+      "lat": -33.415159,
+      "lng": -70.508618,
+      "alias": [
+        "lomas del remanso"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/10987984512",
+      "nombre": "Los Descubridores",
+      "tipo": "barrio",
+      "lat": -33.419414,
+      "lng": -70.564698,
+      "alias": [
+        "los descubridores"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/847121449",
+      "nombre": "Los Dominicos",
+      "tipo": "barrio",
+      "lat": -33.407731,
+      "lng": -70.542352,
+      "alias": [
+        "los dominicos"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/847229384",
+      "nombre": "Los Frailes",
+      "tipo": "barrio",
+      "lat": -33.376361,
+      "lng": -70.511864,
+      "alias": [
+        "los frailes"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "way/207738085",
+      "nombre": "Mall Plaza Los Dominicos",
+      "tipo": "hito",
+      "lat": -33.415179,
+      "lng": -70.540714,
+      "alias": [
+        "mall plaza los dominicos",
+        "plaza los dominicos",
+        "mall los dominicos"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/5719313438",
+      "nombre": "Mirador San Damián",
+      "tipo": "barrio",
+      "lat": -33.382021,
+      "lng": -70.506375,
+      "alias": [
+        "mirador san damian"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/847408882",
+      "nombre": "Nueva Las Condes",
+      "tipo": "barrio",
+      "lat": -33.405297,
+      "lng": -70.572625,
+      "alias": [
+        "nueva las condes"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "way/22371383",
+      "nombre": "Parque Araucano",
+      "tipo": "hito",
+      "lat": -33.402911,
+      "lng": -70.574893,
+      "alias": [
+        "parque araucano"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "relation/21382866",
+      "nombre": "Parque Arauco",
+      "tipo": "hito",
+      "lat": -33.402131,
+      "lng": -70.577438,
+      "alias": [
+        "parque arauco",
+        "mall parque arauco"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "way/23678057",
+      "nombre": "Parque Juan Pablo II",
+      "tipo": "hito",
+      "lat": -33.400302,
+      "lng": -70.567917,
+      "alias": [
+        "parque juan pablo ii"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "way/92181356",
+      "nombre": "Plaza Apoquindo",
+      "tipo": "hito",
+      "lat": -33.410081,
+      "lng": -70.569926,
+      "alias": [
+        "plaza apoquindo"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "way/96762310",
+      "nombre": "Plaza El Bosque",
+      "tipo": "hito",
+      "lat": -33.414873,
+      "lng": -70.602133,
+      "alias": [
+        "plaza el bosque"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/847091831",
+      "nombre": "Quinchamalí",
+      "tipo": "barrio",
+      "lat": -33.371843,
+      "lng": -70.49719,
+      "alias": [
+        "quinchamali"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/5719313432",
+      "nombre": "Renacimiento Italiano",
+      "tipo": "barrio",
+      "lat": -33.40171,
+      "lng": -70.551195,
+      "alias": [
+        "renacimiento italiano"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/10987984513",
+      "nombre": "Roncesvalles",
+      "tipo": "barrio",
+      "lat": -33.413146,
+      "lng": -70.55847,
+      "alias": [
+        "roncesvalles"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/847408880",
+      "nombre": "San Carlos de Apoquindo",
+      "tipo": "barrio",
+      "lat": -33.401262,
+      "lng": -70.51729,
+      "alias": [
+        "san carlos de apoquindo"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/847229374",
+      "nombre": "San Damián",
+      "tipo": "barrio",
+      "lat": -33.381141,
+      "lng": -70.522101,
+      "alias": [
+        "san damian"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/8063028342",
+      "nombre": "Sanhattan",
+      "tipo": "barrio",
+      "lat": -33.413707,
+      "lng": -70.604173,
+      "alias": [
+        "sanhattan"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/10986652833",
+      "nombre": "Vaticano",
+      "tipo": "barrio",
+      "lat": -33.42723,
+      "lng": -70.582471,
+      "alias": [
+        "vaticano"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/11837811108",
+      "nombre": "Villa Apolo",
+      "tipo": "barrio",
+      "lat": -33.409591,
+      "lng": -70.541303,
+      "alias": [
+        "villa apolo"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    },
+    {
+      "id": "node/847229385",
+      "nombre": "Vital Apoquindo",
+      "tipo": "barrio",
+      "lat": -33.425488,
+      "lng": -70.533375,
+      "alias": [
+        "vital apoquindo"
+      ],
+      "comuna": "las-condes",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Las Condes; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:16:05Z"
+      }
+    }
+  ]
+}

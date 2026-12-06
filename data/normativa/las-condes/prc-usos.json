@@ -1,0 +1,765 @@
+{
+  "version": 1,
+  "comuna": "Las Condes",
+  "datoDeEjemplo": false,
+  "fuente": {
+    "nombre": "PRC Las Condes, Ordenanza Local (Res. 8/95 y modificaciones vigentes)",
+    "detalle": "No existe un texto refundido vigente publicado: se reconstruyó el art. 40 con los cuadros por zona de los Planos Seccionales PS-U-* (D.A. 4.474 a 4.486 de 2004, D.O. 03-02-2005) y las enmiendas de la Modificación N°8 (D.A. 729/2011, D.O. 28-01-2011, n° 27). Las Modificaciones N°2 y N°3 (2003-2004) ya estaban incorporadas; las N°4, N°7 y N°10 no cambian estos cuadros. La Modificación N°11 (texto refundido 2021/2022) figura en trámite: el SEREMI MINVU emitió informe técnico desfavorable el 17-04-2024 (Ord. N°846) y no se encontró su promulgación; si entrara en vigencia cambia toda la estructura del art. 40. Los usos dependen de la categoría de la vía que enfrenta el predio (art. 40 y 45) y de normas por predio (arts. 40 bis y 41, D.A. 3.360/2010 y siguientes), que este archivo no modela. Se cargaron solo las zonas U-M, U-V, U-V1, U-V2, U-V3, U-VO, U-C1, U-C2 y U-C3.",
+    "url": "https://transparencia.lascondes.cl/transparencia/plan_regulador.html",
+    "fecha": "2011-01-28"
+  },
+  "giros": [
+    {
+      "codigo": "restaurante",
+      "nombre": "Restaurante (diurno o nocturno)"
+    },
+    {
+      "codigo": "cafeteria",
+      "nombre": "Cafetería o salón de té sin patente de alcohol"
+    },
+    {
+      "codigo": "jardin_infantil",
+      "nombre": "Jardín infantil o sala cuna"
+    },
+    {
+      "codigo": "bar",
+      "nombre": "Bar, pub o cantina"
+    },
+    {
+      "codigo": "botilleria",
+      "nombre": "Botillería (depósito de bebidas alcohólicas)"
+    },
+    {
+      "codigo": "panaderia",
+      "nombre": "Panadería o pastelería"
+    },
+    {
+      "codigo": "comercio_menor",
+      "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+    },
+    {
+      "codigo": "oficina",
+      "nombre": "Oficina o agencia (servicios profesionales)"
+    },
+    {
+      "codigo": "servicios_personales",
+      "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+    },
+    {
+      "codigo": "centro_medico",
+      "nombre": "Centro médico, dental o de estética"
+    },
+    {
+      "codigo": "veterinaria",
+      "nombre": "Consulta o clínica veterinaria"
+    },
+    {
+      "codigo": "gimnasio",
+      "nombre": "Gimnasio"
+    }
+  ],
+  "zonas": [
+    {
+      "codigo": "U-V",
+      "nombre": "Zona de uso vivienda (U-V)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-V, D.A. 4.483/2004",
+          "razon": "La zona U-V (Art. 40, cuadro U-V) en Comercio solo permite «Locales Comerciales»; no nombra restaurantes, que sí figuran como actividad aparte en U-C1 y U-C2. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V, D.A. 4.483/2004",
+          "razon": "La zona U-V (Art. 40, cuadro U-V) permite «Locales Comerciales» pero no nombra cafeterías; la Modificación N° 8 (D.A. 729/2011) las agrega expresamente en otras zonas y solo en U-V2 las \"entiende permitidas\" para predios que enfrentan Avda. Colón, lo que indica que no entran por defecto. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-V, D.A. 4.483/2004",
+          "razon": "La zona U-V (Art. 40, cuadro U-V) no trae fila de Educación; solo vivienda, hogares de acogida, áreas verdes, espacio público, «Locales comerciales» y servicios artesanales. La nota agregada por la Modificación N° 8 (D.A. 729/2011, n° 27 letra e3) admite educación pre-básica a media solo para predios del área E-Ab4 frente a calle Vital Apoquindo que opten por la tabla B. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        },
+        {
+          "giro": "bar",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-V, D.A. 4.483/2004",
+          "razon": "La zona U-V (Art. 40, cuadro U-V) en Comercio solo permite «Locales Comerciales»; no nombra bares, pubs ni cantinas ni restaurantes. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V, D.A. 4.483/2004",
+          "razon": "En la zona U-V (Art. 40, cuadro U-V) rigen «Locales Comerciales» solo existentes en localizaciones definidas en planos de loteo, o de escala básica en conjuntos de al menos 2.500 m². Ningún cuadro nombra botillerías ni expendio de bebidas alcohólicas; podría entenderse como «Locales Comerciales», pero el texto no lo dice. La patente de alcoholes es un trámite aparte (Ley 19.925). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V, D.A. 4.483/2004",
+          "razon": "La zona U-V (Art. 40, cuadro U-V) no nombra panaderías ni pastelerías; solo «Locales Comerciales» y Servicios Artesanales (lavanderías, peluquerías, costurerías, talleres pequeños). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V, D.A. 4.483/2004",
+          "razon": "La zona U-V (Art. 40, cuadro U-V) permite «Locales comerciales» solo «existentes, de escala básica» en localizaciones definidas en planos de loteo, o nuevos «de escala básica» que formen parte de «un conjunto edificado en terrenos de a lo menos 2.500 m²». Es una condición del proyecto, no solo del predio. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-V, D.A. 4.483/2004",
+          "razon": "La zona U-V (Art. 40, cuadro U-V) no trae fila de Servicios ni oficinas. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V, D.A. 4.483/2004",
+          "razon": "La zona U-V (Art. 40, cuadro U-V) permite Servicios Artesanales (lavanderías, peluquerías, costurerías, talleres pequeños) solo «En locales existentes, de escala básica» o nuevos en «un conjunto edificado en terrenos de a lo menos 2.500 m²». Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-V, D.A. 4.483/2004",
+          "razon": "La zona U-V (Art. 40, cuadro U-V) no trae fila de Salud ni de Servicios. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-V, D.A. 4.483/2004",
+          "razon": "La zona U-V (Art. 40, cuadro U-V) no nombra clínicas veterinarias; sus únicos servicios son artesanales (lavanderías, peluquerías, costurerías, talleres pequeños). El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-V, D.A. 4.483/2004",
+          "razon": "La zona U-V (Art. 40, cuadro U-V) no trae fila de Deportes ni nombra gimnasios. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        }
+      ]
+    },
+    {
+      "codigo": "U-V1",
+      "nombre": "Zona de uso vivienda N° 1 (U-V1)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-V1, D.A. 4.484/2004",
+          "razon": "La zona U-V1 (Art. 40, cuadro U-V1) en Comercio solo permite «Locales Comerciales»; no nombra restaurantes, que sí figuran como actividad aparte en U-C1 y U-C2. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V1, D.A. 4.484/2004",
+          "razon": "La zona U-V1 (Art. 40, cuadro U-V1) permite «Locales Comerciales» pero no nombra cafeterías; la Modificación N° 8 (D.A. 729/2011) las agrega expresamente en otras zonas y solo en U-V2 las \"entiende permitidas\" para predios que enfrentan Avda. Colón, lo que indica que no entran por defecto. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-V1, D.A. 4.484/2004",
+          "razon": "La zona U-V1 (Art. 40, cuadro U-V1) permite en Educación «Parvularios Jardines Infantiles.»: «Sólo en locales de escala básica, que se emplacen en vías que cumplan con el ancho mínimo de una vía de servicio o superior, y superficie máxima construida de 290 m²» (en las demás vías, solo escala básica y el máximo de 290 m²). Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "bar",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-V1, D.A. 4.484/2004",
+          "razon": "La zona U-V1 (Art. 40, cuadro U-V1) en Comercio solo permite «Locales Comerciales»; no nombra bares, pubs ni cantinas ni restaurantes. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V1, D.A. 4.484/2004",
+          "razon": "En la zona U-V1 (Art. 40, cuadro U-V1) rigen «Locales Comerciales» solo en locales de escala básica que formen parte de «conjuntos de una superficie mínima de 5000 m² construidos». Ningún cuadro nombra botillerías ni expendio de bebidas alcohólicas; podría entenderse como «Locales Comerciales», pero el texto no lo dice. La patente de alcoholes es un trámite aparte (Ley 19.925). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V1, D.A. 4.484/2004",
+          "razon": "La zona U-V1 (Art. 40, cuadro U-V1) no nombra panaderías ni pastelerías; solo «Locales Comerciales» y Servicios Artesanales (lavanderías, peluquerías, costurerías, talleres pequeños). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V1, D.A. 4.484/2004",
+          "razon": "La zona U-V1 (Art. 40, cuadro U-V1) permite «Locales Comerciales» solo «de escala básica» y «en cuyo caso deberán formar parte de conjuntos de una superficie mínima de 5000 m² construidos» en que no ocupen más del 20% de la superficie edificada. Es una condición del proyecto, no solo del predio. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V1, D.A. 4.484/2004",
+          "razon": "La zona U-V1 (Art. 40, cuadro U-V1, fila de Servicios reemplazada por la Modificación N° 8, D.A. 729/2011, n° 27 letra f1) permite «Oficinas sin afluencia de público» «Sólo locales existentes o mediante cambio de destino, en las vías, sectores y condiciones que se establecen en el artículo 40 bis»; en el resto, «solo como habilitación parcial, con un máximo de 30% de la superficie de la vivienda». Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V1, D.A. 4.484/2004",
+          "razon": "La zona U-V1 (Art. 40, cuadro U-V1) permite Servicios Artesanales (lavanderías, peluquerías, costurerías, talleres pequeños) solo de escala básica y «en cuyo caso deberán formar parte de conjuntos de una superficie mínima de 5000 m² construidos». Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V1, D.A. 4.484/2004",
+          "razon": "La zona U-V1 (Art. 40, cuadro U-V1) no trae fila de Salud. Las consultas médicas y dentales quedan como «Oficinas sin afluencia de público», que solo se permiten en locales existentes, por cambio de destino en las vías del art. 40 bis o como habilitación parcial de la vivienda (máximo 30%). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V1, D.A. 4.484/2004",
+          "razon": "La zona U-V1 (Art. 40, cuadro U-V1) no nombra clínicas veterinarias (solo U-C2 las nombra, «sólo consultas»). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-V1, D.A. 4.484/2004",
+          "razon": "La zona U-V1 (Art. 40, cuadro U-V1) no trae fila de Deportes ni nombra gimnasios. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        }
+      ]
+    },
+    {
+      "codigo": "U-V2",
+      "nombre": "Zona de uso vivienda N° 2 (U-V2)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-V2, D.A. 4.485/2004",
+          "razon": "La zona U-V2 (Art. 40, cuadro U-V2) en Comercio solo permite «Locales Comerciales»; no nombra restaurantes, que sí figuran como actividad aparte en U-C1 y U-C2. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V2, D.A. 4.485/2004",
+          "razon": "La zona U-V2 (Art. 40, cuadro U-V2) permite «Locales Comerciales» pero no nombra cafeterías; la Modificación N° 8 (D.A. 729/2011) las agrega expresamente en otras zonas y solo en U-V2 las \"entiende permitidas\" para predios que enfrentan Avda. Colón, lo que indica que no entran por defecto. Para predios que enfrentan Avda. Colón, la Modificación N° 8 (n° 27 letra g4) entiende permitidas «cafeterías, salones de té y gelaterías» en «Locales Comerciales». Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-V2, D.A. 4.485/2004",
+          "razon": "La zona U-V2 (Art. 40, cuadro U-V2) permite en Educación «Parvularios Jardines Infantiles.»: «Sólo en locales de escala básica, existentes o nuevos, que se emplacen en vías que cumplan con el ancho mínimo de una vía de servicio o superior, respetando una ocupación de suelo máxima de 0.4, coeficiente de constructibilidad de 0.4, en edificación aislada y superficie máxima construida de 500 m²». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "bar",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-V2, D.A. 4.485/2004",
+          "razon": "La zona U-V2 (Art. 40, cuadro U-V2) en Comercio solo permite «Locales Comerciales»; no nombra bares, pubs ni cantinas ni restaurantes. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V2, D.A. 4.485/2004",
+          "razon": "En la zona U-V2 (Art. 40, cuadro U-V2) rigen «Locales Comerciales» solo en locales de escala básica que formen parte de «conjuntos de una superficie mínima de 5.000 m² construidos». Ningún cuadro nombra botillerías ni expendio de bebidas alcohólicas; podría entenderse como «Locales Comerciales», pero el texto no lo dice. La patente de alcoholes es un trámite aparte (Ley 19.925). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V2, D.A. 4.485/2004",
+          "razon": "La zona U-V2 (Art. 40, cuadro U-V2) no nombra panaderías ni pastelerías; solo «Locales Comerciales» y Servicios Artesanales (lavanderías, peluquerías, costurerías, talleres pequeños). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V2, D.A. 4.485/2004",
+          "razon": "La zona U-V2 (Art. 40, cuadro U-V2) permite «Locales Comerciales» solo de escala básica, «en cuyo caso deberán formar parte de conjuntos de una superficie mínima de 5.000 m² construidos» en que no ocupen más del 20% de la superficie edificada (en Avda. Colón, solo «en cambio de destino de vivienda, en edificación aislada con una superficie máxima de 300 m²»). Es una condición del proyecto, no solo del predio. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V2, D.A. 4.485/2004",
+          "razon": "La zona U-V2 (Art. 40, cuadro U-V2, fila de Servicios reemplazada por la Modificación N° 8, D.A. 729/2011, n° 27 letra g3) permite «Oficinas sin afluencia de público» «Sólo locales existentes o mediante cambio de destino, en las vías, sectores y condiciones que se establecen en el artículo 40 bis»; en el resto, «solo como habilitación parcial, con un máximo de 30% de la superficie de la vivienda». Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V2, D.A. 4.485/2004",
+          "razon": "La zona U-V2 (Art. 40, cuadro U-V2) permite Servicios Artesanales (lavanderías, peluquerías, costurerías, talleres pequeños) solo de escala básica y «en cuyo caso deberán formar parte de conjuntos de una superficie mínima de 5.000 m² construidos». Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-V2, D.A. 4.485/2004",
+          "razon": "La zona U-V2 (Art. 40, cuadro U-V2) permite en Salud «Consultorios» (la Modificación N° 8 eliminó «Dispensarios»): «Sólo en locales de escala básica, existentes o nuevos, que se emplacen en vías que cumplan con el ancho mínimo de una vía de servicio o superior, respetando una ocupación de suelo máxima de 0.4 y coeficiente de constructibilidad de 0.4, en edificación aislada, no copropiedad». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V2, D.A. 4.485/2004",
+          "razon": "La zona U-V2 (Art. 40, cuadro U-V2) no nombra clínicas veterinarias (solo U-C2 las nombra, «sólo consultas»). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-V2, D.A. 4.485/2004",
+          "razon": "La zona U-V2 (Art. 40, cuadro U-V2) permite en Deportes «Canchas, Gimnasios sin espectadores.»: «Sólo en locales de escala básica, existentes o nuevos» con ocupación de suelo máxima de 0.4, coeficiente de constructibilidad de 0.4, edificación aislada y «superficie máxima construida de 500 m²»; en vía local además vía de servicio o superior. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        }
+      ]
+    },
+    {
+      "codigo": "U-V3",
+      "nombre": "Zona de uso vivienda N° 3 (U-V3)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-V3, D.A. 4.486/2004",
+          "razon": "La zona U-V3 (Art. 40, cuadro U-V3) en Comercio solo permite «Locales Comerciales»; no nombra restaurantes, que sí figuran como actividad aparte en U-C1 y U-C2. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V3, D.A. 4.486/2004",
+          "razon": "La zona U-V3 (Art. 40, cuadro U-V3) permite «Locales Comerciales» pero no nombra cafeterías; la Modificación N° 8 (D.A. 729/2011) las agrega expresamente en otras zonas y solo en U-V2 las \"entiende permitidas\" para predios que enfrentan Avda. Colón, lo que indica que no entran por defecto. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-V3, D.A. 4.486/2004",
+          "razon": "La zona U-V3 (Art. 40, cuadro U-V3) permite en Educación «Parvularios Jardines Infantiles.»: «Sólo en locales de escala básica, existentes o nuevos, que se emplacen en vías que cumplan con el ancho mínimo de una vía de servicio o superior, con ocupación de suelo máxima de 0.4 y coeficiente de constructibilidad de 0.6, y edificación aislada, no copropiedad, con una superficie máxima construida de 500m²», con proyecto que resguarde las características originales de la edificación. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "bar",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-V3, D.A. 4.486/2004",
+          "razon": "La zona U-V3 (Art. 40, cuadro U-V3) en Comercio solo permite «Locales Comerciales»; no nombra bares, pubs ni cantinas ni restaurantes. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V3, D.A. 4.486/2004",
+          "razon": "En la zona U-V3 (Art. 40, cuadro U-V3) rigen «Locales Comerciales» (en locales de escala básica, vías colectoras o superiores, con ocupación de suelo máxima de 0.4 y edificación aislada). Ningún cuadro nombra botillerías ni expendio de bebidas alcohólicas; podría entenderse como «Locales Comerciales», pero el texto no lo dice. La patente de alcoholes es un trámite aparte (Ley 19.925). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V3, D.A. 4.486/2004",
+          "razon": "La zona U-V3 (Art. 40, cuadro U-V3) no nombra panaderías ni pastelerías; solo «Locales Comerciales» y Servicios Artesanales (lavanderías, peluquerías, costurerías, talleres pequeños). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-V3, D.A. 4.486/2004",
+          "razon": "La zona U-V3 (Art. 40, cuadro U-V3) permite «Locales Comerciales»: «En locales de escala básica existentes o nuevos, que se emplacen en vías que cumplan con el ancho mínimo de una vía colectora o superior, con ocupación de suelo máxima de 0.4 y coeficiente de constructibilidad de 0.6, y edificación aislada», con proyecto que resguarde las características originales de la edificación. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-V3, D.A. 4.486/2004",
+          "razon": "La zona U-V3 (Art. 40, cuadro U-V3, fila de Servicios modificada por la Modificación N° 8, D.A. 729/2011, n° 27 letra h) permite «Oficinas en general. Sin publicidad exterior. Letreros y vitrinas en recintos interiores» «En locales existentes o nuevos» con ocupación de suelo máxima de 0.4, coeficiente de constructibilidad de 0.6 y edificación aislada; en vía local solo «de escala básica» y de hasta 100 m² construidos. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V3, D.A. 4.486/2004",
+          "razon": "La zona U-V3 (Art. 40, cuadro U-V3) permite Servicios Artesanales (lavanderías, peluquerías, costurerías, talleres pequeños) «Sólo locales existentes de escala básica». Un local nuevo no está permitido. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-V3, D.A. 4.486/2004",
+          "razon": "La zona U-V3 (Art. 40, cuadro U-V3) permite en Salud «Consultorio» (la Modificación N° 8 eliminó «Dispensario»): «En locales de escala básica, existentes o nuevos» con ocupación de suelo máxima de 0.4, coeficiente de constructibilidad de 0.4, edificación aislada y no copropiedad, con proyecto que resguarde las características originales; en vía local además vía de servicio o superior. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-V3, D.A. 4.486/2004",
+          "razon": "La zona U-V3 (Art. 40, cuadro U-V3) no nombra clínicas veterinarias (solo U-C2 las nombra, «sólo consultas»). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-V3, D.A. 4.486/2004",
+          "razon": "La zona U-V3 (Art. 40, cuadro U-V3) permite en Deportes «Canchas, Gimnasios sin espectadores.»: «En locales existentes o nuevos» con ocupación de suelo máxima de 0.4, coeficiente de constructibilidad de 0.6 y edificación aislada; en vías local y de servicio además vía colectora o superior. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        }
+      ]
+    },
+    {
+      "codigo": "U-VO",
+      "nombre": "Zona de uso vivienda y oficina (U-VO)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-VO, D.A. 4.482/2004",
+          "razon": "La zona U-VO (Art. 40, cuadro U-VO) en Comercio solo permite «Locales Comerciales»; no nombra restaurantes, que sí figuran como actividad aparte en U-C1 y U-C2. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-VO, D.A. 4.482/2004",
+          "razon": "La zona U-VO (Art. 40, cuadro U-VO) permite en Comercio «Locales Comerciales» y la Modificación N° 8 (D.A. 729/2011, n° 27 letra i4) agregó «Cafeterías, Gelaterías y similares» solo en las columnas de vía troncal y vía expresa. Frente a vías de menor categoría no está permitida. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-VO, D.A. 4.482/2004",
+          "razon": "La zona U-VO (Art. 40, cuadro U-VO) permite en Educación «Parvularios, Jardines Infantiles.» «En locales de escala básica, existentes o nuevos, que se emplacen en vías que cumplan con el ancho mínimo de una vía de servicio o superior, con una superficie edificada máxima de 500 m²» (en las demás vías, solo la superficie máxima). Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "bar",
+          "permitido": false,
+          "articulo": "Art. 40, zona U-VO, D.A. 4.482/2004",
+          "razon": "La zona U-VO (Art. 40, cuadro U-VO) en Comercio solo permite «Locales Comerciales»; no nombra bares, pubs ni cantinas ni restaurantes. El cuadro de la zona cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40). Los arts. 40 bis y 41 admiten otros usos en predios determinados (cambio de destino, opción a U-VO), que verifica la DOM."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-VO, D.A. 4.482/2004",
+          "razon": "En la zona U-VO (Art. 40, cuadro U-VO) rigen «Locales Comerciales» (en locales de escala básica, con ocupación de suelo máxima de 0.4, coeficiente de constructibilidad de 0.6 y edificación aislada). Ningún cuadro nombra botillerías ni expendio de bebidas alcohólicas; podría entenderse como «Locales Comerciales», pero el texto no lo dice. La patente de alcoholes es un trámite aparte (Ley 19.925). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-VO, D.A. 4.482/2004",
+          "razon": "La zona U-VO (Art. 40, cuadro U-VO) nombra en Servicios Artesanales «Lavanderías Peluquerías. Costurerías. Modas. Talleres Pequeños», pero no panaderías ni pastelerías. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-VO, D.A. 4.482/2004",
+          "razon": "La zona U-VO (Art. 40, cuadro U-VO) permite en Comercio «Locales Comerciales»: «En locales existentes o nuevos de escala básica» con «ocupación de suelo máxima de 0.4 y coeficiente de constructibilidad de 0.6, y edificación aislada»; en vías local y de servicio además vía colectora o superior. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-VO, D.A. 4.482/2004",
+          "razon": "La zona U-VO (Art. 40, cuadro U-VO, filas de Servicios modificadas por la Modificación N° 8, D.A. 729/2011, n° 27 letra i5) permite «Oficinas sin afluencia de público» y «Oficinas en general. Actividad comercial complementaria»: en vía local solo «En cambios de destino de edificaciones aisladas que no pertenezcan a conjuntos de copropietarios con ocupación de suelo máxima de 0.4 y coeficiente de constructibilidad de 0.6»; en las demás «En locales existentes o nuevos, de escala básica y menor». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-VO, D.A. 4.482/2004",
+          "razon": "La zona U-VO (Art. 40, cuadro U-VO) permite en Servicios Artesanales «Lavanderías Peluquerías.» solo como «parte de un conjunto de una superficie mínima de 5.000 m² construidos» en que no ocupen más del 20% de la superficie edificada. No es una condición del predio sino del proyecto. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-VO, D.A. 4.482/2004",
+          "razon": "La zona U-VO (Art. 40, cuadro U-VO) permite en Salud «Consultorio» (la Modificación N° 8 eliminó «Dispensario») «Sólo en locales de escala básica»; en vía local además «existentes o nuevos» con las condiciones de ocupación del cuadro. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-VO, D.A. 4.482/2004",
+          "razon": "La zona U-VO (Art. 40, cuadro U-VO) no nombra clínicas veterinarias (solo U-C2 las nombra, «sólo consultas»). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-VO, D.A. 4.482/2004",
+          "razon": "La zona U-VO (Art. 40, cuadro U-VO) permite en Deportes «Canchas, Gimnasios sin espectadores.» «En locales existentes o nuevos de escala básica» con «ocupación de suelo máxima de 0.4 y coeficiente de constructibilidad de 0.6, y edificación aislada»; en vías local y de servicio además vía colectora o superior. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        }
+      ]
+    },
+    {
+      "codigo": "U-C1",
+      "nombre": "Zona de uso comercial N° 1 (U-C1)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C1, D.A. 4.474/2004",
+          "razon": "La zona U-C1 (Art. 40, cuadro U-C1) permite «Restaurantes. Centros Comerciales Estaciones o Centros de Servicio Automotor.»: en vías local y de servicio «En locales que se emplacen en vías que cumplan con el ancho mínimo de una vía colectora o superior»; en las demás «SR». En la práctica solo frente a vías colectoras o mayores. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C1, D.A. 4.474/2004",
+          "razon": "La zona U-C1 (Art. 40, cuadro U-C1) permite «Fuentes de Soda. Supermercados. Grandes Tiendas.» y la Modificación N° 8 (D.A. 729/2011, n° 27 letra j4) agregó «Cafeterías.»: en vía local «En locales que se emplacen en vías que cumplan con el ancho mínimo de una vía de servicio o superior»; en las demás «SR». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C1, D.A. 4.474/2004",
+          "razon": "La zona U-C1 (Art. 40, cuadro U-C1) permite en Educación «Parvulario. Jardines Infantiles.» «En locales de escala básica» en las cinco vías. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "bar",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-C1, D.A. 4.474/2004",
+          "razon": "La zona U-C1 (Art. 40, cuadro U-C1) permite «Restaurantes.» y «Fuentes de Soda». Ninguna actividad de la zona se llama bar, pub ni cantina; el cuadro solo nombra «Restaurantes.», y el texto no dice si un bar entra en esa categoría. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-C1, D.A. 4.474/2004",
+          "razon": "En la zona U-C1 (Art. 40, cuadro U-C1) rigen «Locales Comerciales.» (en vía local, «máximo 300 m²»). Ningún cuadro nombra botillerías ni expendio de bebidas alcohólicas; podría entenderse como «Locales Comerciales», pero el texto no lo dice. La patente de alcoholes es un trámite aparte (Ley 19.925). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-C1, D.A. 4.474/2004",
+          "razon": "La zona U-C1 (Art. 40, cuadro U-C1) nombra en Servicios Artesanales «Lavanderías, Peluquerías, Gasfiterías, Costurerías, Modas, Talleres Pequeños», pero no panaderías ni pastelerías. Podrían entenderse como «Locales Comerciales», pero el texto no lo dice. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C1, D.A. 4.474/2004",
+          "razon": "La zona U-C1 (Art. 40, cuadro U-C1) permite «Locales Comerciales.» en las cinco vías: en vía local «Locales comerciales, máximo 300 m²»; en todas, «No se autoriza expendio de combustibles». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C1, D.A. 4.474/2004",
+          "razon": "La zona U-C1 (Art. 40, cuadro U-C1, filas de Servicios reemplazadas por la Modificación N° 8, D.A. 729/2011, n° 27 letras j6 y j7) permite «Oficinas sin afluencia de público»: en vías local y de servicio «Máximo 200 m² de superficie edificada por predio» (o «SR» «En edificaciones que se emplacen en vías que cumplan con el ancho mínimo de una vía colectora o superior»); en las demás «SR». También «Oficinas en general»: «Máximo 300 m² de superficie construida por predio» en vía local, «SR» en las demás. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C1, D.A. 4.474/2004",
+          "razon": "La zona U-C1 (Art. 40, cuadro U-C1) permite en Servicios Artesanales «Lavanderías, Peluquerías, Gasfiterías, Costurerías, Modas, Talleres Pequeños.»: en vía local «En locales de escala básica que se emplacen en vías que cumplan con el ancho mínimo de una vía de servicio o superior»; en las demás «En locales de escala básica». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C1, D.A. 4.474/2004",
+          "razon": "La zona U-C1 (Art. 40, cuadro U-C1) permite en Salud «Consultorios.» (la Modificación N° 8 eliminó «Dispensarios.») y «Hospitales. Clínicas.»: en vía local los consultorios exigen una vía de servicio o superior y las clínicas una colectora o superior; en las demás «SR». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-C1, D.A. 4.474/2004",
+          "razon": "La zona U-C1 (Art. 40, cuadro U-C1) no nombra clínicas veterinarias (solo la zona U-C2 las nombra, «sólo consultas»). Una consulta podría entenderse como servicio profesional, pero el texto no lo dice. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C1, D.A. 4.474/2004",
+          "razon": "La zona U-C1 (Art. 40, cuadro U-C1) permite en Deportes «Estadios, Piscinas. Gimnasios sin espectadores.»: en vía local «En locales de escala básica, que se emplacen en vías que cumplan con el ancho mínimo de una vía de servicio o superior»; en las demás «SR». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        }
+      ]
+    },
+    {
+      "codigo": "U-C2",
+      "nombre": "Zona de uso comercial N° 2 (U-C2)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C2, D.A. 4.475/2004",
+          "razon": "La zona U-C2 (Art. 40, cuadro U-C2) permite en la clase Comercio «Supermercados. Grandes Tiendas. Restaurantes. Discotecas.»: en vía local «En locales que se emplacen en vías que cumplan con el ancho mínimo de una vía de servicio o superior»; en las demás vías «SR» (sin restricción). Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C2, D.A. 4.475/2004",
+          "razon": "La zona U-C2 (Art. 40, cuadro U-C2) permite «Locales Comerciales. Fuentes de Soda.» y la Modificación N° 8 (D.A. 729/2011, n° 27 letra k4) agregó «Cafeterías.» en las cinco vías. Solo excluye «expendio de combustibles líquidos, Centros de Servicio Automotriz y Venta de Vehículos»; en vía local, «máximo 200 m² de sup. construida por predio». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C2, D.A. 4.475/2004",
+          "razon": "La zona U-C2 (Art. 40, cuadro U-C2) permite en Educación «Parvulario. Jardines Infantiles.» «En locales de escala básica» en las cinco vías. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "bar",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-C2, D.A. 4.475/2004",
+          "razon": "La zona U-C2 (Art. 40, cuadro U-C2) permite «Restaurantes. Discotecas.» y «Fuentes de Soda». Ninguna actividad de la zona se llama bar, pub ni cantina; el cuadro solo nombra «Restaurantes. Discotecas.», y el texto no dice si un bar entra en esa categoría. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-C2, D.A. 4.475/2004",
+          "razon": "En la zona U-C2 (Art. 40, cuadro U-C2) rigen «Locales Comerciales. Fuentes de Soda.». Ningún cuadro nombra botillerías ni expendio de bebidas alcohólicas; podría entenderse como «Locales Comerciales», pero el texto no lo dice. La patente de alcoholes es un trámite aparte (Ley 19.925). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C2, D.A. 4.475/2004",
+          "razon": "La zona U-C2 (Art. 40, cuadro U-C2) permite en Servicios Artesanales «Panaderias y pastelerias» (junto a clínicas veterinarias de solo consultas, lavanderías y peluquerías): en vía local «En locales que se emplacen en vías que cumplan con el ancho mínimo de una vía de servicio o superior». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C2, D.A. 4.475/2004",
+          "razon": "La zona U-C2 (Art. 40, cuadro U-C2) permite «Locales Comerciales.» en las cinco vías, con la exclusión de «expendio de combustibles líquidos, Centros de Servicio Automotriz y Venta de Vehículos»; en vía local, «máximo 200 m² de sup. construida por predio». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C2, D.A. 4.475/2004",
+          "razon": "La zona U-C2 (Art. 40, cuadro U-C2, fila de Servicios reemplazada por la Modificación N° 8, D.A. 729/2011, n° 27 letra k6) permite «Oficinas en general.»: en vía local «Máximo 300 m² de superficie construida por predio»; en las demás vías «SR». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C2, D.A. 4.475/2004",
+          "razon": "La zona U-C2 (Art. 40, cuadro U-C2) permite en Servicios Artesanales «Lavanderías. Peluquerías.»: en vía local «En locales que se emplacen en vías que cumplan con el ancho mínimo de una vía de servicio o superior». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C2, D.A. 4.475/2004",
+          "razon": "La zona U-C2 (Art. 40, cuadro U-C2) permite en Salud «Consultorios.» (la Modificación N° 8 eliminó «Dispensarios.») y «Hospitales. Clínicas.»: en vía local los consultorios exigen una vía de servicio o superior y las clínicas una colectora o superior. Las consultas médicas y dentales son además «Oficinas sin afluencia de público» (definición del art. 7 por Modificación N° 8). Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C2, D.A. 4.475/2004",
+          "razon": "La zona U-C2 (Art. 40, cuadro U-C2) permite en Servicios Artesanales «Clínicas Veterinarias (sólo consultas)»: en vía local «En locales que se emplacen en vías que cumplan con el ancho mínimo de una vía de servicio o superior». Una clínica con hospitalización no está nombrada. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C2, D.A. 4.475/2004",
+          "razon": "La zona U-C2 (Art. 40, cuadro U-C2) permite en Deportes «Canchas. Gimnasios sin espectadores.»: en vía local «En locales de escala básica», en vía de servicio «En locales de escala básica o menor», en las demás «SR». Los «Gimnasios con Espectadores» exigen vía colectora o superior. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        }
+      ]
+    },
+    {
+      "codigo": "U-C3",
+      "nombre": "Zona de uso comercial N° 3 (U-C3)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-C3, D.A. 4.476/2004",
+          "razon": "La zona U-C3 (Art. 40, cuadro U-C3, «Taller y comercio menor») nombra «Fuentes de Soda.» (y «Cafeterías.» por Modificación N° 8) pero no «Restaurantes», que sí figuran como actividad aparte en U-C1 y U-C2. El texto no dice si un restaurante entra en «Fuentes de Soda». Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C3, D.A. 4.476/2004",
+          "razon": "La zona U-C3 (Art. 40, cuadro U-C3) permite «Fuentes de Soda.» y la Modificación N° 8 (D.A. 729/2011, n° 27 letra l3) agregó «Cafeterías.»: «En locales de escala básica, existentes o nuevos, con superficie de terreno mínimo 500 m²»; en vías local y de servicio además «que se emplacen en vías que cumplan con el ancho mínimo de una vía colectora o superior». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C3, D.A. 4.476/2004",
+          "razon": "La zona U-C3 (Art. 40, cuadro U-C3) permite en Educación «Parvulario. Jardines Infantiles. Pre – Básica. Básica.»: «En locales de escala básica» con «superficie máxima construida por predio de 500 m²»; en vía local además vía de servicio o superior. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "bar",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-C3, D.A. 4.476/2004",
+          "razon": "La zona U-C3 (Art. 40, cuadro U-C3) nombra «Fuentes de Soda.». Ninguna actividad de la zona se llama bar, pub ni cantina; el cuadro solo nombra «Fuentes de Soda.», y el texto no dice si un bar entra en esa categoría. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-C3, D.A. 4.476/2004",
+          "razon": "En la zona U-C3 (Art. 40, cuadro U-C3) los «Locales Comerciales.» solo se permiten «Como uso complementario a la vivienda, máximo 70 m² por predio». Ningún cuadro nombra botillerías ni expendio de bebidas alcohólicas; podría entenderse como «Locales Comerciales», pero el texto no lo dice. La patente de alcoholes es un trámite aparte (Ley 19.925). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-C3, D.A. 4.476/2004",
+          "razon": "La zona U-C3 (Art. 40, cuadro U-C3) nombra en Servicios Artesanales talleres pequeños, fotográficos, imprentas, lavanderías y peluquerías, pero no panaderías ni pastelerías. El cuadro cierra con «NO MENCIONADOS SE ENTIENDEN COMO PROHIBIDOS» (Art. 40), pero una panadería podría entenderse como taller artesanal; el texto no lo aclara. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-C3, D.A. 4.476/2004",
+          "razon": "En la zona U-C3 (Art. 40, cuadro U-C3) los «Locales Comerciales.» solo se permiten «Como uso complementario a la vivienda, máximo 70 m² por predio» en las cinco vías. Eso no alcanza a una tienda independiente. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C3, D.A. 4.476/2004",
+          "razon": "La zona U-C3 (Art. 40, cuadro U-C3, filas de Servicios reemplazadas por la Modificación N° 8, D.A. 729/2011, n° 27 letras l5 y l7) permite «Oficinas sin afluencia de público» y «Oficinas en general»: en vía local «Máximo 300 m² de superficie construida por predio»; en las demás «SR». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C3, D.A. 4.476/2004",
+          "razon": "La zona U-C3 (Art. 40, cuadro U-C3) permite en Servicios Artesanales «Lavanderías, Peluquerías» (junto a talleres pequeños, fotográficos e imprentas) con «SR» en las vías de servicio a expresa; en vía local solo «Como uso complementario a la vivienda, máximo 70 m² por predio». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C3, D.A. 4.476/2004",
+          "razon": "La zona U-C3 (Art. 40, cuadro U-C3) permite en Salud «Consultorios.» (la Modificación N° 8 eliminó «Dispensarios.»): en vía local «Sólo en locales que se emplacen en vías que cumplan con el ancho mínimo de una vía de servicio o superior»; en las demás «SR». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-C3, D.A. 4.476/2004",
+          "razon": "La zona U-C3 (Art. 40, cuadro U-C3) no nombra clínicas veterinarias (solo U-C2 las nombra, «sólo consultas»). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-C3, D.A. 4.476/2004",
+          "razon": "La zona U-C3 (Art. 40, cuadro U-C3) permite en Deportes «Canchas. Gimnasios sin espectadores.»: en vía local «En locales de escala básica». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        }
+      ]
+    },
+    {
+      "codigo": "U-M",
+      "nombre": "Zona de uso metropolitano (U-M)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-M, D.A. 4.480/2004",
+          "razon": "La zona U-M (Art. 40, cuadro U-M) no nombra restaurantes; su Comercio es «Supermercados. Grandes Tiendas. Centros Comerciales Estaciones o Centros de Servicio Automotor.». Solo para el interior de centros comerciales: el art. 40 (inciso agregado por la Modificación N° 8, D.A. 729/2011, n° 27 letra p) dice «se entenderán incluidas las actividades de restaurantes, fuentes de soda y cafeterías». Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-M, D.A. 4.480/2004",
+          "razon": "La zona U-M (Art. 40, cuadro U-M) no nombra cafeterías; su Comercio es «Supermercados. Grandes Tiendas. Centros Comerciales». Solo para el interior de centros comerciales: el art. 40 (inciso agregado por la Modificación N° 8, D.A. 729/2011, n° 27 letra p) dice «se entenderán incluidas las actividades de restaurantes, fuentes de soda y cafeterías». Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-M, D.A. 4.480/2004",
+          "razon": "La zona U-M (Art. 40, cuadro U-M) permite en Educación «Parvulario. Jardines Infantiles.» «En locales de escala básica» en las cinco vías. Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "bar",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-M, D.A. 4.480/2004",
+          "razon": "La zona U-M (Art. 40, cuadro U-M) no nombra bares, pubs ni cantinas; su Comercio es «Supermercados. Grandes Tiendas. Centros Comerciales». Un bar dentro de un centro comercial podría admitirse, pero el texto no lo dice. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-M, D.A. 4.480/2004",
+          "razon": "La zona U-M (Art. 40, cuadro U-M) no nombra botillerías ni locales comerciales; solo «Supermercados. Grandes Tiendas. Centros Comerciales». La patente de alcoholes es un trámite aparte (Ley 19.925). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-M, D.A. 4.480/2004",
+          "razon": "La zona U-M (Art. 40, cuadro U-M) permite «Servicios Artesanales.» solo «Sólo en locales existentes». Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-M, D.A. 4.480/2004",
+          "razon": "La zona U-M (Art. 40, cuadro U-M) nombra en Comercio «Supermercados. Grandes Tiendas. Centros Comerciales», pero no «Locales Comerciales». El texto no dice si una tienda de barrio entra en esas categorías. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-M, D.A. 4.480/2004",
+          "razon": "La zona U-M (Art. 40, cuadro U-M, nota de la Modificación N° 8, D.A. 729/2011, n° 27 letra d2) dice «Se admitirá el uso de suelo del tipo Equipamiento para la clase \"Servicios\", siempre que forme parte de un conjunto de una superficie edificada de más de 5.000 m²». Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-M, D.A. 4.480/2004",
+          "razon": "La zona U-M (Art. 40, cuadro U-M) permite «Servicios Artesanales.» solo «Sólo en locales existentes». Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 40, zona U-M, D.A. 4.480/2004",
+          "razon": "La zona U-M (Art. 40, cuadro U-M) permite en Salud «Consultorios.» (la Modificación N° 8 eliminó «Dispensarios.») y «Hospitales. Clínicas.»: en vía local los consultorios exigen una vía de servicio o superior y las clínicas una colectora o superior; en las demás «SR». Depende de la categoría de la vía que enfrenta el predio (local, de servicio, colectora, troncal o expresa), que la capa de zonas no trae: la confirma la DOM."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-M, D.A. 4.480/2004",
+          "razon": "La zona U-M (Art. 40, cuadro U-M) no nombra clínicas veterinarias; en Salud solo «Consultorios.» y «Hospitales. Clínicas.», sin precisar si una clínica veterinaria entra ahí. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": "ambiguo",
+          "articulo": "Art. 40, zona U-M, D.A. 4.480/2004",
+          "razon": "La zona U-M (Art. 40, cuadro U-M) no trae fila de Deportes; solo la nota de la Modificación N° 8 (D.A. 729/2011, n° 27 letra d3): «En vías colectoras o superior se admitirá el uso de suelo del tipo Equipamiento para la clase deportes, sin espectadores». Se deriva a la DOM (Dirección de Obras Municipales)."
+        }
+      ]
+    }
+  ]
+}

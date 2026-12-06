@@ -8,6 +8,7 @@ import {
   transporte,
 } from "@/lib/evaluadores/accesibilidad-gtfs";
 import { zonasProvidencia } from "@/lib/normativa/grilla";
+import { cajaComunas } from "../helpers/caja";
 import { horariosEnParada, partir, segundos } from "../../scripts/datos/transporte-providencia";
 
 describe("datos del GTFS", () => {
@@ -20,11 +21,14 @@ describe("datos del GTFS", () => {
     expect(transporte.fuente.nombre).toContain("DTPM");
   });
 
-  it("cada parada tiene servicios y coordenadas en Santiago oriente", () => {
+  it("cada parada tiene servicios y coordenadas cerca de las comunas cargadas (+ ~3 km)", () => {
+    const [oeste, sur, este, norte] = cajaComunas(0.03);
     for (const p of transporte.paradas) {
       expect(p.servicios.length, p.id).toBeGreaterThan(0);
-      expect(p.coordenadas[1]).toBeGreaterThan(-33.49); // Providencia y Ñuñoa + 1 km
-      expect(p.coordenadas[1]).toBeLessThan(-33.38);
+      expect(p.coordenadas[0]).toBeGreaterThan(oeste);
+      expect(p.coordenadas[0]).toBeLessThan(este);
+      expect(p.coordenadas[1]).toBeGreaterThan(sur);
+      expect(p.coordenadas[1]).toBeLessThan(norte);
     }
   });
 
