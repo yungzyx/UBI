@@ -46,6 +46,8 @@ export interface MapaZonasProps {
   revelado?: ResultadoParcial | null;
   /** Análisis en vivo en curso: la barra de etapas reemplaza al aviso y al spinner del mapa. */
   enVivo?: boolean;
+  /** Entrega la instancia del mapa (y `null` al desmontar): Ubi, la mascota, camina sobre él. */
+  onMapa?: (mapa: MapaMapLibre | null) => void;
 }
 
 type PercentilesZona = { [K in `p_${FactorId}`]: number };
@@ -302,6 +304,7 @@ export default function MapaZonas({
   onSaltarPintura,
   revelado = null,
   enVivo = false,
+  onMapa,
 }: MapaZonasProps) {
   const contenedorRef = useRef<HTMLDivElement>(null);
   const mapaRef = useRef<MapaMapLibre | null>(null);
@@ -342,6 +345,11 @@ export default function MapaZonas({
   useEffect(() => {
     saltarPinturaRef.current = onSaltarPintura;
   }, [onSaltarPintura]);
+
+  const onMapaRef = useRef(onMapa);
+  useEffect(() => {
+    onMapaRef.current = onMapa;
+  }, [onMapa]);
 
   const { coleccion, escala, marcas, comunas: comunasTop } = useMemo(() => construirCapa(resultado), [resultado]);
   const cobertura = useMemo(() => {
@@ -679,7 +687,9 @@ export default function MapaZonas({
     });
     observador.observe(contenedor);
     mapaRef.current = mapa;
+    onMapaRef.current?.(mapa);
     return () => {
+      onMapaRef.current?.(null);
       clearTimeout(espera);
       clearTimeout(temporizadorEntrada);
       clearTimeout(esperaEstilo);

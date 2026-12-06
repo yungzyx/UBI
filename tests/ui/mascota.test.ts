@@ -10,6 +10,8 @@ import {
   animoDeApp,
   imagenDe,
 } from "@/components/mascota/animo";
+import { FRASE_PARADA, FRASES_PASEO, avanzar, limitar, paradasDe, siguienteParada } from "@/components/mascota/paseo";
+import { resultadoAnalisisMock } from "@/lib/mock";
 
 describe("animoDeApp", () => {
   it("piensa mientras analiza, aunque haya un aviso anterior", () => {
@@ -48,5 +50,47 @@ describe("Ubi no da cifras (regla 3: toda cifra cita su fuente)", () => {
 describe("imágenes", () => {
   it.each(IMAGENES_MASCOTA)("existe public/mascota/%s.webp", (nombre) => {
     expect(existsSync(join(process.cwd(), "public", "mascota", `${nombre}.webp`))).toBe(true);
+  });
+});
+
+describe("paseo de Ubi por el mapa", () => {
+  it("avanza a velocidad constante y llega cuando queda cerca", () => {
+    const uno = avanzar({ x: 0, y: 0 }, { x: 100, y: 0 }, 10);
+    expect(uno).toEqual({ punto: { x: 10, y: 0 }, llegado: false });
+    expect(avanzar({ x: 95, y: 0 }, { x: 100, y: 0 }, 10)).toEqual({ punto: { x: 100, y: 0 }, llegado: true });
+  });
+
+  it("se queda en el espacio libre entre los rieles", () => {
+    const caja = { x0: 400, x1: 1000, y0: 120, y1: 800 };
+    expect(limitar({ x: 50, y: 900 }, caja)).toEqual({ x: 400, y: 800 });
+    expect(limitar({ x: 600, y: 300 }, caja)).toEqual({ x: 600, y: 300 });
+    // Pantalla tan angosta que no queda espacio: al centro, sin oscilar.
+    expect(limitar({ x: 0, y: 0 }, { x0: 500, x1: 300, y0: 0, y1: 10 })).toEqual({ x: 400, y: 0 });
+  });
+
+  it("las paradas son el top elegible con su centroide y medalla", () => {
+    const resultado = resultadoAnalisisMock;
+    const paradas = paradasDe(resultado);
+    expect(paradas.map((p) => p.puesto)).toEqual([1, 2, 3]);
+    expect(paradas[0].id).toBe(resultado.top[0].zona);
+    expect(paradas[0].centroide).toEqual(resultado.zonas.find((z) => z.id === paradas[0].id)?.centroide);
+    expect(paradasDe(null)).toEqual([]);
+  });
+
+  it("una zona no permitida nunca es parada", () => {
+    const resultado = resultadoAnalisisMock;
+    const conVeto = { ...resultado, top: resultado.top.map((z, i) => (i === 0 ? { ...z, normativa: { ...z.normativa, permitido: false as const } } : z)) };
+    expect(paradasDe(conVeto).map((p) => p.id)).not.toContain(resultado.top[0].zona);
+  });
+
+  it("pasea a la siguiente zona del top, en orden y dando la vuelta", () => {
+    const paradas = paradasDe(resultadoAnalisisMock);
+    expect(siguienteParada(paradas, paradas[0].id)?.id).toBe(paradas[1].id);
+    expect(siguienteParada(paradas, paradas[2].id)?.id).toBe(paradas[0].id);
+    expect(siguienteParada(paradas.slice(0, 1), paradas[0].id)).toBeNull();
+  });
+
+  it.each([...Object.values(FRASE_PARADA), ...FRASES_PASEO])("«%s» no trae números", (frase) => {
+    expect(frase).not.toMatch(/\d/);
   });
 });

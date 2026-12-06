@@ -1,5 +1,6 @@
 "use client";
 
+import type { Map as MapaMapLibre } from "maplibre-gl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   type Animo,
@@ -15,6 +16,8 @@ import {
   imagenDe,
 } from "./animo";
 import estilos from "./Mascota.module.css";
+import { FRASE_PARADA, FRASES_PASEO, PASEO_MS, type Parada, siguienteParada } from "./paseo";
+import { usePaseo } from "./usePaseo";
 
 export interface MascotaProps {
   cargando: boolean;
@@ -22,6 +25,13 @@ export interface MascotaProps {
   aviso: "pregunta" | "rechazo" | null;
   /** Cambia con cada resultado nuevo: Ubi lo celebra. */
   resultado: unknown;
+  /** Mapa sobre el que camina (pantalla ancha). */
+  mapa?: MapaMapLibre | null;
+  /** Zonas del top 3 con medalla: Ubi camina a la elegida y pasea entre ellas. */
+  paradas?: Parada[];
+  seleccion?: string | null;
+  /** Ubi se queda en su dock (por ejemplo, con el marketplace abierto). */
+  enCasa?: boolean;
 }
 
 interface Efimero {
@@ -35,7 +45,16 @@ interface Efimero {
  * pregunta cuando falta contexto y se duerme si nadie lo usa. Con `prefers-reduced-motion` solo
  * cambia de cara.
  */
-export function Mascota({ cargando, error, aviso, resultado }: MascotaProps) {
+export function Mascota({
+  cargando,
+  error,
+  aviso,
+  resultado,
+  mapa = null,
+  paradas = [],
+  seleccion = null,
+  enCasa = false,
+}: MascotaProps) {
   const raiz = useRef<HTMLDivElement>(null);
   const [efimero, setEfimero] = useState<Animo | null>(null);
   const [dormido, setDormido] = useState(false);
@@ -205,6 +224,51 @@ export function Mascota({ cargando, error, aviso, resultado }: MascotaProps) {
     decir(FRASES_TOQUE[indiceFrase.current % FRASES_TOQUE.length], 3600);
     indiceFrase.current += 1;
   }, [reaccionar, decir]);
+
+  // --- Caminar sobre el mapa: a la zona elegida; si nadie hace nada, pasea entre las del top -----
+  const [paseo, setPaseo] = useState<Parada | null>(null);
+  const elegida = paradas.find((p) => p.id === seleccion) ?? paradas[0] ?? null;
+  const enPaseo = paseo && paradas.some((p) => p.id === paseo.id) ? paseo : null;
+  const destino = cargando || enCasa ? null : (enPaseo ?? elegida);
+
+  // Elegir otra zona corta el paseo: Ubi va a la elegida.
+  useEffect(() => {
+    setPaseo(null);
+  }, [seleccion, paradas]);
+
+  const elegidaRef = useRef(elegida);
+  const paseoRef = useRef(enPaseo);
+  useEffect(() => {
+    elegidaRef.current = elegida;
+    paseoRef.current = enPaseo;
+  }, [elegida, enPaseo]);
+
+  const ultimoPaseo = useRef(0);
+  useEffect(() => {
+    if (paradas.length < 2 || cargando || enCasa) return;
+    const t = setInterval(() => {
+      const ahora = Date.now();
+      if (dormidoRef.current || ahora - ultimaActividad.current < PASEO_MS || ahora - ultimoPaseo.current < PASEO_MS) return;
+      ultimoPaseo.current = ahora;
+      setPaseo(siguienteParada(paradas, (paseoRef.current ?? elegidaRef.current)?.id ?? null));
+    }, 2000);
+    return () => clearInterval(t);
+  }, [paradas, cargando, enCasa]);
+
+  const frasePaseo = useRef(0);
+  const alLlegar = useCallback(
+    (parada: Parada) => {
+      if (paseoRef.current?.id === parada.id) {
+        reaccionar({ animo: "curioso", ms: 2200 });
+        decir(FRASES_PASEO[frasePaseo.current++ % FRASES_PASEO.length], 3200);
+        return;
+      }
+      reaccionar({ animo: "celebrando", ms: 1800 });
+      decir(FRASE_PARADA[parada.puesto]);
+    },
+    [reaccionar, decir],
+  );
+  usePaseo(raiz, mapa, destino, alLlegar);
 
   const imagen = imagenDe(animo, parpadeando);
 

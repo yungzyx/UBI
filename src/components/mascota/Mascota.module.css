@@ -10,7 +10,8 @@
   position: absolute;
   left: calc(var(--margen, 14px) + 4px);
   bottom: var(--margen, 14px);
-  z-index: 6;
+  /* Bajo la tarjeta de comparación y la barra de etapas (z 6): sobre el mapa nunca les tapa un botón. */
+  z-index: 5;
   width: var(--tam);
   height: var(--tam);
   pointer-events: none;
@@ -104,6 +105,38 @@
   animation: temblar 0.42s ease-in-out 3;
 }
 
+/* Caminando por el mapa (usePaseo): bamboleo de pasos y mira hacia donde va. */
+.mascota[data-caminando="true"] .vida {
+  animation: caminar 0.44s ease-in-out infinite;
+}
+
+.mascota[data-caminando="true"] .sombra {
+  animation: sombraPaso 0.44s ease-in-out infinite;
+}
+
+.mascota[data-dir="izq"] .cuerpo {
+  scale: -1 1;
+}
+
+/* Sobre el mapa, un poco más chico: las medallas del top suelen quedar juntas. */
+.mirada {
+  transition: transform 0.45s var(--curva, ease-out), scale 0.4s var(--curva, ease-out);
+}
+
+.mascota[data-en-mapa="true"] .mirada {
+  scale: 0.8;
+}
+
+/* Sobre el mapa el globo sale hacia arriba, para no tapar la medalla que tiene al lado. */
+.mascota[data-en-mapa="true"] .burbuja {
+  left: 50%;
+  bottom: calc(100% + 6px);
+  translate: -50% 0;
+  border-radius: 16px;
+  transform-origin: 50% 100%;
+  text-align: center;
+}
+
 /* Dormido no sigue el cursor y respira lento. */
 .mascota[data-animo="durmiendo"] .mirada {
   transform: none;
@@ -161,6 +194,34 @@
   pointer-events: none;
   transform-origin: 0 100%;
   animation: aparecer 0.38s var(--curva, ease-out);
+}
+
+@keyframes caminar {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  25% {
+    transform: translateY(-5px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(0) rotate(5deg);
+  }
+  75% {
+    transform: translateY(-5px) rotate(0deg);
+  }
+}
+
+@keyframes sombraPaso {
+  0%,
+  50%,
+  100% {
+    transform: scaleX(1);
+  }
+  25%,
+  75% {
+    transform: scaleX(0.86);
+  }
 }
 
 @keyframes respirar {

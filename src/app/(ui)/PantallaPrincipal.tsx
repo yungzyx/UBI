@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AJUSTES_RAPIDOS, mensajeOtraComuna, otrasComunas } from "@/components/chat/ajustar";
 import { EntradaChat, type SlotMicrofono } from "@/components/chat/EntradaChat";
 import { Mascota } from "@/components/mascota/Mascota";
+import { paradasDe } from "@/components/mascota/paseo";
 import { PerfilInterpretado } from "@/components/perfil/PerfilInterpretado";
 import type { InfoZona } from "@/components/porque/modelo";
 import { PanelPorque } from "@/components/porque/PanelPorque";
@@ -17,6 +18,7 @@ import { useAnalisisEnVivo } from "@/components/vivo/useAnalisisEnVivo";
 import type { FeatureCollection, MultiPolygon, Polygon } from "geojson";
 import type { ContornoComuna } from "@/components/mapa/MapaZonas";
 import type { Deliberacion, ResultadoAnalisis } from "@/lib/types";
+import type { Map as MapaMapLibre } from "maplibre-gl";
 import { SlotMarketplace } from "./SlotMarketplace";
 
 export type { ContornoComuna };
@@ -95,6 +97,8 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
   // «Ajustar búsqueda»: el chat pide qué cambiar en vez de qué negocio abrir.
   const [ajustando, setAjustando] = useState(false);
   const ultimoIntentoRef = useRef("");
+  // Ubi, la mascota, camina sobre el mapa hasta las zonas con medalla.
+  const [mapa, setMapa] = useState<MapaMapLibre | null>(null);
 
   // Análisis en vivo (POST /api/analizar/stream): etapas, tiempo estimado y refinar con historial.
   // Se limpia desde el evento (no con un efecto sobre vivo.parcial): si ranking y resultado llegan en
@@ -130,6 +134,8 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
 
   // Con resultado, el mapa muestra solo el top 3 elegible por el Plan Regulador, como medallas, y
   // remarca sus comunas: sin mapa de calor, sin pintura por departamento ni zonas descartadas.
+
+  const paradas = useMemo(() => paradasDe(resultado), [resultado]);
 
   const infoZonas = useMemo(() => {
     const info: Record<string, InfoZona> = {};
@@ -258,6 +264,7 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
             cargando={cargando && !vivo.etapa}
             revelado={cargando ? vivo.parcial : null}
             enVivo={cargando && vivo.etapa !== null}
+            onMapa={setMapa}
           />
           <BarraEtapas vivo={vivo} visible={cargando} />
           <AnimatePresence>
@@ -282,8 +289,18 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
             />
           ) : null}
         </section>
-        {/* Ubi, la mascota: vive en su dock bajo el riel izquierdo y reacciona al análisis. */}
-        <Mascota cargando={cargando} error={Boolean(error)} aviso={aviso?.tipo ?? null} resultado={resultado} />
+        {/* Ubi, la mascota: vive en su dock bajo el riel izquierdo, reacciona al análisis y camina por el mapa
+            hasta la zona elegida del top (con el marketplace abierto se queda en casa). */}
+        <Mascota
+          cargando={cargando}
+          error={Boolean(error)}
+          aviso={aviso?.tipo ?? null}
+          resultado={resultado}
+          mapa={mapa}
+          paradas={paradas}
+          seleccion={seleccion}
+          enCasa={Boolean(zonasLocales)}
+        />
         {/* Riel derecho: una sola hoja de vidrio con el análisis. */}
         <aside className={estilos.rielDer} data-riel="der" data-vacio={!resultado && !cargando}>
           <PanelPorque
