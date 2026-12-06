@@ -1,6 +1,6 @@
 # Decisión de diseño: agentes por factor y consenso auditable
 
-Estado: propuesta discutida por Diego Lizama y Dev Lizama (UBIA-11), 2026-12-06. La adopción en el Explicador la decide Big Boss (UBIA-6) junto con Producto (YUN-5) y UIUX.
+Estado: **adoptada**, 2026-12-06 (propuesta de Diego Lizama y Dev Lizama). Ampliada en [agentes-departamentos-vector.md](agentes-departamentos-vector.md) y resumida en la sección 4 de [AGENTS.md](../../AGENTS.md).
 
 ## La idea
 Por zona o sector hay varios agentes, uno o más por factor de decisión (normativa, demanda, competencia, costo, accesibilidad). Cada uno opina, con el contexto que tiene, si su zona es la mejor o al menos recomendable para el giro, y entre todos llegan a un consenso: el «top-fit», un orden de las mejores ubicaciones.
@@ -22,7 +22,7 @@ Por zona o sector hay varios agentes, uno o más por factor de decisión (normat
 - **Pitch:** «agentes especialistas con datos propios que llegan a un consenso auditable». El debate genuino entre agentes queda como visión a futuro.
 
 ## Impacto por módulo
-- **Datos y Evaluadores** (UBIA-11 y UBIA-9): ninguno; ya entregan la evidencia por factor.
-- **Motor** (YUN-5): ninguno; el consenso es la suma ponderada actual.
-- **Explicador y agentes LLM:** opcionalmente, un campo de deliberación por agente. Es un cambio de tipos y lo aprueba Big Boss.
+- **Datos y Evaluadores**: ninguno; ya entregan la evidencia por factor.
+- **Motor**: ninguno; el consenso es la suma ponderada actual.
+- **Explicador y agentes LLM:** opcionalmente, un campo de deliberación por agente. Es un cambio de tipos: actualizar `docs/CONTRATOS.md` y los mocks en el mismo commit.
 - **UI:** opcionalmente, mostrar la deliberación por zona.
