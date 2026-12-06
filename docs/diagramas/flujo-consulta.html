@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UBI · Flujo de una consulta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      /* Piel UBI: tokens de src/app/(ui)/globals.css */
+      --color-paper:   #f5f7fa;
+      --color-ink:     #0f172a;
+      --color-muted:   #475569;
+      --color-accent:  #1d4ed8;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1280px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Diagrama de flujo · UBI</p>
+    <h1>De la pregunta del emprendedor al top 3 en el mapa</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flujo-consulta-title flujo-consulta-desc">
+        <title id="flujo-consulta-title">Flujo de una consulta en UBI</title>
+        <desc id="flujo-consulta-desc">El pedido del usuario pasa tres filtros, el Intérprete elige los factores, el motor determinista calcula el ranking con datos reales y el Explicador lo redacta antes de volver al usuario como top 3 en el mapa.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#475569"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d4ed8"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1d4ed8"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f7fa"/>
+
+        <!-- Zona: filtros de entrada (se pinta primero) -->
+        <rect x="240" y="64" width="592" height="136" rx="8" fill="rgba(15,23,42,0.03)" stroke="rgba(15,23,42,0.22)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="256" y="89" fill="#0f172a" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Filtros de entrada</text>
+
+        <!-- Flechas (antes que los nodos) -->
+        <line x1="200" y1="144" x2="256" y2="144" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="416" y1="144" x2="456" y2="144" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="616" y1="144" x2="656" y2="144" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Coherencia → Intérprete -->
+        <path d="M 816,144 H 932 Q 940,144 940,152 V 264" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Intérprete → Motor -->
+        <line x1="940" y1="344" x2="940" y2="432" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Datos → Motor -->
+        <line x1="1080" y1="472" x2="1040" y2="472" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Motor → Explicador -->
+        <line x1="840" y1="472" x2="700" y2="472" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Explicador → Top 3 -->
+        <line x1="540" y1="472" x2="200" y2="472" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Motor → Top 3: el ranking sale del código (camino principal) -->
+        <path d="M 940,512 V 568 Q 940,576 932,576 H 128 Q 120,576 120,568 V 512" fill="none" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <!-- Top 3 → Usuario -->
+        <line x1="92" y1="432" x2="92" y2="184" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Explicador → Usuario -->
+        <path d="M 620,432 V 320 Q 620,312 612,312 H 156 Q 148,312 148,304 V 184" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- Rótulos de flecha (máscara opaca, 8 px de aire) -->
+        <rect x="948" y="200" width="116" height="16" rx="2" fill="#f5f7fa"/>
+        <text x="1006" y="212" fill="#5b6b82" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PEDIDO VÁLIDO</text>
+
+        <rect x="948" y="380" width="124" height="16" rx="2" fill="#f5f7fa"/>
+        <text x="1010" y="392" fill="#5b6b82" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ELIGE FACTORES</text>
+
+        <rect x="728" y="448" width="84" height="16" rx="2" fill="#f5f7fa"/>
+        <text x="770" y="460" fill="#5b6b82" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">EVIDENCIA</text>
+
+        <rect x="496" y="552" width="68" height="16" rx="2" fill="#f5f7fa"/>
+        <text x="530" y="564" fill="#1d4ed8" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RANKING</text>
+
+        <rect x="100" y="360" width="124" height="16" rx="2" fill="#f5f7fa"/>
+        <text x="162" y="372" fill="#5b6b82" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MUESTRA EL TOP</text>
+
+        <rect x="334" y="288" width="100" height="16" rx="2" fill="#f5f7fa"/>
+        <text x="384" y="300" fill="#5b6b82" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">EXPLICACIÓN</text>
+
+        <!-- Usuario (inicio y fin: óvalo) -->
+        <rect x="40" y="104" width="160" height="80" rx="20" fill="#f5f7fa"/>
+        <rect x="40" y="104" width="160" height="80" rx="20" fill="rgba(71,85,105,0.10)" stroke="#5b6b82" stroke-width="1"/>
+        <text x="120" y="142" fill="#0f172a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Usuario</text>
+        <text x="120" y="162" fill="#475569" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">escribe o dicta</text>
+
+        <!-- Escudo -->
+        <rect x="256" y="104" width="160" height="80" rx="6" fill="#f5f7fa"/>
+        <rect x="256" y="104" width="160" height="80" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+        <rect x="264" y="112" width="44" height="12" rx="2" fill="transparent" stroke="rgba(15,23,42,0.40)" stroke-width="0.8"/>
+        <text x="286" y="121" fill="rgba(15,23,42,0.80)" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CÓDIGO</text>
+        <text x="336" y="150" fill="#0f172a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Escudo</text>
+        <text x="336" y="170" fill="#475569" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">prompt injection</text>
+
+        <!-- Guardián -->
+        <rect x="456" y="104" width="160" height="80" rx="6" fill="#f5f7fa"/>
+        <rect x="456" y="104" width="160" height="80" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+        <rect x="464" y="112" width="28" height="12" rx="2" fill="transparent" stroke="rgba(15,23,42,0.40)" stroke-width="0.8"/>
+        <text x="478" y="121" fill="rgba(15,23,42,0.80)" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LLM</text>
+        <text x="536" y="150" fill="#0f172a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Guardián</text>
+        <text x="536" y="170" fill="#475569" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">¿pedido legítimo?</text>
+
+        <!-- Coherencia -->
+        <rect x="656" y="104" width="160" height="80" rx="6" fill="#f5f7fa"/>
+        <rect x="656" y="104" width="160" height="80" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+        <rect x="664" y="112" width="44" height="12" rx="2" fill="transparent" stroke="rgba(15,23,42,0.40)" stroke-width="0.8"/>
+        <text x="686" y="121" fill="rgba(15,23,42,0.80)" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CÓDIGO</text>
+        <text x="736" y="150" fill="#0f172a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Coherencia</text>
+        <text x="736" y="170" fill="#475569" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">cifras y lugar</text>
+
+        <!-- Intérprete -->
+        <rect x="860" y="264" width="160" height="80" rx="6" fill="#f5f7fa"/>
+        <rect x="860" y="264" width="160" height="80" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+        <rect x="868" y="272" width="28" height="12" rx="2" fill="transparent" stroke="rgba(15,23,42,0.40)" stroke-width="0.8"/>
+        <text x="882" y="281" fill="rgba(15,23,42,0.80)" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LLM</text>
+        <text x="940" y="310" fill="#0f172a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Intérprete</text>
+        <text x="940" y="330" fill="#475569" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">texto → perfil</text>
+
+        <!-- Motor determinista (focal) -->
+        <rect x="840" y="432" width="200" height="80" rx="6" fill="#f5f7fa"/>
+        <rect x="840" y="432" width="200" height="80" rx="6" fill="rgba(29,78,216,0.08)" stroke="#1d4ed8" stroke-width="1.2"/>
+        <rect x="848" y="440" width="44" height="12" rx="2" fill="transparent" stroke="rgba(29,78,216,0.40)" stroke-width="0.8"/>
+        <text x="870" y="449" fill="rgba(29,78,216,0.90)" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CÓDIGO</text>
+        <text x="940" y="478" fill="#0f172a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Motor determinista</text>
+        <text x="940" y="498" fill="#475569" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">puntaje y veto del PRC</text>
+
+        <!-- Datos (cilindro) -->
+        <path d="M 1080,444 A 80,12 0 0 1 1240,444 V 500 A 80,12 0 0 1 1080,500 Z" fill="#f5f7fa"/>
+        <path d="M 1080,444 A 80,12 0 0 1 1240,444 V 500 A 80,12 0 0 1 1080,500 Z" fill="rgba(15,23,42,0.05)" stroke="#475569" stroke-width="1"/>
+        <path d="M 1080,444 A 80,12 0 0 0 1240,444" fill="none" stroke="#475569" stroke-width="1"/>
+        <text x="1160" y="482" fill="#0f172a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Datos reales</text>
+        <text x="1160" y="500" fill="#475569" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Censo·PRC·SII·OSM</text>
+
+        <!-- Explicador -->
+        <rect x="540" y="432" width="160" height="80" rx="6" fill="#f5f7fa"/>
+        <rect x="540" y="432" width="160" height="80" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+        <rect x="548" y="440" width="28" height="12" rx="2" fill="transparent" stroke="rgba(15,23,42,0.40)" stroke-width="0.8"/>
+        <text x="562" y="449" fill="rgba(15,23,42,0.80)" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LLM</text>
+        <text x="620" y="478" fill="#0f172a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Explicador</text>
+        <text x="620" y="498" fill="#475569" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">porqué con fuentes</text>
+
+        <!-- Top 3 en el mapa -->
+        <rect x="40" y="432" width="160" height="80" rx="6" fill="#f5f7fa"/>
+        <rect x="40" y="432" width="160" height="80" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+        <rect x="48" y="440" width="60" height="12" rx="2" fill="transparent" stroke="rgba(15,23,42,0.40)" stroke-width="0.8"/>
+        <text x="78" y="449" fill="rgba(15,23,42,0.80)" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RESULTADO</text>
+        <text x="120" y="478" fill="#0f172a" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Top 3</text>
+        <text x="120" y="498" fill="#475569" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">zonas en el mapa</text>
+
+        <!-- Nota editorial -->
+        <text x="1240" y="588" fill="#0f172a" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="end">Los números los calcula el código;</text>
+        <text x="1240" y="608" fill="#0f172a" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="end">los agentes los explican.</text>
+
+        <!-- Leyenda -->
+        <line x1="40" y1="656" x2="1240" y2="656" stroke="rgba(15,23,42,0.10)" stroke-width="0.8"/>
+        <text x="40" y="681" fill="#475569" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEYENDA</text>
+        <rect x="128" y="672" width="28" height="12" rx="2" fill="transparent" stroke="rgba(15,23,42,0.40)" stroke-width="0.8"/>
+        <text x="142" y="681" fill="rgba(15,23,42,0.80)" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LLM</text>
+        <text x="166" y="682" fill="#475569" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">agente con modelo de lenguaje</text>
+        <rect x="392" y="672" width="44" height="12" rx="2" fill="transparent" stroke="rgba(15,23,42,0.40)" stroke-width="0.8"/>
+        <text x="414" y="681" fill="rgba(15,23,42,0.80)" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CÓDIGO</text>
+        <text x="446" y="682" fill="#475569" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">regla determinista y testeada</text>
+        <rect x="672" y="672" width="20" height="12" rx="2" fill="rgba(29,78,216,0.08)" stroke="#1d4ed8" stroke-width="1"/>
+        <text x="702" y="682" fill="#475569" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">donde se calculan los puntajes y el orden</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

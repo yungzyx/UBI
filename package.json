@@ -1,6 +1,7 @@
 {
   "name": "ubi",
   "version": "0.1.0",
+  "description": "UBI recomienda dónde instalar un negocio en Santiago cruzando Censo, Plan Regulador, SII, OpenStreetMap y transporte, con locales disponibles y plan de trámites.",
   "private": true,
   "packageManager": "pnpm@12.11.2",
   "engines": {
