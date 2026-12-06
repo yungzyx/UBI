@@ -63,6 +63,46 @@
   white-space: nowrap;
 }
 
+.ejemplos {
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, #000 85%, transparent);
+  padding-right: 1.5rem;
+}
+
+.ejemplos::-webkit-scrollbar {
+  display: none;
+}
+
+.ejemplo {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--fondo);
+  color: var(--tinta-suave);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.ejemplo:hover:not(:disabled),
+.ejemplo[aria-pressed="true"] {
+  border-color: var(--acento);
+  color: var(--acento-oscuro);
+}
+
+.ejemplo:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .ayuda {
   margin-top: -0.2rem;
   font-size: 0.74rem;

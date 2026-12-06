@@ -236,14 +236,32 @@ export function PanelPorque({
   if (!resultado) {
     return (
       <div className={estilos.panel} aria-busy={cargando}>
-        <section className={estilos.vacio}>
-          <h2>{cargando ? "Analizando zonas…" : "El porqué de cada zona"}</h2>
-          <ol>
-            <li>Describe tu negocio</li>
-            <li>Revisamos el Plan Regulador</li>
-            <li>Te explicamos cada cifra</li>
-          </ol>
-        </section>
+        {cargando ? (
+          <section className={estilos.vacio} role="status">
+            <h2>Analizando zonas…</h2>
+            <p className={estilos.textoTenue}>Suele tardar entre 10 y 15 segundos. Mientras, UBI:</p>
+            <ol>
+              <li>interpreta tu negocio y elige sus factores</li>
+              <li>revisa el Plan Regulador zona por zona</li>
+              <li>puntúa cada factor con datos reales</li>
+              <li>redacta el porqué y la deliberación</li>
+            </ol>
+            <div className={estilos.esqueletoRanking} aria-hidden>
+              <span />
+              <span />
+              <span />
+            </div>
+          </section>
+        ) : (
+          <section className={estilos.vacio}>
+            <h2>El porqué de cada zona</h2>
+            <ol>
+              <li>Describe tu negocio</li>
+              <li>Revisamos el Plan Regulador</li>
+              <li>Te explicamos cada cifra</li>
+            </ol>
+          </section>
+        )}
       </div>
     );
   }

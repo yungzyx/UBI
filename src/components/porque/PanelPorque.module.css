@@ -40,6 +40,37 @@
   gap: 0.45rem;
 }
 
+.vacio > p {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+}
+
+.esqueletoRanking {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.esqueletoRanking span {
+  height: 3.1rem;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #eef2f6 25%, #f7f9fb 50%, #eef2f6 75%);
+  background-size: 200% 100%;
+  animation: brilloRanking 1.3s linear infinite;
+}
+
+@keyframes brilloRanking {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esqueletoRanking span {
+    animation: none;
+  }
+}
+
 .ranking {
   display: flex;
   flex-direction: column;

@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EntradaChat, type SlotMicrofono } from "@/components/chat/EntradaChat";
 import { usePinturaFactores } from "@/components/mapa/usePinturaFactores";
 import { PerfilInterpretado } from "@/components/perfil/PerfilInterpretado";
@@ -51,6 +51,30 @@ async function describirError(respuesta: Response): Promise<string> {
     }
   } catch {}
   return `El servidor respondió con el código ${respuesta.status}.`;
+}
+
+// El último análisis sobrevive a la ida y vuelta a la reserva. Si el navegador no deja guardar, no pasa nada.
+const CLAVE_SESION = "ubi:ultimo-analisis";
+
+function guardarSesion(texto: string, resultado: ResultadoAnalisis) {
+  try {
+    sessionStorage.setItem(CLAVE_SESION, JSON.stringify({ texto, resultado }));
+  } catch {
+    try {
+      sessionStorage.removeItem(CLAVE_SESION);
+    } catch {}
+  }
+}
+
+function leerSesion(): { texto: string; resultado: ResultadoAnalisis } | null {
+  try {
+    const guardado: unknown = JSON.parse(sessionStorage.getItem(CLAVE_SESION) ?? "null");
+    if (!guardado || typeof guardado !== "object") return null;
+    const { texto, resultado } = guardado as { texto?: unknown; resultado?: unknown };
+    return typeof texto === "string" && esResultadoAnalisis(resultado) ? { texto, resultado } : null;
+  } catch {
+    return null;
+  }
 }
 
 const microfonoPorDefecto: SlotMicrofono = ({ setTexto, enviar, deshabilitado }) => (
@@ -107,6 +131,7 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
       setResultado(datos);
       setSeleccion(datos.top[0]?.zona ?? datos.todas[0]?.zona ?? null);
       setZonasLocales(null);
+      guardarSesion(limpio, datos);
     } catch (e) {
       if (controlador.signal.aborted) return;
       const mensaje =
@@ -119,6 +144,14 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
     } finally {
       if (controladorRef.current === controlador) setCargando(false);
     }
+  }, []);
+
+  useEffect(() => {
+    const guardado = leerSesion();
+    if (!guardado) return;
+    setTexto(guardado.texto);
+    setResultado(guardado.resultado);
+    setSeleccion(guardado.resultado.top[0]?.zona ?? guardado.resultado.todas[0]?.zona ?? null);
   }, []);
 
   const reintentar = useCallback(() => {

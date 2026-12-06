@@ -1,7 +1,20 @@
 "use client";
 
 import type { KeyboardEvent, ReactNode } from "react";
+import { CASOS_DEMO_TEXTOS } from "@/lib/agentes/casos-demo";
 import estilos from "./EntradaChat.module.css";
+
+/** Nombre corto de cada caso de ejemplo; el texto que entra al campo es el exacto del caso. */
+const ETIQUETA_EJEMPLO: Record<string, string> = {
+  "zapateria-abierta": "Tienda de zapatos",
+  "veterinaria-abierta": "Veterinaria",
+  "restaurante-metro": "Restaurante · Manuel Montt",
+  "restaurante-oficinas": "Restaurante · oficinas",
+  "restaurante-barato": "Almuerzos baratos",
+};
+const EJEMPLOS = [...CASOS_DEMO_TEXTOS].sort(
+  (a, b) => Object.keys(ETIQUETA_EJEMPLO).indexOf(a.id) - Object.keys(ETIQUETA_EJEMPLO).indexOf(b.id),
+);
 
 export interface ContextoMicrofono {
   setTexto: (texto: string) => void;
@@ -81,6 +94,21 @@ export function EntradaChat({
             "Analizar zonas"
           )}
         </button>
+      </div>
+      <div className={estilos.ejemplos} role="group" aria-label="Ejemplos para probar">
+        {EJEMPLOS.map((caso) => (
+          <button
+            key={caso.id}
+            type="button"
+            className={estilos.ejemplo}
+            title={caso.texto}
+            disabled={cargando}
+            aria-pressed={texto === caso.texto}
+            onClick={() => onTextoChange(caso.texto)}
+          >
+            {ETIQUETA_EJEMPLO[caso.id] ?? caso.id}
+          </button>
+        ))}
       </div>
       {cargando ? (
         <p className={estilos.estado} role="status">
