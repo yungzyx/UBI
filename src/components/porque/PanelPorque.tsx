@@ -60,6 +60,35 @@ export function topElegible(resultado: ResultadoAnalisis) {
   return resultado.top.filter((z) => z.normativa.permitido === true).slice(0, 3);
 }
 
+const zonasTexto = (n: number) => `${formatearNumero(n)} ${n === 1 ? "zona" : "zonas"}`;
+
+/**
+ * Por qué no hay top. UBI nunca recomienda una zona que el Plan Regulador no permite con certeza
+ * (AGENTS.md, regla 4): sin uso equivalente todas quedan ambiguas, y si el giro está prohibido en
+ * todas, se descartan. En ambos casos el usuario tiene que saberlo, no ver un ranking vacío.
+ */
+export function avisoSinTop(resultado: ResultadoAnalisis): { titulo: string; texto: string } | null {
+  if (topElegible(resultado).length > 0) return null;
+  const ambiguas = resultado.todas.filter((z) => z.normativa.permitido === "ambiguo").length;
+  const descartadas = resultado.descartadas.length;
+  if (!resultado.perfil.factores.giroNormativa) {
+    return {
+      titulo: `No podemos confirmar dónde se permite «${resultado.perfil.descripcionGiro}»`,
+      texto:
+        `Tu giro no aparece en el Plan Regulador que tenemos digitalizado, así que las ${zonasTexto(ambiguas + descartadas)} ` +
+        "analizadas quedan «a consultar». UBI no recomienda una zona sin saber si tu giro está permitido ahí: " +
+        "antes de arrendar, consulta en la Dirección de Obras Municipales (DOM) de la comuna.",
+    };
+  }
+  return {
+    titulo: "Ninguna zona analizada permite tu giro",
+    texto:
+      `El Plan Regulador prohíbe tu giro en ${zonasTexto(descartadas)}` +
+      (ambiguas > 0 ? ` y en otras ${zonasTexto(ambiguas)} la norma no es clara.` : ".") +
+      " Prueba en otra comuna o consulta en la Dirección de Obras Municipales (DOM).",
+  };
+}
+
 function ResumenRanking({
   resultado,
   infoZonas,
@@ -321,6 +350,19 @@ export function PanelPorque({
             <h2>Tus mejores zonas aparecerán aquí</h2>
           </section>
         )}
+      </div>
+    );
+  }
+
+  const sinTop = avisoSinTop(resultado);
+  if (sinTop) {
+    return (
+      <div className={estilos.panel} aria-busy={cargando}>
+        <FranjaImpacto resultado={resultado} />
+        <section className={estilos.vacio} role="status">
+          <h2>{sinTop.titulo}</h2>
+          <p className={estilos.textoTenue}>{sinTop.texto}</p>
+        </section>
       </div>
     );
   }
