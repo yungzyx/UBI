@@ -5,6 +5,12 @@ const ETIQUETAS_GIRO: Record<string, string> = {
   restaurante: "Restaurante",
   comercio_menor: "Comercio menor",
   oficina: "Oficina",
+  servicios_personales: "Servicios personales",
+  centro_medico: "Centro médico",
+  veterinaria: "Veterinaria",
+  gimnasio: "Gimnasio",
+  bar: "Bar",
+  botilleria: "Botillería",
   vivienda: "Vivienda",
   areas_verdes: "Áreas verdes",
 };

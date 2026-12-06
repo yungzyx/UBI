@@ -240,14 +240,17 @@ export interface ParametrosFactores {
 **Contrato propuesto:** `PlanTramites` en [docs/CONTRATOS.md](docs/CONTRATOS.md). Endpoint aparte, `POST /api/tramites { perfil, zona, avisoId? }`, para no sumar latencia ni riesgo al camino principal.
 
 ### Plan B
-- `data/demo-cache/` guarda 3 casos precalculados con datos reales y LLM:
+- `data/demo-cache/` guarda 5 casos precalculados con datos reales y LLM:
   - `restaurante-metro`: «Busco un local para un restaurante familiar cerca del Metro Manuel Montt, con poca competencia y unos 80 m2.»
   - `restaurante-oficinas`: «Quiero abrir un restaurante de comida peruana en Providencia para trabajadores de oficina, con un arriendo de hasta 2,5 millones.»
   - `restaurante-barato`: «Restaurante de almuerzos barato para estudiantes, máximo 1,2 millones de arriendo.»
+  - `zapateria-abierta` (pregunta abierta, sin lugar → toda la comuna): «¿Dónde instalo mi tienda de zapatos en Providencia?» → `comercio_menor`.
+  - `veterinaria-abierta` (pregunta abierta): «Quiero abrir una clínica veterinaria, ¿dónde me conviene?» → `veterinaria`.
+  - Los textos exactos están en `src/lib/agentes/casos-demo.ts`.
 - Se sirve un caso en dos situaciones:
   - si se fuerza (`UBI_PLAN_B=1`, `?planB=1`, header `x-ubi-plan-b`, o `planB: true` en el body);
   - si cae el LLM o falla el pipeline y el texto coincide **exacto** con un caso.
-- Se regeneran con `data/demo-cache/generar.ts`.
+- Se regeneran con `data/demo-cache/generar.ts` (todos) o `generar.ts <id> <id>` (solo esos). Cada caso pesa menos de 3 MB (sin ubicación ~2,1 MB).
 
 ---
 
@@ -315,7 +318,7 @@ export interface ParametrosFactores {
 ## 8. Guion del demo (2–3 min)
 
 1. **El dolor (20 s):** «Una pyme que se equivoca de local pierde sus ahorros. Y a veces arrienda donde su giro ni siquiera está permitido.»
-2. **La entrada (20 s):** una pregunta abierta, sin lugar: «Quiero abrir [un restaurante / una tienda de zapatos], ¿dónde lo instalo?». En pantalla aparece el perfil interpretado con **los factores que eligió la IA, sus pesos y por qué** (pendiente F5: hoy el caso preparado es `restaurante-metro`).
+2. **La entrada (20 s):** una pregunta abierta, sin lugar: «Quiero abrir [un restaurante / una tienda de zapatos], ¿dónde lo instalo?». En pantalla aparece el perfil interpretado con **los factores que eligió la IA, sus pesos y por qué** (casos preparados: `zapateria-abierta` y `veterinaria-abierta`; el whoa clásico sigue en `restaurante-metro`).
 3. **El análisis (30 s):** el mapa de Providencia se pinta departamento por departamento y queda coloreado por `puntajeFinal`. Aparecen las 3 mejores zonas.
 4. **La deliberación y el porqué (40 s):** clic en la #1 → radar del vector, los departamentos debatiendo y la explicación con fuentes.
 5. **El momento whoa (20 s):** la mejor zona descartada (`descartadas[0]`; en el caso clásico, Barros Borgoño) se ilumina con su puesto («habría sido tu mejor opción» o «habría quedado #N») y luego se apaga en rojo con su artículo (**Art. 6.2.14, cuadro 34**).
@@ -375,7 +378,7 @@ No se agregan features grandes. El impacto ahora sale de que el jurado **vea** l
 | **T1** | **Tabla de trámites:** `data/tramites.json` con los candidatos de la sección 4 verificados contra la fuente oficial, y su test de forma | 1 · Datos | Cada trámite con `Fuente` oficial y fecha; ninguno sin verificar |
 | **T2** | **Gestor de trámites:** contrato `PlanTramites` en `types.ts`, `agentes/tramites.ts` (condiciones con LLM y plantilla, selección y orden por código, borrador de consulta a la DOM) y `POST /api/tramites`, con mock | 2 · Agentes | Restaurante con alcohol y sin alcohol dan planes distintos; zona ambigua parte por la DOM; sin LLM responde con plantilla |
 | **T3** | **UI de trámites:** botón «Qué necesito para abrir aquí» en la zona y en el aviso, checklist en orden con fuentes y la advertencia visible | 3 · UI | Se ve con el mock y con la API real |
-| **F5** | **Plan B y guion:** casos nuevos con pregunta abierta y giros distintos (por ejemplo, «¿Dónde instalo mi tienda de zapatos?», «Quiero abrir un hospital veterinario»), sin ubicación; guion del demo arranca con una pregunta abierta | 2 · Agentes + 4 · Entrega | 3 o más casos regenerados con LLM. Ya no está bloqueado: `prc-usos.json` tiene `comercio_menor` y `veterinaria`. Los 3 casos de restaurante ya están regenerados con el contrato nuevo |
+| **F5** | ✅ Plan B hecho (persona 2): `zapateria-abierta` y `veterinaria-abierta`, preguntas abiertas sin ubicación, con perfil, explicación y deliberación del LLM (top no vacío; ~10 s en vivo). **Falta (persona 4):** que el guion arranque con una de ellas | 2 · Agentes + 4 · Entrega | — |
 
 **Personas:** 1 = Datos y Evaluadores · 2 = Motor y Agentes · 3 = UI y Animación · 4 = Pitch, Voz y Deploy. Las personas 2 y 3 comparten solo el contrato `Deliberacion`. La persona 3 trabaja contra el mock mientras la 2 construye.
 

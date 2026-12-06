@@ -20,7 +20,12 @@ const analizarCaso = (id: string) => {
   return { perfil, ranking: analizarZonas(perfil, zonas) };
 };
 
-describe.each(CASOS_DEMO_TEXTOS.map((c) => c.id))("caso de demo %s con datos reales", (id) => {
+// Solo los casos de restaurante: sin LLM, un giro abierto (zapatería, veterinaria) queda «ambiguo» a
+// propósito (AGENTS.md, regla 4 del catálogo de factores). Los casos abiertos se prueban con su perfil
+// del LLM guardado en el plan B (tests/agentes/analizar.test.ts).
+const CASOS_SIN_LLM = CASOS_DEMO_TEXTOS.filter((c) => c.id.startsWith("restaurante-"));
+
+describe.each(CASOS_SIN_LLM.map((c) => c.id))("caso de demo %s con datos reales", (id) => {
   const { ranking } = analizarCaso(id);
 
   it("solo devuelve zonas de Providencia", () => {

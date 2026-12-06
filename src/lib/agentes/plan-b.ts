@@ -2,6 +2,8 @@ import type { ResultadoAnalisis } from "@/lib/types";
 import restauranteBarato from "@data/demo-cache/restaurante-barato.json";
 import restauranteMetro from "@data/demo-cache/restaurante-metro.json";
 import restauranteOficinas from "@data/demo-cache/restaurante-oficinas.json";
+import veterinariaAbierta from "@data/demo-cache/veterinaria-abierta.json";
+import zapateriaAbierta from "@data/demo-cache/zapateria-abierta.json";
 import { normalizarTexto } from "./config";
 
 export interface CasoDemo {
@@ -12,7 +14,13 @@ export interface CasoDemo {
   resultado: ResultadoAnalisis;
 }
 
-export const CASOS_DEMO = [restauranteOficinas, restauranteMetro, restauranteBarato] as unknown as CasoDemo[];
+export const CASOS_DEMO = [
+  restauranteOficinas,
+  restauranteMetro,
+  restauranteBarato,
+  zapateriaAbierta,
+  veterinariaAbierta,
+] as unknown as CasoDemo[];
 
 const SIMILITUD_MINIMA = 0.5;
 
