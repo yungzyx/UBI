@@ -31,6 +31,8 @@ const DUR_ONDAS = 1700;
 const DUR_VETO = 800;
 const DUR_ALZA = 1300;
 const METROS_POR_PUNTO = 7;
+/** Desde que parte el revelado hasta que las columnas del top quedan arriba. */
+export const MS_HASTA_ALZA = DUR_ONDAS + DUR_VETO * 0.6 + DUR_ALZA;
 
 function centroDe(parcial: ResultadoParcial): [number, number] {
   const u = (parcial.perfil as { ubicacion?: { lat: number; lng: number } }).ubicacion;
@@ -69,7 +71,7 @@ function coleccion(parcial: ResultadoParcial, centro: [number, number]): Feature
 }
 
 const facil = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
-const rebote = (t: number) => {
+export const rebote = (t: number) => {
   const x = Math.min(1, Math.max(0, t));
   const c1 = 1.4;
   return 1 + (c1 + 1) * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);

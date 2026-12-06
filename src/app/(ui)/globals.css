@@ -96,6 +96,42 @@ select {
   font-size: 0.75rem;
 }
 
+/* Controles de zoom del mapa: gota de vidrio, como el resto de la interfaz, y 40 px por botón. */
+.maplibregl-map .maplibregl-ctrl-group,
+.maplibregl-map .maplibregl-ctrl-group:not(:empty) {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--vidrio-denso);
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
+  box-shadow: var(--vidrio-sombra);
+}
+
+.maplibregl-map .maplibregl-ctrl-group button {
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+}
+
+.maplibregl-map .maplibregl-ctrl-group button + button {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.maplibregl-map .maplibregl-ctrl-group button:not(:disabled):hover {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+.maplibregl-map .maplibregl-ctrl-top-right .maplibregl-ctrl {
+  margin: 14px 12px 0 0;
+}
+
+.maplibregl-map .maplibregl-ctrl-attrib {
+  border-radius: 999px 0 0 0;
+  background: rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
 /* Velo de grano: textura de papel muy tenue, fija y sin capturar clics. */
 body::after {
   content: "";

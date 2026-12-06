@@ -31,6 +31,7 @@ export function TarjetaComparacion({ comparacion, nombreZona, onVer, onCerrar }:
   return (
     <motion.section
       className={estilos.tarjeta}
+      data-riel="abajo" // el mapa encuadra el top por encima de esta tarjeta (margenEncuadre)
       aria-label="Comparación entre tu preferencia y la mejor opción del análisis"
       initial={{ opacity: 0, y: 24, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}

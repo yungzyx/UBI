@@ -10,6 +10,7 @@ import {
   type ExpressionSpecification,
   type GeoJSONSource,
   type LngLatBoundsLike,
+  type StyleSpecification,
 } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatearNumero } from "@/components/porque/formato";
@@ -17,7 +18,7 @@ import { ETIQUETA_FACTOR, FACTORES } from "@/lib/factores";
 import { COMUNAS_PREDETERMINADAS, comunaDeZona, esComunaVerificada } from "@/lib/comunas";
 import type { FactorId, ResultadoAnalisis } from "@/lib/types";
 import type { EstadoVeto, FaseVeto } from "@/components/veto/SecuenciaVeto";
-import { animarRevelado, dibujarComparacion } from "@/components/vivo/revelado";
+import { animarRevelado, dibujarComparacion, MS_HASTA_ALZA, rebote } from "@/components/vivo/revelado";
 import type { ResultadoParcial } from "@/components/vivo/useAnalisisEnVivo";
 import { PALETA_PUNTAJE } from "./escala";
 import { COLOR_MEDALLA, NOMBRE_MEDALLA } from "./medallas";
@@ -72,8 +73,72 @@ type Filtro = Parameters<MapaMapLibre["setFilter"]>[1];
 setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).href);
 
 const CENTRO_POR_DEFECTO: [number, number] = [-70.6483, -33.4569];
+
+/**
+ * Mapa base vectorial (CARTO Voyager, datos de OpenStreetMap): nítido en cualquier zoom y pantalla,
+ * con avenidas y parques suaves, para que resalten las comunas y las medallas.
+ */
+const ESTILO_BASE = "https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json";
+/** Respaldo si el estilo vectorial no carga: las teselas raster de OpenStreetMap de siempre. */
+const ESTILO_RESPALDO: StyleSpecification = {
+  version: 8,
+  sources: {
+    osm: {
+      type: "raster",
+      tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+      tileSize: 256,
+      maxzoom: 19,
+      attribution:
+        '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Colaboradores de OpenStreetMap</a>',
+    },
+  },
+  layers: [{ id: "osm", type: "raster", source: "osm", paint: { "raster-saturation": -0.65 } }],
+};
+const ESPERA_ESTILO_MS = 6000;
 const RAYADO = "rayado-descartada";
-const CAPAS_CLIC = ["zonas-relleno", "descartadas-relleno"];
+const CAPAS_CLIC = ["zonas-relleno", "descartadas-relleno", "zonas-3d"];
+/**
+ * Vista 3D de cada resultado: la cámara se inclina y gira despacio, el top 3 se levanta como columnas
+ * (más altas cuanto mejor puntaje) y de cerca aparecen los edificios con su altura real.
+ */
+const INCLINACION_TOP = 50;
+const ZOOM_MAX_TOP = 14.8;
+const RUMBO_TOP = -18;
+const INCLINACION_ZONA = 58;
+const GIRO_ZONA = 45;
+const GIRO_ORBITA = 40;
+const MS_ORBITA = 18000;
+const MS_VUELO = 1800;
+const MS_ALZA = 1300;
+
+/** Altura de las columnas del top: de lejos, 7 m por punto (se ven en toda la comuna); de cerca, a escala de los edificios. */
+function alturaColumnas(alza: number): ExpressionSpecification {
+  return ["interpolate", ["linear"], ["zoom"], 13, ["*", ["get", "puntaje"], 7 * alza], 16, ["*", ["get", "puntaje"], 0.7 * alza]];
+}
+
+/**
+ * Giro lento de la cámara alrededor del centro del espacio libre del mapa, cuando termina el vuelo.
+ * Cualquier gesto del usuario lo corta. Devuelve la cancelación.
+ */
+function programarOrbita(mapa: MapaMapLibre, esperaMs: number): () => void {
+  let cortada = false;
+  const cortar = (evento: { originalEvent?: unknown }) => {
+    if (evento.originalEvent) cortada = true;
+  };
+  mapa.on("movestart", cortar);
+  const espera = setTimeout(() => {
+    if (cortada || mapa.isMoving()) return;
+    const contenedor = mapa.getContainer();
+    const m = margenEncuadre(contenedor);
+    const centro = mapa.unproject([(m.left + contenedor.clientWidth - m.right) / 2, (m.top + contenedor.clientHeight - m.bottom) / 2]);
+    mapa.easeTo({ bearing: mapa.getBearing() + GIRO_ORBITA, duration: MS_ORBITA, easing: (t) => (1 - Math.cos(Math.PI * t)) / 2, around: centro });
+  }, esperaMs);
+  return () => {
+    cortada = true;
+    clearTimeout(espera);
+    mapa.off("movestart", cortar);
+  };
+}
 /**
  * Capas del estado final y su opacidad de siempre. Mientras el mapa se pinta por departamento quedan en 0
  * (incluida la selección: delataría la #1). Se usa la opacidad y no `visibility` ni un `fill-color` nuevo
@@ -146,6 +211,7 @@ function margenEncuadre(contenedor: HTMLElement | null) {
     const solapa = r.bottom > mapa.top && r.top < mapa.bottom && r.right > mapa.left && r.left < mapa.right;
     if (!solapa || getComputedStyle(riel).position !== "absolute") continue;
     if (riel.dataset.riel === "izq") margen.left = Math.max(margen.left, r.right - mapa.left + 32);
+    else if (riel.dataset.riel === "abajo") margen.bottom = Math.max(margen.bottom, mapa.bottom - r.top + 28);
     else margen.right = Math.max(margen.right, mapa.right - r.left + 32);
   }
   return margen;
@@ -237,6 +303,13 @@ export default function MapaZonas({
   const entradaListaRef = useRef(false);
   const comunasActivasRef = useRef<string[] | null>(null);
   const [sobre, setSobre] = useState<string | null>(null);
+  // El mapa se acercó a la zona elegida: se ofrece volver a ver el top completo.
+  const [enfocada, setEnfocada] = useState(false);
+  const seleccionPreviaRef = useRef<{ zonas: ResultadoAnalisis["zonas"] | undefined; seleccion: string | null }>({ zonas: undefined, seleccion: null });
+  const habiaResultadoRef = useRef(false);
+  const reveladoDesdeRef = useRef<number | null>(null);
+  const pararOrbitaRef = useRef<() => void>(() => {});
+  const zonasResultado = resultado?.zonas;
 
   useEffect(() => {
     seleccionarRef.current = onSeleccionar;
@@ -263,20 +336,7 @@ export default function MapaZonas({
     let temporizadorEntrada: ReturnType<typeof setTimeout> | undefined;
     const mapa = new MapaMapLibre({
       container: contenedor,
-      style: {
-        version: 8,
-        sources: {
-          osm: {
-            type: "raster",
-            tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-            tileSize: 256,
-            maxzoom: 19,
-            attribution:
-              '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Colaboradores de OpenStreetMap</a>',
-          },
-        },
-        layers: [{ id: "osm", type: "raster", source: "osm", paint: { "raster-saturation": -0.65 } }],
-      },
+      style: ESTILO_BASE,
       ...(limites ? { bounds: limites, fitBoundsOptions: { padding: margenEncuadre(contenedor) } } : { center: CENTRO_POR_DEFECTO, zoom: 12 }),
       attributionControl: { compact: false },
       locale: {
@@ -287,6 +347,20 @@ export default function MapaZonas({
     });
     mapa.addControl(new NavigationControl({ showCompass: false }), "top-right");
 
+    // Si el estilo vectorial no llega (sin red hacia el CDN, o tarda demasiado), el mapa sigue con el raster.
+    let cargado = false;
+    const usarRespaldo = () => {
+      if (cargado) return;
+      cargado = true; // una sola vez
+      console.warn("[mapa] el estilo vectorial no cargó: se usa el mapa raster de respaldo");
+      mapa.setStyle(ESTILO_RESPALDO);
+    };
+    const esperaEstilo = setTimeout(usarRespaldo, ESPERA_ESTILO_MS);
+    const alErrorDeEstilo = (evento: { error?: { message?: string } }) => {
+      if (!mapa.isStyleLoaded() && /style|Failed to fetch|NetworkError|AJAXError/i.test(evento.error?.message ?? "")) usarRespaldo();
+    };
+    mapa.on("error", alErrorDeEstilo);
+
     // Entrada: la cámara parte un poco más lejos y se acerca a la región mientras aparecen las comunas.
     const camara = limites ? mapa.cameraForBounds(limites, { padding: margenEncuadre(contenedor) }) : undefined;
     if (camara && !reducido) {
@@ -295,6 +369,13 @@ export default function MapaZonas({
     }
 
     mapa.on("load", () => {
+      cargado = true;
+      clearTimeout(esperaEstilo);
+      mapa.off("error", alErrorDeEstilo);
+      prepararBase(mapa);
+      // Las capas de UBI van debajo de los nombres del mapa base: las calles se siguen leyendo sobre las zonas.
+      const bajoEtiquetas = mapa.getStyle().layers.find((capa) => capa.type === "symbol")?.id;
+      const agregar = (capa: Parameters<MapaMapLibre["addLayer"]>[0]) => mapa.addLayer(capa, bajoEtiquetas);
       mapa.addImage(RAYADO, crearRayado());
       if (comunas.length > 0) {
         mapa.addSource("comunas", { type: "geojson", data: { type: "FeatureCollection", features: comunas } });
@@ -306,7 +387,7 @@ export default function MapaZonas({
           const filtro: ExpressionSpecification = ["==", ["get", "comuna"], f.properties.comuna];
           const id = f.properties.comuna;
           const transicion = { duration: reducido ? 0 : 700, delay: reducido ? 0 : 250 + rango[i] * paso };
-          mapa.addLayer({
+          agregar({
             id: `comuna-relleno-${f.properties.comuna}`,
             type: "fill",
             source: "comunas",
@@ -318,18 +399,17 @@ export default function MapaZonas({
               "fill-color-transition": transicion,
             },
           });
-          mapa.addLayer({
+          agregar({
             id: `comuna-borde-${f.properties.comuna}`,
             type: "line",
             source: "comunas",
             filter: filtro,
             paint: {
               "line-color": AZUL_COMUNA,
-              "line-width": esPrincipal(id) ? 2.5 : 2,
+              "line-width": esPrincipal(id) ? 2 : 1.25,
               "line-opacity": 0,
               "line-opacity-transition": transicion,
               "line-color-transition": transicion,
-              "line-dasharray": [3, 2],
             },
           });
         });
@@ -378,28 +458,28 @@ export default function MapaZonas({
         }
       }
       mapa.addSource("zonas", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-      mapa.addLayer({
+      agregar({
         id: "zonas-relleno",
         type: "fill",
         source: "zonas",
         filter: ["==", ["get", "tipo"], "rankeada"],
         paint: { "fill-color": ["get", "color"], "fill-opacity": 0.6 },
       });
-      mapa.addLayer({
+      agregar({
         id: "descartadas-base",
         type: "fill",
         source: "zonas",
         filter: ["==", ["get", "tipo"], "descartada"],
         paint: { "fill-color": "#9ca3af", "fill-opacity": 0.45 },
       });
-      mapa.addLayer({
+      agregar({
         id: "descartadas-relleno",
         type: "fill",
         source: "zonas",
         filter: ["==", ["get", "tipo"], "descartada"],
         paint: { "fill-pattern": RAYADO },
       });
-      mapa.addLayer({
+      agregar({
         id: "zonas-borde",
         type: "line",
         source: "zonas",
@@ -409,14 +489,42 @@ export default function MapaZonas({
           "line-width": 2.5,
         },
       });
-      mapa.addLayer({
+      // Edificios en 3D con la altura de OpenStreetMap: solo de cerca y solo con el mapa vectorial.
+      const edificios = mapa.getStyle().layers.find((capa) => capa.id === "building");
+      if (edificios?.type === "fill" && edificios["source-layer"]) {
+        agregar({
+          id: "edificios-3d",
+          type: "fill-extrusion",
+          source: edificios.source,
+          "source-layer": edificios["source-layer"],
+          minzoom: 14,
+          paint: {
+            "fill-extrusion-color": "#e9e4da",
+            "fill-extrusion-height": ["coalesce", ["get", "height"], 8],
+            "fill-extrusion-opacity": ["interpolate", ["linear"], ["zoom"], 14, 0, 15, 0.85],
+          },
+        });
+      }
+      // El top 3 como columnas con el color de su medalla; la altura la anima el efecto del resultado.
+      agregar({
+        id: "zonas-3d",
+        type: "fill-extrusion",
+        source: "zonas",
+        filter: ["==", ["get", "tipo"], "rankeada"],
+        paint: {
+          "fill-extrusion-color": ["get", "color"],
+          "fill-extrusion-height": alturaColumnas(0),
+          "fill-extrusion-opacity": ["interpolate", ["linear"], ["zoom"], 13, 0.92, 16, 0.6],
+        },
+      });
+      agregar({
         id: "ambiguas-borde",
         type: "line",
         source: "zonas",
         filter: ["==", ["get", "ambigua"], true],
         paint: { "line-color": "#b45309", "line-width": 3, "line-dasharray": [2, 1.5] },
       });
-      mapa.addLayer({
+      agregar({
         id: "descartadas-borde",
         type: "line",
         source: "zonas",
@@ -425,20 +533,20 @@ export default function MapaZonas({
       });
       // Pintura por departamento: una capa por factor (color fijo por su percentil), transparentes salvo durante la secuencia.
       for (const factor of FACTORES) {
-        mapa.addLayer({
+        agregar({
           id: `pintura-${factor}`,
           type: "fill",
           source: "zonas",
           paint: { "fill-color": colorPorFactor(factor), "fill-opacity": 0 },
         });
       }
-      mapa.addLayer({
+      agregar({
         id: "pintura-borde",
         type: "line",
         source: "zonas",
         paint: { "line-color": "#ffffff", "line-width": 0.8, "line-opacity": 0 },
       });
-      mapa.addLayer({
+      agregar({
         id: "veto-relleno",
         type: "fill",
         source: "zonas",
@@ -450,7 +558,7 @@ export default function MapaZonas({
           "fill-opacity-transition": { duration: 600, delay: 0 },
         },
       });
-      mapa.addLayer({
+      agregar({
         id: "veto-brillo",
         type: "line",
         source: "zonas",
@@ -466,14 +574,14 @@ export default function MapaZonas({
           "line-opacity-transition": { duration: 600, delay: 0 },
         },
       });
-      mapa.addLayer({
+      agregar({
         id: "seleccion-halo",
         type: "line",
         source: "zonas",
         filter: ["==", ["get", "id"], ""],
         paint: { "line-color": "#ffffff", "line-width": 9 },
       });
-      mapa.addLayer({
+      agregar({
         id: "seleccion-borde",
         type: "line",
         source: "zonas",
@@ -513,6 +621,7 @@ export default function MapaZonas({
     return () => {
       clearTimeout(espera);
       clearTimeout(temporizadorEntrada);
+      clearTimeout(esperaEstilo);
       observador.disconnect();
       mapa.remove();
       mapaRef.current = null;
@@ -524,6 +633,7 @@ export default function MapaZonas({
   useEffect(() => {
     const mapa = mapaRef.current;
     if (!mapa || !listo || !revelado) return;
+    reveladoDesdeRef.current = performance.now();
     return animarRevelado(mapa, revelado, { reducido: movimientoReducido() });
   }, [listo, revelado]);
 
@@ -538,22 +648,10 @@ export default function MapaZonas({
     const mapa = mapaRef.current;
     if (!mapa || !listo) return;
     (mapa.getSource("zonas") as GeoJSONSource | undefined)?.setData(coleccion);
-    // Se encuadran las comunas del top 3 (remarcadas y con su nombre), con las zonas adentro.
-    const contornosTop = (contornosRef.current?.features ?? []).filter((f) => comunasTop.includes(f.properties.comuna));
-    const limites = limitesDe([...contornosTop.map((f) => f.geometry), ...coleccion.features.map((f) => f.geometry)]);
-    const habiaResultado = limitesResultadoRef.current !== null;
+    // Se encuadran las zonas del top 3, de cerca: así se ven en 3D entre los edificios. Su comuna queda remarcada.
+    const limites = limitesDe(coleccion.features.map((f) => f.geometry));
     limitesResultadoRef.current = limites;
     mapa.resize();
-    const reducido = movimientoReducido();
-    // Con resultado, la cámara vuela a sus zonas; sin él (nueva búsqueda), vuelve a la región completa.
-    const padding = margenEncuadre(mapa.getContainer());
-    if (limites) {
-      mapa.fitBounds(limites, { padding, duration: reducido ? 0 : 1500, easing: suave, maxZoom: 15 });
-    } else if (habiaResultado && limitesRegionRef.current) {
-      // De vuelta a la región: sin la inclinación 3D que dejó el revelado del análisis.
-      const camara = mapa.cameraForBounds(limitesRegionRef.current, { padding });
-      if (camara) mapa.easeTo({ ...camara, pitch: 0, bearing: 0, duration: reducido ? 0 : 1500, easing: suave });
-    }
     const comunas = contornosRef.current?.features ?? [];
     comunasActivasRef.current = resultado ? comunasTop : null;
     if (entradaListaRef.current) {
@@ -584,6 +682,49 @@ export default function MapaZonas({
     };
   }, [coleccion, marcas, comunasTop, listo]);
 
+  // Cámara y columnas 3D de cada consulta. Depende de las zonas del resultado y no del resultado entero:
+  // la Deliberación que llega después no vuelve a mover la cámara.
+  useEffect(() => {
+    const mapa = mapaRef.current;
+    if (!mapa || !listo) return;
+    const reducido = movimientoReducido();
+    const padding = margenEncuadre(mapa.getContainer());
+    const limites = limitesResultadoRef.current;
+    pararOrbitaRef.current();
+    if (!limites) {
+      // Nueva búsqueda: de vuelta a la región completa, plana. La tarjeta de comparación aún se está
+      // cerrando, así que su margen de abajo no cuenta.
+      const camara =
+        habiaResultadoRef.current && limitesRegionRef.current ? mapa.cameraForBounds(limitesRegionRef.current, { padding: { ...padding, bottom: 72 } }) : undefined;
+      if (camara) mapa.easeTo({ ...camara, pitch: 0, bearing: 0, duration: reducido ? 0 : 1500, easing: suave });
+      habiaResultadoRef.current = false;
+      return;
+    }
+    habiaResultadoRef.current = true;
+    // La cámara vuela a las comunas del top, inclinada, y después gira despacio.
+    mapa.fitBounds(limites, { padding, duration: reducido ? 0 : MS_VUELO, easing: suave, maxZoom: ZOOM_MAX_TOP, pitch: INCLINACION_TOP, bearing: RUMBO_TOP });
+    if (!reducido) pararOrbitaRef.current = programarOrbita(mapa, MS_VUELO + 300);
+    // Las columnas suben; si el revelado en vivo ya las mostró arriba, quedan como están.
+    const desde = reveladoDesdeRef.current;
+    reveladoDesdeRef.current = null;
+    const subir = (alza: number) => mapa.setPaintProperty("zonas-3d", "fill-extrusion-height", alturaColumnas(alza));
+    if (reducido || (desde !== null && performance.now() - desde > MS_HASTA_ALZA)) {
+      subir(1);
+      return () => pararOrbitaRef.current();
+    }
+    subir(0);
+    const inicio = performance.now() + 500;
+    let cuadro = requestAnimationFrame(function paso(ahora: number) {
+      const t = (ahora - inicio) / MS_ALZA;
+      subir(Math.max(0, rebote(t)));
+      if (t < 1) cuadro = requestAnimationFrame(paso);
+    });
+    return () => {
+      cancelAnimationFrame(cuadro);
+      pararOrbitaRef.current();
+    };
+  }, [zonasResultado, listo]);
+
   useEffect(() => {
     const mapa = mapaRef.current;
     if (!mapa || !listo) return;
@@ -594,6 +735,47 @@ export default function MapaZonas({
       elemento.classList.toggle(estilos.marcaActiva, id === seleccion);
     });
   }, [seleccion, listo, marcas]);
+
+  // Elegir otra zona (su medalla o su fila del ranking) acerca el mapa a ella, girando hasta verla en 3D
+  // entre sus edificios. La primera vista de un resultado no se toca: muestra el top completo en su comuna.
+  useEffect(() => {
+    const mapa = mapaRef.current;
+    if (!mapa || !listo) return;
+    const previa = seleccionPreviaRef.current;
+    seleccionPreviaRef.current = { zonas: zonasResultado, seleccion };
+    if (previa.zonas !== zonasResultado) {
+      setEnfocada(false);
+      return;
+    }
+    if (!seleccion || seleccion === previa.seleccion) return;
+    const centroide = zonasResultado?.find((z) => z.id === seleccion)?.centroide;
+    if (!centroide) return;
+    // offset y no padding: el padding de easeTo queda fijo en la cámara y se sumaría al de fitBounds.
+    const m = margenEncuadre(mapa.getContainer());
+    mapa.easeTo({
+      center: centroide,
+      zoom: Math.max(mapa.getZoom(), 15.6),
+      pitch: INCLINACION_ZONA,
+      bearing: mapa.getBearing() + GIRO_ZONA,
+      duration: movimientoReducido() ? 0 : 1600,
+      easing: suave,
+      offset: [(m.left - m.right) / 2, (m.top - m.bottom) / 2],
+    });
+    pararOrbitaRef.current();
+    if (!movimientoReducido()) pararOrbitaRef.current = programarOrbita(mapa, 1600 + 300);
+    setEnfocada(true);
+  }, [seleccion, zonasResultado, listo]);
+
+  const verTop = () => {
+    const mapa = mapaRef.current;
+    const limites = limitesResultadoRef.current;
+    if (!mapa || !limites) return;
+    const duracion = movimientoReducido() ? 0 : 1400;
+    mapa.fitBounds(limites, { padding: margenEncuadre(mapa.getContainer()), duration: duracion, easing: suave, maxZoom: ZOOM_MAX_TOP, pitch: INCLINACION_TOP, bearing: RUMBO_TOP });
+    pararOrbitaRef.current();
+    if (duracion) pararOrbitaRef.current = programarOrbita(mapa, duracion + 300);
+    setEnfocada(false);
+  };
 
   const factorPintado = pintura?.factor ?? null;
   useEffect(() => {
@@ -696,6 +878,11 @@ export default function MapaZonas({
         {!resultado && !cargando && !enVivo ? (
           <div className={estilos.aviso}>Describe tu negocio para empezar</div>
         ) : null}
+        {resultado && enfocada && !cargando && !enVivo && !pintura ? (
+          <button type="button" className={estilos.verTop} onClick={verTop}>
+            {marcas.length > 1 ? `Ver las ${marcas.length} zonas` : "Ver toda la comuna"}
+          </button>
+        ) : null}
         {!resultado && !cargando && !enVivo && entradaLista && cobertura.pendientes > 0 ? (
           <div className={estilos.leyendaRegion} role="note">
             <span>
@@ -749,7 +936,17 @@ function evitarChoques(etiquetas: HTMLElement[]) {
   }
 }
 
-const AZUL_COMUNA = "#1e3a8a";
+const AZUL_COMUNA = "#1d4ed8";
+
+/**
+ * Ajustes al mapa base vectorial: los nombres de ciudades y barrios solo aparecen de cerca (de lejos los
+ * nombres de comuna los pone UBI y se duplicarían). Con el raster de respaldo no hay nada que ajustar.
+ */
+function prepararBase(mapa: MapaMapLibre) {
+  for (const capa of mapa.getStyle().layers) {
+    if (capa.type === "symbol" && capa.id.startsWith("place_")) mapa.setLayerZoomRange(capa.id, 13, 24);
+  }
+}
 
 /** Puesto de cada comuna según la distancia de su centro al centro de la región (0 = la más central). */
 function rangoDesdeElCentro(comunas: Feature<Polygon | MultiPolygon, ContornoComuna>[]): number[] {
@@ -773,11 +970,11 @@ function resaltarComuna(mapa: MapaMapLibre, comunas: Feature<Polygon | MultiPoly
     if (!mapa.getLayer(`comuna-borde-${id}`)) continue;
     const principal = esPrincipal(id);
     const activa = activas?.includes(id) ?? false;
-    const opacidad = activas === null ? (principal ? 0.85 : 0.7) : activa ? 0.95 : 0.12;
-    const relleno = activas === null ? (principal ? 0.07 : 0.04) : activa ? 0.06 : 0;
+    const opacidad = activas === null ? (principal ? 0.8 : 0.45) : activa ? 0.9 : 0.1;
+    const relleno = activas === null ? (principal ? 0.09 : 0.035) : activa ? 0.035 : 0;
     mapa.setPaintProperty(`comuna-borde-${id}`, "line-color", AZUL_COMUNA);
     mapa.setPaintProperty(`comuna-borde-${id}`, "line-opacity", opacidad);
-    mapa.setPaintProperty(`comuna-borde-${id}`, "line-width", activas !== null && activa ? 3 : principal ? 2.5 : 2);
+    mapa.setPaintProperty(`comuna-borde-${id}`, "line-width", activas !== null && activa ? 2.5 : principal ? 2 : 1.25);
     mapa.setPaintProperty(`comuna-relleno-${id}`, "fill-color", AZUL_COMUNA);
     mapa.setPaintProperty(`comuna-relleno-${id}`, "fill-opacity", relleno);
   }
