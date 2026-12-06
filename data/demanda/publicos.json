@@ -44,6 +44,48 @@
       ],
       "descripcion": "Personas de 60 años o más que viven en la zona."
     },
+    "escolares": {
+      "nombre": "Escolares de 6 a 17 años",
+      "unidad": "personas",
+      "variables": [
+        "n_edad_6_13",
+        "n_edad_14_17"
+      ],
+      "descripcion": "Personas de 6 a 17 años que viven en la zona."
+    },
+    "adolescentes": {
+      "nombre": "Adolescentes de 14 a 17 años",
+      "unidad": "personas",
+      "variables": [
+        "n_edad_14_17"
+      ],
+      "descripcion": "Personas de 14 a 17 años que viven en la zona."
+    },
+    "jovenes": {
+      "nombre": "Jóvenes de 18 a 24 años",
+      "unidad": "personas",
+      "variables": [
+        "n_edad_18_24"
+      ],
+      "descripcion": "Personas de 18 a 24 años que viven en la zona."
+    },
+    "adultos_jovenes": {
+      "nombre": "Adultos de 25 a 44 años",
+      "unidad": "personas",
+      "variables": [
+        "n_edad_25_44"
+      ],
+      "descripcion": "Personas de 25 a 44 años que viven en la zona."
+    },
+    "adultos": {
+      "nombre": "Adultos de 25 a 59 años",
+      "unidad": "personas",
+      "variables": [
+        "n_edad_25_44",
+        "n_edad_45_59"
+      ],
+      "descripcion": "Personas de 25 a 59 años que viven en la zona."
+    },
     "trabajadores_oficina": {
       "nombre": "Trabajadores de oficina",
       "sinDato": "El Censo 2024 cuenta a las personas donde viven, no donde trabajan. Medir la población que trabaja en la zona de día requiere otra fuente (por ejemplo, viajes de la Encuesta Origen-Destino)."

@@ -11,13 +11,13 @@ import {
   sumaPonderada,
 } from "@/lib/motor";
 import {
-  evaluarAccesoBuses,
-  evaluarAccesoMetro,
+  evaluarAccesoBusesGtfs,
+  evaluarAccesoMetroGtfs,
   evaluarAccesoVehicular,
   evaluarAtractores,
-  evaluarCompetencia,
-  evaluarCosto,
-  evaluarDemanda,
+  evaluarCompetenciaOsm,
+  evaluarCostoSii,
+  evaluarDemandaCenso,
 } from "@/lib/evaluadores";
 import { FACTORES } from "@/lib/factores";
 import { evaluarNormativa } from "@/lib/normativa";
@@ -48,12 +48,12 @@ describe("registro de evaluadores", () => {
 
   it("usa los evaluadores reales en todas las dimensiones", () => {
     expect(evaluadores.normativa).toBe(evaluarNormativa);
-    expect(evaluadores.demanda).toBe(evaluarDemanda);
-    expect(evaluadores.competencia).toBe(evaluarCompetencia);
-    expect(evaluadores.costo).toBe(evaluarCosto);
+    expect(evaluadores.demanda).toBe(evaluarDemandaCenso);
+    expect(evaluadores.competencia).toBe(evaluarCompetenciaOsm);
+    expect(evaluadores.costo).toBe(evaluarCostoSii);
     expect(evaluadores.atractores).toBe(evaluarAtractores);
-    expect(evaluadores.acceso_metro).toBe(evaluarAccesoMetro);
-    expect(evaluadores.acceso_buses).toBe(evaluarAccesoBuses);
+    expect(evaluadores.acceso_metro).toBe(evaluarAccesoMetroGtfs);
+    expect(evaluadores.acceso_buses).toBe(evaluarAccesoBusesGtfs);
     expect(evaluadores.acceso_vehicular).toBe(evaluarAccesoVehicular);
   });
 

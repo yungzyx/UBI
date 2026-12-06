@@ -2,6 +2,7 @@ import * as turf from "@turf/turf";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
 import transporteJson from "../../../data/accesibilidad/providencia-transporte.json";
 import { zonasProvidencia } from "@/lib/normativa/grilla";
+import { aligerarEvidencia } from "./evidencia-ligera";
 import { percentil } from "./percentil";
 import type { Evaluador, Evidencia, Fuente, ResultadoEvaluador, Zona } from "@/lib/types";
 
@@ -131,7 +132,11 @@ export function evaluarAccesibilidadZona(zona: Zona, factor: FactorAcceso = "acc
       fuente: FUENTE,
     });
   }
-  return { zona: zona.id, dimension: factor, puntaje, evidencia, fuente: [FUENTE] };
+  // Cada factor muestra solo su parte: metro (estación, distancia, trenes) o buses (paraderos, servicios).
+  const delFactor = evidencia.filter((e) =>
+    e.dato.startsWith("Percentiles") || (factor === "acceso_metro" ? /metro|estación|Trenes/i.test(e.dato) : /bus|Paradero/i.test(e.dato)),
+  );
+  return { zona: zona.id, dimension: factor, puntaje, evidencia: aligerarEvidencia(delFactor, [FUENTE]), fuente: [FUENTE] };
 }
 
 /** Factor acceso_metro (GTFS DTPM): cercanía del centro de la zona a la estación más próxima. Igual para todo giro. */

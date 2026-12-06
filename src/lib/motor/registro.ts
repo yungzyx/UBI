@@ -7,13 +7,13 @@ import type {
   Zona,
 } from "@/lib/types";
 import {
-  evaluarAccesoBuses,
-  evaluarAccesoMetro,
+  evaluarAccesoBusesGtfs,
+  evaluarAccesoMetroGtfs,
   evaluarAccesoVehicular,
   evaluarAtractores,
-  evaluarCompetencia,
-  evaluarCosto,
-  evaluarDemanda,
+  evaluarCompetenciaOsm,
+  evaluarCostoSii,
+  evaluarDemandaCenso,
 } from "@/lib/evaluadores";
 import { FACTORES } from "@/lib/factores";
 import { evaluarNormativa } from "@/lib/normativa";
@@ -30,16 +30,18 @@ export type RegistroEvaluadores = Record<FactorId, Evaluador> & {
 
 /**
  * Registro de evaluadores del motor, todos reales: normativa (src/lib/normativa/) y un evaluador
- * por factor del catálogo (src/lib/evaluadores/).
+ * por factor del catálogo (src/lib/evaluadores/). Demanda (Censo 2024 por manzana), competencia (OSM
+ * con efecto de aglomeración), metro y buses (GTFS DTPM con frecuencias) y costo (valor de suelo SII)
+ * son los de UBIA-9; atractores y acceso vehicular, los de OSM.
  */
 export const evaluadores: RegistroEvaluadores = {
   normativa: evaluarNormativa,
-  demanda: evaluarDemanda,
+  demanda: evaluarDemandaCenso,
   atractores: evaluarAtractores,
-  competencia: evaluarCompetencia,
-  costo: evaluarCosto,
-  acceso_metro: evaluarAccesoMetro,
-  acceso_buses: evaluarAccesoBuses,
+  competencia: evaluarCompetenciaOsm,
+  costo: evaluarCostoSii,
+  acceso_metro: evaluarAccesoMetroGtfs,
+  acceso_buses: evaluarAccesoBusesGtfs,
   acceso_vehicular: evaluarAccesoVehicular,
 };
 

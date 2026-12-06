@@ -105,3 +105,15 @@ describe("evaluarDemandaCenso", () => {
     expect(r.puntaje).toBe(50);
   });
 });
+
+describe("demanda con el perfil del motor", () => {
+  const z = zonasProvidencia[0];
+  it("usa los públicos y el radio que eligió la IA", () => {
+    const p = { publicoObjetivo: ["residentes"], factores: { parametros: { demanda: { publicos: ["adultos_mayores"], radioM: 800 } }, justificacion: {}, origen: "llm" } } as never;
+    const r = evaluarDemandaZona(p, z);
+    expect(r.evidencia.some((e) => e.dato.includes("60 años") && e.dato.includes("800 m"))).toBe(true);
+  });
+  it("cubre los públicos del intérprete con dato del censo", () => {
+    for (const c of ["escolares", "adolescentes", "jovenes", "adultos_jovenes", "adultos"]) expect(publicos.publicos[c]).toBeDefined();
+  });
+});

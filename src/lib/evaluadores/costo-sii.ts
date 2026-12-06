@@ -1,6 +1,7 @@
 import * as turf from "@turf/turf";
 import sueloJson from "../../../data/costo/providencia-suelo.json";
 import { zonasProvidencia } from "@/lib/normativa/grilla";
+import { aligerarEvidencia } from "./evidencia-ligera";
 import { percentil } from "./percentil";
 import type { Evaluador, Evidencia, Fuente, Perfil, ResultadoEvaluador, Zona } from "@/lib/types";
 
@@ -69,7 +70,7 @@ export function evaluarCostoZona(perfil: Pick<Perfil, "presupuestoArriendoMensua
 
   if (!muestras.length) {
     evidencia.push({ dato: "Valor de suelo", valor: "sin dato: la zona no tiene manzanas con Área Homogénea del SII", fuente: FUENTE });
-    return { ...base, puntaje: 50, evidencia };
+    return { ...base, puntaje: 50, sinDato: true, evidencia: aligerarEvidencia(evidencia, base.fuente) };
   }
 
   const valor = mediana(muestras.map((m) => m.valorM2));
@@ -108,7 +109,7 @@ export function evaluarCostoZona(perfil: Pick<Perfil, "presupuestoArriendoMensua
       fuente: FUENTE,
     });
   }
-  return { ...base, puntaje: 100 - p, evidencia };
+  return { ...base, puntaje: 100 - p, evidencia: aligerarEvidencia(evidencia, base.fuente) };
 }
 
 /** Evaluador de Costo (valor de suelo del SII). Igual para todo giro: mide la zona. */

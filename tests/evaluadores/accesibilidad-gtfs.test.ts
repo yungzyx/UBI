@@ -86,10 +86,13 @@ describe("evaluarAccesoMetroGtfs y evaluarAccesoBusesGtfs", () => {
 
   it("la estación más cercana y los buses son coherentes con la evidencia", () => {
     const z = zonasProvidencia[10];
-    const r = evaluarAccesibilidadZona(z);
+    const r = evaluarAccesibilidadZona(z, "acceso_metro");
     expect(String(r.evidencia[0].valor)).toContain(estacionMasCercana(z.centroide).estacion.nombre);
+    expect(r.evidencia.some((e) => /bus|Paradero/.test(e.dato))).toBe(false);
+    const rb = evaluarAccesibilidadZona(z, "acceso_buses");
+    expect(rb.evidencia.some((e) => /Estación|Trenes/.test(e.dato))).toBe(false);
     const b = busesCercanos(z);
-    expect(r.evidencia.find((e) => e.dato.startsWith("Servicios de bus distintos"))?.valor).toBe(b.servicios.length);
+    expect(rb.evidencia.find((e) => e.dato.startsWith("Servicios de bus distintos"))?.valor).toBe(b.servicios.length);
     if (b.mejor) for (const p of b.paraderos) expect(p.salidasPorHoraPunta).toBeLessThanOrEqual(b.mejor.salidasPorHoraPunta);
   });
 });

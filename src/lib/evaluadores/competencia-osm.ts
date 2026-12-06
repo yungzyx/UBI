@@ -2,13 +2,16 @@ import * as turf from "@turf/turf";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
 import aglomeracionJson from "../../../data/competencia/aglomeracion.json";
 import localesJson from "../../../data/competencia/providencia-osm.json";
-import { giroPorId } from "@/lib/normativa/giros";
+import { catalogo, giroPorId } from "@/lib/normativa/giros";
 import { zonasProvidencia } from "@/lib/normativa/grilla";
+import { aligerarEvidencia } from "./evidencia-ligera";
 import { percentil } from "./percentil";
 import type { Evaluador, Evidencia, Fuente, Perfil, ResultadoEvaluador, Zona } from "@/lib/types";
 
-// Evaluador de Competencia: cuántos locales del mismo giro hay en la zona y su entorno, según OSM.
-// El giro solo elige qué locales contar (por su id en el catálogo); el cálculo es el mismo para todos.
+// Evaluador de Competencia: cuántos locales del mismo rubro hay en la zona y su entorno, según OSM.
+// El rubro solo elige qué locales contar; el cálculo es el mismo para todos. Si el giro del perfil no
+// está en el catálogo (data/giros/catalogo.json), se cuentan los giros del catálogo que corresponden a
+// las etiquetas OSM que eligió la IA (`perfil.factores.parametros.competencia.etiquetas`).
 
 export interface LocalOsm {
   id: string;
@@ -60,12 +63,29 @@ function entorno(zona: Pick<Zona, "id" | "geometria">): Feature<Polygon | MultiP
   return e;
 }
 
-/** Locales del giro dentro del entorno de la zona. */
-export function competidoresEnEntorno(giro: string, zona: Pick<Zona, "id" | "geometria">): LocalOsm[] {
+/** Etiqueta OSM "clave=valor" → giros del catálogo que la usan. */
+const girosPorEtiqueta = new Map<string, string[]>();
+for (const g of catalogo.giros) for (const t of g.osm ?? []) girosPorEtiqueta.set(t, [...(girosPorEtiqueta.get(t) ?? []), g.id]);
+
+type PerfilCompetencia = Pick<Perfil, "giro"> & Partial<Pick<Perfil, "factores">>;
+
+/**
+ * Qué giros del catálogo cuentan como competencia: el giro del perfil si está en el catálogo; si no,
+ * los que corresponden a las etiquetas OSM elegidas por la IA. Vacío si no hay con qué contar.
+ */
+export function girosCompetidores(perfil: PerfilCompetencia): string[] {
+  if (giroPorId(perfil.giro)) return [perfil.giro];
+  const etiquetas = perfil.factores?.parametros.competencia?.etiquetas ?? [];
+  return [...new Set(etiquetas.flatMap((t) => girosPorEtiqueta.get(t) ?? []))].sort();
+}
+
+/** Locales de los giros dentro del entorno de la zona. */
+export function competidoresEnEntorno(giro: string | string[], zona: Pick<Zona, "id" | "geometria">): LocalOsm[] {
+  const giros = Array.isArray(giro) ? giro : [giro];
   const area = entorno(zona);
   const [minX, minY, maxX, maxY] = turf.bbox(area);
   return localesOsm.locales.filter((l) => {
-    if (!l.giros.includes(giro)) return false;
+    if (!l.giros.some((g) => giros.includes(g))) return false;
     const [x, y] = l.coordenadas;
     if (x < minX || x > maxX || y < minY || y > maxY) return false;
     return turf.booleanPointInPolygon(l.coordenadas, area);
@@ -75,39 +95,68 @@ export function competidoresEnEntorno(giro: string, zona: Pick<Zona, "id" | "geo
 const hectareas = (f: Feature<Polygon | MultiPolygon>) => turf.area(f) / 10_000;
 
 /** Densidad de competidores (locales/ha) en el entorno de la zona. */
-function densidad(giro: string, zona: Pick<Zona, "id" | "geometria">): number {
+function densidad(giro: string | string[], zona: Pick<Zona, "id" | "geometria">): number {
   return competidoresEnEntorno(giro, zona).length / hectareas(entorno(zona));
 }
 
 const referencia = new Map<string, number[]>();
-function densidadesReferencia(giro: string): number[] {
-  let lista = referencia.get(giro);
+function densidadesReferencia(giros: string[]): number[] {
+  const clave = giros.join(",");
+  let lista = referencia.get(clave);
   if (!lista) {
-    lista = zonasProvidencia.map((z) => densidad(giro, z)).sort((a, b) => a - b);
-    referencia.set(giro, lista);
+    lista = zonasProvidencia.map((z) => densidad(giros, z)).sort((a, b) => a - b);
+    referencia.set(clave, lista);
   }
   return lista;
+}
+
+/** Locales de cualquiera de los giros en toda la comuna (un local con dos giros cuenta una vez). */
+const localesEnComuna = (giros: string[]) =>
+  giros.length === 1 ? (localesOsm.conteo[giros[0]] ?? 0) : localesOsm.locales.filter((l) => l.giros.some((g) => giros.includes(g))).length;
+
+/**
+ * Efecto de la aglomeración para el perfil: el de la tabla (con fuentes) si el giro está en ella; si no,
+ * el sentido que eligió la IA ("agrupar" favorece, "evitar" penaliza); si no, el efecto por defecto.
+ */
+export function efectoDelPerfil(perfil: PerfilCompetencia): { efecto: EfectoAglomeracion; razon?: string; origen: "tabla" | "ia" | "defecto" } {
+  // La tabla vale para el giro del perfil o, si no está en el catálogo, para los giros a los que
+  // corresponden sus etiquetas OSM, siempre que todos tengan el mismo efecto en la tabla.
+  const enTabla = [perfil.giro, ...girosCompetidores(perfil)].map((g) => aglomeracion.giros[g]);
+  const tabla = enTabla[0] ?? (enTabla.length > 1 && enTabla.slice(1).every((t) => t && t.efecto === enTabla[1]!.efecto) ? enTabla[1] : undefined);
+  if (tabla) return { ...tabla, origen: "tabla" };
+  const sentido = perfil.factores?.parametros.competencia?.sentido;
+  if (sentido === "agrupar") return { efecto: "favorece", razon: "La IA eligió «agrupar» para este negocio.", origen: "ia" };
+  if (sentido === "evitar") return { efecto: "penaliza", origen: "ia" };
+  return { efecto: aglomeracion.efectoPorDefecto, origen: "defecto" };
 }
 
 function distanciaM(a: [number, number], b: [number, number]): number {
   return turf.distance(a, b, { units: "kilometers" }) * 1000;
 }
 
-export function evaluarCompetenciaZona(perfil: Pick<Perfil, "giro">, zona: Zona): ResultadoEvaluador {
+export function evaluarCompetenciaZona(perfil: PerfilCompetencia, zona: Zona): ResultadoEvaluador {
   const giro = perfil.giro;
-  const nombreGiro = giroPorId(giro)?.nombre ?? giro;
-  const enComuna = localesOsm.conteo[giro] ?? 0;
+  const giros = girosCompetidores(perfil);
+  const nombreGiro = giros.map((g) => giroPorId(g)?.nombre ?? g).join(" o ") || giro;
   const base = { zona: zona.id, dimension: "competencia" as const, fuente: [FUENTE_OSM] };
 
-  if (!giroPorId(giro)) {
+  if (!giros.length) {
     return {
       ...base,
       puntaje: 50,
-      evidencia: [{ dato: "Competencia", valor: `sin dato: «${giro}» no está en el catálogo de giros`, fuente: FUENTE_OSM }],
+      sinDato: true,
+      evidencia: [
+        {
+          dato: "Competencia",
+          valor: `sin dato: «${giro}» no está en el catálogo de giros y las etiquetas OSM elegidas no corresponden a ninguno; puntaje neutro (50)`,
+          fuente: FUENTE_OSM,
+        },
+      ],
     };
   }
+  const enComuna = localesEnComuna(giros);
 
-  const competidores = competidoresEnEntorno(giro, zona);
+  const competidores = competidoresEnEntorno(giros, zona);
   const ha = hectareas(entorno(zona));
   const d = competidores.length / ha;
   const evidencia: Evidencia[] = [
@@ -141,13 +190,13 @@ export function evaluarCompetenciaZona(perfil: Pick<Perfil, "giro">, zona: Zona)
       valor: `OSM registra solo ${enComuna} locales de «${nombreGiro}» en Providencia: dato insuficiente para comparar zonas; puntaje neutro (50).`,
       fuente: FUENTE_OSM,
     });
-    return { ...base, puntaje: 50, evidencia };
+    return { ...base, puntaje: 50, sinDato: true, evidencia: aligerarEvidencia(evidencia, base.fuente) };
   }
 
   // "penaliza": menos competidores que el resto de las zonas → más puntaje.
   // "favorece": más locales del giro alrededor → más puntaje (la zona es un polo del rubro).
-  const { efecto, razon } = efectoAglomeracion(giro);
-  const p = percentil(d, densidadesReferencia(giro));
+  const { efecto, razon } = efectoDelPerfil(perfil);
+  const p = percentil(d, densidadesReferencia(giros));
   const puntaje = efecto === "favorece" ? p : 100 - p;
   evidencia.push(
     {
@@ -164,7 +213,8 @@ export function evaluarCompetenciaZona(perfil: Pick<Perfil, "giro">, zona: Zona)
       fuente: aglomeracion.fuentes[0],
     },
   );
-  return { ...base, fuente: [FUENTE_OSM, ...aglomeracion.fuentes], puntaje, evidencia };
+  const fuente = [FUENTE_OSM, ...aglomeracion.fuentes];
+  return { ...base, fuente, puntaje, evidencia: aligerarEvidencia(evidencia, fuente) };
 }
 
 /** Evaluador de Competencia (OpenStreetMap). Sirve para cualquier giro del catálogo con etiquetas OSM. */
