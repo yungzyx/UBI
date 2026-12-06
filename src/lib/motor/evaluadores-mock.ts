@@ -7,6 +7,7 @@ import type {
   ResultadoNormativa,
   Zona,
 } from "@/lib/types";
+import type { EvaluadorNormativa } from "./registro";
 
 /**
  * Evaluadores mock: deterministas, cumplen `Evaluador` y marcan todo como dato de ejemplo.
@@ -27,10 +28,17 @@ const DATO_POR_DIMENSION: Record<DimensionPonderada, string> = {
   accesibilidad: "Índice de accesibilidad (dato de ejemplo)",
 };
 
-export function crearEvaluadorMock(dimension: DimensionPonderada): Evaluador {
+/**
+ * Evaluador mock de una dimensión ponderada. `puntajes` fija el puntaje por id de zona
+ * (fixtures de tests); las zonas sin puntaje fijo reciben uno sintético determinista.
+ */
+export function crearEvaluadorMock(
+  dimension: DimensionPonderada,
+  puntajes: Record<string, number> = {},
+): Evaluador {
   return (perfil: Perfil, zonas: Zona[]): ResultadoEvaluador[] =>
     zonas.map((zona) => {
-      const puntaje = 20 + (hash(`${dimension}|${perfil.giro}|${zona.id}`) % 81);
+      const puntaje = puntajes[zona.id] ?? 20 + (hash(`${dimension}|${perfil.giro}|${zona.id}`) % 81);
       return {
         zona: zona.id,
         dimension,
@@ -41,9 +49,19 @@ export function crearEvaluadorMock(dimension: DimensionPonderada): Evaluador {
     });
 }
 
+export interface ReglaNormativaMock {
+  permitido: ResultadoNormativa["permitido"];
+  razon?: string;
+  articulo?: string;
+  fuente?: Fuente;
+}
+
 export interface OpcionesNormativaMock {
-  /** Resultado explícito por código de zona PRC; gana sobre los prefijos. */
-  reglas?: Record<string, ResultadoNormativa["permitido"]>;
+  /**
+   * Resultado explícito por código de zona PRC; gana sobre los prefijos. Puede ser solo
+   * `permitido` o una regla con razón, artículo y fuente propios (fixtures de tests).
+   */
+  reglas?: Record<string, ResultadoNormativa["permitido"] | ReglaNormativaMock>;
   /** Prefijos de zona PRC donde el giro no se permite. Por defecto ["ZR"] (residencial exclusiva). */
   prefijosNoPermitidos?: string[];
 }
@@ -56,20 +74,34 @@ export interface OpcionesNormativaMock {
 export function crearEvaluadorNormativaMock({
   reglas = {},
   prefijosNoPermitidos = ["ZR"],
-}: OpcionesNormativaMock = {}): Evaluador {
+}: OpcionesNormativaMock = {}): EvaluadorNormativa {
   return (perfil: Perfil, zonas: Zona[]): ResultadoNormativa[] =>
     zonas.map((zona) => {
       const codigo = zona.zonaPRC;
+      const regla = codigo === undefined ? undefined : reglas[codigo];
+      const explicita = typeof regla === "object" ? regla : undefined;
       const permitido: ResultadoNormativa["permitido"] =
-        codigo === undefined ? "ambiguo" : (reglas[codigo] ?? !prefijosNoPermitidos.some((prefijo) => codigo.startsWith(prefijo)));
-      const articulo = codigo ? `Ordenanza Local PRC, zona ${codigo} (dato de ejemplo)` : undefined;
-      const fuente: Fuente = { ...FUENTE_MOCK, detalle: articulo ?? "Zona sin código PRC asignado" };
+        codigo === undefined
+          ? "ambiguo"
+          : typeof regla === "object"
+            ? regla.permitido
+            : (regla ?? !prefijosNoPermitidos.some((prefijo) => codigo.startsWith(prefijo)));
+      const articulo = explicita
+        ? explicita.articulo
+        : codigo
+          ? `Ordenanza Local PRC, zona ${codigo} (dato de ejemplo)`
+          : undefined;
+      const fuente: Fuente = explicita?.fuente ?? {
+        ...FUENTE_MOCK,
+        detalle: articulo ?? (codigo ? `Zona PRC ${codigo}` : "Zona sin código PRC asignado"),
+      };
       const razon =
-        permitido === true
+        explicita?.razon ??
+        (permitido === true
           ? `El giro ${perfil.giro} está permitido en la zona ${codigo} (dato de ejemplo).`
           : permitido === false
             ? `El giro ${perfil.giro} no está permitido en la zona ${codigo} (dato de ejemplo).`
-            : "No se pudo determinar si el giro está permitido: confirmar con la DOM (dato de ejemplo).";
+            : "No se pudo determinar si el giro está permitido: confirmar con la DOM (dato de ejemplo).");
       return {
         zona: zona.id,
         dimension: "normativa",
