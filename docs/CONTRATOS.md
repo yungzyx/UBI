@@ -40,6 +40,58 @@ Si dos personas tocan el mismo archivo: `git pull --rebase` antes de subir y res
 - No cambia `puntajes`, `puntajeFinal` ni el orden. Si el top está vacío no hay `deliberacion`, y la UI debe funcionar sin ella.
 - Header de `/api/analizar`: `x-ubi-origen-deliberacion` (`llm`, `mixto`, `plantilla` o `sin-top`).
 
+## Contrato propuesto: Seguridad (pendiente S1 de AGENTS.md, aún NO está en `types.ts`)
+```ts
+export interface VeredictoSeguridad {
+  veredicto: "permitir" | "bloquear" | "fuera_de_tema";
+  motivo: string;                     // corto, para el log y el mensaje; nunca repite el texto del usuario
+  origen: "codigo" | "llm";           // filtro de código o Guardián
+}
+// POST /api/analizar bloqueado → 422 { error: string; bloqueado: true; veredicto: VeredictoSeguridad }
+// Header: x-ubi-seguridad = veredicto. Nunca se sirve el plan B para un texto bloqueado.
+```
+
+## Contrato propuesto: Trámites (pendientes T1-T3 de AGENTS.md, aún NO está en `types.ts`)
+La persona 2 lo agrega a `types.ts` y a este archivo en el mismo commit que el mock. La persona 3 puede construir la UI contra esta forma desde ya.
+```ts
+export type CondicionNegocio =
+  | "vende_alcohol" | "elabora_alimentos" | "vende_alimentos_envasados"
+  | "atiende_publico" | "obras_o_cambio_destino" | "publicidad_exterior";
+
+export interface Tramite {                      // fila de data/tramites.json, verificada a mano
+  id: string;                                   // ej. "patente_comercial"
+  nombre: string;
+  institucion: string;                          // "Municipalidad de Providencia", "SII", "SEREMI de Salud RM", "DOM"
+  paraQue: string;
+  requisitos: string[];
+  dondeSeHace: { canal: "en_linea" | "presencial"; url?: string };
+  dependeDe: string[];                          // ids de trámites que van antes
+  activadoPor: { condiciones?: CondicionNegocio[]; girosNormativa?: string[]; siempre?: true };
+  plazo?: { texto: string; fuente: Fuente };    // solo con fuente
+  costo?: { texto: string; fuente: Fuente };    // solo con fuente
+  fuente: Fuente;
+}
+
+export interface PasoTramite extends Tramite {
+  aplica: "si" | "puede_aplicar";               // puede_aplicar = su condición quedó "a_confirmar"
+  porque: string;                               // lo escribe el código: qué condición o giro lo activa
+  explicacion?: string;                         // la redacta el Gestor, solo con los datos del trámite
+}
+
+export interface PlanTramites {
+  zona: string;
+  giroNormativa?: string;
+  condiciones: { id: CondicionNegocio; estado: "si" | "no" | "a_confirmar"; justificacion: string }[];
+  pasos: PasoTramite[];                         // ordenados por dependencias
+  soluciones: { problema: string; propuesta: string; citas: Fuente[] }[];   // zona prohibida/ambigua, local con otro uso, alcohol
+  consultaDOM?: { texto: string; citas: Fuente[] };                        // borrador, si la zona es "ambiguo" o hay cambio de destino
+  advertencia: "Guía referencial: la confirmación final corresponde a la municipalidad y a cada institución";
+  origen: "llm" | "plantilla";
+}
+// POST /api/tramites { perfil: Perfil; zona: string; avisoId?: string } → PlanTramites
+```
+Reglas: los pasos, requisitos, plazos y costos salen solo de `data/tramites.json`; el LLM detecta condiciones (lista cerrada) y redacta `explicacion`, `soluciones` y `consultaDOM`, validados contra los datos.
+
 ## Tipos
 ```ts
 import type { Polygon, MultiPolygon } from "geojson";
