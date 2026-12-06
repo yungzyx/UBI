@@ -2,6 +2,7 @@ import * as turf from "@turf/turf";
 import { elegirFinalistas, zonasEnRadio, type PerfilConUbicacion, type RankingMotor } from "@/lib/motor";
 import { aplicarPreferencia } from "@/lib/motor/preferencia";
 import { comunaDeZona, type ComunaUBI } from "@/lib/comunas";
+import { FACTORES } from "@/lib/factores";
 import type { ComparacionPreferencia, Perfil, ResultadoAnalisis, Zona, ZonaDescartada, ZonaRankeada } from "@/lib/types";
 import type { ConfigDemo } from "./config";
 import { deliberar, type ResultadoDeliberacion } from "./deliberacion";
@@ -65,6 +66,8 @@ export async function analizar(texto: string, deps: DependenciasAnalisis, opcion
   if (revision.ajustes.length > 0) console.warn("[analizar] coherencia:", revision.ajustes.join("; "));
   const { perfil, zonas } = acotarAlRadio(revision.perfil, await deps.obtenerZonas());
   avisar({ tipo: "perfil", perfil, zonasPorAnalizar: zonas.length, comunas: comunasDe(zonas) });
+  // El motor es síncrono: sin esta pausa el perfil no sale del stream hasta que termina (unos segundos).
+  if (opciones.alEtapa) await new Promise((r) => setTimeout(r, 0));
 
   const inicioMotor = Date.now();
   const bruto = deps.analizarZonas(perfil, zonas);
@@ -151,7 +154,7 @@ function resumenDeliberacion(r: ResultadoDeliberacion): Analisis["deliberacion"]
 
 /**
  * Sin ubicación se evalúa la comuna entera y la respuesta pasa de 8 MB (Vercel corta en ~4,5 MB).
- * `todas` y `descartadas` conservan el vector de puntajes y el dictamen normativo de cada zona, pero la
+ * `todas` y `descartadas` conservan el vector de puntajes (solo factores con peso) y el dictamen normativo de cada zona, pero la
  * evidencia completa queda solo en los `finalistas` (top incluido) y la descartada destacada. Las demás
  * llevan `normativa.evidencia: []`, `resultados: []`, el artículo en lugar de la razón completa y sin la
  * fuente (el mapa las pinta por `puntajeFinal` y la UI solo muestra el dictamen de las finalistas y la
@@ -169,14 +172,19 @@ export function recortarEvidencia(resultado: ResultadoAnalisis): ResultadoAnalis
     razon: n.articulo ?? n.razon.slice(0, 140),
     fuente: [],
   });
+  // Con 36 factores, los que no aplican (0) eran la mitad de la respuesta. Viajan solo los con peso; el
+  // cliente los completa con `completarVectores` y todo lector usa `?? 0`.
+  const conPeso = FACTORES.filter((f) => (resultado.perfil.pesos[f] ?? 0) > 0);
+  const soloConPeso = (p: ZonaRankeada["puntajes"]): ZonaRankeada["puntajes"] =>
+    Object.fromEntries(conPeso.map((f) => [f, p[f] ?? 0])) as ZonaRankeada["puntajes"];
   return {
     ...resultado,
     zonas: resultado.zonas.map((z) => (conservar.has(z.id) ? z : { ...z, geometria: simplificar(z.geometria) })),
     todas: resultado.todas.map((z) =>
-      conservar.has(z.zona) ? z : { ...z, normativa: compacta(z.normativa), resultados: [] },
+      conservar.has(z.zona) ? z : { ...z, puntajes: soloConPeso(z.puntajes), normativa: compacta(z.normativa), resultados: [] },
     ),
     descartadas: resultado.descartadas.map((d) =>
-      conservar.has(d.zona) ? d : { ...d, normativa: compacta(d.normativa) },
+      conservar.has(d.zona) ? d : { ...d, puntajes: soloConPeso(d.puntajes), normativa: compacta(d.normativa) },
     ),
   };
 }

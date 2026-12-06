@@ -73,7 +73,7 @@ describe("aplicarPreferencia", () => {
     expect(r.comparacion?.diferencia).toEqual({ puntajeFinal: 9, porFactor: { demanda: -4, costo: 22 } });
     expect(r.comparacion?.frase).toContain("Ñuñoa");
     expect(r.comparacion?.frase).toContain("9");
-    expect(r.comparacion?.frase).toContain("costo (+22)");
+    expect(r.comparacion?.frase).toContain("precio del suelo (+22)");
   });
 
   it("no hay comparación si la mejor global ya está dentro de la preferencia", () => {

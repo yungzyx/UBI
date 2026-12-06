@@ -3,10 +3,18 @@
 import { useCallback, useRef, useState } from "react";
 import type { EtapaVivo, EventoVivo } from "@/lib/agentes/endpoint-stream";
 import type { ComunaUBI } from "@/lib/comunas";
+import { completarVectores } from "@/lib/compat-factores";
 import type { Deliberacion, Perfil, ResultadoAnalisis } from "@/lib/types";
 import { esEventoFinal, partirLineas } from "./ndjson";
 
 export type ResultadoParcial = Omit<ResultadoAnalisis, "explicacion" | "deliberacion">;
+
+/** El servidor manda solo los factores con peso de cada zona: aquí se completan con 0. */
+function completarEvento(e: EventoVivo): EventoVivo {
+  if (e.tipo === "ranking") return { ...e, resultado: completarVectores(e.resultado) };
+  if (e.tipo === "resultado") return { ...e, resultado: completarVectores(e.resultado) };
+  return e;
+}
 export type EtapaUI = EtapaVivo | "listo";
 
 export interface EstadoEnVivo {
@@ -193,7 +201,7 @@ export function useAnalisisEnVivo({ onResultado, onParcial, onDeliberacion }: Op
         const { lineas, resto } = partirLineas(buffer + value);
         buffer = resto;
         for (const linea of lineas) {
-          const evento = JSON.parse(linea) as EventoVivo;
+          const evento = completarEvento(JSON.parse(linea) as EventoVivo);
           aplicar(evento, texto);
           if (evento.tipo === "resultado") conResultado = true;
           if (esEventoFinal(evento)) terminado = true;

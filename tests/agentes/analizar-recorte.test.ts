@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { analizar } from "@/lib/agentes/analizar";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
 import { COMUNAS_UBI, LISTA_COMUNAS } from "@/lib/comunas";
+import { FACTORES } from "@/lib/factores";
 import { zonasDeComuna } from "@/lib/zonas";
 
 // Vercel corta en ~4,5 MB: se deja un margen.
@@ -19,8 +20,10 @@ describe("recorte de evidencia sin ubicación", { timeout: 90_000 }, () => {
     const destacada = resultado.explicacion.descartadaDestacada?.zona;
     const conservar = new Set([...resultado.finalistas, ...(destacada ? [destacada] : [])]);
     for (const t of resultado.top) expect(conservar.has(t.zona)).toBe(true);
+    const conPeso = FACTORES.filter((f) => resultado.perfil.pesos[f] > 0);
     for (const z of resultado.todas) {
-      expect(Object.keys(z.puntajes)).toHaveLength(7);
+      // Las finalistas viajan con el vector completo; las demás solo con los factores que pesan.
+      expect(Object.keys(z.puntajes)).toHaveLength(conservar.has(z.zona) ? FACTORES.length : conPeso.length);
       expect(z.normativa.razon).toBeTruthy();
       if (conservar.has(z.zona)) {
         expect(z.resultados).toHaveLength(7);

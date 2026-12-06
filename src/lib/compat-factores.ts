@@ -8,9 +8,10 @@ export function completarPesos(vector: Partial<Record<FactorId, number>>): Recor
 
 /**
  * Un resultado guardado antes de los 29 factores nuevos (plan B, data/mock) trae vectores de 7
- * factores. Los completa con 0, que es lo que el motor de hoy pone en los factores que no aplican.
+ * factores, y el recorte de `analizar` solo manda los factores con peso. Los completa con 0, que es
+ * lo que el motor de hoy pone en los factores que no aplican.
  */
-export function completarVectores(resultado: ResultadoAnalisis): ResultadoAnalisis {
+export function completarVectores<R extends Omit<ResultadoAnalisis, "explicacion" | "deliberacion">>(resultado: R): R {
   const conPuntajes = <T extends { puntajes: Partial<Record<FactorId, number>> }>(z: T): T => ({ ...z, puntajes: completarPesos(z.puntajes) });
   const comparacion = resultado.comparacion;
   return {

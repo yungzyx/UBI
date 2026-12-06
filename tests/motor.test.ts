@@ -18,6 +18,7 @@ import {
   reescalarPorPercentil,
   sumaPonderada,
 } from "@/lib/motor";
+import { FACTORES } from "@/lib/factores";
 import { zonasMock } from "@/lib/mock";
 import { factoresDePrueba, pesosCon } from "./helpers/perfil";
 
@@ -238,7 +239,7 @@ describe("calcularRanking: normalización de pesos", () => {
 
   it("si ningún peso es positivo, reparte en partes iguales", () => {
     expect(Object.values(normalizarPesos({ demanda: 0, competencia: 0, costo: 0, acceso_metro: 0 }))).toEqual(
-      Array(7).fill(1 / 7),
+      Array(FACTORES.length).fill(1 / FACTORES.length),
     );
     const r = calcularRanking(perfil({ demanda: 0, competencia: 0, costo: 0, acceso_metro: 0 }), [zona("a")], evaluada("a", { demanda: 80, competencia: 60, costo: 40, acceso_metro: 20 }));
     expect(r.todas[0].puntajeFinal).toBe(50);
@@ -355,7 +356,8 @@ describe("calcularRanking: empates y determinismo", () => {
 describe("evaluadores mock (tests y Plan B)", () => {
   it("cumplen el contrato: un resultado por zona y dimensión, puntaje 0-100 y fuente marcada como dato de ejemplo", () => {
     const resultados = evaluarConMocks(perfil(), zonasMock);
-    expect(resultados).toHaveLength(zonasMock.length * 8);
+    // Un resultado por factor del catálogo, más la normativa.
+    expect(resultados).toHaveLength(zonasMock.length * (FACTORES.length + 1));
     for (const r of resultados) {
       expect(r.puntaje).toBeGreaterThanOrEqual(0);
       expect(r.puntaje).toBeLessThanOrEqual(100);

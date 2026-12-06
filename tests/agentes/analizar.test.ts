@@ -11,6 +11,7 @@ import { atenderAnalizar } from "@/lib/agentes/endpoint";
 import { ErrorLLM, type PeticionLLM } from "@/lib/agentes/llm";
 import { buscarCaso, CASOS_DEMO } from "@/lib/agentes/plan-b";
 import { ResultadoAnalisisSchema } from "./esquema-resultado";
+import { completarVectores } from "@/lib/compat-factores";
 import { llmFalso, llmQueFalla } from "./llm-falso";
 
 const TEXTO_LIBRE = "Quiero poner un restaurante vegano para vecinos del barrio, con arriendo de 900 mil";
@@ -65,7 +66,8 @@ function pedir(cuerpo: unknown, { url = "http://localhost/api/analizar", headers
 
 async function leer(res: Response) {
   expect(res.status).toBe(200);
-  return ResultadoAnalisisSchema.parse(await res.json());
+  // Sin ubicación, las zonas recortadas viajan solo con los factores con peso: se completan como en la UI.
+  return ResultadoAnalisisSchema.parse(completarVectores(await res.json()));
 }
 
 describe("atenderAnalizar", () => {

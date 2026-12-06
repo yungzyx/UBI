@@ -48,9 +48,17 @@ export interface OpcionesStream extends OpcionesEndpoint {
   pausasPlanB?: [number, number, number];
 }
 
-/** Estimaciones (ms). `msPorZona` se recalibra con cada corrida real del motor. */
-const ESTIMACION = { interpreteLLM: 2500, textosLLM: 6000, sinLLM: 50 };
-let msPorZona = 3;
+/**
+ * Estimaciones (ms). El motor tiene un costo fijo (cachés, normativa) y uno por zona. El por zona se
+ * recalibra solo con corridas grandes: una primera búsqueda chica y en frío lo inflaba (~190 s en pantalla).
+ */
+const ESTIMACION = { interpreteLLM: 4000, textosLLM: 4000, sinLLM: 50, motorBase: 500 };
+const ZONAS_PARA_CALIBRAR = 1000;
+let msPorZona = 0.5;
+
+function estimarMotor(zonas: number): number {
+  return ESTIMACION.motorBase + zonas * msPorZona;
+}
 
 export async function atenderAnalizarStream(
   req: Request,
@@ -101,15 +109,15 @@ export async function atenderAnalizarStream(
         // Un texto de los casos del demo puede terminar en el plan B si cae el LLM: ese espera el resultado completo.
         const puedeAdelantar = !casoExacto(texto, casos);
         let adelantado = false;
-        enviar({ tipo: "inicio", etapas: ETAPAS_VIVO, estimacionMs: Math.round(interprete + zonasTotal * msPorZona + textos) });
+        enviar({ tipo: "inicio", etapas: ETAPAS_VIVO, estimacionMs: Math.round(interprete + estimarMotor(zonasTotal) + textos) });
 
         const analisis = await analizar(texto, deps, {
           historial,
           alEtapa: (e) => {
             if (e.tipo === "perfil") {
-              enviar({ ...e, estimacionRestanteMs: Math.round(e.zonasPorAnalizar * msPorZona + textos) });
+              enviar({ ...e, estimacionRestanteMs: Math.round(estimarMotor(e.zonasPorAnalizar) + textos) });
             } else if (e.tipo === "motor") {
-              if (e.zonas > 0) msPorZona = Math.max(0.2, e.ms / e.zonas);
+              if (e.zonas >= ZONAS_PARA_CALIBRAR) msPorZona = Math.min(1.5, Math.max(0.1, e.ms / e.zonas));
             } else if (e.tipo === "ranking") {
               enviar({ tipo: "ranking", resultado: e.resultado, estimacionRestanteMs: textos });
             } else if (puedeAdelantar) {

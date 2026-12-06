@@ -213,7 +213,9 @@ export type Evaluador = (perfil: Perfil, zonas: Zona[]) => ResultadoEvaluador[];
 export interface ZonaRankeada {
   zona: string;
   puntajeFinal: number;                         // suma ponderada 0-100 de `puntajes`
-  puntajes: Record<FactorId, number>;           // percentil 0-100 de cada factor entre las zonas analizadas; 0 si no aplica
+  puntajes: Record<FactorId, number>;           // percentil 0-100 de cada factor entre las zonas analizadas; 0 si no aplica.
+                                                // Sin ubicación, las zonas que no son finalistas viajan solo con los factores con peso:
+                                                // el cliente los completa con `completarVectores` (src/lib/compat-factores.ts)
   normativa: ResultadoNormativa;
   resultados: ResultadoEvaluador[];            // puntaje crudo y evidencia de cada evaluador
 }
