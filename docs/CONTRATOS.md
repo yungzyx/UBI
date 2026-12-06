@@ -23,6 +23,7 @@ Si dos personas tocan el mismo archivo: `git pull --rebase` antes de subir y res
   - Headers de la respuesta: `x-ubi-origen-perfil`, `x-ubi-origen-explicacion` y `x-ubi-origen-deliberacion` (LLM o respaldo), `x-ubi-plan-b` y `x-ubi-caso` cuando se sirvió el plan B.
   - Sin comuna ni ubicación en el texto se analizan **todas las comunas cargadas** y se muestra la comuna de la #1. Con comuna («en Ñuñoa») el top sale solo de esa comuna y, si la mejor zona del motor está en otra, viaja `comparacion` (y esa zona en `zonas`, la única ajena).
 - `POST /api/analizar/stream { texto, historial?, planB? }` → el mismo análisis, en vivo, como NDJSON (`application/x-ndjson`, una línea JSON por evento). Ver «Análisis en vivo» abajo. Es lo que usa la pantalla principal.
+- `GET /api/analizar/stream` → `{ yaEstaba: boolean, ms: number, zonas: number }`. Calienta la instancia: corre el motor una vez, sin LLM, sobre las comunas predeterminadas (`src/lib/agentes/calentar.ts`). La página lo llama al cargar; repetirlo no recalcula.
 - `GET /api/avisos?giro=&zonas=id1,id2&radio=&presupuesto=&superficieMin=` → `AvisoConSello[]`, ordenados por `calce`. Con `radio` (m) incluye también los avisos a esa distancia o menos del centroide de las zonas pedidas. Mezcla los avisos reales de `data/avisos/<comuna>.json` (4 comunas, `datoDeEjemplo: false`) con los predios de ejemplo de `data/avisos.geojson`; cada zona pedida sin ningún aviso recibe un local de ejemplo determinista (`id = "ejemplo-<zona.id>"`, precio = mediana del arriendo/m² real de su comuna). El Sello usa la tabla de usos de la comuna de la zona. A igual `calce`, primero los reales. `giro` es una fila de la tabla de usos (`Perfil.factores.giroNormativa`).
 
 ## Catálogo de factores
@@ -155,7 +156,38 @@ export type FactorId =
   | "costo"
   | "acceso_metro"
   | "acceso_buses"
-  | "acceso_vehicular";
+  | "acceso_vehicular"
+  // Diseño 2026-12-06 (29 factores nuevos): lugares cercanos (conteo OSM con etiquetas fijas)…
+  | "oficinas"
+  | "colegios"
+  | "universidades"
+  | "salud"
+  | "vida_nocturna"
+  | "cultura"
+  | "turismo"
+  | "grandes_tiendas"
+  | "tramites_diarios"
+  | "deporte"
+  | "mascotas"
+  | "belleza"
+  | "servicios_auto"
+  | "comercio_barrio"
+  | "gastronomia"
+  | "comunidad"
+  | "talleres_oficios"
+  | "servicios_publicos"
+  // …la calle, el local y el barrio
+  | "movimiento_calle"
+  | "variedad_comercio"
+  | "frente_avenida"
+  | "pocos_vecinos"
+  | "locales_disponibles"
+  | "arriendo_m2"
+  | "carga"
+  | "estacionamientos"
+  | "parques"
+  | "bicicleta"
+  | "nivel_barrio";
 export type Dimension = FactorId | "normativa";
 /** Nombre anterior de `FactorId`. */
 export type DimensionPonderada = FactorId;

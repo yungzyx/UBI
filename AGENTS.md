@@ -69,7 +69,7 @@ Impacto + Funcionalidad = 60%: un flujo terminado le gana a una visión grande a
 - **Frase del pitch:** «Los números los calcula el código; los agentes los defienden, los cuestionan y te los explican.»
 - **Fuera del demo:**
   - pagos reales (solo sandbox o simulado);
-  - más de una comuna (cualquier giro sí debe funcionar: ver el catálogo de factores);
+  - comunas sin Plan Regulador verificado: UBI busca en 7 y las otras 26 se ven «próximamente» (cualquier giro sí debe funcionar: ver el catálogo de factores);
   - cuentas de usuario;
   - que los propietarios publiquen avisos (vienen precargados);
   - hacer los trámites a nombre del usuario: UBI los ordena y explica, no los presenta.
@@ -119,8 +119,9 @@ TarjetaDescartada · Marketplace ──► GET /api/avisos → locales con Sello
 - **En vivo:** la pantalla principal consume `/api/analizar/stream` (`components/vivo/`): barra de etapas con cuenta regresiva (el resultado aparece apenas termina el Explicador; la Deliberación llega después en su propio evento y la pestaña Debate dice «deliberando»), revelado del top en el mapa (ondas, destello del veto, alza 3D) y, al final, la tarjeta de comparación. Contrato de eventos en `docs/CONTRATOS.md`.
 - **Refinar:** cada mensaje después de un resultado se manda con `historial` (máx. 5). El Intérprete combina todo y manda lo más reciente. «Nueva búsqueda» borra el historial.
 - **Comparar:** si el usuario nombra una comuna, su preferencia manda en el top; si la mejor zona del motor está en otra comuna, llega `comparacion` y el mapa dibuja un arco hacia ella.
-- **Sin comuna ni ubicación:** se analizan las comunas predeterminadas (`COMUNAS_PREDETERMINADAS` en `lib/comunas.ts`: Providencia, Ñuñoa, Las Condes y La Florida) y se muestra la de la #1. Con 34 comunas hay ~70.000 zonas y analizarlas juntas tardaría ~1 minuto: las demás se analizan cuando el usuario las nombra o pide un lugar en ellas.
+- **Sin comuna ni ubicación:** se analizan las comunas predeterminadas (`COMUNAS_PREDETERMINADAS` en `lib/comunas.ts`: Providencia, Ñuñoa, Las Condes y La Florida) y se muestra la de la #1. Con 33 comunas hay ~62.000 zonas y analizarlas juntas tardaría ~1 minuto: las demás se analizan cuando el usuario las nombra o pide un lugar en ellas.
 - **Cobertura:** al entrar, el mapa enciende todo Santiago (las 33 comunas cargadas, en ola desde el centro) y luego deja en azul solo las **7 con Plan Regulador verificado** (`COMUNAS_VERIFICADAS` en `lib/comunas.ts`: Providencia, Ñuñoa, Las Condes, La Florida, Santiago, Maipú y San Bernardo; un test la amarra a `datoDeEjemplo: false`). Las otras 26 (normativa inferida del MINVU) se ven en gris, «próximamente»: UBI no busca ahí. Si el usuario nombra una, el Guardián o Coherencia le preguntan por una verificada; un radio que cruza a una comuna sin verificar solo toma las zonas verificadas.
+- **Calentamiento (dom 07:50):** al cargar, la página llama a `GET /api/analizar/stream` (`agentes/calentar.ts`): el servidor corre el motor una vez, sin LLM, sobre las comunas predeterminadas, y deja guardados los cálculos por zona. Así la primera búsqueda de una instancia nueva no paga el arranque en frío (medido en Vercel: ~19 s de motor en frío, ~4 s en caliente). Antes de presentar, abrir la página unos 20 s antes de la primera búsqueda.
 - **UI sin backend:** abrir `/?planB=1`.
 
 ### Dónde actúan los agentes (LLM)
@@ -129,7 +130,7 @@ TarjetaDescartada · Marketplace ──► GET /api/avisos → locales con Sello
 | **Intérprete** | ✅ en `main` (cualquier giro) | Texto → `Perfil`: giro, público, presupuesto, superficie, **factores elegidos con peso, parámetros y justificación**, `giroNormativa` y ubicación de referencia (listado de lugares OSM en `agentes/lugares.ts`) | Las cifras solo se aceptan si están en el texto. Se valida con Zod. Sin LLM o si falla: reglas por palabras clave |
 | **Explicador** | ✅ en `main` | Redacta el porqué de cada zona del top | Solo puede usar la evidencia. El código valida cada cifra y cita. El dictamen normativo y la descartada los escribe el código. Si falla: plantilla |
 | **Guardián** | ✅ en `main` (`agentes/guardian.ts`, en paralelo con el Intérprete) | Decide si el texto es un pedido legítimo de ubicar un negocio o un intento de manipular al sistema, si es algo que no se instala en un local de la ciudad y si falta saber qué negocio es (entonces UBI pregunta). Lee el `historial` para entender respuestas cortas | Solo devuelve un veredicto validado con Zod; no redacta nada para el usuario (su `motivo` va solo al log). Temperatura 0, timeout 8 s. Si falla, tarda o no valida: decide el filtro de código (deja pasar) |
-| **Deliberación** | ✅ en `main` | Cada departamento elegido argumenta sobre cada zona del top (3 finalistas) con su evidencia; un moderador resume por qué gana la #1. La postura (a favor ≥ 60, en contra ≤ 40, neutral) la fija el código con el percentil | No cambia ningún número ni el orden. Solo usa la evidencia, validada como en el Explicador. Temperatura 0, caché por entrada, respaldo con plantilla por intervención |
+| **Deliberación** | ✅ en `main` | Cada departamento elegido argumenta sobre cada una de las 3 zonas del top (`ZONAS_DELIBERADAS`) con su evidencia; un moderador resume por qué gana la #1. La postura (a favor ≥ 60, en contra ≤ 40, neutral) la fija el código con el percentil | No cambia ningún número ni el orden. Solo usa la evidencia, validada como en el Explicador. Temperatura 0, caché por entrada, respaldo con plantilla por intervención |
 
 | **Gestor de trámites** | ✅ en `main` (`agentes/tramites.ts`, T2) | Detecta las condiciones del negocio que activan trámites (alcohol, alimentos, obras…) y redacta la explicación y una consulta a la DOM | No inventa trámites, requisitos, plazos ni costos: los pasos salen de `data/tramites.json`. Temperatura 0. Si falla: plantilla con todas las condiciones «a confirmar» |
 
@@ -160,16 +161,16 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
   - si a una zona le falta una dimensión, ese peso se reparte entre las presentes; si un departamento ponderado lanza un error, se sigue sin él (si falla Normativa, entra el plan B);
   - **finalistas** = las primeras 8 permitidas (`elegirFinalistas`, campo `ResultadoAnalisis.finalistas`): es la shortlist de la Deliberación, del recorte de evidencia y de la UI. Las ambiguas nunca son finalistas;
   - es determinista y testeado.
-- **Deliberación (opción A, vigente):** el LLM delibera solo sobre los `finalistas`, en la voz de cada departamento, y no cambia números.
+- **Deliberación (opción A, vigente):** el LLM delibera solo sobre las 3 zonas del top, en la voz de cada departamento, y no cambia números.
   - La **opción B** (ajuste ±15% con fuente) rompe la regla 2: no se implementa salvo que el equipo lo pida.
 - **Nunca** un debate libre entre LLMs decide el ranking ni el valor de un departamento: no es reproducible, no es comparable entre zonas y no escala a 1.523 zonas.
 
 ### Cómo puntúa cada departamento
-- **Demanda:** suma las personas de los tramos de edad del Censo que representan a los públicos del factor y que viven **al radio del factor** (400 m por defecto) del centroide de la zona (no depende del tamaño del trozo de manzana), y escala con min-max dentro de la comuna. Si un público no se mide con el censo (por ejemplo, oficinistas), le pone 50 y lo anota en la evidencia.
+- **Demanda:** suma las personas de los tramos de edad del Censo que representan a los públicos del factor y que viven **al radio del factor** (400 m por defecto) del centroide de la zona (no depende del tamaño del trozo de manzana), y puntúa con su percentil entre los vecindarios del mismo radio de cada manzana de las comunas cargadas (`evaluadores/demanda-censo.ts`). Un público que el censo no mide (por ejemplo, oficinistas) se anota en la evidencia y no puntúa; si ninguno es medible, la zona queda en 50 (`sinDato`).
 - **Atractores:** cuenta en `data/osm/negocios.json` los lugares con las etiquetas elegidas, al radio elegido; más atractores, más puntaje (percentil).
 - **Competencia:** igual, con las etiquetas del rubro; `sentido: "evitar"` → percentil inverso (menos es mejor), `"agrupar"` → percentil directo. Sin etiquetas, 50. El sentido se decide en este orden: lo que el usuario pide con sus palabras («poca competencia», «donde haya otros bares») → la tabla de aglomeración con fuentes (restaurantes y zapaterías se agrupan) → lo que eligió la IA. El Intérprete muestra el mismo sentido y la razón de la tabla, para que el perfil no contradiga al departamento.
 - **Costo:** valor por m² del SII (vía Croma), con los avisos como respaldo. Más barato, más puntaje. Sin referencias cerca: `sinDato` → percentil 50 (neutro). **El presupuesto del Perfil no entra aquí** (no hay arriendo real por zona): se aplica en el marketplace, en el `calce` de cada aviso.
-- **Acceso en Metro / bus / auto** (`acceso_metro`, `acceso_buses`, `acceso_vehicular`): Metro 100 a ≤ 300 m y baja lineal hasta 0 a 1.200 m; paraderos a 300 m (6 o más = 100); vía principal a ≤ 150 m (100 o 0).
+- **Acceso en Metro / bus / auto** (`acceso_metro`, `acceso_buses`, `acceso_vehicular`): Metro y buses salen del GTFS del DTPM (`evaluadores/accesibilidad-gtfs.ts`): Metro = percentil inverso de la distancia a la estación más cercana; buses = percentil de los buses por hora del paradero mejor servido a 300 m o menos; ambos entre las zonas de Providencia. Vía principal a ≤ 150 m (100 o 0).
 - **Normativa:** zona PRC de la zona → fila `giroNormativa` de `data/prc-usos.json` → permitido, prohibido o ambiguo, con el artículo. Sin `giroNormativa`, «ambiguo» → DOM.
 
 ### 🆕 Catálogo de factores: UBI sirve para CUALQUIER establecimiento (decidido sáb 23:45, implementado en `main` dom 00:40)
@@ -212,7 +213,7 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
 4. **Sin LLM, o si su salida no valida:** todos los factores con pesos iguales, competencia y atractores neutros (50), normativa «ambiguo», y un aviso honesto: *«No se pudo analizar el tipo de negocio sin el asistente de IA»*. **Nunca** se reemplaza el negocio por otro.
 5. **Los «departamentos»** de la Deliberación y del radar son los factores elegidos (peso > 0), no una lista fija.
 
-**Contrato propuesto** (lo implementa la persona 2; en el mismo commit hay que actualizar `docs/CONTRATOS.md` y los mocks):
+**Contrato** (✅ implementado; `FactorId` suma además los 29 factores nuevos, ver `src/lib/types.ts` y `docs/CONTRATOS.md`):
 ```ts
 export type FactorId = "demanda" | "atractores" | "competencia" | "costo" | "acceso_metro" | "acceso_buses" | "acceso_vehicular";
 // Reemplaza a DimensionPonderada. Dimension = FactorId | "normativa".
@@ -241,7 +242,7 @@ export interface ParametrosFactores {
 
 **Prueba:** `tests/agentes/seguridad.test.ts` con al menos 15 ataques (español e inglés, directos y de segundo orden) que se bloquean y **15 consultas legítimas que no se bloquean** («ignora el costo, lo que importa es el Metro», «un bar donde haya otros bares»). Un falso positivo en vivo es peor que un ataque: el criterio 5 del Guardián manda.
 
-### 🆕 Trámites y permisos: después de recomendar, cómo abrir (decidido sáb 23:55, PENDIENTE T1-T3)
+### 🆕 Trámites y permisos: después de recomendar, cómo abrir (decidido sáb 23:55; ✅ T1, T2 y T3 en `main`)
 
 **La idea:** elegir el local no basta. El emprendedor no sabe qué permisos necesita, en qué orden ni dónde se piden, y ahí pierde meses. Tras recomendar la zona (o al elegir un aviso del marketplace), UBI arma un **plan de trámites**: qué pedir, en qué orden, a qué institución, con qué documentos y con su fuente. Suma a Impacto (antes y después completo) y a Creatividad (ninguna herramienta de geomarketing llega hasta aquí).
 
@@ -253,7 +254,7 @@ export interface ParametrosFactores {
 5. **Siempre visible:** «Guía referencial: la confirmación final corresponde a la municipalidad y a cada institución». Si la zona es `ambiguo`, el plan parte por la consulta a la DOM y trae su borrador.
 6. **Soluciones, no solo lista:** cuando algo bloquea (zona prohibida o ambigua, local con otro uso, alcohol), UBI propone la salida concreta: zonas cercanas del ranking donde sí se permite, borrador de consulta a la DOM o el trámite de cambio de destino.
 
-**Candidatos para la tabla (la persona 1 los verifica contra la fuente oficial antes de agregarlos; NO son datos todavía):** certificado de informaciones previas (DOM), inicio de actividades (SII), resolución sanitaria (SEREMI de Salud) si hay alimentos, patente comercial municipal (Ley de Rentas Municipales), patente de alcoholes (Ley de Alcoholes) si vende alcohol, permiso de obra menor o cambio de destino (DOM) si hay obras, y permiso de publicidad (municipalidad) si pone letreros.
+**Candidatos originales (los que se verificaron contra la fuente oficial están en `data/tramites.json`; ver T1 en la sección 9):** certificado de informaciones previas (DOM), inicio de actividades (SII), resolución sanitaria (SEREMI de Salud) si hay alimentos, patente comercial municipal (Ley de Rentas Municipales), patente de alcoholes (Ley de Alcoholes) si vende alcohol, permiso de obra menor o cambio de destino (DOM) si hay obras, y permiso de publicidad (municipalidad) si pone letreros.
 
 **Contrato propuesto:** `PlanTramites` en [docs/CONTRATOS.md](docs/CONTRATOS.md). Endpoint aparte, `POST /api/tramites { perfil, zona, avisoId? }`, para no sumar latencia ni riesgo al camino principal.
 
@@ -299,8 +300,8 @@ export interface ParametrosFactores {
 - **Demanda solo mide residentes.** El censo no mide población flotante, así que públicos como «trabajadores de oficina» quedan neutros (50). Para un restaurante en Providencia es el punto más débil.
 - **Costo** usa el valor unitario del terreno del SII como aproximación al arriendo.
 - **La capa del PRC es de 2019 y la ordenanza es de 2025.** Unas 160 manzanas traen el código `UpR`, que ya no existe, y las áreas patrimoniales (ZUSP) no se distinguen. Quedan como «ambiguo» → DOM.
-- El total del censo de la réplica (142.742) difiere en 0,9% del de la BCN (143.974). No afecta, porque Demanda normaliza dentro de la comuna.
-- **Gran Santiago (34 comunas):** Providencia, Ñuñoa, Las Condes, La Florida, Santiago, Maipú y San Bernardo tienen normativa leída de su ordenanza. Las otras 27 usan normativa **inferida** de los campos de usos permitidos y prohibidos de la capa del MINVU (`scripts/datos/prc-inferido.ts`, reglas de código, `datoDeEjemplo: true`): nunca marca «permitido» donde el texto deja dudas (queda «ambiguo» → DOM), pero no es la ordenanza. Su suelo (SII) está muestreado cada 250 m y sus locales de OSM pueden faltar (competencia neutra). Se registran con `scripts/datos/registrar-comunas.ts` (archivos `*.generado.ts`).
+- El total del censo de la réplica (142.742) difiere en 0,9% del de la BCN (143.974). No afecta, porque Demanda compara por percentil, no por totales.
+- **Gran Santiago (33 comunas):** Providencia, Ñuñoa, Las Condes, La Florida, Santiago, Maipú y San Bernardo tienen normativa leída de su ordenanza. Las otras 26 usan normativa **inferida** de los campos de usos permitidos y prohibidos de la capa del MINVU (`scripts/datos/prc-inferido.ts`, reglas de código, `datoDeEjemplo: true`): nunca marca «permitido» donde el texto deja dudas (queda «ambiguo» → DOM), pero no es la ordenanza. Su suelo (SII) está muestreado cada 250 m y sus locales de OSM pueden faltar (competencia neutra). Se registran con `scripts/datos/registrar-comunas.ts` (archivos `*.generado.ts`).
 
 ---
 
@@ -355,7 +356,7 @@ export interface ParametrosFactores {
 - **Motor:** veto, percentiles por departamento, suma ponderada, ambiguas fuera del top, finalistas, radio por ubicación y departamentos que fallan sin tumbar el análisis. Tests y regresión del caso whoa con datos reales.
 - **`feat/cableado-final` integrada:** casos de demo con ubicación y recorte de evidencia sin ubicación (respuesta bajo el límite de Vercel), con los finalistas como shortlist.
 - **Agentes:** Intérprete (con ubicación), Explicador validado y Deliberación del top (postura por código, texto del LLM validado, respaldo con plantilla).
-- **API:** `POST /api/analizar` completo con datos reales, plan B con 3 casos regenerados con LLM, CI.
+- **API:** `POST /api/analizar` completo con datos reales, plan B con 5 casos regenerados con LLM, CI.
 - **UI integrada (#11, #4, #16):** `/` con chat, perfil, mapa y panel del porqué contra `/api/analizar`; «Ver locales» abre el marketplace (`/api/avisos` con `data/avisos.geojson`, Sello real del PRC, avisos dentro de la zona o a 800 m o menos con `radio`) y la reserva simulada; micrófono ElevenLabs en el chat.
 
 ### 🎯 Plan hasta el freeze (dom 00:10 → 08:00-09:30): hacer visible y robusto lo que ya existe
@@ -386,7 +387,7 @@ No se agregan features grandes. El impacto ahora sale de que el jurado **vea** l
 | 9 | ✅ Hecho: https://ubi-infrafuturo.vercel.app (proyecto `ubi`, conectado a GitHub: cada push a `main` despliega solo). Variables: `LLM_API_KEY`, `LLM_PROVIDER`, `LLM_BASE_URL`, `LLM_MODEL` y `ELEVENLABS_API_KEY`. Sin `LLM_BASE_URL` la clave va a OpenAI y todo cae al plan B | 4 · Entrega | — |
 | 10 | ✅ Hecho: `ui/voz` integrada; el micrófono va en el chat por defecto. Falta `ELEVENLABS_API_KEY` en el deploy | 4 · Entrega | — |
 | 11 | Pitch: `pitch/guion.md`, slides (problema, usuario, demo, diferenciador, ingresos) y tabla de competencia | 4 · Entrega | Ensayado en menos de 3 min |
-| 12 | QA del flujo en el deploy con los 3 casos y video de respaldo | 4 · Entrega | Video grabado antes de las 09:00 |
+| 12 | QA del flujo en el deploy con los 5 casos y video de respaldo | 4 · Entrega | Video grabado antes de las 09:00 |
 | **F1** | ✅ Hecho: `FactorId`, `Perfil.factores`, `CONTRATOS.md` y mocks; el motor pondera sobre `FactorId` (peso 0 = no aplica) | 2 · Agentes | — |
 | **F2** | ✅ Hecho: el Intérprete elige factores, pesos, parámetros, `giroNormativa` y justificación; el código valida. Sin LLM: perfil genérico con `AVISO_SIN_IA`. Probado con LLM: zapatos, veterinaria y bar dan factores distintos | 2 · Agentes | — |
 | **F3** | ✅ Hecho (lo hizo la persona 2 para cerrar F1): atractores, competencia con etiquetas/radio/sentido, demanda con radio, acceso_metro/buses/vehicular, normativa con `giroNormativa`. Datos: 6 filas genéricas en `data/prc-usos.json` (comercio minorista, oficina, servicios personales, centro médico, veterinaria, gimnasio; ver sección 4) | 1 · Datos | — |

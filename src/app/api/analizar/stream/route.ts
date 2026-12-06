@@ -1,3 +1,4 @@
+import { crearCalentador } from "@/lib/agentes/calentar";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
 import { atenderAnalizarStream } from "@/lib/agentes/endpoint-stream";
 
@@ -10,4 +11,11 @@ export async function POST(req: Request) {
   return atenderAnalizarStream(req, dependenciasDemo(), {
     planBForzado: ["1", "true"].includes(process.env.UBI_PLAN_B ?? ""),
   });
+}
+
+const calentar = crearCalentador(dependenciasDemo());
+
+// En esta misma ruta, para calentar la misma función que atiende el análisis: la página lo llama al cargar.
+export async function GET() {
+  return Response.json(await calentar(), { headers: { "cache-control": "no-store" } });
 }

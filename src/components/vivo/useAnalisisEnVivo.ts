@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { EtapaVivo, EventoVivo } from "@/lib/agentes/endpoint-stream";
 import type { ComunaUBI } from "@/lib/comunas";
 import { completarVectores } from "@/lib/compat-factores";
@@ -96,6 +96,13 @@ export function useAnalisisEnVivo({ onResultado, onParcial, onDeliberacion }: Op
   const [deliberando, setDeliberando] = useState(false);
   const controladorRef = useRef<AbortController | null>(null);
   const historialRef = useRef<string[]>([]);
+
+  // Al cargar la página se calienta el servidor (GET en la misma ruta del análisis): mientras el
+  // usuario escribe, la instancia carga los datos y la primera búsqueda no paga el arranque en frío.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("planB")) return; // UI sin backend
+    fetch("/api/analizar/stream").catch(() => {});
+  }, []);
   const onResultadoRef = useRef(onResultado);
   onResultadoRef.current = onResultado;
   const onParcialRef = useRef(onParcial);
