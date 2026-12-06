@@ -171,7 +171,8 @@ function DetalleRankeada({
   onSeleccionar: (zona: string) => void;
 }) {
   const cascada = useCascada<HTMLElement>(zonaId);
-  const [pestana, setPestana] = useState<IdPestana>("porque");
+  // El debate es lo que el demo muestra primero; si la zona no está en el top (sin debate), parte en «Por qué».
+  const [pestana, setPestana] = useState<IdPestana>("debate");
   const encontrada = buscarZona(resultado, zonaId);
   if (!encontrada || encontrada.tipo !== "rankeada") return null;
   const { datos, puesto, total, enTop } = encontrada;
