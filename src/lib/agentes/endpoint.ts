@@ -1,0 +1,80 @@
+import { z } from "zod";
+import { analizar, type DependenciasAnalisis } from "./analizar";
+import { buscarCaso, CASOS_DEMO, casoExacto, type CasoDemo } from "./plan-b";
+
+const CuerpoSchema = z.object({
+  texto: z.string().trim().min(1).max(2000),
+  planB: z.boolean().optional(),
+});
+
+export interface OpcionesEndpoint {
+  casos?: CasoDemo[];
+  planBForzado?: boolean;
+}
+
+type MotivoPlanB = "flag" | "llm-caido" | "error";
+
+const SIN_CACHE = { "cache-control": "no-store" };
+
+export async function atenderAnalizar(
+  req: Request,
+  deps: DependenciasAnalisis,
+  opciones: OpcionesEndpoint = {},
+): Promise<Response> {
+  const casos = opciones.casos ?? CASOS_DEMO;
+  const cuerpo = CuerpoSchema.safeParse(await req.json().catch(() => null));
+  if (!cuerpo.success) {
+    return Response.json(
+      { error: "Se espera un JSON { texto: string } con entre 1 y 2000 caracteres." },
+      { status: 400, headers: SIN_CACHE },
+    );
+  }
+  const { texto } = cuerpo.data;
+  const url = new URL(req.url);
+  const flag =
+    opciones.planBForzado ||
+    cuerpo.data.planB === true ||
+    ["1", "true"].includes(url.searchParams.get("planB") ?? "") ||
+    ["1", "true"].includes(req.headers.get("x-ubi-plan-b") ?? "");
+
+  if (flag) {
+    const caso = buscarCaso(texto, casos) ?? casos[0];
+    if (caso) return servirCaso(caso, "flag");
+  }
+
+  try {
+    const { resultado, interprete, explicador } = await analizar(texto, deps);
+    const llmCaido = interprete.motivoFallback === "sin-llm" || interprete.motivoFallback === "error-llm";
+    if (llmCaido) {
+      const caso = casoExacto(texto, casos);
+      if (caso) return servirCaso(caso, "llm-caido");
+    }
+    if (interprete.detalle || explicador.problemas.length > 0) {
+      console.warn("[analizar] fallback", { interprete, problemas: explicador.problemas });
+    }
+    return Response.json(resultado, {
+      headers: {
+        ...SIN_CACHE,
+        "x-ubi-origen-perfil": interprete.origen,
+        "x-ubi-origen-explicacion": explicador.origen,
+      },
+    });
+  } catch (e) {
+    console.error("[analizar] error en el pipeline", e);
+    const caso = casoExacto(texto, casos);
+    if (caso) return servirCaso(caso, "error");
+    return Response.json({ error: "No se pudo completar el análisis." }, { status: 500, headers: SIN_CACHE });
+  }
+}
+
+function servirCaso(caso: CasoDemo, motivo: MotivoPlanB): Response {
+  return Response.json(caso.resultado, {
+    headers: {
+      ...SIN_CACHE,
+      "x-ubi-plan-b": motivo,
+      "x-ubi-caso": caso.id,
+      "x-ubi-origen-perfil": caso.origen.perfil,
+      "x-ubi-origen-explicacion": caso.origen.explicacion,
+    },
+  });
+}
