@@ -25,8 +25,7 @@
   inset: 0;
 }
 
-.marcaTop,
-.marcaDescartada {
+.marcaTop {
   display: grid;
   place-items: center;
   width: 2.3rem;
@@ -47,28 +46,9 @@
   color: #fff;
 }
 
-.marcaDescartada {
-  background: #dc2626;
-  color: #fff;
-  animation: pulso 1.8s ease-out infinite;
-}
-
 .marcaActiva {
   transform: scale(1.22);
   border-color: #f97316;
-}
-
-@keyframes pulso {
-  0% {
-    box-shadow:
-      0 0 0 0 rgba(220, 38, 38, 0.55),
-      0 2px 8px rgba(15, 23, 42, 0.35);
-  }
-  100% {
-    box-shadow:
-      0 0 0 18px rgba(220, 38, 38, 0),
-      0 2px 8px rgba(15, 23, 42, 0.35);
-  }
 }
 
 .tooltip {
@@ -220,17 +200,15 @@
   opacity: 0.35;
 }
 
-/* Pintura por departamento: los marcadores (top y descartadas) aparecen recién con el color final. */
-.marcaTop,
-.marcaDescartada {
+/* Pintura por departamento: los marcadores del top aparecen recién con el color final. */
+.marcaTop {
   transition:
     transform 0.15s,
     opacity 0.35s ease;
 }
 
 /* !important: MapLibre escribe la opacidad del marcador como estilo en línea. */
-.pintando .marcaTop,
-.pintando .marcaDescartada {
+.pintando .marcaTop {
   opacity: 0 !important;
   pointer-events: none;
 }
@@ -458,8 +436,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marcaTop,
-  .marcaDescartada {
+  .marcaTop {
     transition: none;
   }
 

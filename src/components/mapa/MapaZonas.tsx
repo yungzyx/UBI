@@ -62,7 +62,6 @@ interface PropiedadesZona extends PercentilesZona {
 interface Marca {
   id: string;
   centroide: [number, number];
-  tipo: "top" | "descartada";
   etiqueta: string;
   nombre: string;
 }
@@ -74,7 +73,6 @@ setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url)
 
 const CENTRO_POR_DEFECTO: [number, number] = [-70.6483, -33.4569];
 const RAYADO = "rayado-descartada";
-const MARCAS_DESCARTADAS = 3;
 const CAPAS_CLIC = ["zonas-relleno", "descartadas-relleno"];
 /**
  * Capas del estado final y su opacidad de siempre. Mientras el mapa se pinta por departamento quedan en 0
@@ -200,10 +198,10 @@ function construirCapa(resultado: ResultadoAnalisis | null) {
       },
     });
     if (puesto > 0)
-      marcas.push({ id: zona.id, centroide: zona.centroide, tipo: "top", etiqueta: String(puesto), nombre });
+      marcas.push({ id: zona.id, centroide: zona.centroide, etiqueta: String(puesto), nombre });
   }
 
-  for (const [i, descartada] of resultado.descartadas.entries()) {
+  for (const descartada of resultado.descartadas) {
     const zona = porId.get(descartada.zona);
     if (!zona) continue;
     const nombre = zona.nombre ?? zona.id;
@@ -221,9 +219,6 @@ function construirCapa(resultado: ResultadoAnalisis | null) {
         ...percentiles(descartada.puntajes),
       },
     });
-    // Solo las descartadas que más habrían puntuado llevan cruz; el resto se ve por su rayado.
-    if (i < MARCAS_DESCARTADAS)
-      marcas.push({ id: zona.id, centroide: zona.centroide, tipo: "descartada", etiqueta: "", nombre });
   }
 
   return {
@@ -585,16 +580,9 @@ export default function MapaZonas({
     const creadas = marcas.map((marca) => {
       const elemento = document.createElement("button");
       elemento.type = "button";
-      elemento.className = marca.tipo === "top" ? estilos.marcaTop : estilos.marcaDescartada;
-      if (marca.tipo === "top") elemento.textContent = marca.etiqueta;
-      // Descartada: la misma cruz de trazo fino que el ícono «prohibido» del panel.
-      else
-        elemento.innerHTML =
-          '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-      elemento.setAttribute(
-        "aria-label",
-        marca.tipo === "top" ? `Recomendación ${marca.etiqueta}: ${marca.nombre}` : `Descartada: ${marca.nombre}`,
-      );
+      elemento.className = estilos.marcaTop;
+      elemento.textContent = marca.etiqueta;
+      elemento.setAttribute("aria-label", `Recomendación ${marca.etiqueta}: ${marca.nombre}`);
       elemento.addEventListener("click", (evento) => {
         evento.stopPropagation();
         seleccionarRef.current(marca.id);
