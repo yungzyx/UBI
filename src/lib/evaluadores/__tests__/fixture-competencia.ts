@@ -1,6 +1,8 @@
-import type { FeatureCollection, Point } from "geojson";
+import { factoresDePrueba, pesosCon } from "../../../../tests/helpers/perfil";
+import type { Feature, FeatureCollection, Point } from "geojson";
 import type { Fuente, Perfil, Zona } from "../../types";
-import type { PropiedadesGastronomia } from "../osm-datos";
+import type { ConteoNegocios } from "../competencia";
+import type { PropiedadesNegocio } from "../osm-datos";
 
 export const CENTRO: [number, number] = [-70.61, -33.43];
 const M_LAT = 1 / 111_320;
@@ -21,12 +23,20 @@ export function zona(id: string, centroide: [number, number]): Zona {
   };
 }
 
-export function perfil(giro = "restaurante"): Perfil {
+/** Perfil con los parámetros de competencia y atractores que elegiría el análisis del negocio. */
+export function perfil(
+  competencia?: ConteoNegocios & { sentido: "evitar" | "agrupar" },
+  atractores?: Omit<ConteoNegocios, "sentido">,
+  giro = "restaurante",
+): Perfil {
+  const factores = factoresDePrueba(giro);
+  factores.parametros = { ...(competencia ? { competencia } : {}), ...(atractores ? { atractores } : {}) };
   return {
     giro,
     descripcionGiro: giro,
     publicoObjetivo: [],
-    pesos: { demanda: 0.25, competencia: 0.25, costo: 0.25, accesibilidad: 0.25 },
+    pesos: pesosCon({ demanda: 0.25, competencia: 0.25, costo: 0.25, acceso_metro: 0.25 }),
+    factores,
     textoOriginal: "fixture",
   };
 }
@@ -34,10 +44,10 @@ export function perfil(giro = "restaurante"): Perfil {
 export const fuenteFixture: Fuente = { nombre: "OpenStreetMap vía Overpass API", detalle: "fixture", fecha: "2026-12-05T00:00:00Z" };
 
 let n = 0;
-export function local(coordenadas: [number, number], amenity: string) {
+export function local(coordenadas: [number, number], amenity: string): Feature<Point, PropiedadesNegocio> {
   return {
     type: "Feature" as const,
-    properties: { osm: `node/${++n}`, amenity },
+    properties: { osm: `node/${++n}`, etiqueta: `amenity=${amenity}` },
     geometry: { type: "Point" as const, coordinates: coordenadas },
   };
 }
@@ -51,7 +61,7 @@ export const ZONA_A = zona("A", CENTRO);
 export const ZONA_B = zona("B", desplazar(CENTRO, 2000, 0));
 export const ZONA_C = zona("C", desplazar(CENTRO, 0, 2000));
 
-export const gastronomiaFixture: FeatureCollection<Point, PropiedadesGastronomia> = {
+export const negociosFixture: FeatureCollection<Point, PropiedadesNegocio> = {
   type: "FeatureCollection",
   features: [
     local(desplazar(CENTRO, 100, 0), "restaurant"),

@@ -141,6 +141,19 @@
   background: var(--acento);
 }
 
+.justificacion {
+  grid-column: 1 / -1;
+  margin-top: -0.2rem;
+  font-size: 0.78rem;
+  color: var(--tinta-tenue);
+}
+
+.aviso {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
 .nota {
   margin: 0;
   font-size: 0.78rem;

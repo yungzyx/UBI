@@ -1,3 +1,4 @@
+import { factoresDePrueba, pesosCon } from "../helpers/perfil";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import type { Perfil, Zona } from "@/lib/types";
@@ -50,7 +51,8 @@ const perfil: Perfil = {
   giro: "restaurante",
   descripcionGiro: "Restaurante",
   publicoObjetivo: ["adultos_jovenes"],
-  pesos: { demanda: 0.25, competencia: 0.25, costo: 0.25, accesibilidad: 0.25 },
+  pesos: pesosCon({ demanda: 0.25, competencia: 0.25, costo: 0.25, acceso_metro: 0.25 }),
+  factores: factoresDePrueba(),
   textoOriginal: "Quiero abrir un restaurante",
 };
 

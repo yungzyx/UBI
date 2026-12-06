@@ -3,7 +3,6 @@ import type { Evaluador, ResultadoEvaluador } from "@/lib/types";
 import {
   analizarZonas,
   calcularRanking,
-  DIMENSIONES,
   esResultadoNormativa,
   evaluadores,
   evaluarZonas,
@@ -11,7 +10,16 @@ import {
   normalizarPesos,
   sumaPonderada,
 } from "@/lib/motor";
-import { evaluarAccesibilidad, evaluarCompetencia, evaluarCosto, evaluarDemanda } from "@/lib/evaluadores";
+import {
+  evaluarAccesoBuses,
+  evaluarAccesoMetro,
+  evaluarAccesoVehicular,
+  evaluarAtractores,
+  evaluarCompetencia,
+  evaluarCosto,
+  evaluarDemanda,
+} from "@/lib/evaluadores";
+import { FACTORES } from "@/lib/factores";
 import { evaluarNormativa } from "@/lib/normativa";
 import { zonasMock } from "@/lib/mock";
 import {
@@ -25,10 +33,17 @@ import {
 } from "./fixtures/providencia-restaurante";
 
 const porDimension = (rs: ResultadoEvaluador[], d: string) => rs.filter((r) => r.dimension === d);
+/** Normativa y los 4 factores con peso del perfil de prueba. */
+const DIMENSIONES = ["normativa", "demanda", "competencia", "costo", "acceso_metro"];
 
 describe("registro de evaluadores", () => {
-  it("tiene exactamente un evaluador por dimensión", () => {
-    expect(Object.keys(evaluadores).sort()).toEqual([...DIMENSIONES].sort());
+  it("tiene exactamente un evaluador por factor del catálogo, más la normativa", () => {
+    expect(Object.keys(evaluadores).sort()).toEqual(["normativa", ...FACTORES].sort());
+  });
+
+  it("solo corre los factores con peso > 0", () => {
+    const rs = evaluarZonas(PERFIL_RESTAURANTE, zonasMock);
+    expect(new Set(rs.map((r) => r.dimension))).toEqual(new Set(DIMENSIONES));
   });
 
   it("usa los evaluadores reales en todas las dimensiones", () => {
@@ -36,7 +51,10 @@ describe("registro de evaluadores", () => {
     expect(evaluadores.demanda).toBe(evaluarDemanda);
     expect(evaluadores.competencia).toBe(evaluarCompetencia);
     expect(evaluadores.costo).toBe(evaluarCosto);
-    expect(evaluadores.accesibilidad).toBe(evaluarAccesibilidad);
+    expect(evaluadores.atractores).toBe(evaluarAtractores);
+    expect(evaluadores.acceso_metro).toBe(evaluarAccesoMetro);
+    expect(evaluadores.acceso_buses).toBe(evaluarAccesoBuses);
+    expect(evaluadores.acceso_vehicular).toBe(evaluarAccesoVehicular);
   });
 
   it("entrega un resultado por zona y dimensión, con la normativa como ResultadoNormativa", () => {

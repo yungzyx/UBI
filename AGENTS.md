@@ -106,7 +106,7 @@ TarjetaDescartada · Marketplace ──► GET /api/avisos → locales con Sello
 ### Dónde actúan los agentes (LLM)
 | Agente | Estado | Qué hace | Qué tiene prohibido / respaldo |
 | --- | --- | --- | --- |
-| **Intérprete** | ✅ en `main` (🔴 F2: hoy solo conoce restaurante) | Texto → `Perfil`: giro, público, presupuesto, superficie, pesos y ubicación de referencia (listado de lugares OSM en `agentes/lugares.ts`) | Las cifras solo se aceptan si están en el texto. Se valida con Zod. Sin LLM o si falla: reglas por palabras clave |
+| **Intérprete** | ✅ en `main` (cualquier giro) | Texto → `Perfil`: giro, público, presupuesto, superficie, **factores elegidos con peso, parámetros y justificación**, `giroNormativa` y ubicación de referencia (listado de lugares OSM en `agentes/lugares.ts`) | Las cifras solo se aceptan si están en el texto. Se valida con Zod. Sin LLM o si falla: reglas por palabras clave |
 | **Explicador** | ✅ en `main` | Redacta el porqué de cada zona del top | Solo puede usar la evidencia. El código valida cada cifra y cita. El dictamen normativo y la descartada los escribe el código. Si falla: plantilla |
 | **Deliberación** | 🔴 pendiente | Cada departamento argumenta a favor y en contra de cada finalista; un moderador resume por qué gana la #1 | No cambia ningún número ni el orden. Solo usa la evidencia. Temperatura 0, caché por (zona, giro), respaldo con plantilla |
 
@@ -116,7 +116,7 @@ Los evaluadores **no son agentes**: son funciones de código. El proveedor LLM e
 Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/agentes-departamentos-vector.md).
 
 - **Departamentos:** cada evaluador es el departamento de su factor y calcula con código un valor de 0 a 100 por zona, con `evidencia` y `Fuente`.
-- **Vector por zona:** `ZonaRankeada.puntajes` (y `ZonaDescartada.puntajes`) guarda `{ demanda, competencia, costo, accesibilidad }` como **percentil 0-100 entre las zonas analizadas**; el puntaje crudo de cada evaluador y su evidencia quedan en `resultados`.
+- **Vector por zona:** `ZonaRankeada.puntajes` (y `ZonaDescartada.puntajes`) guarda un valor por factor del catálogo (0 si el factor no aplica) como **percentil 0-100 entre las zonas analizadas**; el puntaje crudo de cada evaluador y su evidencia quedan en `resultados`.
 - **Veto:** Normativa no entra al vector. `permitido === false` → `ZonaDescartada`, con `puntajeSinFiltro` para el momento whoa. `"ambiguo"` se muestra en el mapa pero **nunca** entra al top.
 - **Consenso = motor:**
   - reescala cada departamento a su percentil entre las zonas analizadas (descartadas incluidas), para que los pesos pesen lo que dicen aunque un departamento venga comprimido dentro del radio;
@@ -129,17 +129,20 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
 - **Nunca** un debate libre entre LLMs decide el ranking ni el valor de un departamento: no es reproducible, no es comparable entre zonas y no escala a 1.523 zonas.
 
 ### Cómo puntúa cada departamento
-- **Demanda:** suma las personas de los tramos de edad del Censo que representan al público objetivo y que viven **a 400 m o menos** del centroide de la zona (el mismo radio de Competencia; no depende del tamaño del trozo de manzana), y escala con min-max dentro de la comuna. Si un público no se mide con el censo (por ejemplo, oficinistas), le pone 50 y lo anota en la evidencia.
-- **Competencia:** cuenta los locales gastronómicos de OSM a 400 m y asigna el puntaje por percentil inverso: menos competencia, más puntaje.
+- **Demanda:** suma las personas de los tramos de edad del Censo que representan a los públicos del factor y que viven **al radio del factor** (400 m por defecto) del centroide de la zona (no depende del tamaño del trozo de manzana), y escala con min-max dentro de la comuna. Si un público no se mide con el censo (por ejemplo, oficinistas), le pone 50 y lo anota en la evidencia.
+- **Atractores:** cuenta en `data/osm/negocios.json` los lugares con las etiquetas elegidas, al radio elegido; más atractores, más puntaje (percentil).
+- **Competencia:** igual, con las etiquetas del rubro; `sentido: "evitar"` → percentil inverso (menos es mejor), `"agrupar"` → percentil directo. Sin etiquetas, 50.
 - **Costo:** valor por m² del SII (vía Croma), con los avisos como respaldo. Más barato, más puntaje. **El presupuesto del Perfil no entra aquí** (no hay arriendo real por zona): se aplica en el marketplace, en el `calce` de cada aviso.
-- **Accesibilidad:** combina Metro (100 cerca, baja lineal con la distancia), paraderos en un radio y vía principal cercana (100 o 0).
-- **Normativa:** zona PRC de la zona → `data/prc-usos.json` → permitido, prohibido o ambiguo, con el artículo.
+- **Acceso en Metro / bus / auto** (`acceso_metro`, `acceso_buses`, `acceso_vehicular`): Metro 100 a ≤ 300 m y baja lineal hasta 0 a 1.200 m; paraderos a 300 m (6 o más = 100); vía principal a ≤ 150 m (100 o 0).
+- **Normativa:** zona PRC de la zona → fila `giroNormativa` de `data/prc-usos.json` → permitido, prohibido o ambiguo, con el artículo. Sin `giroNormativa`, «ambiguo» → DOM.
 
-### 🆕 Catálogo de factores: UBI sirve para CUALQUIER establecimiento (decidido sáb 23:45, PENDIENTE de implementar)
+### 🆕 Catálogo de factores: UBI sirve para CUALQUIER establecimiento (decidido sáb 23:45, implementado en `main` dom 00:40)
 
 **La idea central del producto:** el usuario pregunta *«Quiero instalar mi tienda de zapatos / hospital veterinario / bar, ¿dónde lo pongo?»*. La IA analiza **qué necesita ese tipo de establecimiento** y elige, de un **catálogo fijo de factores**, cuáles aplican, cuánto pesa cada uno y cómo se mide. Después, el código calcula los factores elegidos en las 1.523 zonas y arma el ranking. **No hay catálogo de tipos de establecimiento:** cualquier negocio vale.
 
-**Problema actual en `main` (a corregir):** hay 4 dimensiones fijas y el catálogo del Intérprete tiene un solo giro (`restaurante`). Un giro que no está en el catálogo (por ejemplo, «zapatería») **cae en silencio a restaurante**, tanto con LLM como sin él. Además, Competencia solo conoce locales gastronómicos.
+**Resuelto:** ya no hay dimensiones fijas ni catálogo de giros; un negocio que no conoce nadie («zapatería») ya no cae en silencio a restaurante. Código: `src/lib/factores.ts` (catálogo), `agentes/interprete.ts` (elige y valida), `evaluadores/atractores.ts`, `competencia.ts`, `accesibilidad.ts` (acceso_*), `motor/registro.ts` (solo corre factores con peso > 0).
+
+**⚠️ Falta para que sirva de verdad con cualquier giro (persona 1):** `data/prc-usos.json` tiene solo 6 filas (restaurante, cafetería, jardín infantil, bar, botillería, panadería). Para «tienda de zapatos» o «veterinaria» no hay fila → todas las zonas quedan «ambiguo» → **el top sale vacío**. Hay que agregar filas genéricas de la ordenanza (por ejemplo, comercio minorista, servicios, salud veterinaria) con su artículo; el Intérprete las ofrece solas al LLM.
 
 **Catálogo de factores** (todos se calculan con código y datos ya precargados):
 
@@ -269,11 +272,11 @@ export interface ParametrosFactores {
 
 ---
 
-## 9. Estado y pendientes (actualizado: sáb 23:50; F1–F5 = catálogo de factores, prioridad alta)
+## 9. Estado y pendientes (actualizado: dom 00:40; F1–F5 = catálogo de factores, prioridad alta)
 
 ### Hecho (en `main`)
 - **Datos base:** 1.523 zonas, PRC, Censo, OSM y costo.
-- **Evaluadores reales:** Normativa (veto y Sello), Demanda, Competencia, Costo y Accesibilidad.
+- **Evaluadores reales:** Normativa (veto y Sello), Demanda, Atractores, Competencia, Costo y Acceso en Metro, bus y auto, todos parametrizados por el perfil.
 - **Motor:** veto, percentiles por departamento, suma ponderada, ambiguas fuera del top, finalistas, radio por ubicación y departamentos que fallan sin tumbar el análisis. Tests y regresión del caso whoa con datos reales.
 - **`feat/cableado-final` integrada:** casos de demo con ubicación y recorte de evidencia sin ubicación (respuesta bajo el límite de Vercel), con los finalistas como shortlist.
 - **Agentes:** Intérprete (con ubicación) y Explicador validado.
@@ -295,11 +298,11 @@ export interface ParametrosFactores {
 | 10 | ✅ Hecho: `ui/voz` integrada; el micrófono va en el chat por defecto. Falta `ELEVENLABS_API_KEY` en el deploy | 4 · Entrega | — |
 | 11 | Pitch: `pitch/guion.md`, slides (problema, usuario, demo, diferenciador, ingresos) y tabla de competencia | 4 · Entrega | Ensayado en menos de 3 min |
 | 12 | QA del flujo en el deploy con los 3 casos y video de respaldo | 4 · Entrega | Video grabado antes de las 09:00 |
-| **F1** | **Catálogo de factores, contrato:** `FactorId` y `Perfil.factores` en `types.ts`, `CONTRATOS.md` y mocks; el motor pondera sobre `FactorId` (peso 0 = no aplica) | 2 · Agentes | Typecheck y tests verdes con 7 factores |
-| **F2** | **Intérprete para cualquier giro:** el LLM elige los factores, los pesos, los parámetros (etiquetas del catálogo de `negocios-meta.json`), `giroNormativa` y la justificación por factor; el código valida. Sin LLM: perfil genérico honesto. Fuera la caída silenciosa a restaurante | 2 · Agentes | «tienda de zapatos», «hospital veterinario» y «bar» dan factores y pesos distintos y razonables |
-| **F3** | **Evaluadores nuevos y parametrizados:** `atractores`; `competencia` con etiquetas, radio y `sentido` sobre `negocios.json`; `demanda` con radio; separar `accesibilidad` en `acceso_metro`, `acceso_buses` y `acceso_vehicular`; normativa con `giroNormativa` | 1 · Datos | Tests por evaluador; zapatería cuenta `shop=shoes`; bar en modo agrupar premia tener bares cerca |
-| **F4** | **UI de factores dinámicos:** el perfil muestra los factores elegidos con su peso y justificación; radar y panel del porqué solo con los factores de peso > 0 | 3 · UI | Se ve bien con 3 factores y con 7 |
-| **F5** | **Plan B y guion:** casos nuevos con pregunta abierta y giros distintos (por ejemplo, «¿Dónde instalo mi tienda de zapatos?», «Quiero abrir un hospital veterinario»), sin ubicación; guion del demo arranca con una pregunta abierta | 2 · Agentes + 4 · Entrega | 3 o más casos regenerados con LLM |
+| **F1** | ✅ Hecho: `FactorId`, `Perfil.factores`, `CONTRATOS.md` y mocks; el motor pondera sobre `FactorId` (peso 0 = no aplica) | 2 · Agentes | — |
+| **F2** | ✅ Hecho: el Intérprete elige factores, pesos, parámetros, `giroNormativa` y justificación; el código valida. Sin LLM: perfil genérico con `AVISO_SIN_IA`. Probado con LLM: zapatos, veterinaria y bar dan factores distintos | 2 · Agentes | — |
+| **F3** | ✅ Hecho (lo hizo la persona 2 para cerrar F1): atractores, competencia con etiquetas/radio/sentido, demanda con radio, acceso_metro/buses/vehicular, normativa con `giroNormativa`. **Falta de datos:** filas genéricas en `data/prc-usos.json` (ver ⚠️ en la sección 4) | 1 · Datos | Zapatería y veterinaria con top no vacío |
+| **F4** | En parte: el perfil muestra los factores elegidos con peso y justificación (y el aviso sin IA); el panel del porqué solo muestra factores con peso > 0. Falta el radar | 3 · UI | Radar con los factores de peso > 0 |
+| **F5** | **Plan B y guion:** casos nuevos con pregunta abierta y giros distintos (por ejemplo, «¿Dónde instalo mi tienda de zapatos?», «Quiero abrir un hospital veterinario»), sin ubicación; guion del demo arranca con una pregunta abierta | 2 · Agentes + 4 · Entrega | 3 o más casos regenerados con LLM. **Bloqueado** por las filas de `prc-usos.json` (sin ellas el top de zapatos sale vacío). Los 3 casos de restaurante ya están regenerados con el contrato nuevo |
 
 **Personas:** 1 = Datos y Evaluadores · 2 = Motor y Agentes · 3 = UI y Animación · 4 = Pitch, Voz y Deploy. Las personas 2 y 3 comparten solo el contrato `Deliberacion`. La persona 3 trabaja contra el mock mientras la 2 construye.
 
@@ -315,7 +318,7 @@ export interface ParametrosFactores {
 | Freeze total | Dom 09:00 – 10:00 | Solo roturas |
 | Entrega | **Dom 13:00** | Jurado 13:45–15:45, finales 16:15–17:00 |
 
-**Orden de corte si falta tiempo:** pago de la reserva → voz → mapa animado por departamento → Accesibilidad → Costo. **Nunca se cortan:** Normativa, Demanda, el Sello UBI, la secuencia del veto ni la deliberación del top.
+**Orden de corte si falta tiempo:** pago de la reserva → voz → mapa animado por departamento → Costo. **Nunca se cortan:** Normativa, Demanda, el Sello UBI, la secuencia del veto ni la deliberación del top.
 
 ### Definición de terminado
 1. El camino feliz se muestra en menos de 3 minutos, sin pasos ocultos.

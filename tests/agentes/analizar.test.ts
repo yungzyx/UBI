@@ -22,7 +22,8 @@ function respuestaFalsa(p: PeticionLLM): string {
       giro: "restaurante",
       descripcionGiro: "Restaurante vegano",
       publicoObjetivo: ["residentes"],
-      pesos: { demanda: 0.4, competencia: 0.3, costo: 0.2, accesibilidad: 0.1 },
+      giroNormativa: "restaurante",
+      factores: { demanda: { peso: 0.4 }, competencia: { peso: 0.3, etiquetas: ["amenity=restaurant"] }, costo: { peso: 0.2 }, acceso_metro: { peso: 0.1 } },
     });
   }
   const { zonas } = JSON.parse(p.usuario) as { zonas: { zona: string; nombre: string; evidencia: { id: string; dato: string; valor: string | number }[] }[] };
@@ -189,7 +190,7 @@ describe("Plan B: data/demo-cache", () => {
   });
 
   // Mientras el caché no se regenere con los textos actuales (bun data/demo-cache/generar.ts, con LLM_API_KEY),
-  // estos tests se saltan; el generador ya exige ubicación y menos de 1,5 MB por caso antes de escribir.
+  // estos tests se saltan; el generador ya exige ubicación y menos de 2 MB por caso antes de escribir.
   const cacheAlDia = CASOS_DEMO.every((c, i) => c.texto === CASOS_DEMO_TEXTOS[i]?.texto);
 
   it.runIf(cacheAlDia)("el caché usa los textos actuales, con ubicación y solo las zonas del radio", () => {
@@ -214,9 +215,9 @@ describe("Plan B: data/demo-cache", () => {
     }
   });
 
-  it.runIf(cacheAlDia)("cada archivo de caso pesa menos de 1,5 MB", () => {
+  it.runIf(cacheAlDia)("cada archivo de caso pesa menos de 2 MB", () => {
     for (const { id } of CASOS_DEMO_TEXTOS) {
-      expect(statSync(join(process.cwd(), "data", "demo-cache", `${id}.json`)).size).toBeLessThan(1.5 * 1024 * 1024);
+      expect(statSync(join(process.cwd(), "data", "demo-cache", `${id}.json`)).size).toBeLessThan(2 * 1024 * 1024);
     }
   });
 

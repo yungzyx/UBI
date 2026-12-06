@@ -1,12 +1,16 @@
 import { destination } from "@turf/turf";
 import { describe, expect, it } from "vitest";
+import { crearEvaluadorAtractores } from "../atractores";
 import { contarEnRadio, crearEvaluadorCompetencia, puntajePorPercentil } from "../competencia";
-import { ZONA_A, ZONA_B, ZONA_C, fuenteFixture, gastronomiaFixture, perfil } from "./fixture-competencia";
+import { ZONA_A, ZONA_B, ZONA_C, fuenteFixture, negociosFixture, perfil } from "./fixture-competencia";
 
-const evaluar = crearEvaluadorCompetencia({ fuente: fuenteFixture, gastronomia: gastronomiaFixture });
+const datos = { fuente: fuenteFixture, negocios: negociosFixture };
+const evaluar = crearEvaluadorCompetencia(datos);
+const GASTRONOMIA = ["amenity=restaurant", "amenity=fast_food", "amenity=cafe", "amenity=bar", "amenity=pub", "amenity=food_court"];
+const restaurante = (radioM = 400) => perfil({ etiquetas: GASTRONOMIA, radioM, sentido: "evitar" });
 
 describe("contarEnRadio", () => {
-  const puntos = gastronomiaFixture.features.map((f) => f.geometry.coordinates as [number, number]);
+  const puntos = negociosFixture.features.map((f) => f.geometry.coordinates as [number, number]);
   it("cuenta solo lo que está dentro del radio", () => {
     expect(contarEnRadio(puntos, ZONA_A.centroide, 400)).toBe(4);
     expect(contarEnRadio(puntos, ZONA_A.centroide, 500)).toBe(5);
@@ -37,36 +41,55 @@ describe("puntajePorPercentil", () => {
 });
 
 describe("evaluador de Competencia", () => {
-  it("restaurante cuenta todas las etiquetas gastronómicas a 400 m", () => {
-    const [a, b, c] = evaluar(perfil("restaurante"), [ZONA_A, ZONA_B, ZONA_C]);
+  it("cuenta las etiquetas elegidas a su radio; con sentido evitar, menos es mejor", () => {
+    const [a, b, c] = evaluar(restaurante(), [ZONA_A, ZONA_B, ZONA_C]);
     expect(a).toMatchObject({ zona: "A", dimension: "competencia", puntaje: 0 });
     expect(b.puntaje).toBe(50);
     expect(c.puntaje).toBe(100);
-    expect(a.evidencia[0]).toMatchObject({ dato: "Locales gastronómicos a 400 m", valor: 4, unidad: "locales" });
-    expect(a.evidencia[0].fuente.detalle).toContain("amenity=restaurant|fast_food|cafe|bar|pub|food_court");
+    expect(a.evidencia[0]).toMatchObject({ dato: "Competidores a 400 m", valor: 4, unidad: "locales" });
+    expect(a.evidencia[0].fuente.detalle).toContain("amenity=restaurant | amenity=fast_food");
     expect(a.evidencia[1]).toMatchObject({ valor: 1, unidad: "locales" });
     expect(a.fuente).toEqual([fuenteFixture]);
   });
 
-  it("el radio es configurable", () => {
-    const amplio = crearEvaluadorCompetencia({ fuente: fuenteFixture, gastronomia: gastronomiaFixture }, { radioMetros: 500 });
-    expect(amplio(perfil(), [ZONA_A])[0].evidencia[0]).toMatchObject({ dato: "Locales gastronómicos a 500 m", valor: 5 });
+  it("usa el radio que eligió el análisis", () => {
+    expect(evaluar(restaurante(500), [ZONA_A])[0].evidencia[0]).toMatchObject({ dato: "Competidores a 500 m", valor: 5 });
   });
 
-  it("cafetería solo cuenta cafés", () => {
-    const [a, b] = evaluar(perfil("cafeteria"), [ZONA_A, ZONA_B]);
+  it("solo cuenta las etiquetas pedidas", () => {
+    const [a, b] = evaluar(perfil({ etiquetas: ["amenity=cafe"], radioM: 400, sentido: "evitar" }), [ZONA_A, ZONA_B]);
     expect(a.evidencia[0].valor).toBe(1);
     expect(b.evidencia[0].valor).toBe(0);
     expect(b.puntaje).toBeGreaterThan(a.puntaje);
   });
 
-  it("giro sin etiquetas OSM da puntaje neutro con la razón", () => {
-    const [a] = evaluar(perfil("ferreteria"), [ZONA_A]);
+  it("con sentido agrupar, tener más del rubro cerca suma", () => {
+    const [a, b, c] = evaluar(perfil({ etiquetas: GASTRONOMIA, radioM: 400, sentido: "agrupar" }), [ZONA_A, ZONA_B, ZONA_C]);
+    expect([a.puntaje, b.puntaje, c.puntaje]).toEqual([100, 50, 0]);
+  });
+
+  it("sin parámetros da puntaje neutro con la razón", () => {
+    const [a] = evaluar(perfil(), [ZONA_A]);
     expect(a.puntaje).toBe(50);
     expect(a.evidencia[0].valor).toBe("sin dato");
   });
 
   it("es determinista", () => {
-    expect(evaluar(perfil(), [ZONA_A, ZONA_B, ZONA_C])).toEqual(evaluar(perfil(), [ZONA_A, ZONA_B, ZONA_C]));
+    expect(evaluar(restaurante(), [ZONA_A, ZONA_B, ZONA_C])).toEqual(evaluar(restaurante(), [ZONA_A, ZONA_B, ZONA_C]));
+  });
+});
+
+describe("evaluador de Atractores", () => {
+  const atractores = crearEvaluadorAtractores(datos);
+
+  it("más atractores cerca, más puntaje", () => {
+    const [a, b, c] = atractores(perfil(undefined, { etiquetas: ["amenity=restaurant"], radioM: 400 }), [ZONA_A, ZONA_B, ZONA_C]);
+    expect(a).toMatchObject({ dimension: "atractores", puntaje: 100 });
+    expect(a.evidencia[0]).toMatchObject({ dato: "Atractores a 400 m", valor: 3 });
+    expect([b.puntaje, c.puntaje]).toEqual([25, 25]);
+  });
+
+  it("sin parámetros da puntaje neutro", () => {
+    expect(atractores(perfil(), [ZONA_A, ZONA_B]).map((r) => r.puntaje)).toEqual([50, 50]);
   });
 });

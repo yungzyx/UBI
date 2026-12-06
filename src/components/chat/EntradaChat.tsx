@@ -80,7 +80,7 @@ export function EntradaChat({
       <span className={estilos.ayuda}>Enter para enviar · Shift+Enter para salto de línea</span>
       {cargando ? (
         <p className={estilos.estado} role="status">
-          Revisando el Plan Regulador y cruzando demanda, competencia, costo y accesibilidad…
+          Revisando el Plan Regulador y cruzando los factores que importan para tu negocio…
         </p>
       ) : null}
       {error ? (

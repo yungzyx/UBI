@@ -73,6 +73,18 @@ describe("evaluarNormativa (fixture inventado)", () => {
   });
 });
 
+describe("evaluarNormativa sin fila de la tabla de usos", () => {
+  it("un negocio sin giroNormativa queda ambiguo y se deriva a la DOM, aunque la zona prohíba otros usos", () => {
+    const sinFila = { ...perfil("cafeteria"), descripcionGiro: "Tienda de zapatos" };
+    delete sinFila.factores.giroNormativa;
+    const [r] = evaluar(sinFila, [zona("z", "ZF-2")]);
+    expect(r.permitido).toBe("ambiguo");
+    expect(r.razon).toContain("«Tienda de zapatos»");
+    expect(r.razon).toContain("DOM");
+    expect(r.evidencia[0].dato).toBe("Uso de suelo para Tienda de zapatos en zona PRC ZF-2");
+  });
+});
+
 describe("calcularSello (fixture inventado)", () => {
   const zonas = [zona("a", "ZF-1", 0, 0), zona("b", "ZF-2", 2, 0), zona("c", undefined, 4, 0)];
 

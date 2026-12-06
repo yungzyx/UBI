@@ -19,15 +19,18 @@ import {
   sumaPonderada,
 } from "@/lib/motor";
 import { zonasMock } from "@/lib/mock";
+import { factoresDePrueba, pesosCon } from "./helpers/perfil";
 
-const PESOS_DEMO: Perfil["pesos"] = { demanda: 0.35, competencia: 0.25, costo: 0.2, accesibilidad: 0.2 };
+const PESOS_DEMO: Perfil["pesos"] = pesosCon({ demanda: 0.35, competencia: 0.25, costo: 0.2, acceso_metro: 0.2 });
 
-function perfil(pesos: Perfil["pesos"] = PESOS_DEMO): Perfil {
+function perfil(parciales: Partial<Perfil["pesos"]> = PESOS_DEMO): Perfil {
+  const pesos = pesosCon(parciales);
   return {
     giro: "cafeteria",
     descripcionGiro: "Cafetería de especialidad",
     publicoObjetivo: ["familias_jovenes"],
     pesos,
+    factores: factoresDePrueba("cafeteria"),
     textoOriginal: "Quiero abrir una cafetería",
   };
 }
@@ -65,12 +68,12 @@ function evaluada(
   ];
 }
 
-const COMPLETOS = { demanda: 85, competencia: 80, costo: 72, accesibilidad: 88 };
+const COMPLETOS = { demanda: 85, competencia: 80, costo: 72, acceso_metro: 88 };
 
 describe("calcularRanking: filtro duro normativo", () => {
   it("descarta la zona con permitido:false aunque tenga el mejor puntaje y guarda puntajeSinFiltro", () => {
     const r = calcularRanking(perfil(), [zona("a"), zona("b")], [
-      ...evaluada("a", { demanda: 100, competencia: 100, costo: 100, accesibilidad: 100 }, false),
+      ...evaluada("a", { demanda: 100, competencia: 100, costo: 100, acceso_metro: 100 }, false),
       ...evaluada("b", COMPLETOS),
     ]);
     expect(r.todas.map((z) => z.zona)).toEqual(["b"]);
@@ -84,9 +87,9 @@ describe("calcularRanking: filtro duro normativo", () => {
 
   it("ordena las descartadas por puntajeSinFiltro desc para destacar la del momento «whoa»", () => {
     const r = calcularRanking(perfil(), [zona("x"), zona("y"), zona("z")], [
-      ...evaluada("x", { demanda: 40, competencia: 40, costo: 40, accesibilidad: 40 }, false),
-      ...evaluada("y", { demanda: 90, competencia: 90, costo: 90, accesibilidad: 90 }, false),
-      ...evaluada("z", { demanda: 40, competencia: 40, costo: 40, accesibilidad: 40 }, false),
+      ...evaluada("x", { demanda: 40, competencia: 40, costo: 40, acceso_metro: 40 }, false),
+      ...evaluada("y", { demanda: 90, competencia: 90, costo: 90, acceso_metro: 90 }, false),
+      ...evaluada("z", { demanda: 40, competencia: 40, costo: 40, acceso_metro: 40 }, false),
     ]);
     expect(r.todas).toEqual([]);
     expect(r.top).toEqual([]);
@@ -103,7 +106,7 @@ describe("calcularRanking: normativa ambigua", () => {
   it("mantiene la zona ambigua en el ranking, sin penalizar, marcada para derivar a la DOM", () => {
     const r = calcularRanking(perfil(), [zona("a"), zona("b")], [
       ...evaluada("a", COMPLETOS, "ambiguo"),
-      ...evaluada("b", { demanda: 50, competencia: 50, costo: 50, accesibilidad: 50 }),
+      ...evaluada("b", { demanda: 50, competencia: 50, costo: 50, acceso_metro: 50 }),
     ]);
     expect(r.descartadas).toEqual([]);
     expect(r.todas.map((z) => z.zona)).toEqual(["a", "b"]);
@@ -114,9 +117,9 @@ describe("calcularRanking: normativa ambigua", () => {
   it("una zona ambigua no entra al top aunque tenga el mejor puntaje; el top no se rellena con ambiguas", () => {
     const r = calcularRanking(perfil(), [zona("a"), zona("b"), zona("c"), zona("d")], [
       ...evaluada("a", COMPLETOS, "ambiguo"),
-      ...evaluada("b", { demanda: 50, competencia: 50, costo: 50, accesibilidad: 50 }),
-      ...evaluada("c", { demanda: 40, competencia: 40, costo: 40, accesibilidad: 40 }, "ambiguo"),
-      ...evaluada("d", { demanda: 30, competencia: 30, costo: 30, accesibilidad: 30 }),
+      ...evaluada("b", { demanda: 50, competencia: 50, costo: 50, acceso_metro: 50 }),
+      ...evaluada("c", { demanda: 40, competencia: 40, costo: 40, acceso_metro: 40 }, "ambiguo"),
+      ...evaluada("d", { demanda: 30, competencia: 30, costo: 30, acceso_metro: 30 }),
     ]);
     expect(r.todas.map((z) => z.zona)).toEqual(["a", "b", "c", "d"]);
     expect(r.top.map((z) => z.zona)).toEqual(["b", "d"]);
@@ -145,14 +148,26 @@ describe("calcularRanking: ponderación", () => {
     expect(sumaPonderada(COMPLETOS, normalizarPesos(PESOS_DEMO))).toBe(81.8);
   });
 
+  it("un factor con peso 0 no aplica: no entra a `resultados` y su puntaje es 0", () => {
+    const r = calcularRanking(perfil({ demanda: 1 }), [zona("a"), zona("b")], [
+      ...evaluada("a", { demanda: 90, costo: 10 }),
+      ...evaluada("b", { demanda: 10, costo: 90 }),
+    ]);
+    expect(r.todas.map((z) => [z.zona, z.puntajeFinal, z.puntajes.costo])).toEqual([
+      ["a", 100, 0],
+      ["b", 0, 0],
+    ]);
+    expect(r.todas[0].resultados.map((x) => x.dimension)).toEqual(["demanda"]);
+  });
+
   it("pondera percentiles: `puntajes` es la posición entre las zonas y `resultados` guarda el puntaje crudo", () => {
     const r = calcularRanking(perfil(), [zona("a"), zona("b")], [
       ...evaluada("a", COMPLETOS),
-      ...evaluada("b", { demanda: 10, competencia: 90, costo: 10, accesibilidad: 10 }),
+      ...evaluada("b", { demanda: 10, competencia: 90, costo: 10, acceso_metro: 10 }),
     ]);
     expect(r.todas.map((z) => [z.zona, z.puntajes])).toEqual([
-      ["a", { demanda: 100, competencia: 0, costo: 100, accesibilidad: 100 }],
-      ["b", { demanda: 0, competencia: 100, costo: 0, accesibilidad: 0 }],
+      ["a", pesosCon({ demanda: 100, competencia: 0, costo: 100, acceso_metro: 100 })],
+      ["b", pesosCon({ demanda: 0, competencia: 100, costo: 0, acceso_metro: 0 })],
     ]);
     // a: 100*(0.35 + 0.2 + 0.2) = 75; b: 100*0.25 = 25
     expect(r.todas.map((z) => z.puntajeFinal)).toEqual([75, 25]);
@@ -161,18 +176,18 @@ describe("calcularRanking: ponderación", () => {
       "demanda",
       "competencia",
       "costo",
-      "accesibilidad",
+      "acceso_metro",
     ]);
   });
 
   it("los pesos cambian el orden del ranking", () => {
     const zonas = [zona("demanda-alta"), zona("barata")];
     const resultados = [
-      ...evaluada("demanda-alta", { demanda: 95, competencia: 50, costo: 20, accesibilidad: 50 }),
-      ...evaluada("barata", { demanda: 40, competencia: 50, costo: 95, accesibilidad: 50 }),
+      ...evaluada("demanda-alta", { demanda: 95, competencia: 50, costo: 20, acceso_metro: 50 }),
+      ...evaluada("barata", { demanda: 40, competencia: 50, costo: 95, acceso_metro: 50 }),
     ];
-    const porDemanda = calcularRanking(perfil({ demanda: 0.7, competencia: 0.1, costo: 0.1, accesibilidad: 0.1 }), zonas, resultados);
-    const porCosto = calcularRanking(perfil({ demanda: 0.1, competencia: 0.1, costo: 0.7, accesibilidad: 0.1 }), zonas, resultados);
+    const porDemanda = calcularRanking(perfil({ demanda: 0.7, competencia: 0.1, costo: 0.1, acceso_metro: 0.1 }), zonas, resultados);
+    const porCosto = calcularRanking(perfil({ demanda: 0.1, competencia: 0.1, costo: 0.7, acceso_metro: 0.1 }), zonas, resultados);
     expect(porDemanda.top[0].zona).toBe("demanda-alta");
     expect(porCosto.top[0].zona).toBe("barata");
   });
@@ -190,7 +205,7 @@ describe("calcularRanking: ponderación", () => {
   it("un departamento comprimido pesa lo que dice su peso", () => {
     // Demanda casi igual en todas (25-27) y Competencia muy dispersa (0-100), con el mismo peso:
     // sin reescalar, Competencia decidiría sola; con percentiles, la zona mejor en Demanda empata.
-    const pesos = { demanda: 0.5, competencia: 0.5, costo: 0, accesibilidad: 0 };
+    const pesos = { demanda: 0.5, competencia: 0.5, costo: 0, acceso_metro: 0 };
     const r = calcularRanking(perfil(pesos), [zona("dem"), zona("med"), zona("com")], [
       ...evaluada("dem", { demanda: 27, competencia: 0 }),
       ...evaluada("med", { demanda: 26, competencia: 50 }),
@@ -206,35 +221,26 @@ describe("calcularRanking: ponderación", () => {
 
 describe("calcularRanking: normalización de pesos", () => {
   it("normaliza pesos que no suman 1", () => {
-    expect(normalizarPesos({ demanda: 2, competencia: 1, costo: 1, accesibilidad: 0 })).toEqual({
-      demanda: 0.5,
-      competencia: 0.25,
-      costo: 0.25,
-      accesibilidad: 0,
-    });
+    expect(normalizarPesos({ demanda: 2, competencia: 1, costo: 1, acceso_metro: 0 })).toEqual(
+      pesosCon({ demanda: 0.5, competencia: 0.25, costo: 0.25 }),
+    );
     const zonas = [zona("a"), zona("b")];
-    const resultados = [...evaluada("a", COMPLETOS), ...evaluada("b", { demanda: 10, competencia: 90, costo: 10, accesibilidad: 10 })];
-    const escalados = calcularRanking(perfil({ demanda: 35, competencia: 25, costo: 20, accesibilidad: 20 }), zonas, resultados);
+    const resultados = [...evaluada("a", COMPLETOS), ...evaluada("b", { demanda: 10, competencia: 90, costo: 10, acceso_metro: 10 })];
+    const escalados = calcularRanking(perfil({ demanda: 35, competencia: 25, costo: 20, acceso_metro: 20 }), zonas, resultados);
     expect(escalados).toEqual(calcularRanking(perfil(), zonas, resultados));
   });
 
   it("trata pesos negativos o no finitos como 0", () => {
-    expect(normalizarPesos({ demanda: 1, competencia: -3, costo: Number.NaN, accesibilidad: Infinity })).toEqual({
-      demanda: 1,
-      competencia: 0,
-      costo: 0,
-      accesibilidad: 0,
-    });
+    expect(normalizarPesos({ demanda: 1, competencia: -3, costo: Number.NaN, acceso_metro: Infinity })).toEqual(
+      pesosCon({ demanda: 1 }),
+    );
   });
 
   it("si ningún peso es positivo, reparte en partes iguales", () => {
-    expect(normalizarPesos({ demanda: 0, competencia: 0, costo: 0, accesibilidad: 0 })).toEqual({
-      demanda: 0.25,
-      competencia: 0.25,
-      costo: 0.25,
-      accesibilidad: 0.25,
-    });
-    const r = calcularRanking(perfil({ demanda: 0, competencia: 0, costo: 0, accesibilidad: 0 }), [zona("a")], evaluada("a", { demanda: 80, competencia: 60, costo: 40, accesibilidad: 20 }));
+    expect(Object.values(normalizarPesos({ demanda: 0, competencia: 0, costo: 0, acceso_metro: 0 }))).toEqual(
+      Array(7).fill(1 / 7),
+    );
+    const r = calcularRanking(perfil({ demanda: 0, competencia: 0, costo: 0, acceso_metro: 0 }), [zona("a")], evaluada("a", { demanda: 80, competencia: 60, costo: 40, acceso_metro: 20 }));
     expect(r.todas[0].puntajeFinal).toBe(50);
   });
 });
@@ -244,8 +250,8 @@ describe("calcularRanking: dimensión faltante", () => {
     // (85*0.35 + 80*0.25 + 72*0.2) / 0.8 = 80.1875
     expect(sumaPonderada({ demanda: 85, competencia: 80, costo: 72 }, normalizarPesos(PESOS_DEMO))).toBe(80.2);
     const r = calcularRanking(perfil(), [zona("a")], evaluada("a", { demanda: 85, competencia: 80, costo: 72 }));
-    expect(r.todas[0].puntajes.accesibilidad).toBe(0);
-    expect(r.todas[0].resultados.map((x) => x.dimension)).not.toContain("accesibilidad");
+    expect(r.todas[0].puntajes.acceso_metro).toBe(0);
+    expect(r.todas[0].resultados.map((x) => x.dimension)).not.toContain("acceso_metro");
   });
 
   it("cortar una dimensión para todas las zonas equivale a darle peso 0", () => {
@@ -254,16 +260,16 @@ describe("calcularRanking: dimensión faltante", () => {
       ...evaluada("a", { demanda: 85, competencia: 80, costo: 72 }),
       ...evaluada("b", { demanda: 60, competencia: 90, costo: 50 }),
     ];
-    const conAcc = [...sinAcc, resultado("a", "accesibilidad", 10), resultado("b", "accesibilidad", 99)];
+    const conAcc = [...sinAcc, resultado("a", "acceso_metro", 10), resultado("b", "acceso_metro", 99)];
     const cortada = calcularRanking(perfil(), zonas, sinAcc);
-    const pesoCero = calcularRanking(perfil({ ...PESOS_DEMO, accesibilidad: 0 }), zonas, conAcc);
+    const pesoCero = calcularRanking(perfil({ ...PESOS_DEMO, acceso_metro: 0 }), zonas, conAcc);
     expect(cortada.todas.map((z) => [z.zona, z.puntajeFinal])).toEqual(pesoCero.todas.map((z) => [z.zona, z.puntajeFinal]));
   });
 
   it("un puntaje no finito cuenta como dimensión faltante", () => {
     const zonas = [zona("a"), zona("b")];
     const sinAcc = [...evaluada("a", { demanda: 85, competencia: 80, costo: 72 }), ...evaluada("b", { demanda: 60, competencia: 90, costo: 50 })];
-    const conNaN = [...sinAcc, resultado("a", "accesibilidad", Number.NaN)];
+    const conNaN = [...sinAcc, resultado("a", "acceso_metro", Number.NaN)];
     expect(calcularRanking(perfil(), zonas, conNaN)).toEqual(calcularRanking(perfil(), zonas, sinAcc));
   });
 
@@ -276,7 +282,7 @@ describe("calcularRanking: dimensión faltante", () => {
   });
 
   it("si solo faltan dimensiones con peso positivo, el puntaje es 0", () => {
-    const r = calcularRanking(perfil({ demanda: 1, competencia: 0, costo: 0, accesibilidad: 0 }), [zona("a")], evaluada("a", { costo: 90 }));
+    const r = calcularRanking(perfil({ demanda: 1, competencia: 0, costo: 0, acceso_metro: 0 }), [zona("a")], evaluada("a", { costo: 90 }));
     expect(r.todas[0].puntajeFinal).toBe(0);
   });
 });
@@ -288,7 +294,7 @@ describe("calcularRanking: top 3", () => {
     const r = calcularRanking(
       perfil(),
       ids.map((id) => zona(id)),
-      ids.flatMap((id, i) => evaluada(id, { demanda: puntos[i], competencia: puntos[i], costo: puntos[i], accesibilidad: puntos[i] })),
+      ids.flatMap((id, i) => evaluada(id, { demanda: puntos[i], competencia: puntos[i], costo: puntos[i], acceso_metro: puntos[i] })),
     );
     expect(r.todas.map((z) => z.zona)).toEqual(["b", "d", "c", "a", "e"]);
     expect(r.top.map((z) => z.zona)).toEqual(["b", "d", "c"]);
@@ -306,7 +312,7 @@ describe("calcularRanking: top 3", () => {
 });
 
 describe("calcularRanking: empates y determinismo", () => {
-  const iguales = { demanda: 70, competencia: 70, costo: 70, accesibilidad: 70 };
+  const iguales = { demanda: 70, competencia: 70, costo: 70, acceso_metro: 70 };
 
   it("ante empate, permitido va antes que ambiguo y luego por id ascendente", () => {
     const r = calcularRanking(perfil(), [zona("c"), zona("a"), zona("b"), zona("d")], [
@@ -349,7 +355,7 @@ describe("calcularRanking: empates y determinismo", () => {
 describe("evaluadores mock (tests y Plan B)", () => {
   it("cumplen el contrato: un resultado por zona y dimensión, puntaje 0-100 y fuente marcada como dato de ejemplo", () => {
     const resultados = evaluarConMocks(perfil(), zonasMock);
-    expect(resultados).toHaveLength(zonasMock.length * 5);
+    expect(resultados).toHaveLength(zonasMock.length * 8);
     for (const r of resultados) {
       expect(r.puntaje).toBeGreaterThanOrEqual(0);
       expect(r.puntaje).toBeLessThanOrEqual(100);
@@ -382,7 +388,7 @@ describe("evaluadores mock (tests y Plan B)", () => {
 });
 
 describe("finalistas y vector de las descartadas", () => {
-  const p = perfil({ demanda: 1, competencia: 0, costo: 0, accesibilidad: 0 });
+  const p = perfil({ demanda: 1, competencia: 0, costo: 0, acceso_metro: 0 });
   const permitidas = Array.from({ length: 10 }, (_, i) => `p${i}`);
   const zonas = [...permitidas, "amb", "prohibida"].map((id) => zona(id));
   const r = calcularRanking(p, zonas, [
@@ -403,8 +409,8 @@ describe("finalistas y vector de las descartadas", () => {
   });
 
   it("las descartadas traen el vector de puntajes igual que las rankeadas", () => {
-    // demanda 98 es la 2.ª más alta de 12 valores → 100*10/11 = 90.9; costo solo lo tiene ella → 50
-    expect(r.descartadas[0].puntajes).toEqual({ demanda: 90.9, competencia: 0, costo: 50, accesibilidad: 0 });
+    // demanda 98 es la 2.ª más alta de 12 valores → 100*10/11 = 90.9; costo pesa 0 → no aplica → 0
+    expect(r.descartadas[0].puntajes).toEqual(pesosCon({ demanda: 90.9 }));
   });
 });
 

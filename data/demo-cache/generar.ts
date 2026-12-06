@@ -5,7 +5,8 @@ import { CASOS_DEMO_TEXTOS } from "@/lib/agentes/casos-demo";
 import { crearLLM } from "@/lib/agentes/llm";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
 
-const MAX_BYTES_CASO = 1.5 * 1024 * 1024;
+// Con los 7 factores un caso con ubicación pesa ~1,7 MB; el límite de Vercel es 4,5 MB.
+const MAX_BYTES_CASO = 2 * 1024 * 1024;
 
 const deps = dependenciasDemo();
 const archivos: [string, string][] = [];

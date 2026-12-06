@@ -1,3 +1,4 @@
+import { factoresDePrueba, pesosCon } from "../../../../tests/helpers/perfil";
 import type { FeatureCollection, LineString, Point } from "geojson";
 import type { Fuente, Perfil, Zona } from "../../types";
 import type { PropiedadesMetro, PropiedadesParadero, PropiedadesVia } from "../osm-datos";
@@ -25,7 +26,8 @@ export const perfil: Perfil = {
   giro: "restaurante",
   descripcionGiro: "Restaurante",
   publicoObjetivo: [],
-  pesos: { demanda: 0.25, competencia: 0.25, costo: 0.25, accesibilidad: 0.25 },
+  pesos: pesosCon({ demanda: 0.25, competencia: 0.25, costo: 0.25, acceso_metro: 0.25 }),
+  factores: factoresDePrueba(),
   textoOriginal: "fixture",
 };
 

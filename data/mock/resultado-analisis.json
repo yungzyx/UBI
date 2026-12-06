@@ -10,9 +10,37 @@
     "superficieMinM2": 60,
     "pesos": {
       "demanda": 0.35,
+      "atractores": 0,
       "competencia": 0.25,
       "costo": 0.2,
-      "accesibilidad": 0.2
+      "acceso_metro": 0.2,
+      "acceso_buses": 0,
+      "acceso_vehicular": 0
+    },
+    "factores": {
+      "parametros": {
+        "demanda": {
+          "publicos": [
+            "familias_jovenes"
+          ],
+          "radioM": 400
+        },
+        "competencia": {
+          "etiquetas": [
+            "amenity=cafe"
+          ],
+          "radioM": 400,
+          "sentido": "evitar"
+        }
+      },
+      "justificacion": {
+        "demanda": "Una cafetería familiar vive de las familias que viven cerca.",
+        "competencia": "Conviene evitar calles llenas de cafés parecidos.",
+        "costo": "Pediste un arriendo acotado.",
+        "acceso_metro": "Cerca del Metro llegan más clientes a pie."
+      },
+      "giroNormativa": "cafeteria",
+      "origen": "llm"
     },
     "textoOriginal": "Quiero abrir una cafetería de especialidad en Ñuñoa para familias jóvenes, con un arriendo de hasta 1,8 millones."
   },
@@ -376,9 +404,12 @@
       "puntajeFinal": 81.8,
       "puntajes": {
         "demanda": 85,
+        "atractores": 0,
         "competencia": 80,
         "costo": 72,
-        "accesibilidad": 88
+        "acceso_metro": 88,
+        "acceso_buses": 0,
+        "acceso_vehicular": 0
       },
       "normativa": {
         "zona": "hex-nunoa-02",
@@ -481,7 +512,7 @@
         },
         {
           "zona": "hex-nunoa-02",
-          "dimension": "accesibilidad",
+          "dimension": "acceso_metro",
           "puntaje": 88,
           "evidencia": [
             {
@@ -510,9 +541,12 @@
       "puntajeFinal": 81.7,
       "puntajes": {
         "demanda": 92,
+        "atractores": 0,
         "competencia": 70,
         "costo": 65,
-        "accesibilidad": 95
+        "acceso_metro": 95,
+        "acceso_buses": 0,
+        "acceso_vehicular": 0
       },
       "normativa": {
         "zona": "hex-nunoa-01",
@@ -615,7 +649,7 @@
         },
         {
           "zona": "hex-nunoa-01",
-          "dimension": "accesibilidad",
+          "dimension": "acceso_metro",
           "puntaje": 95,
           "evidencia": [
             {
@@ -644,9 +678,12 @@
       "puntajeFinal": 78.6,
       "puntajes": {
         "demanda": 78,
+        "atractores": 0,
         "competencia": 85,
         "costo": 80,
-        "accesibilidad": 70
+        "acceso_metro": 70,
+        "acceso_buses": 0,
+        "acceso_vehicular": 0
       },
       "normativa": {
         "zona": "hex-nunoa-03",
@@ -749,7 +786,7 @@
         },
         {
           "zona": "hex-nunoa-03",
-          "dimension": "accesibilidad",
+          "dimension": "acceso_metro",
           "puntaje": 70,
           "evidencia": [
             {
@@ -780,9 +817,12 @@
       "puntajeFinal": 81.8,
       "puntajes": {
         "demanda": 85,
+        "atractores": 0,
         "competencia": 80,
         "costo": 72,
-        "accesibilidad": 88
+        "acceso_metro": 88,
+        "acceso_buses": 0,
+        "acceso_vehicular": 0
       },
       "normativa": {
         "zona": "hex-nunoa-02",
@@ -885,7 +925,7 @@
         },
         {
           "zona": "hex-nunoa-02",
-          "dimension": "accesibilidad",
+          "dimension": "acceso_metro",
           "puntaje": 88,
           "evidencia": [
             {
@@ -914,9 +954,12 @@
       "puntajeFinal": 81.7,
       "puntajes": {
         "demanda": 92,
+        "atractores": 0,
         "competencia": 70,
         "costo": 65,
-        "accesibilidad": 95
+        "acceso_metro": 95,
+        "acceso_buses": 0,
+        "acceso_vehicular": 0
       },
       "normativa": {
         "zona": "hex-nunoa-01",
@@ -1019,7 +1062,7 @@
         },
         {
           "zona": "hex-nunoa-01",
-          "dimension": "accesibilidad",
+          "dimension": "acceso_metro",
           "puntaje": 95,
           "evidencia": [
             {
@@ -1048,9 +1091,12 @@
       "puntajeFinal": 78.6,
       "puntajes": {
         "demanda": 78,
+        "atractores": 0,
         "competencia": 85,
         "costo": 80,
-        "accesibilidad": 70
+        "acceso_metro": 70,
+        "acceso_buses": 0,
+        "acceso_vehicular": 0
       },
       "normativa": {
         "zona": "hex-nunoa-03",
@@ -1153,7 +1199,7 @@
         },
         {
           "zona": "hex-nunoa-03",
-          "dimension": "accesibilidad",
+          "dimension": "acceso_metro",
           "puntaje": 70,
           "evidencia": [
             {
@@ -1182,9 +1228,12 @@
       "puntajeFinal": 72.5,
       "puntajes": {
         "demanda": 70,
+        "atractores": 0,
         "competencia": 60,
         "costo": 75,
-        "accesibilidad": 90
+        "acceso_metro": 90,
+        "acceso_buses": 0,
+        "acceso_vehicular": 0
       },
       "normativa": {
         "zona": "hex-nunoa-04",
@@ -1287,7 +1336,7 @@
         },
         {
           "zona": "hex-nunoa-04",
-          "dimension": "accesibilidad",
+          "dimension": "acceso_metro",
           "puntaje": 90,
           "evidencia": [
             {
@@ -1316,9 +1365,12 @@
       "puntajeFinal": 71.5,
       "puntajes": {
         "demanda": 60,
+        "atractores": 0,
         "competencia": 90,
         "costo": 85,
-        "accesibilidad": 55
+        "acceso_metro": 55,
+        "acceso_buses": 0,
+        "acceso_vehicular": 0
       },
       "normativa": {
         "zona": "hex-nunoa-05",
@@ -1421,7 +1473,7 @@
         },
         {
           "zona": "hex-nunoa-05",
-          "dimension": "accesibilidad",
+          "dimension": "acceso_metro",
           "puntaje": 55,
           "evidencia": [
             {
@@ -1450,9 +1502,12 @@
       "puntajeFinal": 68,
       "puntajes": {
         "demanda": 55,
+        "atractores": 0,
         "competencia": 75,
         "costo": 90,
-        "accesibilidad": 60
+        "acceso_metro": 60,
+        "acceso_buses": 0,
+        "acceso_vehicular": 0
       },
       "normativa": {
         "zona": "hex-nunoa-07",
@@ -1555,7 +1610,7 @@
         },
         {
           "zona": "hex-nunoa-07",
-          "dimension": "accesibilidad",
+          "dimension": "acceso_metro",
           "puntaje": 60,
           "evidencia": [
             {
@@ -1584,9 +1639,12 @@
       "puntajeFinal": 62.9,
       "puntajes": {
         "demanda": 65,
+        "atractores": 0,
         "competencia": 55,
         "costo": 60,
-        "accesibilidad": 72
+        "acceso_metro": 72,
+        "acceso_buses": 0,
+        "acceso_vehicular": 0
       },
       "normativa": {
         "zona": "hex-nunoa-06",
@@ -1689,7 +1747,7 @@
         },
         {
           "zona": "hex-nunoa-06",
-          "dimension": "accesibilidad",
+          "dimension": "acceso_metro",
           "puntaje": 72,
           "evidencia": [
             {
@@ -1746,9 +1804,12 @@
       "puntajeSinFiltro": 88.7,
       "puntajes": {
         "demanda": 88.7,
+        "atractores": 0,
         "competencia": 88.7,
         "costo": 88.7,
-        "accesibilidad": 88.7
+        "acceso_metro": 88.7,
+        "acceso_buses": 0,
+        "acceso_vehicular": 0
       }
     }
   ],
@@ -1765,7 +1826,7 @@
     "porZona": [
       {
         "zona": "hex-nunoa-02",
-        "texto": "Irarrázaval Oriente (zona ficticia) obtiene 81.8/100: demanda 85, competencia 80, costo 72 y accesibilidad 88. La normativa permite cafeterías en la zona Z-2. (dato de ejemplo)",
+        "texto": "Irarrázaval Oriente (zona ficticia) obtiene 81.8/100: demanda 85, competencia 80, costo 72 y acceso en Metro 88. La normativa permite cafeterías en la zona Z-2. (dato de ejemplo)",
         "citas": [
           {
             "nombre": "PRC Ñuñoa, Ordenanza Local (mock) dato de ejemplo",
@@ -1796,7 +1857,7 @@
       },
       {
         "zona": "hex-nunoa-01",
-        "texto": "Plaza Ñuñoa (zona ficticia) obtiene 81.7/100: demanda 92, competencia 70, costo 65 y accesibilidad 95. La normativa permite cafeterías en la zona Z-3. (dato de ejemplo)",
+        "texto": "Plaza Ñuñoa (zona ficticia) obtiene 81.7/100: demanda 92, competencia 70, costo 65 y acceso en Metro 95. La normativa permite cafeterías en la zona Z-3. (dato de ejemplo)",
         "citas": [
           {
             "nombre": "PRC Ñuñoa, Ordenanza Local (mock) dato de ejemplo",
@@ -1827,7 +1888,7 @@
       },
       {
         "zona": "hex-nunoa-03",
-        "texto": "Villa Frei (zona ficticia) obtiene 78.6/100: demanda 78, competencia 85, costo 80 y accesibilidad 70. La normativa permite cafeterías en la zona Z-4. (dato de ejemplo)",
+        "texto": "Villa Frei (zona ficticia) obtiene 78.6/100: demanda 78, competencia 85, costo 80 y acceso en Metro 70. La normativa permite cafeterías en la zona Z-4. (dato de ejemplo)",
         "citas": [
           {
             "nombre": "PRC Ñuñoa, Ordenanza Local (mock) dato de ejemplo",

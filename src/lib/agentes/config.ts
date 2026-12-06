@@ -1,35 +1,35 @@
-import type { DimensionPonderada } from "@/lib/types";
-
-export interface GiroDemo {
-  codigo: string;
-  nombre: string;
-  descripcion: string;
-  palabrasClave: string[];
-  publicoPorDefecto: string[];
-  pesosPorDefecto: Record<DimensionPonderada, number>;
-}
+import { tablaUsos } from "@/lib/normativa";
 
 export interface PublicoObjetivo {
   codigo: string;
   palabrasClave: string[];
 }
 
-export interface ConfigDemo {
-  comuna: string;
-  giroPorDefecto: string;
-  giros: Record<string, GiroDemo>;
-  publicos: PublicoObjetivo[];
+/** Fila de la tabla de usos del PRC (data/prc-usos.json) y las palabras que la nombran sin ambigüedad. */
+export interface GiroNormativa {
+  codigo: string;
+  nombre: string;
+  palabrasClave: string[];
 }
 
-export const GIROS: Record<string, GiroDemo> = {
-  restaurante: {
-    codigo: "restaurante",
-    nombre: "restaurante",
-    descripcion: "Restaurante",
-    palabrasClave: ["restaurante", "restaurantes", "restoran", "comida", "almuerzos", "almuerzo", "cenas", "menu", "cocina", "picada", "bistro"],
-    publicoPorDefecto: ["trabajadores_oficina", "residentes"],
-    pesosPorDefecto: { demanda: 0.4, competencia: 0.2, costo: 0.2, accesibilidad: 0.2 },
-  },
+export interface ConfigDemo {
+  comuna: string;
+  publicos: PublicoObjetivo[];
+  girosNormativa: GiroNormativa[];
+}
+
+/**
+ * Palabras con que el texto nombra una fila de la tabla de usos. Solo sirven sin IA, para que la
+ * normativa no quede «ambigua» cuando el usuario dice literalmente «restaurante» o «bar». No es un
+ * catálogo de negocios: no fija pesos ni factores.
+ */
+const PALABRAS_GIRO_NORMATIVA: Record<string, string[]> = {
+  restaurante: ["restaurante", "restaurantes", "restoran", "picada", "bistro"],
+  cafeteria: ["cafeteria", "cafe", "salon de te"],
+  jardin_infantil: ["jardin infantil", "sala cuna"],
+  bar: ["bar", "pub", "cantina", "cerveceria"],
+  botilleria: ["botilleria", "botillerias"],
+  panaderia: ["panaderia", "pasteleria"],
 };
 
 export const PUBLICOS: PublicoObjetivo[] = [
@@ -39,14 +39,18 @@ export const PUBLICOS: PublicoObjetivo[] = [
   { codigo: "trabajadores_oficina", palabrasClave: ["oficina", "oficinistas", "trabajadores", "ejecutivos", "profesionales"] },
   { codigo: "adultos_mayores", palabrasClave: ["adultos mayores", "tercera edad", "jubilados"] },
   { codigo: "residentes", palabrasClave: ["vecinos", "barrio", "residentes"] },
+
   { codigo: "turistas", palabrasClave: ["turistas", "turismo", "visitantes"] },
 ];
 
 export const CONFIG_DEMO: ConfigDemo = {
   comuna: process.env.UBI_COMUNA_DEMO?.trim() || "Providencia",
-  giroPorDefecto: process.env.UBI_GIRO_DEMO?.trim() || "restaurante",
-  giros: GIROS,
   publicos: PUBLICOS,
+  girosNormativa: tablaUsos.giros.map((g) => ({
+    codigo: g.codigo,
+    nombre: g.nombre,
+    palabrasClave: PALABRAS_GIRO_NORMATIVA[g.codigo] ?? [],
+  })),
 };
 
 export function normalizarTexto(texto: string): string {

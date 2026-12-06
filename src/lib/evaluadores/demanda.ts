@@ -80,10 +80,15 @@ function evaluarPublico(tabla: DemandaIne, publico: string, zonaId: string): Eva
   };
 }
 
+/** Públicos que mide Demanda: los del factor elegido por el análisis o, si no hay, los del perfil. */
+export function publicosDemanda(perfil: Perfil): string[] {
+  return [...new Set(perfil.factores?.parametros.demanda?.publicos ?? perfil.publicoObjetivo)];
+}
+
 export function crearEvaluadorDemanda(tabla: DemandaIne) {
   const evaluar = (perfil: Perfil, zonas: Zona[]): ResultadoEvaluador[] =>
     zonas.map((zona) => {
-      const publicos = [...new Set(perfil.publicoObjetivo)];
+      const publicos = publicosDemanda(perfil);
       const evaluaciones = publicos.length
         ? publicos.map((p) => evaluarPublico(tabla, p, zona.id))
         : [{
@@ -106,7 +111,7 @@ export function crearEvaluadorDemanda(tabla: DemandaIne) {
   return evaluar satisfies Evaluador;
 }
 
-/** Radio del vecindario de Demanda: unos 5 minutos a pie, el mismo de Competencia. */
+/** Radio del vecindario de Demanda si el análisis no elige otro: unos 5 minutos a pie. */
 export const RADIO_DEMANDA_M = 400;
 
 const METROS_POR_GRADO_CONSERVADOR = 110_000;
@@ -154,15 +159,21 @@ export function agregarVecindario(
 
 export const tablaDemanda = parsearDemandaIne(datos);
 
-let evaluarVecindario: Evaluador | undefined;
+const porRadio = new Map<number, Evaluador>();
 
 /**
- * Evaluador de Demanda con el Censo 2024 de Providencia agregado a 400 m. Los centroides salen de
- * data/zonas.geojson; la tabla de vecindario se arma una vez, en la primera llamada.
+ * Evaluador de Demanda con el Censo 2024 de Providencia agregado al radio del factor
+ * (`perfil.factores.parametros.demanda.radioM`, 400 m si no viene). Los centroides salen de
+ * data/zonas.geojson; la tabla de vecindario se arma una vez por radio.
  */
 export const evaluarDemanda: Evaluador = (perfil, zonas) => {
-  evaluarVecindario ??= crearEvaluadorDemanda(
-    agregarVecindario(tablaDemanda, new Map(zonasProvidencia().map((z) => [z.id, z.centroide]))),
-  );
-  return evaluarVecindario(perfil, zonas);
+  const radioM = perfil.factores?.parametros.demanda?.radioM ?? RADIO_DEMANDA_M;
+  let evaluar = porRadio.get(radioM);
+  if (!evaluar) {
+    evaluar = crearEvaluadorDemanda(
+      agregarVecindario(tablaDemanda, new Map(zonasProvidencia().map((z) => [z.id, z.centroide])), radioM),
+    );
+    porRadio.set(radioM, evaluar);
+  }
+  return evaluar(perfil, zonas);
 };

@@ -109,57 +109,75 @@ export function crearMedidor(datos: DatosAccesibilidad) {
 }
 
 /**
- * Evaluador de Accesibilidad (dimensión "accesibilidad"), medido desde el `centroide` de cada zona:
+ * Evaluadores de acceso, uno por factor, medidos desde el `centroide` de cada zona. Son absolutos
+ * (no dependen de las otras zonas) y cada uno trae su medición con su unidad y su Fuente OSM:
  *
- *   puntaje = round(0,5 × Metro + 0,3 × Paraderos + 0,2 × Vía)
+ * - `acceso_metro`: 100 si el acceso o estación de Metro más cercano está a ≤ 300 m, 0 a ≥ 1.200 m, lineal entre medio.
+ * - `acceso_buses`: 100 × min(paraderos de bus a ≤ 300 m, 6) / 6.
+ * - `acceso_vehicular`: 100 si hay una vía trunk/primary/secondary a ≤ 150 m, si no 0.
  *
- * - Metro = 100 si el acceso o estación de Metro más cercano está a ≤ 300 m, 0 a ≥ 1.200 m, lineal entre medio.
- * - Paraderos = 100 × min(paraderos de bus a ≤ 300 m, 6) / 6.
- * - Vía = 100 si hay una vía trunk/primary/secondary a ≤ 150 m, si no 0.
- *
- * Es absoluto (no depende de las otras zonas). La evidencia trae las tres mediciones con su unidad y su Fuente OSM.
+ * La medición de cada centroide se hace una vez y la comparten los tres.
  */
-export function crearEvaluadorAccesibilidad(datos: DatosAccesibilidad) {
-  const medir = crearMedidor(datos);
+export function crearEvaluadoresAcceso(datos: DatosAccesibilidad) {
+  const medidor = crearMedidor(datos);
+  const memo = new Map<string, MedicionAccesibilidad>();
+  const medir = (c: [number, number]) => {
+    const clave = `${c[0]},${c[1]}`;
+    let m = memo.get(clave);
+    if (!m) {
+      m = medidor(c);
+      memo.set(clave, m);
+    }
+    return m;
+  };
   const p = PARAMETROS_ACCESIBILIDAD;
   const fuente = (detalle: string): Fuente => ({ ...datos.fuente, detalle: `${detalle}; ${datos.fuente.detalle ?? ""}`.trim() });
   const fuenteMetro = fuente("railway=subway_entrance y estaciones de Metro, distancia desde el centroide de la zona");
   const fuenteParaderos = fuente(`highway=bus_stop y public_transport=platform con bus=yes a ${p.radioParaderosM} m o menos del centroide`);
   const fuenteVia = fuente(`highway=trunk|primary|secondary a ${p.radioViaM} m o menos del centroide`);
 
-  const evaluar = (_perfil: Perfil, zonas: Zona[]): ResultadoEvaluador[] =>
-    zonas.map((zona) => {
-      const m = medir(zona.centroide);
-      const { puntaje } = puntajeAccesibilidad(m);
-      const metroFinito = Number.isFinite(m.distanciaMetroM);
-      return {
-        zona: zona.id,
-        dimension: "accesibilidad",
-        puntaje,
-        evidencia: [
-          {
-            dato: metroFinito
-              ? `Distancia al acceso de Metro más cercano${m.estacionMetro ? ` (estación ${m.estacionMetro})` : ""}`
-              : "Distancia al acceso de Metro más cercano",
-            valor: metroFinito ? Math.round(m.distanciaMetroM) : "sin dato",
-            unidad: metroFinito ? "m" : undefined,
-            fuente: fuenteMetro,
+  const crear =
+    (dimension: "acceso_metro" | "acceso_buses" | "acceso_vehicular", medicion: (m: MedicionAccesibilidad) => Pick<ResultadoEvaluador, "puntaje" | "evidencia">) =>
+    (_perfil: Perfil, zonas: Zona[]): ResultadoEvaluador[] =>
+      zonas.map((zona) => ({ zona: zona.id, dimension, ...medicion(medir(zona.centroide)), fuente: [datos.fuente] }));
+
+  const acceso_metro = crear("acceso_metro", (m) => {
+    const finito = Number.isFinite(m.distanciaMetroM);
+    return {
+      puntaje: puntajeAccesibilidad(m).metro,
+      evidencia: [
+        {
+          dato: `Distancia al acceso de Metro más cercano${finito && m.estacionMetro ? ` (estación ${m.estacionMetro})` : ""}`,
+          valor: finito ? Math.round(m.distanciaMetroM) : "sin dato",
+          unidad: finito ? "m" : undefined,
+          fuente: fuenteMetro,
+        },
+      ],
+    };
+  });
+  const acceso_buses = crear("acceso_buses", (m) => ({
+    puntaje: puntajeAccesibilidad(m).paraderos,
+    evidencia: [{ dato: `Paraderos de bus a ${p.radioParaderosM} m`, valor: m.paraderos, unidad: "paraderos", fuente: fuenteParaderos }],
+  }));
+  const acceso_vehicular = crear("acceso_vehicular", (m) => ({
+    puntaje: puntajeAccesibilidad(m).via,
+    evidencia: [
+      m.distanciaViaM === null
+        ? { dato: `Vía principal a ${p.radioViaM} m`, valor: "no hay", fuente: fuenteVia }
+        : {
+            dato: `Distancia a la vía principal más cercana${m.nombreVia ? ` (${m.nombreVia})` : ""}`,
+            valor: Math.round(m.distanciaViaM),
+            unidad: "m",
+            fuente: fuenteVia,
           },
-          { dato: `Paraderos de bus a ${p.radioParaderosM} m`, valor: m.paraderos, unidad: "paraderos", fuente: fuenteParaderos },
-          m.distanciaViaM === null
-            ? { dato: `Vía principal a ${p.radioViaM} m`, valor: "no hay", fuente: fuenteVia }
-            : {
-                dato: `Distancia a la vía principal más cercana${m.nombreVia ? ` (${m.nombreVia})` : ""}`,
-                valor: Math.round(m.distanciaViaM),
-                unidad: "m",
-                fuente: fuenteVia,
-              },
-        ],
-        fuente: [datos.fuente],
-      };
-    });
-  return evaluar satisfies Evaluador;
+    ],
+  }));
+  return { acceso_metro, acceso_buses, acceso_vehicular } satisfies Record<string, Evaluador>;
 }
 
-/** Evaluador de Accesibilidad con los datos OSM precargados de Providencia. */
-export const evaluarAccesibilidad: Evaluador = crearEvaluadorAccesibilidad(datosOsm);
+const acceso = crearEvaluadoresAcceso(datosOsm);
+
+/** Evaluadores de acceso con los datos OSM precargados de Providencia. */
+export const evaluarAccesoMetro: Evaluador = acceso.acceso_metro;
+export const evaluarAccesoBuses: Evaluador = acceso.acceso_buses;
+export const evaluarAccesoVehicular: Evaluador = acceso.acceso_vehicular;

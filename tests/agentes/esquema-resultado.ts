@@ -1,5 +1,6 @@
 import { z } from "zod";
-import type { ResultadoAnalisis } from "@/lib/types";
+import { FACTORES } from "@/lib/factores";
+import type { FactorId, ResultadoAnalisis } from "@/lib/types";
 import { PerfilSchema } from "@/lib/agentes/interprete";
 
 const fuente = z.strictObject({
@@ -8,7 +9,7 @@ const fuente = z.strictObject({
   url: z.string().optional(),
   fecha: z.string().min(1),
 });
-const dimension = z.enum(["normativa", "demanda", "competencia", "costo", "accesibilidad"]);
+const dimension = z.enum(["normativa", ...FACTORES]);
 const puntaje = z.number().min(0).max(100);
 const evidencia = z.strictObject({
   dato: z.string(),
@@ -25,7 +26,7 @@ const resultadoNormativa = z.strictObject({
   razon: z.string(),
   articulo: z.string().optional(),
 });
-const pesos = z.strictObject({ demanda: z.number(), competencia: z.number(), costo: z.number(), accesibilidad: z.number() });
+const pesos = z.strictObject(Object.fromEntries(FACTORES.map((f) => [f, z.number()])) as Record<FactorId, z.ZodNumber>);
 const zonaRankeada = z.strictObject({
   zona: z.string(),
   puntajeFinal: puntaje,

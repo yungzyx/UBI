@@ -1,3 +1,4 @@
+import { factoresDePrueba, pesosCon } from "../../../../tests/helpers/perfil";
 import type { Perfil, Zona } from "../../types";
 
 /**
@@ -33,6 +34,7 @@ export const perfil = (publicoObjetivo: string[]): Perfil => ({
   giro: "cafeteria",
   descripcionGiro: "Cafetería",
   publicoObjetivo,
-  pesos: { demanda: 0.25, competencia: 0.25, costo: 0.25, accesibilidad: 0.25 },
+  pesos: pesosCon({ demanda: 0.25, competencia: 0.25, costo: 0.25, acceso_metro: 0.25 }),
+  factores: factoresDePrueba("cafeteria"),
   textoOriginal: "fixture",
 });

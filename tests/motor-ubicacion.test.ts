@@ -1,5 +1,6 @@
+import { FACTORES } from "@/lib/factores";
 import { describe, expect, it } from "vitest";
-import type { Evaluador, Zona } from "@/lib/types";
+import type { Evaluador, FactorId, Zona } from "@/lib/types";
 import {
   analizarZonas,
   distanciaM,
@@ -29,10 +30,7 @@ function registroQueCuenta(base: RegistroEvaluadores, vistas: Set<string>): Regi
     }) as E;
   return {
     normativa: espia(base.normativa),
-    demanda: espia(base.demanda),
-    competencia: espia(base.competencia),
-    costo: espia(base.costo),
-    accesibilidad: espia(base.accesibilidad),
+    ...(Object.fromEntries(FACTORES.map((f) => [f, espia(base[f])])) as Record<FactorId, Evaluador>),
   };
 }
 

@@ -1,5 +1,5 @@
 import type {
-  DimensionPonderada,
+  FactorId,
   Evaluador,
   Fuente,
   Perfil,
@@ -7,6 +7,7 @@ import type {
   ResultadoNormativa,
   Zona,
 } from "@/lib/types";
+import { FACTORES } from "@/lib/factores";
 import type { EvaluadorNormativa } from "./registro";
 
 /**
@@ -21,11 +22,14 @@ export const FUENTE_MOCK: Fuente = {
   fecha: "2026-12-05",
 };
 
-const DATO_POR_DIMENSION: Record<DimensionPonderada, string> = {
+const DATO_POR_DIMENSION: Record<FactorId, string> = {
   demanda: "Índice de demanda del público objetivo (dato de ejemplo)",
   competencia: "Índice de competencia cercana (dato de ejemplo)",
+  atractores: "Índice de atractores cercanos (dato de ejemplo)",
   costo: "Índice de costo de arriendo (dato de ejemplo)",
-  accesibilidad: "Índice de accesibilidad (dato de ejemplo)",
+  acceso_metro: "Índice de acceso en Metro (dato de ejemplo)",
+  acceso_buses: "Índice de acceso en bus (dato de ejemplo)",
+  acceso_vehicular: "Índice de acceso en auto (dato de ejemplo)",
 };
 
 /**
@@ -33,7 +37,7 @@ const DATO_POR_DIMENSION: Record<DimensionPonderada, string> = {
  * (fixtures de tests); las zonas sin puntaje fijo reciben uno sintético determinista.
  */
 export function crearEvaluadorMock(
-  dimension: DimensionPonderada,
+  dimension: FactorId,
   puntajes: Record<string, number> = {},
 ): Evaluador {
   return (perfil: Perfil, zonas: Zona[]): ResultadoEvaluador[] =>
@@ -117,10 +121,7 @@ export function crearEvaluadorNormativaMock({
 
 export const evaluadoresMock: Evaluador[] = [
   crearEvaluadorNormativaMock(),
-  crearEvaluadorMock("demanda"),
-  crearEvaluadorMock("competencia"),
-  crearEvaluadorMock("costo"),
-  crearEvaluadorMock("accesibilidad"),
+  ...FACTORES.map((f) => crearEvaluadorMock(f)),
 ];
 
 export function evaluarConMocks(perfil: Perfil, zonas: Zona[]): ResultadoEvaluador[] {

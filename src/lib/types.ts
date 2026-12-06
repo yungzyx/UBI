@@ -7,16 +7,40 @@ export interface Fuente {
   fecha: string;         // vigencia o fecha de descarga, ISO
 }
 
-export type Dimension = "normativa" | "demanda" | "competencia" | "costo" | "accesibilidad";
-export type DimensionPonderada = Exclude<Dimension, "normativa">;
+/** Catálogo fijo de factores (AGENTS.md §4): la IA elige cuáles aplican al negocio y cuánto pesan. */
+export type FactorId =
+  | "demanda"
+  | "atractores"
+  | "competencia"
+  | "costo"
+  | "acceso_metro"
+  | "acceso_buses"
+  | "acceso_vehicular";
+export type Dimension = FactorId | "normativa";
+/** Nombre anterior de `FactorId`. */
+export type DimensionPonderada = FactorId;
+
+export interface ParametrosFactores {           // los elige la IA; el código los valida (etiquetas del catálogo, radios 150-2000 m)
+  demanda?: { publicos: string[]; radioM: number };
+  atractores?: { etiquetas: string[]; radioM: number };   // etiquetas OSM "clave=valor" de data/osm/negocios-meta.json
+  competencia?: { etiquetas: string[]; radioM: number; sentido: "evitar" | "agrupar" };
+}
+
+export interface FactoresPerfil {
+  parametros: ParametrosFactores;
+  justificacion: Partial<Record<FactorId, string>>;      // una frase por factor elegido, la ve el usuario
+  giroNormativa?: string;                       // fila de data/prc-usos.json; sin ella la normativa es "ambiguo" → DOM
+  origen: "llm" | "generico";                   // "generico": sin IA, pesos iguales y aviso honesto
+}
 
 export interface Perfil {                       // salida del Intérprete, validada con Zod
-  giro: string;                                 // código interno del giro del demo, ej. "restaurante"
+  giro: string;                                 // código corto del negocio, ej. "tienda_zapatos"; no es un catálogo
   descripcionGiro: string;
   publicoObjetivo: string[];                    // ej. ["familias_jovenes"]
   presupuestoArriendoMensualCLP?: number;
   superficieMinM2?: number;
-  pesos: Record<DimensionPonderada, number>;    // suman 1
+  pesos: Record<FactorId, number>;              // 0 = el factor no aplica; los elegidos suman 1
+  factores: FactoresPerfil;
   textoOriginal: string;
 }
 
@@ -55,7 +79,7 @@ export type Evaluador = (perfil: Perfil, zonas: Zona[]) => ResultadoEvaluador[];
 export interface ZonaRankeada {
   zona: string;
   puntajeFinal: number;                         // suma ponderada 0-100 de `puntajes`
-  puntajes: Record<DimensionPonderada, number>; // percentil 0-100 de cada departamento entre las zonas analizadas
+  puntajes: Record<FactorId, number>;           // percentil 0-100 de cada factor entre las zonas analizadas; 0 si no aplica
   normativa: ResultadoNormativa;
   resultados: ResultadoEvaluador[];            // puntaje crudo y evidencia de cada evaluador
 }
@@ -64,7 +88,7 @@ export interface ZonaDescartada {
   zona: string;
   normativa: ResultadoNormativa;
   puntajeSinFiltro: number;                     // cuánto habría sacado: alimenta el momento «whoa»
-  puntajes: Record<DimensionPonderada, number>; // vector de departamentos, igual que en ZonaRankeada
+  puntajes: Record<FactorId, number>;           // vector de factores, igual que en ZonaRankeada
 }
 
 export interface Explicacion {

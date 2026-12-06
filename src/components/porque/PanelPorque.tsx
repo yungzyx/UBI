@@ -6,7 +6,7 @@ import { ListaFuentes } from "./ListaFuentes";
 import { TarjetaDescartada } from "./TarjetaDescartada";
 import {
   DESCRIPCION_DIMENSION,
-  DIMENSIONES_PONDERADAS,
+  factoresElegidos,
   ETIQUETA_DIMENSION,
   estadoNormativa,
   formatearNumero,
@@ -150,9 +150,9 @@ function DetalleRankeada({
         </p>
       )}
 
-      <h3 className={estilos.tituloSeccion}>Puntaje por dimensión</h3>
+      <h3 className={estilos.tituloSeccion}>Puntaje por factor</h3>
       <ul className={estilos.dimensiones}>
-        {DIMENSIONES_PONDERADAS.map((dimension) => {
+        {factoresElegidos(pesos).map((dimension) => {
           const valor = datos.puntajes[dimension];
           return (
             <li key={dimension} title={DESCRIPCION_DIMENSION[dimension]}>
@@ -195,7 +195,7 @@ export function PanelPorque({
           <ol>
             <li>Describe tu negocio, tu público y tu presupuesto.</li>
             <li>UBI revisa primero el Plan Regulador y descarta las zonas donde tu giro no está permitido.</li>
-            <li>Luego puntúa demanda, competencia, costo y accesibilidad, y te explica cada cifra con su fuente.</li>
+            <li>Luego puntúa los factores que importan para tu negocio y te explica cada cifra con su fuente.</li>
           </ol>
         </section>
       </div>

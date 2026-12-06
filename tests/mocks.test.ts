@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
+import { FACTORES } from "@/lib/factores";
 import type {
   AvisoConSello,
+  FactorId,
   Evidencia,
   Fuente,
   Perfil,
@@ -26,13 +28,8 @@ const fuente: z.ZodType<Fuente> = z.strictObject({
   fecha: z.iso.date(),
 });
 
-const dimension = z.enum(["normativa", "demanda", "competencia", "costo", "accesibilidad"]);
-const pesosPonderados = z.strictObject({
-  demanda: z.number(),
-  competencia: z.number(),
-  costo: z.number(),
-  accesibilidad: z.number(),
-});
+const dimension = z.enum(["normativa", ...FACTORES]);
+const pesosPonderados = z.strictObject(Object.fromEntries(FACTORES.map((f) => [f, z.number()])) as Record<FactorId, z.ZodNumber>);
 const puntaje = z.number().min(0).max(100);
 
 const perfil: z.ZodType<Perfil> = z.strictObject({
@@ -42,6 +39,18 @@ const perfil: z.ZodType<Perfil> = z.strictObject({
   presupuestoArriendoMensualCLP: z.number().optional(),
   superficieMinM2: z.number().optional(),
   pesos: pesosPonderados,
+  factores: z.strictObject({
+    parametros: z.strictObject({
+      demanda: z.strictObject({ publicos: z.array(z.string()), radioM: z.number() }).optional(),
+      atractores: z.strictObject({ etiquetas: z.array(z.string()), radioM: z.number() }).optional(),
+      competencia: z
+        .strictObject({ etiquetas: z.array(z.string()), radioM: z.number(), sentido: z.enum(["evitar", "agrupar"]) })
+        .optional(),
+    }),
+    justificacion: z.partialRecord(z.enum(FACTORES as [FactorId, ...FactorId[]]), z.string()),
+    giroNormativa: z.string().optional(),
+    origen: z.enum(["llm", "generico"]),
+  }),
   textoOriginal: z.string(),
 });
 

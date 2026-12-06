@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CASOS_DEMO_TEXTOS } from "@/lib/agentes/casos-demo";
-import { interpretarSinLLM } from "@/lib/agentes/interprete";
+import { interpretarSinLLM, perfilDesdeLLM } from "@/lib/agentes/interprete";
 import { analizarZonas } from "@/lib/motor";
 import { zonasProvidencia } from "@/lib/zonas";
 
@@ -41,8 +41,24 @@ describe.each(CASOS_DEMO_TEXTOS.map((c) => c.id))("caso de demo %s con datos rea
   });
 });
 
+/** Factores que elegiría el análisis con IA para un restaurante familiar (como en el plan B). */
+const SALIDA_RESTAURANTE = {
+  giro: "restaurante familiar",
+  descripcionGiro: "Restaurante familiar",
+  publicoObjetivo: ["familias_jovenes"],
+  giroNormativa: "restaurante",
+  factores: {
+    demanda: { peso: 0.35, publicos: ["familias_jovenes"], radioM: 400 },
+    competencia: { peso: 0.25, etiquetas: ["amenity=restaurant", "amenity=fast_food"], radioM: 400, sentido: "evitar" },
+    costo: { peso: 0.2 },
+    acceso_metro: { peso: 0.2 },
+  },
+};
+
 describe("momento whoa: restaurante cerca del Metro Manuel Montt", () => {
-  const { perfil, ranking } = analizarCaso("restaurante-metro");
+  const caso = CASOS_DEMO_TEXTOS.find((c) => c.id === "restaurante-metro")!;
+  const perfil = perfilDesdeLLM(SALIDA_RESTAURANTE, caso.texto);
+  const ranking = analizarZonas(perfil, zonas);
 
   it("el intérprete ubica el caso en el Metro Manuel Montt", () => {
     expect(perfil.ubicacion?.referencia).toBe("Metro Manuel Montt");

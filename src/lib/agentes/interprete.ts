@@ -1,18 +1,35 @@
 import { z } from "zod";
+import { MAPEO_PUBLICOS, RADIO_DEMANDA_M } from "@/lib/evaluadores";
+import { acotarRadio, CONTEO_ETIQUETAS_OSM, esEtiquetaOsm, FACTORES, pesosIguales } from "@/lib/factores";
 import type { PerfilConUbicacion } from "@/lib/motor";
-import type { DimensionPonderada } from "@/lib/types";
-import { CONFIG_DEMO, normalizarTexto, type ConfigDemo, type GiroDemo } from "./config";
+import type { FactorId, FactoresPerfil, ParametrosFactores } from "@/lib/types";
+import { CONFIG_DEMO, normalizarTexto, type ConfigDemo } from "./config";
 import { ErrorLLM, extraerJSON, type LLM } from "./llm";
 import { resolverUbicacion } from "./lugares";
 
-const DIMENSIONES: readonly DimensionPonderada[] = ["demanda", "competencia", "costo", "accesibilidad"];
+/** Radio por defecto de atractores y competencia cuando la IA no elige uno. */
+export const RADIO_POR_DEFECTO_M = 400;
 
-const pesosSchema = z.strictObject({
-  demanda: z.number().min(0).max(1),
-  competencia: z.number().min(0).max(1),
-  costo: z.number().min(0).max(1),
-  accesibilidad: z.number().min(0).max(1),
-});
+const pesoSchema = z.number().min(0).max(1);
+const radioSchema = z.number().min(150).max(2000);
+const etiquetasSchema = z.array(z.string().regex(/^[a-z_]+=[a-z0-9_;:-]+$/)).min(1);
+
+const pesosSchema = z.strictObject(
+  Object.fromEntries(FACTORES.map((f) => [f, pesoSchema])) as Record<FactorId, typeof pesoSchema>,
+);
+
+const FactoresPerfilSchema = z.strictObject({
+  parametros: z.strictObject({
+    demanda: z.strictObject({ publicos: z.array(z.string().min(1)), radioM: radioSchema }).optional(),
+    atractores: z.strictObject({ etiquetas: etiquetasSchema, radioM: radioSchema }).optional(),
+    competencia: z
+      .strictObject({ etiquetas: etiquetasSchema, radioM: radioSchema, sentido: z.enum(["evitar", "agrupar"]) })
+      .optional(),
+  }),
+  justificacion: z.partialRecord(z.enum(FACTORES as [FactorId, ...FactorId[]]), z.string().min(1)),
+  giroNormativa: z.string().min(1).optional(),
+  origen: z.enum(["llm", "generico"]),
+}) satisfies z.ZodType<FactoresPerfil>;
 
 export const PerfilSchema = z.strictObject({
   giro: z.string().min(1),
@@ -21,9 +38,10 @@ export const PerfilSchema = z.strictObject({
   presupuestoArriendoMensualCLP: z.number().positive().optional(),
   superficieMinM2: z.number().positive().optional(),
   pesos: pesosSchema.refine(
-    (p) => Math.abs(DIMENSIONES.reduce((s, d) => s + p[d], 0) - 1) < 1e-6,
+    (p) => Math.abs(FACTORES.reduce((s, d) => s + p[d], 0) - 1) < 1e-6,
     "Los pesos deben sumar 1",
   ),
+  factores: FactoresPerfilSchema,
   ubicacion: z
     .strictObject({
       referencia: z.string().min(1),
@@ -35,16 +53,22 @@ export const PerfilSchema = z.strictObject({
   textoOriginal: z.string(),
 }) satisfies z.ZodType<PerfilConUbicacion>;
 
+/** Lo que el LLM puede proponer por factor. Se valida suelto y el código descarta lo que no calza. */
+const FactorLLMSchema = z.object({
+  peso: z.number().min(0),
+  justificacion: z.string().trim().max(300).nullish(),
+  publicos: z.array(z.string()).max(8).nullish(),
+  etiquetas: z.array(z.string()).max(12).nullish(),
+  radioM: z.number().nullish(),
+  sentido: z.string().nullish(),
+});
+
 const SalidaLLMSchema = z.object({
-  giro: z.string(),
+  giro: z.string().trim().min(1).max(80),
   descripcionGiro: z.string().trim().min(1).max(200),
   publicoObjetivo: z.array(z.string()).max(8),
-  pesos: z.object({
-    demanda: z.number().min(0),
-    competencia: z.number().min(0),
-    costo: z.number().min(0),
-    accesibilidad: z.number().min(0),
-  }),
+  giroNormativa: z.string().nullish(),
+  factores: z.record(z.string(), FactorLLMSchema),
   referenciaUbicacion: z.string().trim().max(120).nullish(),
 });
 
@@ -88,42 +112,96 @@ export async function interpretar(texto: string, opciones: OpcionesInterprete): 
   }
 }
 
+/** Públicos con variable del censo, que son los únicos que Demanda puede medir. */
+function publicosCenso(codigos: readonly string[]): string[] {
+  return [...new Set(codigos.filter((c) => Object.hasOwn(MAPEO_PUBLICOS, c)))];
+}
+
+function slugGiro(texto: string): string {
+  return normalizarTexto(texto).replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40) || "negocio";
+}
+
+/**
+ * Valida la propuesta del LLM y arma el perfil. La IA elige y explica; el código decide qué acepta:
+ * - Solo factores del catálogo; peso 0 o ausente = no aplica. Los elegidos se normalizan a 1.
+ * - Etiquetas OSM solo si existen en data/osm/negocios-meta.json; atractores o competencia sin
+ *   etiquetas válidas se descartan.
+ * - Radios acotados a 150-2000 m. Demanda sin público medible usa el total de residentes.
+ * - `giroNormativa` solo si es una fila de la tabla de usos; si no, la normativa queda «ambiguo».
+ * - Si no queda ningún factor con peso, la salida no valida y se usa el perfil genérico.
+ */
 export function perfilDesdeLLM(
   salida: unknown,
   texto: string,
   config: ConfigDemo = CONFIG_DEMO,
 ): PerfilConUbicacion {
   const s = SalidaLLMSchema.parse(salida);
-  const giro = config.giros[s.giro];
-  if (!giro) throw new Error(`Giro fuera del catálogo: ${s.giro}`);
-  const codigosPublico = new Set(config.publicos.map((p) => p.codigo));
+  const codigosPublico = new Set([...config.publicos.map((p) => p.codigo), ...Object.keys(MAPEO_PUBLICOS)]);
   const publico = [...new Set(s.publicoObjetivo.filter((p) => codigosPublico.has(p)))];
+
+  const pesos = Object.fromEntries(FACTORES.map((f) => [f, 0])) as Record<FactorId, number>;
+  const parametros: ParametrosFactores = {};
+  const justificacion: FactoresPerfil["justificacion"] = {};
+  for (const factor of FACTORES) {
+    const f = Object.hasOwn(s.factores, factor) ? s.factores[factor] : undefined;
+    if (!f || !(f.peso > 0)) continue;
+    const radioM = acotarRadio(f.radioM ?? (factor === "demanda" ? RADIO_DEMANDA_M : RADIO_POR_DEFECTO_M));
+    if (factor === "demanda") {
+      const publicos = publicosCenso(f.publicos ?? publico);
+      parametros.demanda = { publicos: publicos.length > 0 ? publicos : ["residentes"], radioM };
+    } else if (factor === "atractores" || factor === "competencia") {
+      const etiquetas = [...new Set((f.etiquetas ?? []).map((e) => e.trim()).filter(esEtiquetaOsm))];
+      if (etiquetas.length === 0) continue;
+      if (factor === "competencia") parametros.competencia = { etiquetas, radioM, sentido: f.sentido === "agrupar" ? "agrupar" : "evitar" };
+      else parametros.atractores = { etiquetas, radioM };
+    }
+    pesos[factor] = f.peso;
+    if (f.justificacion?.trim()) justificacion[factor] = f.justificacion.trim();
+  }
+  if (!FACTORES.some((f) => pesos[f] > 0)) throw new Error("El análisis no eligió ningún factor válido");
+
+  const giroNormativa = config.girosNormativa.find((g) => g.codigo === s.giroNormativa?.trim())?.codigo;
   const cifras = extraerCifras(texto);
   return PerfilSchema.parse(
     limpiar({
-      giro: giro.codigo,
+      giro: slugGiro(s.giro),
       descripcionGiro: s.descripcionGiro,
-      publicoObjetivo: publico.length > 0 ? publico : detectarPublico(texto, config, giro),
+      publicoObjetivo: publico.length > 0 ? publico : detectarPublico(texto, config),
       presupuestoArriendoMensualCLP: cifras.presupuesto,
       superficieMinM2: cifras.superficie,
-      pesos: normalizarPesos(s.pesos),
+      pesos: normalizarPesos(pesos),
+      factores: { parametros, justificacion, ...(giroNormativa ? { giroNormativa } : {}), origen: "llm" },
       ubicacion: s.referenciaUbicacion?.trim() ? resolverUbicacion(s.referenciaUbicacion) : resolverUbicacion(texto),
       textoOriginal: texto,
     }),
   );
 }
 
+/**
+ * Perfil genérico, sin IA: todos los factores con pesos iguales, atractores y competencia neutros
+ * (sin etiquetas), Demanda con los públicos que nombra el texto (o el total de residentes) y la
+ * normativa solo si el texto nombra literalmente una fila de la tabla de usos. Nunca se reemplaza
+ * el negocio por otro: la UI muestra `AVISO_SIN_IA` (src/lib/factores.ts).
+ */
 export function interpretarSinLLM(texto: string, config: ConfigDemo = CONFIG_DEMO): PerfilConUbicacion {
-  const giro = detectarGiro(texto, config);
   const cifras = extraerCifras(texto);
+  const publico = detectarPublico(texto, config);
+  const censo = publicosCenso(publico);
+  const giroNormativa = detectarGiroNormativa(texto, config);
   return PerfilSchema.parse(
     limpiar({
-      giro: giro.codigo,
-      descripcionGiro: giro.descripcion,
-      publicoObjetivo: detectarPublico(texto, config, giro),
+      giro: giroNormativa?.codigo ?? "negocio",
+      descripcionGiro: giroNormativa?.nombre ?? "Negocio sin analizar",
+      publicoObjetivo: publico,
       presupuestoArriendoMensualCLP: cifras.presupuesto,
       superficieMinM2: cifras.superficie,
-      pesos: pesosPorPrioridades(texto, giro),
+      pesos: pesosIguales(),
+      factores: {
+        parametros: { demanda: { publicos: censo.length > 0 ? censo : ["residentes"], radioM: RADIO_DEMANDA_M } },
+        justificacion: {},
+        ...(giroNormativa ? { giroNormativa: giroNormativa.codigo } : {}),
+        origen: "generico",
+      },
       ubicacion: resolverUbicacion(texto),
       textoOriginal: texto,
     }),
@@ -142,55 +220,39 @@ function contiene(textoNormalizado: string, palabra: string): boolean {
   return new RegExp(`(^|[^a-z0-9])${palabra}([^a-z0-9]|$)`).test(textoNormalizado);
 }
 
-function detectarGiro(texto: string, config: ConfigDemo): GiroDemo {
+function detectarGiroNormativa(texto: string, config: ConfigDemo) {
   const t = normalizarTexto(texto);
-  let mejor: GiroDemo | undefined;
+  let mejor: ConfigDemo["girosNormativa"][number] | undefined;
   let mejorAciertos = 0;
-  for (const giro of Object.values(config.giros)) {
+  for (const giro of config.girosNormativa) {
     const aciertos = giro.palabrasClave.filter((p) => contiene(t, p)).length;
     if (aciertos > mejorAciertos) {
       mejor = giro;
       mejorAciertos = aciertos;
     }
   }
-  const porDefecto = config.giros[config.giroPorDefecto];
-  if (!porDefecto) throw new Error(`Giro por defecto fuera del catálogo: ${config.giroPorDefecto}`);
-  return mejor ?? porDefecto;
+  return mejor;
 }
 
-function detectarPublico(texto: string, config: ConfigDemo, giro: GiroDemo): string[] {
+function detectarPublico(texto: string, config: ConfigDemo): string[] {
   const t = normalizarTexto(texto);
-  const detectados = config.publicos.filter((p) => p.palabrasClave.some((k) => contiene(t, k))).map((p) => p.codigo);
-  return detectados.length > 0 ? detectados : [...giro.publicoPorDefecto];
+  return config.publicos.filter((p) => p.palabrasClave.some((k) => contiene(t, k))).map((p) => p.codigo);
 }
 
-const PRIORIDADES: Record<DimensionPonderada, string[]> = {
-  demanda: ["flujo", "mucha gente", "harta gente", "clientes", "demanda", "publico"],
-  competencia: ["competencia", "competidores", "diferenciar"],
-  costo: ["barato", "barata", "economico", "economica", "bajo costo", "ajustado", "arriendo bajo", "poco presupuesto", "presupuesto limitado", "ahorrar"],
-  accesibilidad: ["metro", "transporte", "micro", "paradero", "acceso", "accesible", "estacionamiento", "locomocion", "conectividad"],
-};
-
-const REFUERZO_PRIORIDAD = 0.15;
-
-function pesosPorPrioridades(texto: string, giro: GiroDemo): Record<DimensionPonderada, number> {
-  const t = normalizarTexto(texto);
-  const pesos = { ...giro.pesosPorDefecto };
-  for (const d of DIMENSIONES) {
-    if (PRIORIDADES[d].some((k) => contiene(t, k))) pesos[d] += REFUERZO_PRIORIDAD;
-  }
-  return normalizarPesos(pesos);
-}
-
-export function normalizarPesos(pesos: Record<DimensionPonderada, number>): Record<DimensionPonderada, number> {
-  const limpios = DIMENSIONES.map((d) => (Number.isFinite(pesos[d]) && pesos[d] > 0 ? pesos[d] : 0));
+/** Lleva los pesos a centésimos que suman 1; peso 0 sigue en 0. Si ninguno es positivo, pesos iguales. */
+export function normalizarPesos(pesos: Record<FactorId, number>): Record<FactorId, number> {
+  const limpios = FACTORES.map((d) => (Number.isFinite(pesos[d]) && pesos[d] > 0 ? pesos[d] : 0));
   const suma = limpios.reduce((s, p) => s + p, 0);
-  const base = suma > 0 ? limpios.map((p) => p / suma) : limpios.map(() => 1 / DIMENSIONES.length);
+  if (suma === 0) return pesosIguales();
+  const base = limpios.map((p) => p / suma);
   const centesimos = base.map((p) => Math.floor(p * 100 + 1e-9));
   const faltantes = 100 - centesimos.reduce((s, c) => s + c, 0);
-  const porResto = base.map((p, i) => i).sort((a, b) => base[b] * 100 - centesimos[b] - (base[a] * 100 - centesimos[a]));
-  for (let k = 0; k < faltantes; k++) centesimos[porResto[k]] += 1;
-  return Object.fromEntries(DIMENSIONES.map((d, i) => [d, centesimos[i] / 100])) as Record<DimensionPonderada, number>;
+  const porResto = base
+    .map((_, i) => i)
+    .filter((i) => base[i] > 0)
+    .sort((a, b) => base[b] * 100 - centesimos[b] - (base[a] * 100 - centesimos[a]));
+  for (let k = 0; k < faltantes; k++) centesimos[porResto[k % porResto.length]] += 1;
+  return Object.fromEntries(FACTORES.map((d, i) => [d, centesimos[i] / 100])) as Record<FactorId, number>;
 }
 
 function aNumero(token: string): number {
@@ -261,25 +323,42 @@ export function extraerCifras(texto: string): { presupuesto?: number; superficie
 }
 
 function promptSistema(config: ConfigDemo): string {
-  const giros = Object.values(config.giros)
-    .map((g) => `- "${g.codigo}": ${g.nombre}`)
-    .join("\n");
-  const publicos = config.publicos.map((p) => `"${p.codigo}"`).join(", ");
-  return `Eres el Intérprete de UBI, una plataforma que recomienda dónde instalar un negocio en la comuna de ${config.comuna}, Chile.
-Convierte lo que cuenta el usuario en un perfil estructurado. Responde SOLO con un objeto JSON, sin texto adicional, con esta forma:
+  const publicos = [...new Set([...Object.keys(MAPEO_PUBLICOS), ...config.publicos.map((p) => p.codigo)])]
+    .map((c) => `"${c}"${Object.hasOwn(MAPEO_PUBLICOS, c) ? "" : " (sin dato del censo)"}`)
+    .join(", ");
+  const girosNormativa = config.girosNormativa.map((g) => `- "${g.codigo}": ${g.nombre}`).join("\n");
+  const etiquetas = Object.entries(CONTEO_ETIQUETAS_OSM)
+    .map(([e, n]) => `${e} (${n})`)
+    .join(", ");
+  return `Eres el Intérprete de UBI, una plataforma que recomienda dónde instalar CUALQUIER tipo de negocio en la comuna de ${config.comuna}, Chile.
+Analiza qué necesita el negocio que describe el usuario y elige, del catálogo de factores, cuáles aplican, cuánto pesa cada uno y cómo se mide. Responde SOLO con un objeto JSON, sin texto adicional, con esta forma:
 {
-  "giro": string,                         // uno de los códigos de la lista de giros
-  "descripcionGiro": string,              // descripción breve del negocio, en español, con las palabras del usuario
-  "publicoObjetivo": string[],            // códigos de la lista de públicos
-  "pesos": { "demanda": number, "competencia": number, "costo": number, "accesibilidad": number }, // entre 0 y 1, suman 1
-  "referenciaUbicacion": string | null    // lugar que el usuario nombra como referencia (estación de Metro, barrio, parque), con sus palabras; null si no nombra ninguno
+  "giro": string,                    // nombre corto del negocio en español, ej. "tienda de zapatos"
+  "descripcionGiro": string,         // descripción breve del negocio, con las palabras del usuario
+  "publicoObjetivo": string[],       // códigos de la lista de públicos
+  "giroNormativa": string | null,    // código de la tabla de usos del Plan Regulador SOLO si el negocio es exactamente ese uso; si no, null
+  "factores": {                      // incluye SOLO los factores que aplican; los que no aplican se omiten
+    "<factor>": { "peso": number, "justificacion": string, ...parámetros del factor }
+  },
+  "referenciaUbicacion": string | null  // lugar que el usuario nombra como referencia (estación de Metro, barrio, parque), con sus palabras; null si no nombra ninguno
 }
-Giros disponibles (si el negocio no calza exactamente, usa el más cercano):
-${giros}
-Públicos disponibles: ${publicos}
+Catálogo de factores:
+- "demanda": su público vive cerca. Parámetros: "publicos" (códigos con dato del censo) y "radioM".
+- "atractores": lugares que le traen clientes (oficinas, universidades, hospitales, colegios, vida nocturna…). Parámetros: "etiquetas" (de la lista de etiquetas OSM) y "radioM".
+- "competencia": negocios que compiten. Parámetros: "etiquetas" (de la lista de etiquetas OSM), "radioM" y "sentido": "evitar" (menos es mejor) o "agrupar" (rubros que se benefician de estar juntos: bares, mueblerías, automotoras).
+- "costo": precio del suelo, más barato es mejor. Sin parámetros.
+- "acceso_metro": cercanía al Metro. Sin parámetros.
+- "acceso_buses": paraderos de buses cerca. Sin parámetros.
+- "acceso_vehicular": vía principal cerca (autos, carga, estacionamiento). Sin parámetros.
+Públicos: ${publicos}
+Tabla de usos del Plan Regulador (giroNormativa):
+${girosNormativa}
+Etiquetas OSM disponibles, con cuántos hay en la comuna: ${etiquetas}
 Reglas:
-- Los pesos reflejan las prioridades del usuario: demanda = que viva o circule su público; competencia = pocos negocios similares cerca; costo = arriendo bajo; accesibilidad = transporte público y vías.
-- Si el usuario no menciona prioridades, usa pesos equilibrados con algo más de peso en demanda.
-- No incluyas cifras: el presupuesto y la superficie los extrae otro componente.
+- Los pesos van entre 0 y 1 y reflejan lo que de verdad importa para ESE negocio y las prioridades que nombra el usuario.
+- "justificacion": una frase corta en español, dirigida al usuario, de por qué ese factor importa para su negocio.
+- "radioM" entre 150 y 2000 metros: chico para compras de paso, grande para destinos (clínicas, veterinarias, mueblerías).
+- Usa solo etiquetas OSM de la lista, escritas exactamente igual.
+- No incluyas cifras de presupuesto ni superficie: las extrae otro componente.
 - No inventes coordenadas: solo copia el nombre del lugar; otro componente lo ubica en el mapa.`;
 }

@@ -1,8 +1,9 @@
 import type { Perfil } from "@/lib/types";
+import { AVISO_SIN_IA } from "@/lib/factores";
 import {
   DESCRIPCION_DIMENSION,
-  DIMENSIONES_PONDERADAS,
   ETIQUETA_DIMENSION,
+  factoresElegidos,
   etiquetaPublico,
   formatearCLP,
   formatearNumero,
@@ -31,7 +32,8 @@ export function PerfilInterpretado({ perfil, cargando }: { perfil: Perfil | null
     );
   }
 
-  const pesos = [...DIMENSIONES_PONDERADAS].sort((a, b) => perfil.pesos[b] - perfil.pesos[a]);
+  const pesos = factoresElegidos(perfil.pesos);
+  const { justificacion, origen } = perfil.factores;
   const maximo = Math.max(...pesos.map((d) => perfil.pesos[d]), 0.0001);
 
   return (
@@ -84,7 +86,8 @@ export function PerfilInterpretado({ perfil, cargando }: { perfil: Perfil | null
         </div>
       </dl>
 
-      <h3 className={estilos.subtitulo}>Tus prioridades</h3>
+      <h3 className={estilos.subtitulo}>Lo que importa para tu negocio</h3>
+      {origen === "generico" && <p className={estilos.aviso}>{AVISO_SIN_IA}: todos los factores pesan lo mismo.</p>}
       <ul className={estilos.pesos}>
         {pesos.map((dimension) => (
           <li key={dimension} title={DESCRIPCION_DIMENSION[dimension]}>
@@ -93,6 +96,7 @@ export function PerfilInterpretado({ perfil, cargando }: { perfil: Perfil | null
               <span style={{ width: `${(perfil.pesos[dimension] / maximo) * 100}%` }} />
             </span>
             <strong>{formatearPorcentaje(perfil.pesos[dimension])}</strong>
+            {justificacion[dimension] && <small className={estilos.justificacion}>{justificacion[dimension]}</small>}
           </li>
         ))}
       </ul>

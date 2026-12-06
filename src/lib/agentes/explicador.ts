@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type {
-  DimensionPonderada,
+  FactorId,
   Evidencia,
   Explicacion,
   Fuente,
@@ -10,6 +10,7 @@ import type {
   ZonaDescartada,
   ZonaRankeada,
 } from "@/lib/types";
+import { ETIQUETA_FACTOR, factoresElegidos } from "@/lib/factores";
 import { normalizarTexto } from "./config";
 import { extraerJSON, type LLM } from "./llm";
 
@@ -20,12 +21,7 @@ const MAX_LARGO_TEXTO = 900;
 const EVIDENCIAS_POR_DIMENSION = 2;
 const REDONDEO_ENTERO_DESDE = 10;
 
-const ETIQUETA: Record<DimensionPonderada, string> = {
-  demanda: "Demanda",
-  competencia: "Competencia",
-  costo: "Costo",
-  accesibilidad: "Accesibilidad",
-};
+const ETIQUETA = ETIQUETA_FACTOR;
 
 const GRUPOS_FUENTES: string[][] = [
   ["ine", "censo"],
@@ -52,7 +48,7 @@ export interface ResultadoExplicador {
 
 interface EvidenciaRef {
   id: string;
-  dimension: DimensionPonderada;
+  dimension: FactorId;
   evidencia: Evidencia;
 }
 
@@ -147,7 +143,7 @@ function construirContextos(entrada: EntradaExplicador): ContextoZona[] {
     puesto: i + 1,
     normativa: z.normativa,
     evidencias: z.resultados
-      .filter((r): r is typeof r & { dimension: DimensionPonderada } => r.dimension !== "normativa")
+      .filter((r): r is typeof r & { dimension: FactorId } => r.dimension !== "normativa")
       .flatMap((r) => r.evidencia.map((evidencia) => ({ id: `E${siguiente++}`, dimension: r.dimension, evidencia }))),
   }));
 }
@@ -286,7 +282,7 @@ function fraseEvidencia(e: Evidencia): string {
 function cuerpoPlantilla(ctx: ContextoZona, perfil: Perfil): { cuerpo: string; ids: string[] } {
   const partes = [`${ctx.nombre} es la opción #${ctx.puesto}.`];
   const ids: string[] = [];
-  const orden = (Object.keys(perfil.pesos) as DimensionPonderada[]).sort((a, b) => perfil.pesos[b] - perfil.pesos[a]);
+  const orden = factoresElegidos(perfil.pesos);
   for (const d of orden) {
     const deDimension = ctx.evidencias.filter((e) => e.dimension === d).slice(0, EVIDENCIAS_POR_DIMENSION);
     if (deDimension.length === 0) continue;

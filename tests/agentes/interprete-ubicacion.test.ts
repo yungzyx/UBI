@@ -16,7 +16,8 @@ const salida = (referenciaUbicacion?: string | null) =>
     giro: "restaurante",
     descripcionGiro: "Restaurante familiar",
     publicoObjetivo: ["residentes"],
-    pesos: { demanda: 0.4, competencia: 0.3, costo: 0.2, accesibilidad: 0.1 },
+    giroNormativa: "restaurante",
+      factores: { demanda: { peso: 0.4 }, competencia: { peso: 0.3, etiquetas: ["amenity=restaurant"] }, costo: { peso: 0.2 }, acceso_metro: { peso: 0.1 } },
     ...(referenciaUbicacion === undefined ? {} : { referenciaUbicacion }),
   });
 

@@ -1,10 +1,10 @@
 import { destination, distance } from "@turf/turf";
 import { describe, expect, it } from "vitest";
-import { crearEvaluadorAccesibilidad, crearMedidor, puntajeAccesibilidad } from "../accesibilidad";
+import { crearEvaluadoresAcceso, crearMedidor, puntajeAccesibilidad } from "../accesibilidad";
 import { ZONA_A, ZONA_B, ZONA_C, datosFixture, fuenteFixture, perfil } from "./fixture-accesibilidad";
 
 const medir = crearMedidor(datosFixture);
-const evaluar = crearEvaluadorAccesibilidad(datosFixture);
+const acceso = crearEvaluadoresAcceso(datosFixture);
 
 describe("crearMedidor", () => {
   it("mide Metro, paraderos y vía principal desde el centroide", () => {
@@ -52,32 +52,51 @@ describe("puntajeAccesibilidad", () => {
   });
 });
 
-describe("evaluador de Accesibilidad", () => {
-  it("puntúa y deja la evidencia con unidad y Fuente", () => {
-    const [a, b, c] = evaluar(perfil, [ZONA_A, ZONA_B, ZONA_C]);
-    expect(a).toMatchObject({ zona: "A", dimension: "accesibilidad", puntaje: 100 });
+describe("evaluadores de acceso (Metro, buses y vehicular)", () => {
+  const zonas = [ZONA_A, ZONA_B, ZONA_C];
+
+  it("acceso_metro: 100 a 300 m o menos, lineal hasta 0 a 1.200 m, con la estación en la evidencia", () => {
+    const [a, b, c] = acceso.acceso_metro(perfil, zonas);
+    expect(a).toMatchObject({ zona: "A", dimension: "acceso_metro", puntaje: 100 });
     expect(a.evidencia).toEqual([
       expect.objectContaining({ dato: "Distancia al acceso de Metro más cercano (estación Centro)", valor: 200, unidad: "m" }),
-      expect.objectContaining({ dato: "Paraderos de bus a 300 m", valor: 7, unidad: "paraderos" }),
-      expect.objectContaining({ dato: "Distancia a la vía principal más cercana (Av. Fixture)", valor: 100, unidad: "m" }),
     ]);
-    expect(b.puntaje).toBe(Math.round(0.5 * ((1200 - 950) / 900) * 100 + 0.3 * 50));
-    expect(b.evidencia[2]).toMatchObject({ dato: "Vía principal a 150 m", valor: "no hay" });
+    expect(b.puntaje).toBe(Math.round(((1200 - 950) / 900) * 100));
     expect(c.puntaje).toBe(0);
-    for (const r of [a, b, c]) {
-      expect(r.fuente).toEqual([fuenteFixture]);
-      for (const e of r.evidencia) expect(e.fuente.nombre).toBe(fuenteFixture.nombre);
+  });
+
+  it("acceso_buses: paraderos a 300 m, 6 o más dan 100", () => {
+    const [a, b] = acceso.acceso_buses(perfil, zonas);
+    expect(a).toMatchObject({ dimension: "acceso_buses", puntaje: 100 });
+    expect(a.evidencia).toEqual([expect.objectContaining({ dato: "Paraderos de bus a 300 m", valor: 7, unidad: "paraderos" })]);
+    expect(b.puntaje).toBe(50);
+  });
+
+  it("acceso_vehicular: vía principal a 150 m o menos, 100 o 0", () => {
+    const [a, b] = acceso.acceso_vehicular(perfil, zonas);
+    expect(a).toMatchObject({ dimension: "acceso_vehicular", puntaje: 100 });
+    expect(a.evidencia[0]).toMatchObject({ dato: "Distancia a la vía principal más cercana (Av. Fixture)", valor: 100, unidad: "m" });
+    expect(b).toMatchObject({ puntaje: 0 });
+    expect(b.evidencia[0]).toMatchObject({ dato: "Vía principal a 150 m", valor: "no hay" });
+  });
+
+  it("cada evidencia cita la Fuente OSM", () => {
+    for (const evaluar of Object.values(acceso)) {
+      for (const r of evaluar(perfil, zonas)) {
+        expect(r.fuente).toEqual([fuenteFixture]);
+        for (const e of r.evidencia) expect(e.fuente.nombre).toBe(fuenteFixture.nombre);
+      }
     }
   });
 
   it("sin Metro en los datos la evidencia lo dice", () => {
-    const sinMetro = crearEvaluadorAccesibilidad({ ...datosFixture, metro: { type: "FeatureCollection", features: [] } });
-    const [a] = sinMetro(perfil, [ZONA_A]);
+    const sinMetro = crearEvaluadoresAcceso({ ...datosFixture, metro: { type: "FeatureCollection", features: [] } });
+    const [a] = sinMetro.acceso_metro(perfil, [ZONA_A]);
     expect(a.evidencia[0]).toMatchObject({ valor: "sin dato" });
-    expect(a.puntaje).toBe(50);
+    expect(a.puntaje).toBe(0);
   });
 
   it("es determinista", () => {
-    expect(evaluar(perfil, [ZONA_A, ZONA_B])).toEqual(evaluar(perfil, [ZONA_A, ZONA_B]));
+    expect(acceso.acceso_metro(perfil, [ZONA_A, ZONA_B])).toEqual(acceso.acceso_metro(perfil, [ZONA_A, ZONA_B]));
   });
 });

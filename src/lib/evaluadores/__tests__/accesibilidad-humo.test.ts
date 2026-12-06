@@ -1,4 +1,6 @@
-import { evaluarAccesibilidad } from "../accesibilidad";
+import { evaluarAccesoBuses, evaluarAccesoMetro, evaluarAccesoVehicular } from "../accesibilidad";
 import { humoOsm } from "./humo-osm";
 
-humoOsm("Accesibilidad", evaluarAccesibilidad, "accesibilidad");
+humoOsm("Acceso en Metro", evaluarAccesoMetro, "acceso_metro");
+humoOsm("Acceso en bus", evaluarAccesoBuses, "acceso_buses");
+humoOsm("Acceso en auto", evaluarAccesoVehicular, "acceso_vehicular");

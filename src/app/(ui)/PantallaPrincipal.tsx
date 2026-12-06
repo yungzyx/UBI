@@ -158,7 +158,7 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
           {zonasLocales && resultado ? (
             <SlotMarketplace
               zonaIds={zonasLocales}
-              giro={resultado.perfil.giro}
+              giro={resultado.perfil.factores.giroNormativa ?? resultado.perfil.giro}
               perfil={resultado.perfil}
               infoZonas={infoZonas}
               onCerrar={() => setZonasLocales(null)}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CONFIG_DEMO, type ConfigDemo } from "@/lib/agentes/config";
+import { CONFIG_DEMO } from "@/lib/agentes/config";
 import {
   extraerCifras,
   interpretar,
@@ -8,6 +8,8 @@ import {
   PerfilSchema,
 } from "@/lib/agentes/interprete";
 import { ErrorLLM } from "@/lib/agentes/llm";
+import { factoresElegidos } from "@/lib/factores";
+import { pesosCon } from "../helpers/perfil";
 import { llmFalso, llmQueFalla } from "./llm-falso";
 
 const TEXTO = "Quiero abrir un restaurante de comida peruana para familias jóvenes en Providencia, con un arriendo de hasta 1,8 millones y unos 60 m2.";
@@ -16,15 +18,29 @@ const salidaValida = {
   giro: "restaurante",
   descripcionGiro: "Restaurante de comida peruana",
   publicoObjetivo: ["familias_jovenes"],
+  giroNormativa: "restaurante",
   presupuestoArriendoMensualCLP: 1_800_000,
   superficieMinM2: 60,
-  pesos: { demanda: 0.5, competencia: 0.2, costo: 0.2, accesibilidad: 0.1 },
+  factores: {
+    demanda: { peso: 0.5, justificacion: "Las familias jóvenes viven cerca.", publicos: ["familias_jovenes"], radioM: 500 },
+    competencia: {
+      peso: 0.2,
+      justificacion: "Mejor lejos de otros restaurantes.",
+      etiquetas: ["amenity=restaurant", "amenity=fast_food"],
+      radioM: 400,
+      sentido: "evitar",
+    },
+    costo: { peso: 0.2, justificacion: "El arriendo está acotado." },
+    acceso_metro: { peso: 0.1, justificacion: "Llegan en Metro." },
+  },
 };
 
 const sumaPesos = (p: Record<string, number>) => Object.values(p).reduce((s, x) => s + x, 0);
+const conFactores = (factores: Record<string, unknown>, extra: Record<string, unknown> = {}) =>
+  JSON.stringify({ ...salidaValida, ...extra, factores });
 
 describe("interpretar con LLM", () => {
-  it("devuelve el perfil del LLM validado con Zod", async () => {
+  it("devuelve el perfil del LLM validado con Zod, con factores, parámetros y justificación", async () => {
     const llm = llmFalso(JSON.stringify(salidaValida));
     const r = await interpretar(TEXTO, { llm });
     expect(r.origen).toBe("llm");
@@ -34,14 +50,76 @@ describe("interpretar con LLM", () => {
       publicoObjetivo: ["familias_jovenes"],
       presupuestoArriendoMensualCLP: 1_800_000,
       superficieMinM2: 60,
+      pesos: pesosCon({ demanda: 0.5, competencia: 0.2, costo: 0.2, acceso_metro: 0.1 }),
       textoOriginal: TEXTO,
     });
+    expect(r.perfil.factores).toEqual({
+      parametros: {
+        demanda: { publicos: ["familias_jovenes"], radioM: 500 },
+        competencia: { etiquetas: ["amenity=restaurant", "amenity=fast_food"], radioM: 400, sentido: "evitar" },
+      },
+      justificacion: {
+        demanda: "Las familias jóvenes viven cerca.",
+        competencia: "Mejor lejos de otros restaurantes.",
+        costo: "El arriendo está acotado.",
+        acceso_metro: "Llegan en Metro.",
+      },
+      giroNormativa: "restaurante",
+      origen: "llm",
+    });
     expect(llm.llamadas[0].sistema).toContain(CONFIG_DEMO.comuna);
+    expect(llm.llamadas[0].sistema).toContain("shop=shoes");
+  });
+
+  it("sirve para cualquier negocio: no lo cambia por restaurante", async () => {
+    const zapatos = await interpretar("¿Dónde instalo mi tienda de zapatos?", {
+      llm: llmFalso(
+        conFactores(
+          {
+            atractores: { peso: 0.4, justificacion: "Pasa gente de compras.", etiquetas: ["shop=clothes", "shop=mall"], radioM: 300 },
+            competencia: { peso: 0.3, justificacion: "Mejor lejos de otras zapaterías.", etiquetas: ["shop=shoes"], radioM: 500, sentido: "evitar" },
+            acceso_metro: { peso: 0.3, justificacion: "Los clientes llegan en Metro." },
+          },
+          { giro: "tienda de zapatos", descripcionGiro: "Tienda de zapatos", giroNormativa: null },
+        ),
+      ),
+    });
+    expect(zapatos.origen).toBe("llm");
+    expect(zapatos.perfil.giro).toBe("tienda_de_zapatos");
+    expect(zapatos.perfil.factores.giroNormativa).toBeUndefined();
+    expect(factoresElegidos(zapatos.perfil.pesos)).toEqual(["atractores", "competencia", "acceso_metro"]);
+    expect(zapatos.perfil.factores.parametros.competencia).toEqual({ etiquetas: ["shop=shoes"], radioM: 500, sentido: "evitar" });
+  });
+
+  it("descarta etiquetas inventadas, acota radios y deja fuera el factor que queda sin etiquetas", async () => {
+    const r = await interpretar(TEXTO, {
+      llm: llmFalso(
+        conFactores({
+          demanda: { peso: 0.5, justificacion: "x", publicos: ["marcianos"], radioM: 50_000 },
+          atractores: { peso: 0.3, justificacion: "y", etiquetas: ["shop=unicornios"], radioM: 10 },
+          competencia: { peso: 0.2, justificacion: "z", etiquetas: ["amenity=bar", "shop=inventada"], radioM: 10, sentido: "agrupar" },
+          inventado: { peso: 1 },
+        }),
+      ),
+    });
+    expect(r.origen).toBe("llm");
+    expect(r.perfil.factores.parametros).toEqual({
+      demanda: { publicos: ["residentes"], radioM: 2000 },
+      competencia: { etiquetas: ["amenity=bar"], radioM: 150, sentido: "agrupar" },
+    });
+    expect(r.perfil.pesos.atractores).toBe(0);
+    expect(r.perfil.factores.justificacion.atractores).toBeUndefined();
+    expect(sumaPesos(r.perfil.pesos)).toBeCloseTo(1, 10);
+  });
+
+  it("solo acepta un giroNormativa que sea fila de la tabla de usos", async () => {
+    const r = await interpretar(TEXTO, { llm: llmFalso(JSON.stringify({ ...salidaValida, giroNormativa: "zapateria" })) });
+    expect(r.perfil.factores.giroNormativa).toBeUndefined();
   });
 
   it("acepta JSON envuelto en cercas de markdown y normaliza pesos que no suman 1", async () => {
-    const salida = { ...salidaValida, pesos: { demanda: 3, competencia: 1, costo: 1, accesibilidad: 1 } };
-    const r = await interpretar(TEXTO, { llm: llmFalso("```json\n" + JSON.stringify(salida) + "\n```") });
+    const salida = conFactores({ demanda: { peso: 3 }, costo: { peso: 1 }, acceso_buses: { peso: 1 }, acceso_vehicular: { peso: 1 } });
+    const r = await interpretar(TEXTO, { llm: llmFalso("```json\n" + salida + "\n```") });
     expect(r.origen).toBe("llm");
     expect(sumaPesos(r.perfil.pesos)).toBeCloseTo(1, 10);
     expect(r.perfil.pesos.demanda).toBe(0.5);
@@ -60,15 +138,6 @@ describe("interpretar con LLM", () => {
     expect(r.perfil.presupuestoArriendoMensualCLP).toBe(1_800_000);
   });
 
-  it("descarta la cifra inventada aunque el texto traiga otra cifra", async () => {
-    const r1 = await interpretar("Quiero un restaurante de 60 m2", { llm: llmFalso(JSON.stringify(salidaValida)) });
-    expect(r1.perfil.presupuestoArriendoMensualCLP).toBeUndefined();
-    expect(r1.perfil.superficieMinM2).toBe(60);
-    const r2 = await interpretar("Restaurante con arriendo de 700 mil", { llm: llmFalso(JSON.stringify(salidaValida)) });
-    expect(r2.perfil.presupuestoArriendoMensualCLP).toBe(700_000);
-    expect(r2.perfil.superficieMinM2).toBeUndefined();
-  });
-
   it("no descarta un perfil válido porque el LLM agregue cifras con otro formato", async () => {
     const salida = { ...salidaValida, presupuestoArriendoMensualCLP: "1.800.000", superficieMinM2: 0 };
     const r = await interpretar(TEXTO, { llm: llmFalso(JSON.stringify(salida)) });
@@ -83,19 +152,32 @@ describe("interpretar con LLM", () => {
   });
 });
 
-describe("fallback determinista", () => {
-  it("sin LLM configurado usa palabras clave", async () => {
-    const r = await interpretar(TEXTO, { llm: null });
+describe("perfil genérico sin IA", () => {
+  it("sin LLM: pesos iguales, competencia y atractores neutros, sin cambiar el negocio", async () => {
+    const r = await interpretar("¿Dónde instalo mi tienda de zapatos?", { llm: null });
     expect(r).toMatchObject({ origen: "fallback", motivoFallback: "sin-llm" });
+    expect(r.perfil.giro).toBe("negocio");
+    expect(r.perfil.factores).toMatchObject({ origen: "generico", justificacion: {} });
+    expect(r.perfil.factores.giroNormativa).toBeUndefined();
+    expect(r.perfil.factores.parametros.competencia).toBeUndefined();
+    expect(r.perfil.factores.parametros.atractores).toBeUndefined();
+    expect(new Set(Object.values(r.perfil.pesos)).size).toBeLessThanOrEqual(2);
+    expect(sumaPesos(r.perfil.pesos)).toBeCloseTo(1, 10);
+  });
+
+  it("si el texto nombra una fila de la tabla de usos, la normativa la usa", async () => {
+    const r = await interpretar(TEXTO, { llm: null });
     expect(r.perfil).toMatchObject({
       giro: "restaurante",
       publicoObjetivo: ["familias_jovenes"],
       presupuestoArriendoMensualCLP: 1_800_000,
       superficieMinM2: 60,
     });
+    expect(r.perfil.factores.giroNormativa).toBe("restaurante");
+    expect(r.perfil.factores.parametros.demanda).toEqual({ publicos: ["familias_jovenes"], radioM: 400 });
   });
 
-  it("cae al fallback si el LLM falla", async () => {
+  it("cae al perfil genérico si el LLM falla", async () => {
     const r = await interpretar(TEXTO, { llm: llmQueFalla(new ErrorLLM("timeout", "red")) });
     expect(r).toMatchObject({ origen: "fallback", motivoFallback: "error-llm" });
     expect(PerfilSchema.safeParse(r.perfil).success).toBe(true);
@@ -104,66 +186,18 @@ describe("fallback determinista", () => {
   it.each([
     ["no es JSON", "lo siento, no puedo"],
     ["JSON roto", "{ giro: restaurante"],
-    ["giro fuera del catálogo", JSON.stringify({ ...salidaValida, giro: "ferreteria" })],
-    ["pesos negativos", JSON.stringify({ ...salidaValida, pesos: { ...salidaValida.pesos, costo: -1 } })],
+    ["ningún factor válido", conFactores({ atractores: { peso: 1, etiquetas: ["shop=nada"] } })],
+    ["peso negativo", conFactores({ demanda: { peso: -1 } })],
     ["falta un campo", JSON.stringify({ giro: "restaurante" })],
-  ])("cae al fallback si la salida no valida: %s", async (_caso, respuesta) => {
+  ])("cae al perfil genérico si la salida no valida: %s", async (_caso, respuesta) => {
     const r = await interpretar(TEXTO, { llm: llmFalso(respuesta) });
     expect(r).toMatchObject({ origen: "fallback", motivoFallback: "salida-invalida" });
-    expect(r.perfil.giro).toBe("restaurante");
+    expect(r.perfil.factores.origen).toBe("generico");
   });
 
-  it("usa por defecto la comuna y el giro del demo", () => {
-    expect(CONFIG_DEMO).toMatchObject({ comuna: "Providencia", giroPorDefecto: "restaurante" });
-    expect(interpretarSinLLM("Busco un local para mi negocio").giro).toBe("restaurante");
-  });
-
-  const configVariosGiros: ConfigDemo = {
-    ...CONFIG_DEMO,
-    giroPorDefecto: "panaderia",
-    giros: {
-      ...CONFIG_DEMO.giros,
-      panaderia: {
-        codigo: "panaderia",
-        nombre: "panadería",
-        descripcion: "Panadería",
-        palabrasClave: ["panaderia"],
-        publicoPorDefecto: ["residentes"],
-        pesosPorDefecto: { demanda: 0.5, competencia: 0.2, costo: 0.2, accesibilidad: 0.1 },
-      },
-      jardin_infantil: {
-        codigo: "jardin_infantil",
-        nombre: "jardín infantil",
-        descripcion: "Jardín infantil",
-        palabrasClave: ["jardin infantil", "sala cuna"],
-        publicoPorDefecto: ["familias_jovenes"],
-        pesosPorDefecto: { demanda: 0.45, competencia: 0.2, costo: 0.15, accesibilidad: 0.2 },
-      },
-    },
-  };
-
-  it("con un catálogo parametrizado detecta el giro y su público por defecto", () => {
-    const p = interpretarSinLLM("Quiero abrir un jardín infantil", configVariosGiros);
-    expect(p.giro).toBe("jardin_infantil");
-    expect(p.publicoObjetivo).toEqual(["familias_jovenes"]);
-  });
-
-  it("sin palabras clave usa el giro por defecto de la configuración", () => {
-    const p = interpretarSinLLM("Busco un local para mi negocio", configVariosGiros);
-    expect(p.giro).toBe("panaderia");
-    expect(p.pesos).toEqual(configVariosGiros.giros.panaderia.pesosPorDefecto);
-  });
-
-  it("sube el peso de las prioridades que nombra el usuario y los pesos suman 1", () => {
-    const base = interpretarSinLLM("Un restaurante");
-    const p = interpretarSinLLM("Un restaurante barato, cerca del metro");
-    expect(p.pesos.costo).toBeGreaterThan(base.pesos.costo);
-    expect(p.pesos.accesibilidad).toBeGreaterThan(base.pesos.accesibilidad);
-    expect(sumaPesos(p.pesos)).toBeCloseTo(1, 10);
-  });
-
-  it("falla fuerte si el giro por defecto no está en el catálogo", () => {
-    expect(() => interpretarSinLLM("hola", { ...CONFIG_DEMO, giroPorDefecto: "x" })).toThrow();
+  it("usa por defecto la comuna del demo", () => {
+    expect(CONFIG_DEMO.comuna).toBe("Providencia");
+    expect(interpretarSinLLM("Busco un local para mi negocio").factores.origen).toBe("generico");
   });
 });
 
@@ -219,17 +253,15 @@ describe("extraerCifras", () => {
 });
 
 describe("normalizarPesos", () => {
-  it("suma exactamente 1 tras redondear", () => {
-    const p = normalizarPesos({ demanda: 1, competencia: 1, costo: 1, accesibilidad: 0 });
+  it("suma exactamente 1 tras redondear y deja en 0 los que no aplican", () => {
+    const p = normalizarPesos(pesosCon({ demanda: 1, competencia: 1, costo: 1 }));
     expect(sumaPesos(p)).toBeCloseTo(1, 10);
+    expect(p.atractores).toBe(0);
   });
 
   it("reparte igual si todo es 0", () => {
-    expect(normalizarPesos({ demanda: 0, competencia: 0, costo: 0, accesibilidad: 0 })).toEqual({
-      demanda: 0.25,
-      competencia: 0.25,
-      costo: 0.25,
-      accesibilidad: 0.25,
-    });
+    const p = normalizarPesos(pesosCon({}));
+    expect(sumaPesos(p)).toBeCloseTo(1, 10);
+    expect(Math.max(...Object.values(p)) - Math.min(...Object.values(p))).toBeLessThanOrEqual(0.01);
   });
 });

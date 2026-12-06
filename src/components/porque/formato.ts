@@ -1,21 +1,18 @@
-import type { Dimension, DimensionPonderada, Fuente, ResultadoNormativa } from "@/lib/types";
+import { DESCRIPCION_FACTOR, ETIQUETA_FACTOR, FACTORES } from "@/lib/factores";
+import type { Dimension, Fuente, ResultadoNormativa } from "@/lib/types";
 
-export const DIMENSIONES_PONDERADAS: DimensionPonderada[] = ["demanda", "competencia", "costo", "accesibilidad"];
+export { factoresElegidos } from "@/lib/factores";
+
+export const DIMENSIONES_PONDERADAS = FACTORES;
 
 export const ETIQUETA_DIMENSION: Record<Dimension, string> = {
   normativa: "Normativa (Plan Regulador)",
-  demanda: "Demanda",
-  competencia: "Competencia",
-  costo: "Costo",
-  accesibilidad: "Accesibilidad",
+  ...ETIQUETA_FACTOR,
 };
 
 export const DESCRIPCION_DIMENSION: Record<Dimension, string> = {
   normativa: "¿El Plan Regulador permite tu giro aquí?",
-  demanda: "¿Vive o circula aquí tu público objetivo?",
-  competencia: "Negocios similares cerca: más puntaje, menos competencia",
-  costo: "Arriendo de referencia frente a tu presupuesto",
-  accesibilidad: "Transporte público y vías cercanas",
+  ...DESCRIPCION_FACTOR,
 };
 
 const PUBLICOS_CONOCIDOS: Record<string, string> = {

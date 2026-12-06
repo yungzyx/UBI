@@ -1,4 +1,6 @@
-import type { DimensionPonderada, Fuente, Perfil, Zona } from "@/lib/types";
+import { FACTORES } from "@/lib/factores";
+import type { FactorId, Fuente, Perfil, Zona } from "@/lib/types";
+import { factoresDePrueba, pesosCon } from "../helpers/perfil";
 import {
   crearEvaluadorMock,
   crearEvaluadorNormativaMock,
@@ -29,7 +31,8 @@ export const PERFIL_RESTAURANTE: Perfil = {
   descripcionGiro: "Restaurante de comida casera (fixture de test)",
   publicoObjetivo: ["oficinistas", "residentes"],
   presupuestoArriendoMensualCLP: 2_500_000,
-  pesos: { demanda: 0.35, competencia: 0.25, costo: 0.2, accesibilidad: 0.2 },
+  pesos: pesosCon({ demanda: 0.35, competencia: 0.25, costo: 0.2, acceso_metro: 0.2 }),
+  factores: factoresDePrueba("restaurante"),
   textoOriginal: "Quiero abrir un restaurante en Providencia cerca del metro (fixture de test)",
 };
 
@@ -57,7 +60,7 @@ export const ZONAS_PROVIDENCIA: Zona[] = [
 ];
 
 /** Puntajes por zona y dimensión (fixture): Barros Borgoño es la mejor sin filtro normativo. */
-export const PUNTAJES_PROVIDENCIA: Record<DimensionPonderada, Record<string, number>> = {
+export const PUNTAJES_PROVIDENCIA: Partial<Record<FactorId, Record<string, number>>> = {
   demanda: {
     [ZONA_BARROS_BORGONO]: 95,
     [ZONA_ZUSP]: 85,
@@ -82,7 +85,7 @@ export const PUNTAJES_PROVIDENCIA: Record<DimensionPonderada, Record<string, num
     "fixture-prov-c3": 85,
     "fixture-prov-c4": 90,
   },
-  accesibilidad: {
+  acceso_metro: {
     [ZONA_BARROS_BORGONO]: 98,
     [ZONA_ZUSP]: 85,
     "fixture-prov-c1": 85,
@@ -113,9 +116,9 @@ export function registroProvidencia(
 ): RegistroEvaluadores {
   return {
     normativa: crearEvaluadorNormativaMock({ reglas, prefijosNoPermitidos: [] }),
-    demanda: crearEvaluadorMock("demanda", PUNTAJES_PROVIDENCIA.demanda),
-    competencia: crearEvaluadorMock("competencia", PUNTAJES_PROVIDENCIA.competencia),
-    costo: crearEvaluadorMock("costo", PUNTAJES_PROVIDENCIA.costo),
-    accesibilidad: crearEvaluadorMock("accesibilidad", PUNTAJES_PROVIDENCIA.accesibilidad),
+    ...(Object.fromEntries(FACTORES.map((f) => [f, crearEvaluadorMock(f, PUNTAJES_PROVIDENCIA[f])])) as Record<
+      FactorId,
+      ReturnType<typeof crearEvaluadorMock>
+    >),
   };
 }

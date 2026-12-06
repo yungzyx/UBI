@@ -6,12 +6,32 @@ import gastronomia from "../../../data/osm/gastronomia.json";
 import metro from "../../../data/osm/metro.json";
 import paraderos from "../../../data/osm/paraderos.json";
 import viasPrincipales from "../../../data/osm/vias-principales.json";
+import negocios from "../../../data/osm/negocios.json";
+import metaNegocios from "../../../data/osm/negocios-meta.json";
 
 export interface PropiedadesGastronomia {
   osm: string;
   amenity: string;
   nombre?: string;
 }
+
+/** Negocio o servicio de data/osm/negocios.json, con su etiqueta principal "clave=valor" (ej. "shop=shoes"). */
+export interface PropiedadesNegocio {
+  osm: string;
+  etiqueta: string;
+  nombre?: string;
+}
+
+export interface DatosNegocios {
+  fuente: Fuente;
+  negocios: FeatureCollection<Point, PropiedadesNegocio>;
+}
+
+/** Negocios y servicios de Providencia + 500 m (scripts/datos/osm-negocios.ts). */
+export const datosNegocios: DatosNegocios = {
+  fuente: metaNegocios.fuente,
+  negocios: negocios as FeatureCollection<Point, PropiedadesNegocio>,
+};
 
 export interface PropiedadesMetro {
   osm: string;

@@ -1,32 +1,9 @@
 import { distance } from "@turf/turf";
-import type { FeatureCollection, Point } from "geojson";
 import type { Evaluador, Evidencia, Fuente, Perfil, ResultadoEvaluador, Zona } from "../types";
-import { datosOsm, type PropiedadesGastronomia } from "./osm-datos";
+import { datosNegocios, type DatosNegocios } from "./osm-datos";
 
-/**
- * Giro interno → valores de `amenity` de OSM que cuentan como competencia directa.
- * Solo giros cuyas etiquetas están en data/osm/gastronomia.json.
- */
-export const ETIQUETAS_COMPETENCIA_POR_GIRO: Record<string, readonly string[]> = {
-  restaurante: ["restaurant", "fast_food", "cafe", "bar", "pub", "food_court"],
-  cafeteria: ["cafe"],
-  bar: ["bar", "pub"],
-};
-
-/** Radio por defecto alrededor del centroide de la zona: unos 5 minutos a pie. */
-export const RADIO_COMPETENCIA_METROS = 400;
-
-/** Puntaje cuando no hay base de comparación (giro sin etiquetas OSM o una sola zona). */
+/** Puntaje cuando no hay base de comparación (el análisis no eligió etiquetas, o hay una sola zona). */
 export const PUNTAJE_NEUTRO_COMPETENCIA = 50;
-
-export interface DatosCompetencia {
-  fuente: Fuente;
-  gastronomia: FeatureCollection<Point, PropiedadesGastronomia>;
-}
-
-export interface OpcionesCompetencia {
-  radioMetros?: number;
-}
 
 const METROS_POR_GRADO_CONSERVADOR = 110_000;
 
@@ -45,7 +22,7 @@ export function contarEnRadio(puntos: [number, number][], centro: [number, numbe
 /**
  * Percentil inverso del conteo de la zona entre las zonas analizadas:
  * puntaje = round(100 × (zonas con más locales + ½ × otras zonas con los mismos locales) / (N − 1)).
- * La zona con menos competencia saca 100, la con más saca 0, y empates comparten puntaje.
+ * La zona con menos locales saca 100, la con más saca 0, y empates comparten puntaje.
  * Con una sola zona no hay con qué comparar y el puntaje es neutro (50).
  */
 export function puntajePorPercentil(conteo: number, conteos: readonly number[]): number {
@@ -65,61 +42,92 @@ function mediana(valores: readonly number[]): number {
   return orden.length % 2 ? orden[m] : (orden[m - 1] + orden[m]) / 2;
 }
 
+/** Qué contar, a qué radio y si tener más cerca suma ("agrupar", "atraer") o resta ("evitar"). */
+export interface ConteoNegocios {
+  etiquetas: string[];
+  radioM: number;
+  sentido: "evitar" | "agrupar" | "atraer";
+}
+
+export interface ConfigConteo {
+  dimension: "competencia" | "atractores";
+  /** Sustantivo de la evidencia, ej. "Competidores". */
+  nombre: string;
+  leer: (perfil: Perfil) => ConteoNegocios | undefined;
+}
+
 /**
- * Evaluador de Competencia (dimensión "competencia").
- *
- * 1. Toma las etiquetas OSM del giro (`ETIQUETAS_COMPETENCIA_POR_GIRO`).
- * 2. Para cada zona cuenta los locales con esas etiquetas a `radioMetros` (400 m por defecto) del centroide.
- * 3. Puntaje 0-100 relativo a las zonas analizadas en la misma llamada (`puntajePorPercentil`):
- *    más competencia → menor puntaje. Giro sin etiquetas → 50 para todas, con la razón en la evidencia.
- *
- * Evidencia por zona: locales en el radio (con el radio y las etiquetas en la fuente) y la mediana de las zonas comparadas.
+ * Evaluador que cuenta negocios OSM (data/osm/negocios.json) alrededor del centroide de cada zona.
+ * 1. Lee del perfil las etiquetas "clave=valor", el radio y el sentido que eligió el análisis del negocio.
+ * 2. Cuenta los negocios con esas etiquetas a `radioM` o menos.
+ * 3. Puntaje 0-100 relativo a las zonas analizadas en la misma llamada: percentil inverso si el
+ *    sentido es "evitar" (menos es mejor) y percentil directo si es "agrupar" o "atraer".
+ * Sin parámetros: 50 para todas, con la razón en la evidencia.
  */
-export function crearEvaluadorCompetencia(datos: DatosCompetencia, opciones: OpcionesCompetencia = {}) {
-  const radio = opciones.radioMetros ?? RADIO_COMPETENCIA_METROS;
+export function crearEvaluadorConteo(datos: DatosNegocios, config: ConfigConteo) {
+  const porEtiqueta = new Map<string, [number, number][]>();
+  for (const f of datos.negocios.features) {
+    const lista = porEtiqueta.get(f.properties.etiqueta) ?? [];
+    lista.push(f.geometry.coordinates as [number, number]);
+    porEtiqueta.set(f.properties.etiqueta, lista);
+  }
   const evaluar = (perfil: Perfil, zonas: Zona[]): ResultadoEvaluador[] => {
-    const etiquetas = Object.hasOwn(ETIQUETAS_COMPETENCIA_POR_GIRO, perfil.giro) ? ETIQUETAS_COMPETENCIA_POR_GIRO[perfil.giro] : undefined;
-    if (!etiquetas) {
+    const conteo = config.leer(perfil);
+    if (!conteo || conteo.etiquetas.length === 0) {
       const evidencia: Evidencia = {
-        dato: `Competencia del giro "${perfil.giro}": sin etiquetas OSM asociadas, puntaje neutro`,
+        dato: `${config.nombre}: el análisis del negocio no los definió, puntaje neutro`,
         valor: "sin dato",
-        fuente: { ...datos.fuente, detalle: `Giro sin mapeo a etiquetas OSM; puntaje neutro ${PUNTAJE_NEUTRO_COMPETENCIA}` },
+        fuente: { ...datos.fuente, detalle: `Sin etiquetas OSM elegidas; puntaje neutro ${PUNTAJE_NEUTRO_COMPETENCIA}` },
       };
       return zonas.map((zona) => ({
         zona: zona.id,
-        dimension: "competencia",
+        dimension: config.dimension,
         puntaje: PUNTAJE_NEUTRO_COMPETENCIA,
         evidencia: [evidencia],
         fuente: [datos.fuente],
       }));
     }
-    const filtro = new Set(etiquetas);
-    const puntos = datos.gastronomia.features
-      .filter((f) => filtro.has(f.properties.amenity))
-      .map((f) => f.geometry.coordinates as [number, number]);
-    const conteos = zonas.map((zona) => contarEnRadio(puntos, zona.centroide, radio));
+    const { etiquetas, radioM, sentido } = conteo;
+    const puntos = etiquetas.flatMap((e) => porEtiqueta.get(e) ?? []);
+    const conteos = zonas.map((zona) => contarEnRadio(puntos, zona.centroide, radioM));
     const med = mediana(conteos);
     const fuenteConteo: Fuente = {
       ...datos.fuente,
-      detalle: `amenity=${etiquetas.join("|")} a ${radio} m o menos del centroide de la zona; ${datos.fuente.detalle ?? ""}`.trim(),
+      detalle: `${etiquetas.join(" | ")} a ${radioM} m o menos del centroide de la zona; ${datos.fuente.detalle ?? ""}`.trim(),
     };
     const fuenteComparacion: Fuente = {
       ...datos.fuente,
-      detalle: `Mediana entre las ${zonas.length} zonas analizadas; el puntaje es el percentil inverso del conteo`,
+      detalle: `Mediana entre las ${zonas.length} zonas analizadas; el puntaje es el percentil ${sentido === "evitar" ? "inverso " : ""}del conteo`,
     };
-    return zonas.map((zona, i) => ({
-      zona: zona.id,
-      dimension: "competencia",
-      puntaje: puntajePorPercentil(conteos[i], conteos),
-      evidencia: [
-        { dato: `Locales gastronómicos a ${radio} m`, valor: conteos[i], unidad: "locales", fuente: fuenteConteo },
-        { dato: `Mediana de locales gastronómicos a ${radio} m en las zonas analizadas`, valor: med, unidad: "locales", fuente: fuenteComparacion },
-      ],
-      fuente: [datos.fuente],
-    }));
+    return zonas.map((zona, i) => {
+      const inverso = puntajePorPercentil(conteos[i], conteos);
+      return {
+        zona: zona.id,
+        dimension: config.dimension,
+        puntaje: sentido === "evitar" || zonas.length <= 1 ? inverso : 100 - inverso,
+        evidencia: [
+          { dato: `${config.nombre} a ${radioM} m`, valor: conteos[i], unidad: "locales", fuente: fuenteConteo },
+          { dato: `Mediana de ${config.nombre.toLowerCase()} a ${radioM} m en las zonas analizadas`, valor: med, unidad: "locales", fuente: fuenteComparacion },
+        ],
+        fuente: [datos.fuente],
+      };
+    });
   };
   return evaluar satisfies Evaluador;
 }
 
-/** Evaluador de Competencia con los datos OSM precargados de Providencia y radio de 400 m. */
-export const evaluarCompetencia: Evaluador = crearEvaluadorCompetencia(datosOsm);
+/**
+ * Evaluador de Competencia (factor "competencia"): negocios del mismo rubro según
+ * `perfil.factores.parametros.competencia`. Con sentido "evitar", menos competidores es mejor;
+ * con "agrupar" (rubros que se benefician de estar juntos), más es mejor.
+ */
+export function crearEvaluadorCompetencia(datos: DatosNegocios) {
+  return crearEvaluadorConteo(datos, {
+    dimension: "competencia",
+    nombre: "Competidores",
+    leer: (perfil) => perfil.factores?.parametros.competencia,
+  });
+}
+
+/** Evaluador de Competencia con data/osm/negocios.json. */
+export const evaluarCompetencia: Evaluador = crearEvaluadorCompetencia(datosNegocios);

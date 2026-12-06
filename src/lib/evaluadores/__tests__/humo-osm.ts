@@ -1,3 +1,4 @@
+import { factoresDePrueba, pesosCon } from "../../../../tests/helpers/perfil";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
@@ -9,7 +10,8 @@ const perfil = (): Perfil => ({
   giro: "restaurante",
   descripcionGiro: "Restaurante",
   publicoObjetivo: [],
-  pesos: { demanda: 0.25, competencia: 0.25, costo: 0.25, accesibilidad: 0.25 },
+  pesos: pesosCon({ demanda: 0.25, competencia: 0.25, costo: 0.25, acceso_metro: 0.25 }),
+  factores: factoresDePrueba(),
   textoOriginal: "humo",
 });
 
@@ -37,16 +39,16 @@ export function verificarResultados(resultados: ResultadoEvaluador[], zonas: Zon
   }
 }
 
-export function humoOsm(nombre: string, evaluador: Evaluador, dimension: string) {
+export function humoOsm(nombre: string, evaluador: Evaluador, dimension: string, ajustar: (p: Perfil) => Perfil = (p) => p) {
   describe(`humo ${nombre} con data/osm`, () => {
     it("puntúa 0-100 todas las zonas mock con Fuente en la evidencia", () => {
-      verificarResultados(evaluador(perfil(), zonasMock), zonasMock, dimension);
+      verificarResultados(evaluador(ajustar(perfil()), zonasMock), zonasMock, dimension);
     });
 
     const reales = zonasReales();
     it.runIf(reales)("puntúa las zonas reales de data/zonas.geojson en menos de 3 s", () => {
       const inicio = performance.now();
-      const resultados = evaluador(perfil(), reales!);
+      const resultados = evaluador(ajustar(perfil()), reales!);
       expect(performance.now() - inicio).toBeLessThan(3000);
       verificarResultados(resultados, reales!, dimension);
     });

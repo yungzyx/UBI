@@ -16,10 +16,10 @@ describe("recorte de evidencia sin ubicación", () => {
     const conservar = new Set([...resultado.finalistas, ...(destacada ? [destacada] : [])]);
     for (const t of resultado.top) expect(conservar.has(t.zona)).toBe(true);
     for (const z of resultado.todas) {
-      expect(Object.keys(z.puntajes)).toHaveLength(4);
+      expect(Object.keys(z.puntajes)).toHaveLength(7);
       expect(z.normativa.razon).toBeTruthy();
       if (conservar.has(z.zona)) {
-        expect(z.resultados).toHaveLength(4);
+        expect(z.resultados).toHaveLength(7);
         expect([z.normativa, ...z.resultados].every((r) => r.evidencia.length > 0)).toBe(true);
       } else {
         expect(z.resultados).toEqual([]);
