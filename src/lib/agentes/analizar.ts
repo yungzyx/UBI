@@ -1,3 +1,4 @@
+import * as turf from "@turf/turf";
 import { elegirFinalistas, zonasEnRadio, type PerfilConUbicacion, type RankingMotor } from "@/lib/motor";
 import { aplicarPreferencia } from "@/lib/motor/preferencia";
 import { comunaDeZona, type ComunaUBI } from "@/lib/comunas";
@@ -130,10 +131,12 @@ function resumenDeliberacion(r: ResultadoDeliberacion): Analisis["deliberacion"]
 
 /**
  * Sin ubicación se evalúa la comuna entera y la respuesta pasa de 8 MB (Vercel corta en ~4,5 MB).
- * `todas` y `descartadas` conservan el vector de puntajes y el dictamen normativo (razón, artículo y
- * fuente) de cada zona, pero la evidencia completa queda solo en los `finalistas` (top incluido) y
- * la descartada destacada. Las demás llevan `normativa.evidencia: []` y `resultados: []` (sus
- * puntajes siguen en `puntajes`).
+ * `todas` y `descartadas` conservan el vector de puntajes y el dictamen normativo de cada zona, pero la
+ * evidencia completa queda solo en los `finalistas` (top incluido) y la descartada destacada. Las demás
+ * llevan `normativa.evidencia: []`, `resultados: []`, el artículo en lugar de la razón completa y sin la
+ * fuente (el mapa las pinta por `puntajeFinal` y la UI solo muestra el dictamen de las finalistas y la
+ * descartada destacada, que sí viajan completos), y su geometría simplificada (~2 m, 5 decimales). Así
+ * una comuna de miles de zonas (La Florida, Maipú) cabe bajo el límite; Las Condes sin recorte ya pesaba 4,6 MB.
  */
 export function recortarEvidencia(resultado: ResultadoAnalisis): ResultadoAnalisis {
   const conservar = new Set([
@@ -141,18 +144,34 @@ export function recortarEvidencia(resultado: ResultadoAnalisis): ResultadoAnalis
     ...(resultado.explicacion.descartadaDestacada ? [resultado.explicacion.descartadaDestacada.zona] : []),
   ]);
   const sinEvidencia = <T extends { evidencia: unknown[] }>(r: T): T => ({ ...r, evidencia: [] });
+  const compacta = (n: ZonaRankeada["normativa"]): ZonaRankeada["normativa"] => ({
+    ...sinEvidencia(n),
+    razon: n.articulo ?? n.razon.slice(0, 140),
+    fuente: [],
+  });
   return {
     ...resultado,
+    zonas: resultado.zonas.map((z) => (conservar.has(z.id) ? z : { ...z, geometria: simplificar(z.geometria) })),
     todas: resultado.todas.map((z) =>
-      conservar.has(z.zona)
-        ? z
-        : { ...z, normativa: sinEvidencia(z.normativa), resultados: [] },
+      conservar.has(z.zona) ? z : { ...z, normativa: compacta(z.normativa), resultados: [] },
     ),
-    // Las descartadas que no se destacan tampoco llevan su fuente: es la misma del PRC que ya viaja en `todas`.
     descartadas: resultado.descartadas.map((d) =>
-      conservar.has(d.zona) ? d : { ...d, normativa: { ...sinEvidencia(d.normativa), fuente: [] } },
+      conservar.has(d.zona) ? d : { ...d, normativa: compacta(d.normativa) },
     ),
   };
+}
+
+/** Geometría con ~2 m de tolerancia y 5 decimales (~1 m): basta para pintar el mapa y pesa la mitad. */
+function simplificar(geometria: Zona["geometria"]): Zona["geometria"] {
+  const redondear = (c: unknown): unknown =>
+    Array.isArray(c) ? (typeof c[0] === "number" ? c.map((x: number) => Math.round(x * 1e5) / 1e5) : c.map(redondear)) : c;
+  let base: Zona["geometria"] = geometria;
+  try {
+    base = turf.simplify(turf.feature(geometria), { tolerance: 0.00002, highQuality: false }).geometry;
+  } catch {
+    // un trozo muy chico puede quedar con menos de 4 puntos: se deja sin simplificar
+  }
+  return { ...base, coordinates: redondear(base.coordinates) } as Zona["geometria"];
 }
 
 /**

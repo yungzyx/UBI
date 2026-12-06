@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { analizar } from "@/lib/agentes/analizar";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
+import { COMUNAS_UBI, LISTA_COMUNAS } from "@/lib/comunas";
+import { zonasDeComuna } from "@/lib/zonas";
 
 const LIMITE_SIN_UBICACION = 2.5 * 1024 * 1024;
+const LIMITE_COMUNA_GRANDE = 4 * 1024 * 1024;
 const TEXTO_SIN_UBICACION = "Quiero abrir un restaurante para trabajadores de oficina con un arriendo de hasta 2 millones";
 
 // Sin comuna se analizan las 7 comunas: con la suite completa en paralelo pasa de los 30 s por defecto.
@@ -25,7 +28,7 @@ describe("recorte de evidencia sin ubicación", { timeout: 90_000 }, () => {
       } else {
         expect(z.resultados).toEqual([]);
         expect(z.normativa.evidencia).toEqual([]);
-        expect(z.normativa.fuente.length).toBeGreaterThan(0);
+        expect(z.normativa.fuente).toEqual([]);
       }
     }
     for (const d of resultado.descartadas) {
@@ -33,6 +36,15 @@ describe("recorte de evidencia sin ubicación", { timeout: 90_000 }, () => {
       expect(d.normativa.evidencia.length > 0).toBe(d.zona === destacada);
     }
     for (const t of resultado.top) expect(t.resultados.every((r) => r.evidencia.length > 0)).toBe(true);
+  });
+
+  // Vercel corta las respuestas en ~4,5 MB: la comuna con más zonas (hoy La Florida o Maipú) es el peor caso.
+  it("la comuna con más zonas, nombrada por el usuario, también cabe bajo el límite de Vercel", async () => {
+    const [grande] = [...LISTA_COMUNAS].sort((a, b) => zonasDeComuna(b).length - zonasDeComuna(a).length);
+    const nombre = COMUNAS_UBI[grande].nombre;
+    const { resultado } = await analizar(`${TEXTO_SIN_UBICACION} en ${nombre}`, { ...dependenciasDemo(), llm: null });
+    expect(resultado.zonas.length).toBeGreaterThan(zonasDeComuna(grande).length / 2);
+    expect(Buffer.byteLength(JSON.stringify(resultado))).toBeLessThan(LIMITE_COMUNA_GRANDE);
   });
 
   it("con ubicación no recorta", async () => {

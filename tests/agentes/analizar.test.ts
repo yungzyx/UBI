@@ -113,7 +113,15 @@ describe("atenderAnalizar", () => {
     // Sin preferencia se muestra la comuna de la #1, con todas sus zonas y su geometría.
     const comuna = comunaDeZona(r.top[0].zona);
     const deLaComuna = zonasUBI().filter((z) => comunaDeZona(z.id) === comuna);
-    expect(r.zonas.filter((z) => comunaDeZona(z.id) === comuna)).toEqual(deLaComuna);
+    const enRespuesta = r.zonas.filter((z) => comunaDeZona(z.id) === comuna);
+    expect(enRespuesta.map((z) => z.id)).toEqual(deLaComuna.map((z) => z.id));
+    // Las finalistas conservan su geometría exacta; el resto viaja simplificada (ver recortarEvidencia).
+    const exactas = new Set(r.finalistas);
+    for (const z of enRespuesta) {
+      const original = deLaComuna.find((o) => o.id === z.id)!;
+      if (exactas.has(z.id)) expect(z).toEqual(original);
+      else expect(z.geometria.type).toBe(original.geometria.type);
+    }
     expect(r.comparacion).toBeUndefined();
     const ids = new Set(r.zonas.map((z) => z.id));
     for (const z of [...r.todas, ...r.descartadas]) expect(ids.has(z.zona)).toBe(true);
