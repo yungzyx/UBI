@@ -134,6 +134,58 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
 - **Accesibilidad:** combina Metro (100 cerca, baja lineal con la distancia), paraderos en un radio y vía principal cercana (100 o 0).
 - **Normativa:** zona PRC de la zona → `data/prc-usos.json` → permitido, prohibido o ambiguo, con el artículo.
 
+### 🆕 Catálogo de factores: UBI sirve para CUALQUIER establecimiento (decidido sáb 23:45, PENDIENTE de implementar)
+
+**La idea central del producto:** el usuario pregunta *«Quiero instalar mi tienda de zapatos / hospital veterinario / bar, ¿dónde lo pongo?»*. La IA analiza **qué necesita ese tipo de establecimiento** y elige, de un **catálogo fijo de factores**, cuáles aplican, cuánto pesa cada uno y cómo se mide. Después, el código calcula los factores elegidos en las 1.523 zonas y arma el ranking. **No hay catálogo de tipos de establecimiento:** cualquier negocio vale.
+
+**Problema actual en `main` (a corregir):** hay 4 dimensiones fijas y el catálogo del Intérprete tiene un solo giro (`restaurante`). Un giro que no está en el catálogo (por ejemplo, «zapatería») **cae en silencio a restaurante**, tanto con LLM como sin él. Además, Competencia solo conoce locales gastronómicos.
+
+**Catálogo de factores** (todos se calculan con código y datos ya precargados):
+
+| Factor (`FactorId`) | Qué mide | Parámetros que elige la IA | Datos |
+| --- | --- | --- | --- |
+| `demanda` | Su público vive cerca | públicos del censo y radio | `data/demanda-ine.json` (Censo 2024) |
+| `atractores` 🆕 | Lugares que le traen clientes: oficinas, universidades, hospitales, colegios, vida nocturna… | etiquetas OSM y radio | `data/osm/negocios.json` |
+| `competencia` | Negocios que compiten | etiquetas OSM, radio y `sentido`: `"evitar"` (menos es mejor) o `"agrupar"` (rubros que se benefician de estar juntos: bares, mueblerías, automotoras) | `data/osm/negocios.json` |
+| `costo` | Precio del suelo (más barato, más puntaje) | solo el peso | `data/costo/` (SII vía Croma) |
+| `acceso_metro` | Cercanía al Metro | solo el peso | `data/osm/metro.json` |
+| `acceso_buses` | Paraderos cerca | solo el peso | `data/osm/paraderos.json` |
+| `acceso_vehicular` 🆕 | Vía principal cerca (autos, carga, estacionamiento) | solo el peso | `data/osm/vias-principales.json` |
+| *normativa* | *Siempre se aplica, como veto. No es elegible ni ponderable* | `giroNormativa`: fila de `data/prc-usos.json` que aplica, o ninguna → «ambiguo» → DOM | `data/prc-usos.json` |
+
+**Ejemplos de lo que decidiría la IA:**
+- **Hospital veterinario:** demanda (hogares), competencia en modo evitar a ~1,5 km, acceso vehicular y costo. Sin atractores ni Metro.
+- **Bar:** demanda (jóvenes), atractores (vida nocturna, universidades), competencia en modo agrupar a ~300 m y Metro.
+- **Fotocopiadora:** atractores (universidades, colegios) como factor principal.
+- **Restaurante para oficinistas:** atractores (`office=*`). Esto resuelve la debilidad de que Demanda solo mide residentes.
+
+**Reglas (no negociables):**
+1. **La IA elige y explica; el código calcula y valida.**
+   - Las etiquetas OSM solo pueden salir de `data/osm/negocios-meta.json` (266 etiquetas reales con su conteo; se pasan en el prompt).
+   - Los radios se acotan a 150–2000 m.
+   - `giroNormativa` solo se acepta si existe en `data/prc-usos.json`.
+   - Lo que no valida se descarta y se usa el respaldo.
+2. **Peso 0 = el factor no aplica.** Los pesos de los factores elegidos suman 1.
+3. **La IA justifica cada factor elegido** en una frase que ve el usuario («Para un veterinario pesa el acceso en auto porque…»). Esa justificación, los pesos y los parámetros se muestran en el perfil interpretado.
+4. **Sin LLM, o si su salida no valida:** todos los factores con pesos iguales, competencia y atractores neutros (50), normativa «ambiguo», y un aviso honesto: *«No se pudo analizar el tipo de negocio sin el asistente de IA»*. **Nunca** se reemplaza el negocio por otro.
+5. **Los «departamentos»** de la Deliberación y del radar son los factores elegidos (peso > 0), no una lista fija.
+
+**Contrato propuesto** (lo implementa la persona 2; en el mismo commit hay que actualizar `docs/CONTRATOS.md` y los mocks):
+```ts
+export type FactorId = "demanda" | "atractores" | "competencia" | "costo" | "acceso_metro" | "acceso_buses" | "acceso_vehicular";
+// Reemplaza a DimensionPonderada. Dimension = FactorId | "normativa".
+// Perfil.pesos: Record<FactorId, number>        (0 = no aplica; suman 1)
+// ZonaRankeada.puntajes / ZonaDescartada.puntajes: Record<FactorId, number>   (percentil; 0 si el factor no aplica)
+export interface ParametrosFactores {
+  demanda?: { publicos: string[]; radioM: number };
+  atractores?: { etiquetas: string[]; radioM: number };
+  competencia?: { etiquetas: string[]; radioM: number; sentido: "evitar" | "agrupar" };
+}
+// Perfil.factores: { parametros: ParametrosFactores; justificacion: Partial<Record<FactorId, string>>; giroNormativa?: string; origen: "llm" | "generico" }
+```
+
+**Ya está en `main`:** `data/osm/negocios.json`, con **4.386 negocios y servicios** de Providencia (+500 m) y su etiqueta principal `clave=valor` (`shop`, `amenity`, `healthcare`, `craft`, `office`, `leisure`, `tourism`), más `data/osm/negocios-meta.json` (fuente y conteo por etiqueta). Se regeneran con `node scripts/datos/osm-negocios.ts [--refrescar]`. Ejemplos: `shop=shoes` 18, `amenity=veterinary` 17, `shop=supermarket` 43, `amenity=pharmacy` 157, `office=company` 108.
+
 ### Plan B
 - `data/demo-cache/` guarda 3 casos precalculados con datos reales y LLM:
   - `restaurante-metro`: «Busco un local para un restaurante familiar cerca del Metro Manuel Montt, con poca competencia y unos 80 m2.»
@@ -208,7 +260,7 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
 ## 8. Guion del demo (2–3 min)
 
 1. **El dolor (20 s):** «Una pyme que se equivoca de local pierde sus ahorros. Y a veces arrienda donde su giro ni siquiera está permitido.»
-2. **La entrada (20 s):** se escribe o se dice el caso `restaurante-metro` (sección 4). En pantalla aparece el perfil interpretado.
+2. **La entrada (20 s):** una pregunta abierta, sin lugar: «Quiero abrir [un restaurante / una tienda de zapatos], ¿dónde lo instalo?». En pantalla aparece el perfil interpretado con **los factores que eligió la IA, sus pesos y por qué** (pendiente F5: hoy el caso preparado es `restaurante-metro`).
 3. **El análisis (30 s):** el mapa de Providencia se pinta departamento por departamento y queda coloreado por `puntajeFinal`. Aparecen las 3 mejores zonas.
 4. **La deliberación y el porqué (40 s):** clic en la #1 → radar del vector, los departamentos debatiendo y la explicación con fuentes.
 5. **El momento whoa (20 s):** la zona de Barros Borgoño, que habría ganado sin filtro, se ilumina y luego se apaga en rojo: **Art. 6.2.14, cuadro 34**.
@@ -216,7 +268,7 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
 
 ---
 
-## 9. Estado y pendientes (actualizado: sáb 23:40)
+## 9. Estado y pendientes (actualizado: sáb 23:50; F1–F5 = catálogo de factores, prioridad alta)
 
 ### Hecho (en `main`)
 - **Datos base:** 1.523 zonas, PRC, Censo, OSM y costo.
@@ -242,6 +294,11 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
 | 10 | ✅ Hecho: `ui/voz` integrada; el micrófono va en el chat por defecto. Falta `ELEVENLABS_API_KEY` en el deploy | 4 · Entrega | — |
 | 11 | Pitch: `pitch/guion.md`, slides (problema, usuario, demo, diferenciador, ingresos) y tabla de competencia | 4 · Entrega | Ensayado en menos de 3 min |
 | 12 | QA del flujo en el deploy con los 3 casos y video de respaldo | 4 · Entrega | Video grabado antes de las 09:00 |
+| **F1** | **Catálogo de factores, contrato:** `FactorId` y `Perfil.factores` en `types.ts`, `CONTRATOS.md` y mocks; el motor pondera sobre `FactorId` (peso 0 = no aplica) | 2 · Agentes | Typecheck y tests verdes con 7 factores |
+| **F2** | **Intérprete para cualquier giro:** el LLM elige los factores, los pesos, los parámetros (etiquetas del catálogo de `negocios-meta.json`), `giroNormativa` y la justificación por factor; el código valida. Sin LLM: perfil genérico honesto. Fuera la caída silenciosa a restaurante | 2 · Agentes | «tienda de zapatos», «hospital veterinario» y «bar» dan factores y pesos distintos y razonables |
+| **F3** | **Evaluadores nuevos y parametrizados:** `atractores`; `competencia` con etiquetas, radio y `sentido` sobre `negocios.json`; `demanda` con radio; separar `accesibilidad` en `acceso_metro`, `acceso_buses` y `acceso_vehicular`; normativa con `giroNormativa` | 1 · Datos | Tests por evaluador; zapatería cuenta `shop=shoes`; bar en modo agrupar premia tener bares cerca |
+| **F4** | **UI de factores dinámicos:** el perfil muestra los factores elegidos con su peso y justificación; radar y panel del porqué solo con los factores de peso > 0 | 3 · UI | Se ve bien con 3 factores y con 7 |
+| **F5** | **Plan B y guion:** casos nuevos con pregunta abierta y giros distintos (por ejemplo, «¿Dónde instalo mi tienda de zapatos?», «Quiero abrir un hospital veterinario»), sin ubicación; guion del demo arranca con una pregunta abierta | 2 · Agentes + 4 · Entrega | 3 o más casos regenerados con LLM |
 
 **Personas:** 1 = Datos y Evaluadores · 2 = Motor y Agentes · 3 = UI y Animación · 4 = Pitch, Voz y Deploy. Las personas 2 y 3 comparten solo el contrato `Deliberacion`. La persona 3 trabaja contra el mock mientras la 2 construye.
 
