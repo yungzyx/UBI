@@ -30,7 +30,7 @@ pnpm dev               # http://localhost:3000
 | `pnpm test` | Vitest |
 | `pnpm build` | Build de producción de Next.js |
 
-CI (GitHub Actions) corre `install`, `typecheck`, `test` y `build` en cada PR.
+CI (GitHub Actions) corre `install`, `typecheck`, `test` y `build` en cada push a `main`. El equipo trabaja con Claude Code y sube directo a `main` (ver el inicio de [AGENTS.md](AGENTS.md)).
 
 ### LLM (Intérprete y Explicador)
 
@@ -45,7 +45,7 @@ El proveedor es **Inkling 2 Mini** de Velum Labs, compatible con la API de OpenA
 
 ## Estructura
 
-- `src/lib/types.ts`: tipos compartidos, copia literal de [docs/CONTRATOS.md](docs/CONTRATOS.md). Solo los cambia Big Boss (UBIA-6).
+- `src/lib/types.ts`: tipos compartidos, copia literal de [docs/CONTRATOS.md](docs/CONTRATOS.md). Si los cambias, actualiza ese archivo y los mocks en el mismo commit.
 - `data/mock/`: datos de ejemplo tipados para trabajar en paralelo mientras los módulos reales no existen: `resultado-analisis.json` (8 zonas hexagonales ficticias en Ñuñoa, top 3 y una zona descartada por normativa; Ñuñoa y «cafetería» son solo relleno mientras la comuna y el giro del demo siguen por confirmar), `zonas.json` (geometrías de esas zonas) y `avisos.json` (5 avisos con Sello). Todo es «dato de ejemplo» y sus fuentes van marcadas como mock. `tests/mocks.test.ts` los valida contra los tipos con Zod.
 - `src/lib/mock.ts`: los mocks importados con sus tipos.
 - `POST /api/analizar` y `GET /api/avisos`: stubs que devuelven los mocks.

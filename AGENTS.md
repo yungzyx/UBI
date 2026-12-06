@@ -1,4 +1,4 @@
-> **Contratos y dueños de carpeta:** antes de tocar código, lee [docs/CONTRATOS.md](docs/CONTRATOS.md) (tabla «Quién es dueño de cada carpeta»). Los tipos compartidos viven en `src/lib/types.ts` y solo los cambia Big Boss (UBIA-6). Los mocks para trabajar en paralelo están en `data/mock/`.
+> **Cómo trabaja el equipo:** todo el equipo trabaja con Claude Code y sube los cambios **directo a `main`**, sin PR ni aprobaciones de otros agentes (no hay Big Boss ni captains que aprueben). Antes de empezar: `git pull --rebase`; antes de subir: `pnpm typecheck && pnpm test`, luego commit chico y `git push`. El CI corre en cada push a `main`: si queda rojo, arreglarlo es lo primero. Los contratos entre módulos están en [docs/CONTRATOS.md](docs/CONTRATOS.md) y los tipos compartidos en `src/lib/types.ts`: se pueden cambiar, pero en el mismo commit hay que actualizar `docs/CONTRATOS.md`, los mocks de `data/mock/` y todo lo que los use, y dejar los tests en verde.
 
 # Contexto de proyecto — «UBI» · Hack Infra Futuro 2026 · Track «Sociedad, Ciudades y Territorio» (CCHC)
 
@@ -101,7 +101,7 @@ Detalle y justificación en [docs/decisiones/agentes-departamentos-vector.md](do
 - **Vector por zona:** `ZonaRankeada.puntajes` (`src/lib/types.ts`) guarda el valor de cada departamento. No hace falta un tipo nuevo.
 - **Normativa no entra al vector: es un veto.** Si el PRC prohíbe el giro, la zona se descarta (`ZonaDescartada`, con `puntajeSinFiltro` para el momento whoa).
 - **El consenso es el motor:** `puntajeFinal` = pesos del Perfil · vector. Ranking determinista y testeado → top-fit.
-- **Deliberación (LLM) solo sobre la shortlist (top 5 a 8):** cada departamento habla en su voz, con su evidencia, a favor y en contra de cada candidata, y un moderador resume por qué gana la #1. **Opción A, vigente: la deliberación no cambia ningún número.** La opción B (ajuste acotado de ±15% con fuente) está pendiente de aprobación de Big Boss porque rompe la regla 4; no la implementes sin esa aprobación.
+- **Deliberación (LLM) solo sobre la shortlist (top 5 a 8):** cada departamento habla en su voz, con su evidencia, a favor y en contra de cada candidata, y un moderador resume por qué gana la #1. **Opción A, vigente: la deliberación no cambia ningún número.** La opción B (ajuste acotado de ±15% con fuente) rompe la regla 4: no la implementes salvo que el equipo lo pida explícitamente.
 - **Nunca** un debate libre entre LLMs decide el ranking ni el valor de un departamento: no es reproducible, no es comparable entre zonas y no escala a todas las zonas.
 - Frase del pitch: «Los números los calcula el código; los agentes los defienden, los cuestionan y te los explican.»
 
