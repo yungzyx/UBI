@@ -117,12 +117,13 @@ const MS_VUELO = 1800;
 const MS_ALZA = 1300;
 
 /**
- * Altura de las columnas del top: de lejos, más metros por punto (se ven en toda la comuna). De cerca bajan
- * hasta el suelo, para que los edificios queden por encima y la zona se lea como su manzana remarcada.
+ * Altura de las columnas del top: de lejos, más metros por punto (se ven en toda la comuna). De cerca
+ * quedan en ~1,8 m por punto (unos 150 m): más altas que los edificios vecinos, para que la zona destaque
+ * por encima de ellos en vez de mezclarse.
  */
 function alturaColumnas(alza: number): ExpressionSpecification {
   const metros = (porPunto: number): ExpressionSpecification => ["*", ["get", "puntaje"], porPunto * alza];
-  return ["interpolate", ["linear"], ["zoom"], 11.5, metros(16), 13, metros(7), 14.6, metros(1.5), 15.3, 0];
+  return ["interpolate", ["linear"], ["zoom"], 11.5, metros(16), 13, metros(7), 15, metros(1.8)];
 }
 
 /**
@@ -399,6 +400,11 @@ export default function MapaZonas({
       // Las capas de UBI van debajo de los nombres del mapa base: las calles se siguen leyendo sobre las zonas.
       const bajoEtiquetas = mapa.getStyle().layers.find((capa) => capa.type === "symbol")?.id;
       const agregar = (capa: Parameters<MapaMapLibre["addLayer"]>[0]) => mapa.addLayer(capa, bajoEtiquetas);
+      // Los volúmenes 3D van más arriba: sobre las calles y las manzanas dibujadas del mapa base (si no, sus
+      // líneas se pintan encima de las columnas) y solo bajo los nombres.
+      const capasBase = mapa.getStyle().layers;
+      const sobreCalles = capasBase.slice(capasBase.findIndex((capa) => capa.id === "building-top") + 1).find((capa) => capa.type === "symbol")?.id;
+      const agregar3d = (capa: Parameters<MapaMapLibre["addLayer"]>[0]) => mapa.addLayer(capa, sobreCalles ?? bajoEtiquetas);
       mapa.addImage(RAYADO, crearRayado());
       if (comunas.length > 0) {
         mapa.addSource("comunas", { type: "geojson", data: { type: "FeatureCollection", features: comunas } });
@@ -534,7 +540,7 @@ export default function MapaZonas({
       // Edificios en 3D con la altura de OpenStreetMap: solo de cerca y solo con el mapa vectorial.
       const edificios = mapa.getStyle().layers.find((capa) => capa.id === "building");
       if (edificios?.type === "fill" && edificios["source-layer"]) {
-        agregar({
+        agregar3d({
           id: "edificios-3d",
           type: "fill-extrusion",
           source: edificios.source,
@@ -548,15 +554,16 @@ export default function MapaZonas({
         });
       }
       // El top 3 como columnas con el color de su medalla; la altura la anima el efecto del resultado.
-      agregar({
+      agregar3d({
         id: "zonas-3d",
         type: "fill-extrusion",
         source: "zonas",
         filter: ["all", ["==", ["get", "tipo"], "rankeada"], [">", ["get", "puesto"], 0]],
         paint: {
-          "fill-extrusion-color": ["get", "color"],
+          // La de plata va más clara que su medalla: el gris se perdía entre los edificios.
+          "fill-extrusion-color": ["match", ["get", "puesto"], 2, "#d3dae4", ["get", "color"]],
           "fill-extrusion-height": alturaColumnas(0),
-          "fill-extrusion-opacity": 0.92,
+          "fill-extrusion-opacity": 0.97,
         },
       });
       agregar({
