@@ -48,63 +48,80 @@ async function pedirPlan(props: PlanTramitesProps, senal: AbortSignal): Promise<
   return cuerpo as DatosPlan;
 }
 
+const CANAL: Record<PasoTramite["dondeSeHace"]["canal"], string> = {
+  en_linea: "En línea",
+  presencial: "Presencial",
+  consultar: "Consulta dónde se pide",
+};
+
 function Paso({ paso, n }: { paso: PasoTramite; n: number }) {
+  const puede = paso.aplica === "puede_aplicar";
   return (
-    <li className={paso.aplica === "si" ? estilos.paso : estilos.pasoPuede}>
+    <li className={puede ? estilos.pasoPuede : estilos.paso} style={{ animationDelay: `${Math.min(n, 8) * 50}ms` }}>
       <span className={estilos.numero} aria-hidden>
         {n}
       </span>
       <div className={estilos.pasoCuerpo}>
         <p className={estilos.pasoTitulo}>
           <strong>{paso.nombre}</strong>
-          {paso.aplica === "puede_aplicar" ? <span className={estilos.chipPuede}>Puede aplicar</span> : null}
+          {puede ? <span className={estilos.chipPuede}>Puede aplicar</span> : null}
         </p>
-        <p className={estilos.institucion}>
-          {paso.institucion} ·{" "}
-          {paso.dondeSeHace.canal === "en_linea"
-            ? "en línea"
-            : paso.dondeSeHace.canal === "presencial"
-              ? "presencial"
-              : "consulta dónde y cómo se pide"}
+        <p className={estilos.institucion}>{paso.institucion}</p>
+        <p className={estilos.canal}>
+          <span className={estilos.canalChip}>{CANAL[paso.dondeSeHace.canal] ?? CANAL.consultar}</span>
           {paso.dondeSeHace.url ? (
-            <>
-              {" · "}
-              <a href={paso.dondeSeHace.url} target="_blank" rel="noopener noreferrer">
-                Dónde se hace <Icono nombre="afuera" />
-              </a>
-            </>
+            <a className={estilos.enlace} href={paso.dondeSeHace.url} target="_blank" rel="noopener noreferrer">
+              Ir al trámite <Icono nombre="afuera" />
+            </a>
           ) : null}
         </p>
         <p className={estilos.texto}>{paso.explicacion ?? paso.paraQue}</p>
-        <p className={estilos.porque}>{paso.porque}</p>
-        {paso.referencia ? (
-          <p className={estilos.referencia}>
-            Trámite municipal: requisitos de referencia según la guía de {paso.referencia}. Esta municipalidad puede
-            pedir otros y fija sus propios plazos y costos.
-          </p>
-        ) : null}
         <details className={estilos.detalles}>
           <summary>Requisitos y fuente</summary>
-          {paso.requisitos.length > 0 ? (
-            <ul>
-              {paso.requisitos.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-          ) : null}
-          {paso.plazo ? (
-            <p>
-              <strong>Plazo:</strong> {paso.plazo.texto} <span className={estilos.fuenteChica}>(<LineaFuente fuente={paso.plazo.fuente} />)</span>
-            </p>
-          ) : null}
-          {paso.costo ? (
-            <p>
-              <strong>Costo:</strong> {paso.costo.texto} <span className={estilos.fuenteChica}>(<LineaFuente fuente={paso.costo.fuente} />)</span>
-            </p>
-          ) : null}
-          <p className={estilos.fuenteChica}>
-            Fuente: <LineaFuente fuente={paso.fuente} />
-          </p>
+          <div className={estilos.detallesCuerpo}>
+            <p className={estilos.porque}>{paso.porque}</p>
+            {paso.referencia ? (
+              <p className={estilos.referencia}>
+                Requisitos de referencia según la guía de {paso.referencia}. Esta municipalidad puede pedir otros y fija
+                sus propios plazos y costos.
+              </p>
+            ) : null}
+            {paso.requisitos.length > 0 ? (
+              <ul className={estilos.requisitos}>
+                {paso.requisitos.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
+            ) : null}
+            {paso.plazo ? (
+              <div className={estilos.dato}>
+                <p>
+                  <strong>Plazo:</strong> {paso.plazo.texto}
+                </p>
+                <p className={estilos.fuenteChica}>
+                  <LineaFuente fuente={paso.plazo.fuente} />
+                </p>
+              </div>
+            ) : null}
+            {paso.costo ? (
+              <div className={estilos.dato}>
+                <p>
+                  <strong>Costo:</strong> {paso.costo.texto}
+                </p>
+                <p className={estilos.fuenteChica}>
+                  <LineaFuente fuente={paso.costo.fuente} />
+                </p>
+              </div>
+            ) : null}
+            <div className={estilos.dato}>
+              <p>
+                <strong>Fuente</strong>
+              </p>
+              <p className={estilos.fuenteChica}>
+                <LineaFuente fuente={paso.fuente} />
+              </p>
+            </div>
+          </div>
         </details>
       </div>
     </li>
@@ -116,7 +133,7 @@ function CopiarConsulta({ texto }: { texto: string }) {
   return (
     <button
       type="button"
-      className={estilos.botonSecundario}
+      className={estilos.botonGota}
       onClick={() => {
         navigator.clipboard?.writeText(texto).then(
           () => setCopiado(true),
@@ -136,48 +153,60 @@ function CopiarConsulta({ texto }: { texto: string }) {
 }
 
 function VistaPlan({ plan }: { plan: DatosPlan }) {
+  const activas = plan.condiciones.filter((c) => c.estado !== "no");
   const noAplican = plan.condiciones.filter((c) => c.estado === "no");
   return (
     <div className={estilos.plan}>
       <p className={estilos.advertencia} role="note">
-        {plan.advertencia}
+        <Icono nombre="info" className={estilos.advertenciaIcono} />
+        <span>{plan.advertencia}</span>
       </p>
 
       {plan.soluciones.length > 0 ? (
-        <section aria-label="Qué hacer">
+        <section aria-label="Qué hacer primero" className={estilos.seccion}>
           <h4 className={estilos.subtitulo}>Qué hacer primero</h4>
           <ul className={estilos.soluciones}>
             {plan.soluciones.map((s, i) => (
-              <li key={i}>
-                <strong>{s.problema}</strong>
-                <span>{s.propuesta}</span>
+              <li key={i} className={estilos.solucion} style={{ animationDelay: `${i * 60}ms` }}>
+                <span className={estilos.solucionIcono} aria-hidden>
+                  <Icono nombre="alerta" />
+                </span>
+                <div className={estilos.solucionCuerpo}>
+                  <strong>{s.problema}</strong>
+                  <span>{s.propuesta}</span>
+                </div>
               </li>
             ))}
           </ul>
         </section>
       ) : null}
 
-      <section aria-label="Condiciones de tu negocio">
-        <h4 className={estilos.subtitulo}>Lo que activa trámites en tu negocio</h4>
-        <ul className={estilos.condiciones}>
-          {plan.condiciones
-            .filter((c) => c.estado !== "no")
-            .map((c) => (
-              <li key={c.id} className={estilos[`cond_${c.estado}`]} title={c.justificacion}>
-                {ETIQUETA_CONDICION[c.id] ?? c.id}: <strong>{ESTADO[c.estado]}</strong>
-              </li>
-            ))}
-        </ul>
-        {noAplican.length > 0 ? (
-          <p className={estilos.noAplican}>
-            No aplican a tu negocio: {noAplican.map((c) => ETIQUETA_CONDICION[c.id] ?? c.id).join(", ")}. Si no es así,
-            cuéntalo en tu descripción.
-          </p>
-        ) : null}
-      </section>
+      {activas.length > 0 || noAplican.length > 0 ? (
+        <section aria-label="Lo que activa trámites en tu negocio" className={estilos.seccion}>
+          <h4 className={estilos.subtitulo}>Tu negocio</h4>
+          {activas.length > 0 ? (
+            <ul className={estilos.condiciones}>
+              {activas.map((c) => (
+                <li key={c.id} className={estilos[`cond_${c.estado}`]} title={c.justificacion}>
+                  <Icono nombre={c.estado === "si" ? "check" : "alerta"} />
+                  {ETIQUETA_CONDICION[c.id] ?? c.id}
+                  {c.estado === "a_confirmar" ? <span className={estilos.condEstado}>· {ESTADO[c.estado]}</span> : null}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {noAplican.length > 0 ? (
+            <p className={estilos.noAplican}>
+              No aplica: {noAplican.map((c) => ETIQUETA_CONDICION[c.id] ?? c.id).join(", ")}.
+            </p>
+          ) : null}
+        </section>
+      ) : null}
 
-      <section aria-label="Pasos en orden">
-        <h4 className={estilos.subtitulo}>Pasos, en orden</h4>
+      <section aria-label="Pasos en orden" className={estilos.seccion}>
+        <h4 className={estilos.subtitulo}>
+          Pasos en orden <span className={estilos.cuenta}>{plan.pasos.length}</span>
+        </h4>
         <ol className={estilos.pasos}>
           {plan.pasos.map((p, i) => (
             <Paso key={p.id} paso={p} n={i + 1} />
@@ -187,9 +216,11 @@ function VistaPlan({ plan }: { plan: DatosPlan }) {
 
       {plan.consultaDOM ? (
         <section aria-label="Consulta a la DOM" className={estilos.consulta}>
-          <h4 className={estilos.subtitulo}>Borrador de consulta a la DOM</h4>
+          <div className={estilos.consultaCabecera}>
+            <h4 className={estilos.subtitulo}>Consulta a la DOM</h4>
+            <CopiarConsulta texto={plan.consultaDOM.texto} />
+          </div>
           <p className={estilos.consultaTexto}>{plan.consultaDOM.texto}</p>
-          <CopiarConsulta texto={plan.consultaDOM.texto} />
           <ListaFuentes fuentes={plan.consultaDOM.citas} titulo="Citas" />
         </section>
       ) : null}
@@ -232,17 +263,30 @@ export function PlanTramites(props: PlanTramitesProps) {
     <section className={estilos.contenedor} aria-live="polite">
       {estado.tipo === "cerrado" || estado.tipo === "error" ? (
         <button type="button" className={estilos.botonPrincipal} onClick={abrir}>
-          Qué necesito para abrir aquí
+          <span>Qué necesito para abrir aquí</span>
+          <span className={estilos.botonFlecha} aria-hidden>
+            <Icono nombre="flecha" />
+          </span>
         </button>
       ) : null}
-      {estado.tipo === "cargando" ? <p className={estilos.cargando}>Armando tu plan de trámites…</p> : null}
+      {estado.tipo === "cargando" ? (
+        <p className={estilos.cargando}>
+          <span className={estilos.cargandoPunto} aria-hidden />
+          Armando tu plan de trámites…
+        </p>
+      ) : null}
       {estado.tipo === "error" ? <p className={estilos.error}>{estado.mensaje}</p> : null}
       {estado.tipo === "listo" ? (
         <>
           <div className={estilos.cabecera}>
             <h3 className={estilos.titulo}>Qué necesitas para abrir aquí</h3>
-            <button type="button" className={estilos.botonSecundario} onClick={() => setEstado({ tipo: "cerrado" })}>
-              Cerrar
+            <button
+              type="button"
+              className={estilos.botonCerrar}
+              aria-label="Cerrar el plan de trámites"
+              onClick={() => setEstado({ tipo: "cerrado" })}
+            >
+              <Icono nombre="cerrar" />
             </button>
           </div>
           <VistaPlan plan={estado.plan} />
