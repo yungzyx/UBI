@@ -44,7 +44,8 @@ En la app: `public/mascota/*.webp` (320 × 320, ~12 KB c/u, mismo encuadre). Fue
 ![Ubi junto a la medalla de oro y, tras elegir la de plata, junto a ella en la vista 3D](paseo.jpg)
 
 - **A la zona elegida:** con un resultado, Ubi sale del dock y camina hasta la zona elegida del top (la #1 al llegar el resultado; otra al tocar su medalla o su fila). Se para a la izquierda de la medalla y dice algo según la medalla (oro, plata, bronce), sin cifras.
-- **Pegado al mapa:** camina en pantalla, más rápido cuanto más lejos, para alcanzar la medalla aunque la cámara vuele. Al llegar queda pegado a ella, así que si la cámara gira u orbita, Ubi se mueve con el mapa. Sobre el mapa se ve al 80%, mira hacia donde camina y su globo sale hacia arriba.
+- **Pegado al mapa:** desde el dock camina en pantalla, más rápido cuanto más lejos, para alcanzar la primera medalla aunque la cámara vuele. Al llegar queda pegado a ella, así que si la cámara gira u orbita, Ubi se mueve con el mapa. Sobre el mapa se ve al 80% y su globo sale hacia arriba.
+- **De una medalla a otra camina por el suelo (dom ~10:35):** al cambiar de zona recorre el tramo entre las dos en coordenadas del mapa (`interpolar` + `suavizar`, de 2,2 a 3,6 s según la distancia real, `duracionTramoMs`), así se le ve cruzar las calles de A a B aunque la cámara vuele hacia la nueva zona. Mira siempre hacia la medalla de destino.
 - **A su manera:** si nadie toca nada durante 14 s, pasea a la siguiente zona del top y la mira con curiosidad. Elegir una zona corta el paseo.
 - **Vuelve a casa** mientras UBI analiza, al reiniciar y con el marketplace abierto.
 - **Límites:** nunca se sale del espacio libre entre los rieles. Sobre el mapa queda bajo la tarjeta de comparación y la barra de etapas (z 5), así nunca les tapa un botón.

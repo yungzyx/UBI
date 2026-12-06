@@ -10,7 +10,18 @@ import {
   animoDeApp,
   imagenDe,
 } from "@/components/mascota/animo";
-import { FRASE_PARADA, FRASES_PASEO, avanzar, limitar, paradasDe, siguienteParada } from "@/components/mascota/paseo";
+import {
+  FRASE_PARADA,
+  FRASES_PASEO,
+  avanzar,
+  distanciaM,
+  duracionTramoMs,
+  interpolar,
+  limitar,
+  paradasDe,
+  siguienteParada,
+  suavizar,
+} from "@/components/mascota/paseo";
 import { resultadoAnalisisMock } from "@/lib/mock";
 
 describe("animoDeApp", () => {
@@ -92,5 +103,28 @@ describe("paseo de Ubi por el mapa", () => {
 
   it.each([...Object.values(FRASE_PARADA), ...FRASES_PASEO])("«%s» no trae números", (frase) => {
     expect(frase).not.toMatch(/\d/);
+  });
+});
+
+describe("caminar de una medalla a otra", () => {
+  it("mide la distancia real entre zonas", () => {
+    // ~1 km hacia el norte en Santiago.
+    const d = distanciaM([-70.61, -33.44], [-70.61, -33.431]);
+    expect(d).toBeGreaterThan(990);
+    expect(d).toBeLessThan(1010);
+  });
+
+  it("tarda más que el vuelo de la cámara y tiene tope", () => {
+    expect(duracionTramoMs(0)).toBe(2200);
+    expect(duracionTramoMs(1000)).toBe(2400);
+    expect(duracionTramoMs(50_000)).toBe(3600);
+  });
+
+  it("recorre el tramo de punta a punta, arrancando y frenando suave", () => {
+    expect(interpolar([0, 0], [10, 20], 0.5)).toEqual([5, 10]);
+    expect(suavizar(0)).toBe(0);
+    expect(suavizar(1)).toBe(1);
+    expect(suavizar(0.5)).toBe(0.5);
+    expect(suavizar(0.1)).toBeLessThan(0.1);
   });
 });

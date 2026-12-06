@@ -73,6 +73,34 @@ export const PASEO_MS = 14_000;
 /** Velocidad de caminata en pantalla. */
 export const VELOCIDAD_PX_S = 240;
 
+/** Distancia en metros entre dos puntos [lng, lat] (haversine). */
+export function distanciaM(a: [number, number], b: [number, number]): number {
+  const rad = Math.PI / 180;
+  const dLat = (b[1] - a[1]) * rad;
+  const dLng = (b[0] - a[0]) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[1] * rad) * Math.cos(b[1] * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * 6_371_000 * Math.asin(Math.sqrt(h));
+}
+
+/**
+ * Cuánto tarda en caminar de una medalla a otra: algo más que el vuelo de la cámara (1,6 s), para que
+ * se le vea llegar con la cámara ya quieta; más si las zonas están lejos, con tope.
+ */
+export function duracionTramoMs(metros: number): number {
+  return Math.round(Math.min(3600, Math.max(2200, 1800 + metros * 0.6)));
+}
+
+/** Punto a la fracción `k` (0 a 1) del tramo entre `a` y `b`. */
+export function interpolar(a: [number, number], b: [number, number], k: number): [number, number] {
+  return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+}
+
+/** Arranca y frena suave (ease in-out). */
+export function suavizar(k: number): number {
+  const x = Math.min(1, Math.max(0, k));
+  return x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
+}
+
 /** La siguiente zona del paseo: la que sigue a la actual en el orden del top. */
 export function siguienteParada(paradas: Parada[], actual: string | null): Parada | null {
   if (paradas.length < 2) return null;
