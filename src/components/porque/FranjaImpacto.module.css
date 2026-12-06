@@ -1,0 +1,43 @@
+.franja {
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--panel);
+  padding: 0.6rem 0.7rem;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.valor {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta);
+}
+
+.rojo {
+  color: var(--rojo);
+}
+
+.ambar {
+  color: var(--ambar);
+}
+
+.etiqueta {
+  font-size: 0.74rem;
+  line-height: 1.25;
+  color: var(--tinta-tenue);
+}

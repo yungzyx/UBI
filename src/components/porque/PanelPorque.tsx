@@ -3,6 +3,7 @@
 import type { ResultadoAnalisis } from "@/lib/types";
 import { EvidenciaEvaluador } from "./EvidenciaEvaluador";
 import { DeliberacionZona } from "./Deliberacion";
+import { FranjaImpacto } from "./FranjaImpacto";
 import { ListaFuentes } from "./ListaFuentes";
 import { TarjetaDescartada } from "./TarjetaDescartada";
 import {
@@ -220,6 +221,7 @@ export function PanelPorque({
 
   return (
     <div className={estilos.panel} aria-busy={cargando}>
+      <FranjaImpacto resultado={resultado} />
       <ResumenRanking resultado={resultado} infoZonas={infoZonas} seleccion={seleccion} onSeleccionar={onSeleccionar} />
       {seleccionada?.tipo === "descartada" ? (
         <TarjetaDescartada

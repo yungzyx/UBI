@@ -41,3 +41,16 @@ describe("UI de la deliberación", () => {
     expect(render("zona-inexistente")).toBe("");
   });
 });
+
+describe("Franja de impacto", () => {
+  it("cuenta las cifras desde el resultado", async () => {
+    const { cifrasImpacto } = await import("@/components/porque/FranjaImpacto");
+    const c = cifrasImpacto(resultado);
+    expect(c.analizadas).toBe(resultado.todas.length + resultado.descartadas.length);
+    expect(c.descartadas).toBe(resultado.descartadas.filter((z) => z.normativa.permitido === false).length);
+    expect(c.descartadas).toBeGreaterThan(0);
+    expect(c.ambiguas).toBe(resultado.todas.filter((z) => z.normativa.permitido === "ambiguo").length);
+    expect(c.factores).toBe(Object.values(resultado.perfil.pesos).filter((p) => p > 0).length);
+    expect(c.fuentes).toBeGreaterThanOrEqual(4);
+  });
+});
