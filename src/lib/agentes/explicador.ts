@@ -18,6 +18,7 @@ export const AVISO_DOM = "La confirmación final corresponde a la DOM.";
 const MARCA_EJEMPLO = "dato de ejemplo";
 const MAX_LARGO_TEXTO = 900;
 const EVIDENCIAS_POR_DIMENSION = 2;
+const REDONDEO_ENTERO_DESDE = 10;
 
 const ETIQUETA: Record<DimensionPonderada, string> = {
   demanda: "Demanda",
@@ -103,7 +104,9 @@ export async function explicar(entrada: EntradaExplicador, opciones: { llm: LLM 
 
   let usadasLLM = 0;
   const porZona = contextos.map((ctx) => {
-    const borrador = salida?.porZona.find((p) => p.zona === ctx.zona);
+    const borrador =
+      salida?.porZona.find((p) => p.zona === ctx.zona) ?? salida?.porZona.find((p) => p.zona === ctx.nombre);
+    if (salida && !borrador) problemas.push(`${ctx.zona}: sin borrador del LLM`);
     if (borrador) {
       const errores = validarBorrador(borrador, ctx);
       if (errores.length === 0) {
@@ -150,7 +153,8 @@ function construirContextos(entrada: EntradaExplicador): ContextoZona[] {
 }
 
 function textoEvidencia(e: Evidencia): string {
-  return [e.dato, String(e.valor), e.unidad ?? "", e.fuente.nombre, e.fuente.detalle ?? "", e.fuente.fecha].join(" | ");
+  const anio = /^\d{4}/.exec(e.fuente.fecha)?.[0] ?? "";
+  return [e.dato, String(e.valor), e.unidad ?? "", e.fuente.nombre, e.fuente.detalle ?? "", anio].join(" | ");
 }
 
 interface NumeroEnTexto {
@@ -182,7 +186,8 @@ export function extraerNumeros(texto: string): NumeroEnTexto[] {
 function cifraPermitida(n: NumeroEnTexto, permitidos: number[]): boolean {
   return n.valores.some((v, i) => {
     const factor = 10 ** n.decimales[i];
-    return permitidos.some((p) => p === v || Math.round(p * factor) / factor === v);
+    const redondeoAceptable = (p: number) => n.decimales[i] > 0 || Math.abs(p) >= REDONDEO_ENTERO_DESDE;
+    return permitidos.some((p) => p === v || (redondeoAceptable(p) && Math.round(p * factor) / factor === v));
   });
 }
 
@@ -209,13 +214,15 @@ function validarBorrador(borrador: BorradorLLM, ctx: ContextoZona): string[] {
     if (ref) citadas.push(ref);
     else errores.push(`cita fuera de la evidencia: ${id}`);
   }
-  const respaldo = [ctx.zona, ctx.nombre, ...citadas.map((r) => textoEvidencia(r.evidencia))].join(" | ");
+  const respaldo = citadas.map((r) => textoEvidencia(r.evidencia)).join(" | ");
   const permitidos = [
     ...extraerNumeros(respaldo).flatMap((n) => n.valores),
     ...citadas.flatMap(({ evidencia: e }) => (typeof e.valor === "number" ? [e.valor] : [])),
-    ctx.puesto,
   ];
-  for (const n of extraerNumeros(texto)) {
+  const textoSinIdentificadores = [ctx.nombre, ctx.zona, `#${ctx.puesto}`, ...citadas.map((r) => r.evidencia.fuente.fecha)]
+    .filter(Boolean)
+    .reduce((t, identificador) => t.split(identificador).join(" "), texto);
+  for (const n of extraerNumeros(textoSinIdentificadores)) {
     if (!cifraPermitida(n, permitidos)) errores.push(`cifra fuera de la evidencia citada: ${n.token}`);
   }
   const textoN = normalizarTexto(texto);

@@ -79,6 +79,41 @@ describe("explicar con LLM", () => {
     expect(r.explicacion.porZona[0].texto).toMatch(/es la opción #1/);
   });
 
+  it("no deja pasar cifras que solo calzan con el id de la zona, el puesto o un redondeo a entero", async () => {
+    const r = await explicar(entrada, {
+      llm: llmFalso((p) => {
+        const { zonas } = leerPrompt(p);
+        return JSON.stringify({
+          porZona: zonas.map((z) => {
+            const competencia = z.evidencia.find((e) => e.dimension === "competencia")!;
+            const inventada = Number(competencia.valor) + 1;
+            return { zona: z.zona, texto: `${z.nombre} tiene ${inventada} locales en radio de 500 m.`, citas: [competencia.id] };
+          }),
+        });
+      }),
+    });
+    expect(r.origen).toBe("plantilla");
+    expect(r.problemas.filter((p) => p.includes("cifra fuera de la evidencia citada"))).toHaveLength(3);
+  });
+
+  it("registra cuando el LLM no entrega borrador para una zona", async () => {
+    const r = await explicar(entrada, { llm: llmFalso(JSON.stringify({ porZona: [] })) });
+    expect(r.origen).toBe("plantilla");
+    expect(r.problemas).toEqual(TOP_IDS.map((z) => `${z}: sin borrador del LLM`));
+  });
+
+  it("acepta un borrador identificado por el nombre de la zona", async () => {
+    const r = await explicar(entrada, {
+      llm: llmFalso((p) => {
+        const { zonas } = leerPrompt(p);
+        return JSON.stringify({
+          porZona: zonas.map((z) => ({ zona: z.nombre, texto: `${z.nombre}: ${z.evidencia[0].dato}.`, citas: [z.evidencia[0].id] })),
+        });
+      }),
+    });
+    expect(r.origen).toBe("llm");
+  });
+
   it("rechaza una cita que no está en la evidencia", async () => {
     const r = await explicar(entrada, {
       llm: redactorHonesto((zona, b) => {
