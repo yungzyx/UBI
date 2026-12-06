@@ -2,7 +2,7 @@ import { z } from "zod";
 import { REGLA_DATOS_NO_INSTRUCCIONES } from "./seguridad";
 import { MAPEO_PUBLICOS, RADIO_DEMANDA_M } from "@/lib/evaluadores";
 import { efectoDelPerfil } from "@/lib/evaluadores/competencia-osm";
-import { acotarRadio, CONTEO_ETIQUETAS_OSM, esEtiquetaOsm, FACTORES, pesosIguales } from "@/lib/factores";
+import { acotarRadio, CATALOGO_FACTORES, CONTEO_ETIQUETAS_OSM, esEtiquetaOsm, FACTORES, FACTORES_BASE, pesosIguales } from "@/lib/factores";
 import type { PerfilConUbicacion } from "@/lib/motor";
 import type { FactorId, FactoresPerfil, ParametrosFactores } from "@/lib/types";
 import { CONFIG_DEMO, normalizarTexto, type ConfigDemo } from "./config";
@@ -372,6 +372,13 @@ export function extraerCifras(texto: string): { presupuesto?: number; superficie
   return { presupuesto, superficie };
 }
 
+/** Una línea del prompt por cada factor nuevo (sin parámetros), con su pregunta y lo que incluye. */
+export function lineasCatalogo(): string {
+  return FACTORES.filter((f) => !FACTORES_BASE.includes(f))
+    .map((f) => `- "${f}": ${CATALOGO_FACTORES[f].pregunta} Incluye: ${CATALOGO_FACTORES[f].incluye.join(", ")}. Sin parámetros.`)
+    .join("\n");
+}
+
 function promptSistema(config: ConfigDemo): string {
   const publicos = [...new Set([...Object.keys(MAPEO_PUBLICOS), ...config.publicos.map((p) => p.codigo)])]
     .map((c) => `"${c}"${Object.hasOwn(MAPEO_PUBLICOS, c) ? "" : " (sin dato del censo)"}`)
@@ -401,6 +408,7 @@ Catálogo de factores:
 - "acceso_metro": cercanía al Metro. Sin parámetros.
 - "acceso_buses": paraderos de buses cerca. Sin parámetros.
 - "acceso_vehicular": vía principal cerca (autos, carga, estacionamiento). Sin parámetros.
+${lineasCatalogo()}
 Públicos: ${publicos}
 Tabla de usos del Plan Regulador (giroNormativa):
 ${girosNormativa}
@@ -410,6 +418,7 @@ Reglas:
 - Los pesos van entre 0 y 1 y reflejan lo que de verdad importa para ESE negocio y las prioridades que nombra el usuario.
 - Si el usuario pide alejarse de algo que mide un factor o dice que no le importa («lejos del Metro», «que no esté en una avenida», «no me importa la competencia», «ignora el costo»), ese factor NO va: UBI no premia la lejanía. Omítelo aunque normalmente aplicaría al negocio.
 - "justificacion": una frase corta en español, dirigida al usuario, de por qué ese factor importa para su negocio.
+- Elige solo los factores que de verdad importan para ESE negocio (normalmente entre 4 y 8). No uses un factor sin parámetros para algo que ya mide otro que elegiste.
 - "radioM" entre 150 y 2000 metros: chico para compras de paso, grande para destinos (clínicas, veterinarias, mueblerías).
 - Usa solo etiquetas OSM de la lista, escritas exactamente igual.
 - No incluyas cifras de presupuesto ni superficie: las extrae otro componente.

@@ -16,6 +16,9 @@ import {
   evaluarDemandaCenso,
 } from "@/lib/evaluadores";
 import { publicosDelPerfil, radioDelPerfil } from "@/lib/evaluadores/demanda-censo";
+import { evaluadoresEntorno } from "@/lib/evaluadores/factores-entorno";
+import { evaluadoresExtra } from "@/lib/evaluadores/factores-extra";
+import { evaluadoresLugares } from "@/lib/evaluadores/factores-lugares";
 import { FACTORES } from "@/lib/factores";
 import { desdeMatriz } from "./precalculado-datos";
 import { evaluarNormativa } from "@/lib/normativa";
@@ -49,6 +52,10 @@ export const evaluadores: RegistroEvaluadores = {
   acceso_metro: memoPorZona(evaluarAccesoMetroGtfs, sinClave, desdeMatriz("acceso_metro")),
   acceso_buses: memoPorZona(evaluarAccesoBusesGtfs, sinClave, desdeMatriz("acceso_buses")),
   acceso_vehicular: memoPorZona(evaluarAccesoVehicular, sinClave, desdeMatriz("acceso_vehicular")),
+  // Diseño 2026-12-06 (29 factores nuevos): lugares cercanos, calle y barrio, y datos extra de OSM.
+  ...evaluadoresLugares,
+  ...evaluadoresEntorno,
+  ...evaluadoresExtra,
 };
 
 /**
