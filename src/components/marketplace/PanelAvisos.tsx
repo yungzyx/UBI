@@ -46,7 +46,8 @@ export function PanelAvisos({ zonas, giro, perfil, titulo = "Locales disponibles
     return () => control.abort();
   }, [consulta]);
 
-  const permitidos = estado.tipo === "listo" ? estado.avisos.filter((a) => a.sello.girosPermitidos.includes(giro)).length : 0;
+  // Solo locales donde el Plan Regulador permite el giro: los no elegibles no se muestran.
+  const avisos = estado.tipo === "listo" ? (giro ? estado.avisos.filter((a) => a.sello.girosPermitidos.includes(giro)) : estado.avisos) : [];
 
   return (
     <section className={s.panel} aria-busy={estado.tipo === "cargando"}>
@@ -66,7 +67,7 @@ export function PanelAvisos({ zonas, giro, perfil, titulo = "Locales disponibles
         </div>
         {estado.tipo === "listo" && giro && (
           <p className={s.panelConteo}>
-            <strong>{permitidos}</strong> de {estado.avisos.length} con tu giro permitido
+            <strong>{avisos.length}</strong> {avisos.length === 1 ? "local" : "locales"} con tu giro permitido
           </p>
         )}
       </header>
@@ -79,12 +80,12 @@ export function PanelAvisos({ zonas, giro, perfil, titulo = "Locales disponibles
         </div>
       )}
       {estado.tipo === "error" && <p className={s.vacio}>No pudimos cargar los avisos ({estado.mensaje}).</p>}
-      {estado.tipo === "listo" && estado.avisos.length === 0 && (
-        <p className={s.vacio}>No hay locales publicados en estas zonas todavía.</p>
+      {estado.tipo === "listo" && avisos.length === 0 && (
+        <p className={s.vacio}>No hay locales publicados en estas zonas donde tu giro esté permitido.</p>
       )}
-      {estado.tipo === "listo" && estado.avisos.length > 0 && (
+      {estado.tipo === "listo" && avisos.length > 0 && (
         <div className={s.grilla}>
-          {estado.avisos.map((aviso) => (
+          {avisos.map((aviso) => (
             <TarjetaAviso key={aviso.id} aviso={aviso} giro={giro} perfil={perfil} tramites={tramites} />
           ))}
         </div>

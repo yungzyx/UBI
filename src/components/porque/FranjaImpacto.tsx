@@ -47,8 +47,6 @@ export function FranjaImpacto({ resultado }: { resultado: ResultadoAnalisis }) {
     : `en ${COMUNAS_UBI[comuna ?? comunaMostrada(resultado)].nombre}`;
   const items = [
     { valor: c.analizadas, etiqueta: "zonas", detalle: `zonas analizadas ${alcance}` },
-    { valor: c.descartadas, etiqueta: "descartadas", detalle: "descartadas por el Plan Regulador", tono: estilos.rojo },
-    { valor: c.ambiguas, etiqueta: "a la DOM", detalle: "normativa ambigua: consultar con la DOM", tono: estilos.ambar },
     { valor: c.fuentes, etiqueta: "fuentes", detalle: "fuentes de datos cruzadas" },
   ];
   return (
@@ -56,7 +54,7 @@ export function FranjaImpacto({ resultado }: { resultado: ResultadoAnalisis }) {
       <ul className={estilos.lista}>
         {items.map((item) => (
           <li key={item.etiqueta} className={estilos.item} title={item.detalle}>
-            <strong className={`${estilos.valor} ${item.tono ?? ""}`}>{formatearNumero(item.valor)}</strong>
+            <strong className={estilos.valor}>{formatearNumero(item.valor)}</strong>
             <span className={estilos.etiqueta}>{item.etiqueta}</span>
           </li>
         ))}

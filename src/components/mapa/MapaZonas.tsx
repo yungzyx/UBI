@@ -173,12 +173,14 @@ function construirCapa(resultado: ResultadoAnalisis | null) {
   if (!resultado) return { coleccion: vacia, escala: [], marcas: [] as Marca[], hayAmbiguas: false };
   const porId = new Map(resultado.zonas.map((z) => [z.id, z]));
 
-  const escala = crearEscala(resultado.todas.map((z) => z.puntajeFinal));
-  const puestos = new Map(resultado.top.map((z, i) => [z.zona, i + 1]));
+  const escala = crearEscala(resultado.todas.filter((z) => z.normativa.permitido === true).map((z) => z.puntajeFinal));
+  const puestos = new Map(resultado.top.filter((z) => z.normativa.permitido === true).slice(0, 3).map((z, i) => [z.zona, i + 1]));
   const features: Feature<Polygon | MultiPolygon, PropiedadesZona>[] = [];
   const marcas: Marca[] = [];
 
+  // Solo zonas elegibles por el Plan Regulador: las descartadas y las ambiguas no se pintan.
   for (const rankeada of resultado.todas) {
+    if (rankeada.normativa.permitido !== true) continue;
     const zona = porId.get(rankeada.zona);
     if (!zona) continue;
     const puesto = puestos.get(rankeada.zona) ?? 0;
@@ -192,33 +194,13 @@ function construirCapa(resultado: ResultadoAnalisis | null) {
         tipo: "rankeada",
         color: colorPara(rankeada.puntajeFinal, escala),
         puesto,
-        ambigua: rankeada.normativa.permitido === "ambiguo",
+        ambigua: false,
         puntaje: rankeada.puntajeFinal,
         ...percentiles(rankeada.puntajes),
       },
     });
     if (puesto > 0)
       marcas.push({ id: zona.id, centroide: zona.centroide, etiqueta: String(puesto), nombre });
-  }
-
-  for (const descartada of resultado.descartadas) {
-    const zona = porId.get(descartada.zona);
-    if (!zona) continue;
-    const nombre = zona.nombre ?? zona.id;
-    features.push({
-      type: "Feature",
-      geometry: zona.geometria,
-      properties: {
-        id: zona.id,
-        nombre,
-        tipo: "descartada",
-        color: "#9ca3af",
-        puesto: 0,
-        ambigua: descartada.normativa.permitido === "ambiguo",
-        puntaje: descartada.puntajeSinFiltro,
-        ...percentiles(descartada.puntajes),
-      },
-    });
   }
 
   return {
@@ -727,7 +709,7 @@ export default function MapaZonas({
       </div>
       {resultado && escala.length > 0 ? (
         <LeyendaMapa
-          atenuada={pintura !== null} escala={escala} hayDescartadas={resultado.descartadas.length > 0} hayAmbiguas={hayAmbiguas} />
+          atenuada={pintura !== null} escala={escala} hayDescartadas={false} hayAmbiguas={false} />
       ) : null}
     </div>
   );

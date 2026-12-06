@@ -9,7 +9,6 @@ import { FranjaImpacto } from "./FranjaImpacto";
 import { ListaFuentes } from "./ListaFuentes";
 import { PlanTramites } from "./PlanTramites";
 import { RadarFactores } from "./RadarFactores";
-import { TarjetaDescartada } from "./TarjetaDescartada";
 import {
   DESCRIPCION_DIMENSION,
   factoresElegidos,
@@ -18,7 +17,7 @@ import {
   formatearNumero,
   formatearPorcentaje,
 } from "./formato";
-import { buscarZona, puestoSinFiltro, type InfoZona } from "./modelo";
+import { buscarZona, type InfoZona } from "./modelo";
 import estilos from "./PanelPorque.module.css";
 import { CifraAnimada } from "@/components/ui/CifraAnimada";
 import { Icono } from "@/components/ui/Icono";
@@ -41,7 +40,7 @@ function nombreDe(infoZonas: Record<string, InfoZona>, zona: string): string {
 
 /** Zonas del top (permitidas) que el plan de trámites ofrece como salida si la zona elegida no sirve. */
 function alternativasDe(resultado: ResultadoAnalisis, infoZonas: Record<string, InfoZona>) {
-  return resultado.top.map((z) => ({ id: z.zona, nombre: nombreDe(infoZonas, z.zona) }));
+  return topElegible(resultado).map((z) => ({ id: z.zona, nombre: nombreDe(infoZonas, z.zona) }));
 }
 
 /** Gota de vidrio detrás de la fila elegida: se desliza de una fila a otra al cambiar la selección. */
@@ -56,8 +55,10 @@ function IndicadorSeleccion() {
   );
 }
 
-/** Descartadas que se listan antes de «Ver más»: las de mayor puntaje sin filtro (van ordenadas así). */
-const DESCARTADAS_VISIBLES = 2;
+/** El ranking solo muestra el top elegible: zonas que el Plan Regulador permite (nunca descartadas ni ambiguas). */
+export function topElegible(resultado: ResultadoAnalisis) {
+  return resultado.top.filter((z) => z.normativa.permitido === true).slice(0, 3);
+}
 
 function ResumenRanking({
   resultado,
@@ -65,18 +66,11 @@ function ResumenRanking({
   seleccion,
   onSeleccionar,
 }: Omit<PanelPorqueProps, "onVerLocales" | "resultado"> & { resultado: ResultadoAnalisis }) {
-  const [verTodas, setVerTodas] = useState(false);
-  const indiceSeleccion = resultado.descartadas.findIndex((z) => z.zona === seleccion);
-  const visibles =
-    verTodas || indiceSeleccion >= DESCARTADAS_VISIBLES
-      ? resultado.descartadas
-      : resultado.descartadas.slice(0, DESCARTADAS_VISIBLES);
-  const ocultas = resultado.descartadas.length - visibles.length;
   return (
     <section className={estilos.ranking} aria-label="Ranking de zonas">
       <h2 className="solo-lectores">Tus mejores zonas</h2>
       <ol className={estilos.rankingLista}>
-        {resultado.top.map((zona, i) => (
+        {topElegible(resultado).map((zona, i) => (
           <li key={zona.zona}>
             <button
               type="button"
@@ -90,52 +84,12 @@ function ResumenRanking({
               <span className={estilos.rankingNumero}>{i + 1}</span>
               <span className={estilos.rankingNombre}>
                 {nombreDe(infoZonas, zona.zona)}
-                {zona.normativa.permitido === "ambiguo" ? (
-                  <small className={estilos.rankingAmbigua}>
-                    <Icono nombre="alerta" /> Consultar con la DOM
-                  </small>
-                ) : null}
               </span>
               <span className={estilos.rankingPuntaje}>{formatearNumero(zona.puntajeFinal)}</span>
             </button>
           </li>
         ))}
       </ol>
-      {visibles.length > 0 ? <h3 className={estilos.rankingSubtitulo}>Descartadas por el Plan Regulador</h3> : null}
-      {visibles.map((zona, i) => {
-        const ambigua = zona.normativa.permitido === "ambiguo";
-        const nombre = nombreDe(infoZonas, zona.zona);
-        const nueva = i >= DESCARTADAS_VISIBLES;
-        return (
-          <motion.button
-            key={zona.zona}
-            // Las que aparecen con «Ver N más» se despliegan en cascada; las primeras ya estaban.
-            initial={nueva ? { opacity: 0, y: -6 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1], delay: nueva ? Math.min((i - DESCARTADAS_VISIBLES) * 0.025, 0.35) : 0 }}
-            type="button"
-            className={estilos.rankingDescartada}
-            aria-pressed={seleccion === zona.zona}
-            onClick={() => onSeleccionar(zona.zona)}
-            title={`${nombre}: ${ambigua ? "consultar con la DOM" : "descartada por el Plan Regulador"} · habría sacado ${formatearNumero(zona.puntajeSinFiltro)}`}
-          >
-            {seleccion === zona.zona ? <IndicadorSeleccion /> : null}
-            <span className={`${estilos.rankingDescartadaIcono} ${ambigua ? estilos.iconoAmbigua : ""}`} aria-hidden>
-              <Icono nombre={ambigua ? "alerta" : "prohibido"} />
-            </span>
-            <span className={estilos.rankingDescartadaNombre}>{nombre}</span>
-            <span className={estilos.rankingHabria}>
-              <span className="solo-lectores">habría sacado </span>
-              <s>{formatearNumero(zona.puntajeSinFiltro)}</s>
-            </span>
-          </motion.button>
-        );
-      })}
-      {ocultas > 0 ? (
-        <button type="button" className={estilos.verMasDescartadas} onClick={() => setVerTodas(true)}>
-          Ver {ocultas} más
-        </button>
-      ) : null}
     </section>
   );
 }
@@ -372,28 +326,12 @@ export function PanelPorque({
   }
 
   const seleccionada = seleccion ? buscarZona(resultado, seleccion) : null;
-  const destacada = resultado.explicacion.descartadaDestacada;
 
   return (
     <div className={estilos.panel} aria-busy={cargando}>
       <FranjaImpacto resultado={resultado} />
       <ResumenRanking resultado={resultado} infoZonas={infoZonas} seleccion={seleccion} onSeleccionar={onSeleccionar} />
-      {seleccionada?.tipo === "descartada" ? (
-        <TarjetaDescartada
-          descartada={seleccionada.datos}
-          nombre={nombreDe(infoZonas, seleccionada.datos.zona)}
-          zonaPRC={infoZonas[seleccionada.datos.zona]?.zonaPRC}
-          explicacion={destacada}
-          puestoSinFiltro={puestoSinFiltro(resultado, seleccionada.datos)}
-        />
-      ) : null}
-      {seleccionada?.tipo === "descartada" ? (
-        <PlanTramites
-          perfil={resultado.perfil}
-          zona={seleccionada.datos.zona}
-          alternativas={alternativasDe(resultado, infoZonas)}
-        />
-      ) : seleccionada ? (
+      {seleccionada && seleccionada.tipo !== "descartada" && seleccionada.datos.normativa.permitido === true ? (
         <DetalleRankeada
           resultado={resultado}
           zonaId={seleccionada.datos.zona}

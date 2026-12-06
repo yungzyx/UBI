@@ -8,7 +8,6 @@ import { usePinturaFactores } from "@/components/mapa/usePinturaFactores";
 import { PerfilInterpretado } from "@/components/perfil/PerfilInterpretado";
 import type { InfoZona } from "@/components/porque/modelo";
 import { PanelPorque } from "@/components/porque/PanelPorque";
-import { TarjetaVeto, useSecuenciaVeto } from "@/components/veto/SecuenciaVeto";
 import { BotonMicrofono } from "@/components/voz";
 import { BarraEtapas } from "@/components/vivo/BarraEtapas";
 import { TarjetaComparacion } from "@/components/vivo/TarjetaComparacion";
@@ -97,7 +96,7 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
   const limpiarResultado = useCallback(() => setResultado(null), []);
   const alResultado = useCallback((datos: ResultadoAnalisis, enviado: string) => {
     setResultado(datos);
-    setSeleccion(datos.top[0]?.zona ?? datos.todas[0]?.zona ?? null);
+    setSeleccion(datos.top[0]?.zona ?? null);
     setZonasLocales(null);
     setVerComparacion(true);
     guardarSesion(enviado, datos);
@@ -118,11 +117,9 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
     onDeliberacion: alDeliberacion,
   });
 
-  // El mapa se pinta departamento por departamento y recién después parte la secuencia del veto.
+  // El mapa se pinta departamento por departamento. La UI solo muestra zonas elegibles por el Plan
+  // Regulador: no hay secuencia de veto ni zonas descartadas a la vista.
   const pintura = usePinturaFactores(resultado);
-  const secuenciaVeto = useSecuenciaVeto(resultado, pintura.terminada);
-  // Mientras se pinta, el veto no se muestra (ni siquiera el estado final de la corrida anterior).
-  const estadoVeto = pintura.terminada ? secuenciaVeto.estado : null;
 
   const infoZonas = useMemo(() => {
     const info: Record<string, InfoZona> = {};
@@ -154,7 +151,7 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
     if (!guardado) return;
     setTexto(guardado.texto);
     setResultado(guardado.resultado);
-    setSeleccion(guardado.resultado.top[0]?.zona ?? guardado.resultado.todas[0]?.zona ?? null);
+    setSeleccion(guardado.resultado.top[0]?.zona ?? null);
   }, []);
 
   // UBI preguntó qué negocio es: el campo queda vacío para la respuesta (el mensaje ya está en el historial).
@@ -214,7 +211,6 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
             seleccion={seleccion}
             onSeleccionar={setSeleccion}
             cargando={cargando && !vivo.etapa}
-            veto={estadoVeto}
             pintura={pintura.paso}
             onSaltarPintura={pintura.saltar}
             revelado={cargando ? vivo.parcial : null}
@@ -232,17 +228,6 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
               />
             ) : null}
           </AnimatePresence>
-          {resultado && secuenciaVeto.descartada && estadoVeto && !secuenciaVeto.cerrada ? (
-            <TarjetaVeto
-              resultado={resultado}
-              descartada={secuenciaVeto.descartada}
-              fase={estadoVeto.fase}
-              tarjetaRef={secuenciaVeto.tarjetaRef}
-              onRepetir={secuenciaVeto.repetir}
-              onCerrar={secuenciaVeto.cerrar}
-              onVerDetalle={setSeleccion}
-            />
-          ) : null}
           {zonasLocales && resultado ? (
             <SlotMarketplace
               zonaIds={zonasLocales}

@@ -46,12 +46,14 @@ function centroDe(parcial: ResultadoParcial): [number, number] {
 }
 
 function coleccion(parcial: ResultadoParcial, centro: [number, number]): FeatureCollection<Polygon | MultiPolygon, Props> {
-  const puesto = new Map(parcial.top.map((z, i) => [z.zona, i + 1]));
-  const puntaje = new Map(parcial.todas.map((z) => [z.zona, z.puntajeFinal]));
-  const descartadas = new Set(parcial.descartadas.map((d) => d.zona));
+  // Solo zonas elegibles por el Plan Regulador: las descartadas y ambiguas no aparecen ni destellan.
+  const elegibles = parcial.todas.filter((z) => z.normativa.permitido === true);
+  const puesto = new Map(parcial.top.filter((z) => z.normativa.permitido === true).slice(0, 3).map((z, i) => [z.zona, i + 1]));
+  const puntaje = new Map(elegibles.map((z) => [z.zona, z.puntajeFinal]));
+  const descartadas = new Set<string>();
   const distancia = (c: [number, number]) => Math.hypot((c[0] - centro[0]) * Math.cos((centro[1] * Math.PI) / 180), c[1] - centro[1]);
   const maxD = Math.max(1e-9, ...parcial.zonas.map((z) => distancia(z.centroide)));
-  const features: Feature<Polygon | MultiPolygon, Props>[] = parcial.zonas.map((z) => ({
+  const features: Feature<Polygon | MultiPolygon, Props>[] = parcial.zonas.filter((z) => puntaje.has(z.id)).map((z) => ({
     type: "Feature",
     geometry: z.geometria,
     properties: {
