@@ -6,6 +6,7 @@ import { calcularCalce, giroPermitido } from "./calce";
 import { DatoDeEjemplo } from "./DatoDeEjemplo";
 import { FotoAviso } from "./FotoAviso";
 import { formatoCLP, formatoM2 } from "./formato";
+import { PlanTramites } from "@/components/porque/PlanTramites";
 import { SelloUBI } from "./SelloUBI";
 import { urlReserva } from "./urls";
 import s from "./marketplace.module.css";
@@ -16,6 +17,8 @@ interface Props {
   aviso: AvisoConSello;
   giro: string;
   perfil?: PerfilCalce;
+  /** Con el perfil completo del análisis, la tarjeta ofrece «Qué necesito para abrir aquí». */
+  tramites?: { perfil: Perfil; alternativas: { id: string; nombre?: string }[] };
 }
 
 function textoPrecio(precio: number | null, aviso: AvisoConSello, perfil?: PerfilCalce) {
@@ -31,7 +34,7 @@ function textoSuperficie(superficie: number | null, aviso: AvisoConSello, perfil
     : `Bajo tu mínimo de ${formatoM2(perfil.superficieMinM2)}`;
 }
 
-export function TarjetaAviso({ aviso, giro, perfil }: Props) {
+export function TarjetaAviso({ aviso, giro, perfil, tramites }: Props) {
   const desglose = calcularCalce(aviso, perfil ?? {}, giroPermitido(aviso.sello, giro));
   const permitido = desglose.giroPermitido !== false;
   const motivos = [
@@ -101,6 +104,10 @@ export function TarjetaAviso({ aviso, giro, perfil }: Props) {
             <p>El Plan Regulador no permite tu giro aquí: no podrías obtener patente.</p>
           </div>
         )}
+
+        {tramites ? (
+          <PlanTramites perfil={tramites.perfil} zona={aviso.zona} avisoId={aviso.id} alternativas={tramites.alternativas} />
+        ) : null}
       </div>
     </article>
   );

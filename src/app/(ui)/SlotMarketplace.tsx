@@ -11,12 +11,14 @@ export const RADIO_LOCALES_M = 800;
 export interface SlotMarketplaceProps {
   zonaIds: string[];
   giro: string;
-  perfil: Pick<Perfil, "presupuestoArriendoMensualCLP" | "superficieMinM2">;
+  perfil: Perfil;
   infoZonas: Record<string, InfoZona>;
+  /** Zonas del top: el plan de trámites de un aviso las ofrece si el giro no se permite ahí. */
+  alternativas: { id: string; nombre?: string }[];
   onCerrar: () => void;
 }
 
-export function SlotMarketplace({ zonaIds, giro, perfil, infoZonas, onCerrar }: SlotMarketplaceProps) {
+export function SlotMarketplace({ zonaIds, giro, perfil, infoZonas, alternativas, onCerrar }: SlotMarketplaceProps) {
   const nombres = zonaIds.map((id) => infoZonas[id]?.nombre ?? id).join(", ");
   return (
     <section className={estilos.marketplace} aria-label="Locales disponibles">
@@ -26,7 +28,14 @@ export function SlotMarketplace({ zonaIds, giro, perfil, infoZonas, onCerrar }: 
           ✕
         </button>
       </header>
-      <PanelAvisos zonas={zonaIds} giro={giro} perfil={perfil} radioM={RADIO_LOCALES_M} titulo="Avisos con Sello UBI" />
+      <PanelAvisos
+        zonas={zonaIds}
+        giro={giro}
+        perfil={perfil}
+        radioM={RADIO_LOCALES_M}
+        titulo="Avisos con Sello UBI"
+        tramites={{ perfil, alternativas }}
+      />
     </section>
   );
 }

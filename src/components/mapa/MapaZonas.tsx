@@ -60,6 +60,7 @@ setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url)
 
 const CENTRO_POR_DEFECTO: [number, number] = [-70.6483, -33.4569];
 const RAYADO = "rayado-descartada";
+const MARCAS_DESCARTADAS = 3;
 const CAPAS_CLIC = ["zonas-relleno", "descartadas-relleno"];
 /**
  * Capas del estado final y su opacidad de siempre. Mientras el mapa se pinta por departamento quedan en 0
@@ -170,7 +171,7 @@ function construirCapa(resultado: ResultadoAnalisis | null) {
       marcas.push({ id: zona.id, centroide: zona.centroide, tipo: "top", etiqueta: String(puesto), nombre });
   }
 
-  for (const descartada of resultado.descartadas) {
+  for (const [i, descartada] of resultado.descartadas.entries()) {
     const zona = porId.get(descartada.zona);
     if (!zona) continue;
     const nombre = zona.nombre ?? zona.id;
@@ -188,7 +189,9 @@ function construirCapa(resultado: ResultadoAnalisis | null) {
         ...percentiles(descartada.puntajes),
       },
     });
-    marcas.push({ id: zona.id, centroide: zona.centroide, tipo: "descartada", etiqueta: "✕", nombre });
+    // Solo las descartadas que más habrían puntuado llevan ✕; el resto se ve por su rayado.
+    if (i < MARCAS_DESCARTADAS)
+      marcas.push({ id: zona.id, centroide: zona.centroide, tipo: "descartada", etiqueta: "✕", nombre });
   }
 
   return {

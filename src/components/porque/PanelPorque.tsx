@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { ResultadoAnalisis } from "@/lib/types";
 import { EvidenciaEvaluador } from "./EvidenciaEvaluador";
 import { DeliberacionZona } from "./Deliberacion";
@@ -37,12 +38,22 @@ function alternativasDe(resultado: ResultadoAnalisis, infoZonas: Record<string, 
   return resultado.top.map((z) => ({ id: z.zona, nombre: nombreDe(infoZonas, z.zona) }));
 }
 
+/** Descartadas que se listan antes de «Ver más»: las de mayor puntaje sin filtro (van ordenadas así). */
+const DESCARTADAS_VISIBLES = 3;
+
 function ResumenRanking({
   resultado,
   infoZonas,
   seleccion,
   onSeleccionar,
 }: Omit<PanelPorqueProps, "onVerLocales" | "resultado"> & { resultado: ResultadoAnalisis }) {
+  const [verTodas, setVerTodas] = useState(false);
+  const indiceSeleccion = resultado.descartadas.findIndex((z) => z.zona === seleccion);
+  const visibles =
+    verTodas || indiceSeleccion >= DESCARTADAS_VISIBLES
+      ? resultado.descartadas
+      : resultado.descartadas.slice(0, DESCARTADAS_VISIBLES);
+  const ocultas = resultado.descartadas.length - visibles.length;
   return (
     <section className={estilos.ranking} aria-label="Ranking de zonas">
       <h2 className={estilos.tituloSeccion}>Tus mejores zonas</h2>
@@ -67,7 +78,7 @@ function ResumenRanking({
           </li>
         ))}
       </ol>
-      {resultado.descartadas.map((zona) => (
+      {visibles.map((zona) => (
         <button
           key={zona.zona}
           type="button"
@@ -89,6 +100,11 @@ function ResumenRanking({
           </span>
         </button>
       ))}
+      {ocultas > 0 ? (
+        <button type="button" className={estilos.verMasDescartadas} onClick={() => setVerTodas(true)}>
+          Ver {ocultas} zonas descartadas más
+        </button>
+      ) : null}
     </section>
   );
 }

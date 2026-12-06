@@ -182,6 +182,7 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
               giro={resultado.perfil.factores.giroNormativa ?? resultado.perfil.giro}
               perfil={resultado.perfil}
               infoZonas={infoZonas}
+              alternativas={resultado.top.map((z) => ({ id: z.zona, nombre: infoZonas[z.zona]?.nombre }))}
               onCerrar={() => setZonasLocales(null)}
             />
           ) : null}

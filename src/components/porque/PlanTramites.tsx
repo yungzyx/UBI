@@ -20,6 +20,8 @@ export interface PlanTramitesProps {
   perfil: Perfil;
   zona: string;
   alternativas: { id: string; nombre?: string }[];
+  /** Si viene de un aviso del marketplace: el plan considera su uso actual (cambio de destino). */
+  avisoId?: string;
 }
 
 type Estado =
@@ -32,7 +34,12 @@ async function pedirPlan(props: PlanTramitesProps, senal: AbortSignal): Promise<
   const res = await fetch("/api/tramites", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ perfil: props.perfil, zona: props.zona, alternativas: props.alternativas }),
+    body: JSON.stringify({
+      perfil: props.perfil,
+      zona: props.zona,
+      alternativas: props.alternativas,
+      ...(props.avisoId ? { avisoId: props.avisoId } : {}),
+    }),
     signal: senal,
   });
   const cuerpo = await res.json().catch(() => null);
@@ -171,7 +178,7 @@ function VistaPlan({ plan }: { plan: DatosPlan }) {
 export function PlanTramites(props: PlanTramitesProps) {
   const [estado, setEstado] = useState<Estado>({ tipo: "cerrado" });
   const control = useRef<AbortController | null>(null);
-  const clave = `${props.zona}|${props.perfil.textoOriginal}`;
+  const clave = `${props.zona}|${props.avisoId ?? ""}|${props.perfil.textoOriginal}`;
 
   // Al cambiar de zona o de análisis, el plan anterior ya no vale.
   useEffect(() => {

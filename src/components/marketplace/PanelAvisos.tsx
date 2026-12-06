@@ -14,6 +14,8 @@ export interface PanelAvisosProps {
   titulo?: string;
   /** Incluye los avisos a esta distancia (m) o menos de las zonas, no solo los que caen dentro. */
   radioM?: number;
+  /** Con el perfil completo del análisis, cada aviso ofrece su plan de trámites. */
+  tramites?: { perfil: Perfil; alternativas: { id: string; nombre?: string }[] };
 }
 
 type Estado =
@@ -21,7 +23,7 @@ type Estado =
   | { tipo: "error"; mensaje: string }
   | { tipo: "listo"; avisos: AvisoConSello[] };
 
-export function PanelAvisos({ zonas, giro, perfil, titulo = "Locales disponibles", radioM }: PanelAvisosProps) {
+export function PanelAvisos({ zonas, giro, perfil, titulo = "Locales disponibles", radioM, tramites }: PanelAvisosProps) {
   const [estado, setEstado] = useState<Estado>({ tipo: "cargando" });
   const params = parametrosPerfil(giro, perfil);
   if (zonas.length > 0) params.set("zonas", zonas.join(","));
@@ -83,7 +85,7 @@ export function PanelAvisos({ zonas, giro, perfil, titulo = "Locales disponibles
       {estado.tipo === "listo" && estado.avisos.length > 0 && (
         <div className={s.grilla}>
           {estado.avisos.map((aviso) => (
-            <TarjetaAviso key={aviso.id} aviso={aviso} giro={giro} perfil={perfil} />
+            <TarjetaAviso key={aviso.id} aviso={aviso} giro={giro} perfil={perfil} tramites={tramites} />
           ))}
         </div>
       )}

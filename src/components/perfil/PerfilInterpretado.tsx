@@ -1,5 +1,6 @@
 import type { Perfil } from "@/lib/types";
 import { AVISO_SIN_IA } from "@/lib/factores";
+import { etiquetaGiro } from "@/components/marketplace/giros";
 import {
   DESCRIPCION_DIMENSION,
   ETIQUETA_DIMENSION,
@@ -44,7 +45,14 @@ export function PerfilInterpretado({ perfil, cargando }: { perfil: Perfil | null
           <dt>Giro</dt>
           <dd>
             {perfil.descripcionGiro}
-            <span className={estilos.codigo}>{perfil.giro}</span>
+            <span
+              className={estilos.codigo}
+              title="Fila de usos del Plan Regulador con que se revisa cada zona"
+            >
+              {perfil.factores.giroNormativa
+                ? `Plan Regulador: ${etiquetaGiro(perfil.factores.giroNormativa)}`
+                : "Plan Regulador: sin uso equivalente → DOM"}
+            </span>
           </dd>
         </div>
         <div className={estilos.ancho}>
