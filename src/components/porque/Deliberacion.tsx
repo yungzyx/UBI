@@ -11,6 +11,25 @@ const POSTURA: Record<Postura, { etiqueta: string; icono: string }> = {
   neutral: { etiqueta: "Neutral", icono: "●" },
 };
 
+const MAX_PALABRAS = 30;
+
+// Fin de oración: punto seguido de mayúscula, salvo abreviaturas («Art. 6.2.14», «Dr. Manuel»).
+const FIN_ORACION = /(?<!\b(?:Art|Arts|N|Nº|núm|Av|Sr|Sra|Dr|Dra|Gral|Pdte|etc)\.)(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«])/;
+
+/** Primera oración (máx. ~30 palabras) y el resto, para leer el debate de un vistazo. */
+export function partirArgumento(texto: string): { primera: string; resto: string } {
+  const [primeraOracion = texto, ...demas] = texto.trim().split(FIN_ORACION);
+  const palabras = primeraOracion.split(/\s+/);
+  let corte = MAX_PALABRAS;
+  // No separa una cifra de su unidad («190 m»).
+  while (corte < palabras.length && /\d$/.test(palabras[corte - 1]!)) corte++;
+  if (palabras.length <= corte) return { primera: primeraOracion, resto: demas.join(" ") };
+  return {
+    primera: `${palabras.slice(0, corte).join(" ").replace(/[,;:]$/, "")}…`,
+    resto: [`…${palabras.slice(corte).join(" ")}`, ...demas].join(" "),
+  };
+}
+
 function pesoDe(perfil: Perfil, departamento: Dimension): string | null {
   if (departamento === "normativa") return "veto";
   const peso = perfil.pesos[departamento];
@@ -44,16 +63,14 @@ export function DeliberacionZona({ deliberacion, perfil, zona, nombreGanadora, o
           </span>
         ) : null}
       </header>
-      <p className={estilos.nota}>
-        Cada departamento defiende su factor con su evidencia. La postura, los números y el orden los fija el código; el
-        debate no los cambia.
-      </p>
+      <p className={estilos.nota}>La postura y los números los fija el código; el debate no los cambia.</p>
 
       {/* key: la secuencia de entrada se repite al cambiar de zona */}
       <ol className={estilos.lista} key={zona}>
         {intervenciones.map((intervencion, i) => {
           const postura = POSTURA[intervencion.postura];
           const peso = pesoDe(perfil, intervencion.departamento);
+          const argumento = partirArgumento(intervencion.texto);
           return (
             <li
               key={`${intervencion.departamento}-${i}`}
@@ -69,11 +86,15 @@ export function DeliberacionZona({ deliberacion, perfil, zona, nombreGanadora, o
                   <span aria-hidden>{postura.icono}</span> {postura.etiqueta}
                 </span>
               </div>
-              <p className={estilos.texto}>{intervencion.texto}</p>
-              {intervencion.citas.length > 0 ? (
+              <p className={estilos.texto}>{argumento.primera}</p>
+              {argumento.resto || intervencion.citas.length > 0 ? (
                 <details className={estilos.citas}>
-                  <summary>Fuentes ({intervencion.citas.length})</summary>
-                  <ListaFuentes fuentes={intervencion.citas} titulo="Citas" />
+                  <summary>
+                    {argumento.resto ? "Leer argumento" : `Fuentes (${intervencion.citas.length})`}
+                    {argumento.resto && intervencion.citas.length > 0 ? ` · ${intervencion.citas.length} fuentes` : ""}
+                  </summary>
+                  {argumento.resto ? <p className={estilos.texto}>{argumento.resto}</p> : null}
+                  {intervencion.citas.length > 0 ? <ListaFuentes fuentes={intervencion.citas} titulo="Citas" /> : null}
                 </details>
               ) : null}
             </li>
@@ -90,7 +111,12 @@ export function DeliberacionZona({ deliberacion, perfil, zona, nombreGanadora, o
           Moderador · por qué gana la #1{esGanadora ? "" : `: ${nombreGanadora}`}
         </p>
         <p className={estilos.texto}>{resumen.texto}</p>
-        {resumen.citas.length > 0 ? <ListaFuentes fuentes={resumen.citas} titulo="Citas" /> : null}
+        {resumen.citas.length > 0 ? (
+          <details className={estilos.citas}>
+            <summary>Fuentes ({resumen.citas.length})</summary>
+            <ListaFuentes fuentes={resumen.citas} titulo="Citas" />
+          </details>
+        ) : null}
         {esGanadora ? null : (
           <button type="button" className={estilos.irGanadora} onClick={() => onSeleccionar(resumen.zonaGanadora)}>
             Ver la #1

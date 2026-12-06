@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { DeliberacionZona } from "@/components/porque/Deliberacion";
+import { DeliberacionZona, partirArgumento } from "@/components/porque/Deliberacion";
 import type { ResultadoAnalisis } from "@/lib/types";
 import caso from "../../data/demo-cache/restaurante-metro.json";
 
@@ -27,7 +27,7 @@ describe("UI de la deliberación", () => {
     const propias = deliberacion.intervenciones.filter((i) => i.zona === zona);
     expect(propias.length).toBeGreaterThan(0);
     expect(html.match(/<li /g)?.length).toBe(propias.length);
-    for (const i of propias) expect(html).toContain(i.texto.slice(0, 40).replace(/&/g, "&amp;").replace(/"/g, "&quot;"));
+    for (const i of propias) expect(html).toContain(partirArgumento(i.texto).primera.slice(0, 40).replace(/&/g, "&amp;").replace(/"/g, "&quot;"));
     expect(html).toContain("Moderador");
     expect(html).not.toContain("Ver la #1");
   });
@@ -35,6 +35,21 @@ describe("UI de la deliberación", () => {
   it("en otra zona del top ofrece ir a la #1", () => {
     const html = render(resultado.top[1].zona);
     expect(html).toContain("Ver la #1");
+  });
+
+  it("cada argumento muestra su primera oración (máx. 30 palabras) y pliega el resto", () => {
+    expect(partirArgumento("Hay 40 restaurantes cerca. Eso atrae público.")).toEqual({
+      primera: "Hay 40 restaurantes cerca.",
+      resto: "Eso atrae público.",
+    });
+    expect(partirArgumento("La zona UpR (Art. 6.2.16, cuadro 36) permite restaurantes. La DOM confirma.").primera).toBe(
+      "La zona UpR (Art. 6.2.16, cuadro 36) permite restaurantes.",
+    );
+    const largo = Array.from({ length: 40 }, (_, i) => `p${i}x`).join(" ") + ".";
+    const { primera, resto } = partirArgumento(largo);
+    expect(primera.split(" ")).toHaveLength(30);
+    expect(primera.endsWith("…")).toBe(true);
+    expect(resto.startsWith("…p30x")).toBe(true);
   });
 
   it("no muestra nada para una zona sin intervenciones", () => {
