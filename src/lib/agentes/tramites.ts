@@ -379,6 +379,7 @@ export function validarTexto(texto: string, permitido: string, maxLargo: number)
     if (patron.test(textoN) && !patron.test(permitidoN)) errores.push(`habla de plazo o costo sin dato: ${termino.replace("\\", "")}`);
   }
   errores.push(...revisarSalida(limpio));
+  if (/\b(dictamen|entregad[oa]s?|recibid[oa]s?|el sistema)\b/i.test(limpio)) errores.push("habla del sistema o de sus datos");
   return errores;
 }
 
@@ -391,7 +392,7 @@ Reglas estrictas:
 - "condiciones": una por cada id de "condiciones_posibles". "si" solo si el texto del usuario o el giro lo implican sin duda (un bar vende alcohol; un restaurante elabora alimentos). "no" solo si el texto lo descarta de forma explícita («sin alcohol»). Si hay duda, "a_confirmar". Las de "implicadas_por_giro" son "si". Justificación en 1 oración (máximo 200 caracteres).
 - "explicaciones": una por cada trámite de "tramites", con su mismo "id": explica en 1 o 2 oraciones (máximo 350 caracteres) para qué le sirve al emprendedor, usando SOLO los datos de ese trámite. No inventes requisitos, plazos, costos, montos, leyes ni instituciones. No escribas cifras, plazos ni costos que no estén en ese trámite. Sin URLs.
 - No agregues trámites que no estén en la tabla ni cambies cuáles aplican o su orden: eso lo decide el sistema.
-- "soluciones": una por cada problema de "problemas", con su mismo "id": una propuesta concreta en 1 o 2 oraciones (máximo 350 caracteres), usando solo los datos recibidos (las zonas alternativas, si las hay). No cambies el dictamen normativo.
+- "soluciones": una por cada problema de "problemas", con su mismo "id": una propuesta concreta en 1 o 2 oraciones (máximo 350 caracteres), usando solo los datos recibidos (las zonas alternativas, si las hay; si la lista está vacía, no las menciones). No cambies el dictamen normativo y no hables del sistema, de los datos «recibidos» o «entregados» ni del «dictamen»: escríbele directo al emprendedor.
 - "consultaDOM": borrador breve (máximo 900 caracteres) de una consulta a la Dirección de Obras Municipales sobre si el giro está permitido en esa zona y si el local requiere obras o cambio de destino. Usa solo los datos recibidos; sin datos personales inventados.`;
 
 function promptUsuario(entrada: EntradaTramites) {

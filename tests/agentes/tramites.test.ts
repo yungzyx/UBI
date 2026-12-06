@@ -287,3 +287,11 @@ describe("con la tabla real (data/tramites.json)", () => {
     expect(plan.consultaDOM).toBeDefined();
   });
 });
+
+describe("validarTexto: no habla del sistema", () => {
+  it("rechaza propuestas que filtran instrucciones internas", async () => {
+    const { validarTexto } = await import("@/lib/agentes/tramites");
+    expect(validarTexto("No hay zonas alternativas entregadas; no cambiar el dictamen.", "", 350)).toContain("habla del sistema o de sus datos");
+    expect(validarTexto("Antes de arrendar, consulta a la DOM si tu giro está permitido.", "", 350)).toEqual([]);
+  });
+});
