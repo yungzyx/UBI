@@ -66,7 +66,12 @@ export function EntradaChat({
       />
       <div className={estilos.acciones}>
         {microfono ? <div className={estilos.microfono}>{microfono}</div> : null}
-        <button type="submit" className={estilos.enviar} disabled={cargando || vacio}>
+        <button
+          type="submit"
+          className={estilos.enviar}
+          disabled={cargando || vacio}
+          title="Enter para enviar · Shift+Enter para salto de línea"
+        >
           {cargando ? (
             <>
               <span className={estilos.spinner} aria-hidden />
@@ -77,7 +82,6 @@ export function EntradaChat({
           )}
         </button>
       </div>
-      <span className={estilos.ayuda}>Enter para enviar · Shift+Enter para salto de línea</span>
       {cargando ? (
         <p className={estilos.estado} role="status">
           Revisando el Plan Regulador y cruzando los factores que importan para tu negocio…

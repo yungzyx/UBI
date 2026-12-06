@@ -239,9 +239,9 @@ export function PanelPorque({
         <section className={estilos.vacio}>
           <h2>{cargando ? "Analizando zonas…" : "El porqué de cada zona"}</h2>
           <ol>
-            <li>Describe tu negocio, tu público y tu presupuesto.</li>
-            <li>UBI revisa primero el Plan Regulador y descarta las zonas donde tu giro no está permitido.</li>
-            <li>Luego puntúa los factores que importan para tu negocio y te explica cada cifra con su fuente.</li>
+            <li>Describe tu negocio</li>
+            <li>Revisamos el Plan Regulador</li>
+            <li>Te explicamos cada cifra</li>
           </ol>
         </section>
       </div>

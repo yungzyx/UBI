@@ -2,6 +2,8 @@ import { formatearNumero } from "@/components/porque/formato";
 import type { ClaseEscala } from "./escala";
 import estilos from "./MapaZonas.module.css";
 
+const FUENTE = "Puntaje de 0 a 100. Fuente: motor de puntaje UBI, suma ponderada de los evaluadores.";
+
 interface Props {
   escala: ClaseEscala[];
   hayDescartadas: boolean;
@@ -13,7 +15,12 @@ interface Props {
 export function LeyendaMapa({ escala, hayDescartadas, hayAmbiguas, atenuada = false }: Props) {
   return (
     <div className={`${estilos.leyenda} ${atenuada ? estilos.leyendaAtenuada : ""}`} aria-label="Leyenda del mapa">
-      <p className={estilos.leyendaTitulo}>Puntaje UBI (0–100)</p>
+      <p className={estilos.leyendaTitulo}>
+        Puntaje UBI{" "}
+        <span className={estilos.leyendaInfo} tabIndex={0} role="note" aria-label={FUENTE} title={FUENTE}>
+          i
+        </span>
+      </p>
       <div className={estilos.leyendaEscala}>
         {escala.map((clase) => (
           <div key={clase.color} className={estilos.leyendaClase}>
@@ -26,23 +33,22 @@ export function LeyendaMapa({ escala, hayDescartadas, hayAmbiguas, atenuada = fa
       </div>
       <ul className={estilos.leyendaSimbolos}>
         <li>
-          <span className={estilos.leyendaTop}>1</span> Top 3 recomendado
+          <span className={estilos.leyendaTop}>1</span> Top 3
         </li>
         {hayDescartadas ? (
           <li>
-            <span className={estilos.leyendaDescartada} /> Descartada por el Plan Regulador
+            <span className={estilos.leyendaDescartada} /> Descartada (PRC)
           </li>
         ) : null}
         {hayAmbiguas ? (
           <li>
-            <span className={estilos.leyendaAmbigua} /> Normativa ambigua: consultar con la DOM
+            <span className={estilos.leyendaAmbigua} /> Consultar DOM
           </li>
         ) : null}
         <li>
-          <span className={estilos.leyendaSeleccion} /> Zona seleccionada
+          <span className={estilos.leyendaSeleccion} /> Seleccionada
         </li>
       </ul>
-      <p className={estilos.leyendaFuente}>Fuente: motor de puntaje UBI, suma ponderada de los evaluadores.</p>
     </div>
   );
 }
