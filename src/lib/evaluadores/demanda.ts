@@ -136,6 +136,8 @@ export function agregarVecindario(
       if (distance(c, vecina.c, { units: "meters" }) > radioM) continue;
       for (const [codigo, valor] of Object.entries(vecina.valores)) valores[codigo] = (valores[codigo] ?? 0) + valor;
     }
+    // La población de cada manzana se reparte por superficie entre sus trozos: se redondea a personas enteras.
+    for (const codigo of Object.keys(valores)) valores[codigo] = Math.round(valores[codigo]);
     return { zona, valores };
   });
   const enRadio = `suma de las zonas con centroide a ${radioM} m o menos del centroide de la zona`;

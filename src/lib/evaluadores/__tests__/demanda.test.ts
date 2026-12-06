@@ -134,6 +134,11 @@ describe("agregarVecindario (fixture inventado)", () => {
     expect(valores("z-alta")).toEqual(DEMANDA_INVENTADA.zonas[2].valores);
   });
 
+  it("redondea a personas enteras (la población viene repartida por superficie)", () => {
+    const fraccion = parsearDemandaIne({ ...DEMANDA_INVENTADA, zonas: [{ zona: "z-baja", valores: { personas_0_5: 10.4 } }, { zona: "z-media", valores: { personas_0_5: 0.3 } }] });
+    expect(agregarVecindario(fraccion, centroides, 400).zonas[0].valores).toEqual({ personas_0_5: 11 });
+  });
+
   it("con radio chico cada zona queda con sus propios valores", () => {
     const solo = agregarVecindario(tabla, centroides, 10);
     expect(solo.zonas.map((z) => z.valores)).toEqual(tabla.zonas.map((z) => z.valores));
