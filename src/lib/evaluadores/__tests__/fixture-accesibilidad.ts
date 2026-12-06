@@ -40,7 +40,7 @@ const punto = <P>(coordinates: [number, number], properties: P) => ({
 /**
  * Zona A (CENTRO): acceso de Metro a 200 m (estación «Centro» a 260 m), 7 paraderos a ≤ 300 m y uno a 350 m,
  * vía principal «Av. Fixture» a 100 m al norte.
- * Zona B (750 m al sur): Metro a 950 m → 50 puntos de Metro; 3 paraderos; la vía queda a 850 m.
+ * Zona B (750 m al sur): Metro a 950 m → 28 puntos de Metro; 3 paraderos; la vía queda a 850 m.
  * Zona C (5 km al oeste): nada cerca.
  */
 export const ZONA_A = zona("A", CENTRO);
