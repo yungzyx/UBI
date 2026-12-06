@@ -83,7 +83,7 @@ export async function atenderAnalizar(
   }
 }
 
-function respuestaBloqueo(veredicto: VeredictoSeguridad, origenGuardian?: string): Response {
+export function respuestaBloqueo(veredicto: VeredictoSeguridad, origenGuardian?: string): Response {
   return Response.json(
     { error: mensajeSeguridad(veredicto), bloqueado: true, veredicto },
     {
