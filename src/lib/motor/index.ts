@@ -18,6 +18,7 @@ export const DIMENSIONES_PONDERADAS: readonly DimensionPonderada[] = [
 ];
 
 export const TAMANO_TOP = 3;
+export const TAMANO_FINALISTAS = 8;
 
 export const RAZON_SIN_NORMATIVA =
   "No hay evaluación normativa para esta zona: no se puede afirmar que el giro esté permitido. Confirmar con la DOM.";
@@ -130,14 +131,14 @@ export function calcularRanking(
         DIMENSIONES_PONDERADAS.indexOf(b.dimension as DimensionPonderada),
     );
     const puntajeFinal = sumaPonderada(presentes, pesos);
-
-    if (normativa.permitido === false) {
-      descartadas.push({ zona, normativa, puntajeSinFiltro: puntajeFinal });
-      continue;
-    }
     const puntajes = Object.fromEntries(
       DIMENSIONES_PONDERADAS.map((d) => [d, presentes[d] ?? 0]),
     ) as Record<DimensionPonderada, number>;
+
+    if (normativa.permitido === false) {
+      descartadas.push({ zona, normativa, puntajeSinFiltro: puntajeFinal, puntajes });
+      continue;
+    }
     todas.push({ zona, puntajeFinal, puntajes, normativa, resultados: usados });
   }
 
@@ -151,6 +152,18 @@ export function calcularRanking(
 
   const top = todas.filter((z) => z.normativa.permitido === true).slice(0, TAMANO_TOP);
   return { top, todas, descartadas };
+}
+
+/**
+ * Finalistas: ids de las primeras `n` zonas de `todas` con permitido === true, en orden (el top
+ * son las 3 primeras). Es la única definición de la shortlist: la usan la Deliberación, el recorte
+ * de evidencia de /api/analizar y la UI. Las ambiguas nunca son finalistas.
+ */
+export function elegirFinalistas(todas: ZonaRankeada[], n = TAMANO_FINALISTAS): string[] {
+  return todas
+    .filter((z) => z.normativa.permitido === true)
+    .slice(0, n)
+    .map((z) => z.zona);
 }
 
 /**

@@ -10,6 +10,7 @@ import type {
 import {
   calcularRanking,
   crearEvaluadorNormativaMock,
+  elegirFinalistas,
   evaluarConMocks,
   FUENTE_MOCK,
   normalizarPesos,
@@ -337,5 +338,31 @@ describe("evaluadores mock (tests y Plan B)", () => {
     expect(residencial.length).toBeGreaterThan(0);
     expect(r.descartadas.map((d) => d.zona).sort()).toEqual(residencial.sort());
     expect(r.descartadas[0].puntajeSinFiltro).toBeGreaterThan(0);
+  });
+});
+
+describe("finalistas y vector de las descartadas", () => {
+  const p = perfil({ demanda: 1, competencia: 0, costo: 0, accesibilidad: 0 });
+  const permitidas = Array.from({ length: 10 }, (_, i) => `p${i}`);
+  const zonas = [...permitidas, "amb", "prohibida"].map((id) => zona(id));
+  const r = calcularRanking(p, zonas, [
+    ...permitidas.flatMap((id, i) => evaluada(id, { demanda: 50 - i })),
+    ...evaluada("amb", { demanda: 99 }, "ambiguo"),
+    ...evaluada("prohibida", { demanda: 98, costo: 10 }, false),
+  ]);
+
+  it("los finalistas son las primeras 8 permitidas en orden, sin ambiguas, y empiezan por el top", () => {
+    expect(r.todas[0].zona).toBe("amb");
+    expect(elegirFinalistas(r.todas)).toEqual(permitidas.slice(0, 8));
+    expect(elegirFinalistas(r.todas).slice(0, 3)).toEqual(r.top.map((z) => z.zona));
+    expect(elegirFinalistas(r.todas, 2)).toEqual(["p0", "p1"]);
+  });
+
+  it("con menos de 8 permitidas devuelve las que hay", () => {
+    expect(elegirFinalistas(r.todas.filter((z) => z.zona !== "p9" && z.zona !== "p8" && z.zona !== "p7"))).toHaveLength(7);
+  });
+
+  it("las descartadas traen el vector de puntajes igual que las rankeadas", () => {
+    expect(r.descartadas[0].puntajes).toEqual({ demanda: 98, competencia: 0, costo: 10, accesibilidad: 0 });
   });
 });

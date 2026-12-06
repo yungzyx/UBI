@@ -64,6 +64,7 @@ export interface ZonaDescartada {
   zona: string;
   normativa: ResultadoNormativa;
   puntajeSinFiltro: number;                     // cuánto habría sacado: alimenta el momento «whoa»
+  puntajes: Record<DimensionPonderada, number>; // vector de departamentos, igual que en ZonaRankeada
 }
 
 export interface Explicacion {
@@ -77,6 +78,7 @@ export interface ResultadoAnalisis {
   top: ZonaRankeada[];                          // las 3 mejores
   todas: ZonaRankeada[];                        // para colorear el mapa
   descartadas: ZonaDescartada[];
+  finalistas: string[];                         // ids de las primeras 8 permitidas (top incluido): base de la deliberación
   explicacion: Explicacion;
 }
 

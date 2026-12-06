@@ -33,7 +33,7 @@ const zonaRankeada = z.strictObject({
   normativa: resultadoNormativa,
   resultados: z.array(resultadoEvaluador),
 });
-const zonaDescartada = z.strictObject({ zona: z.string(), normativa: resultadoNormativa, puntajeSinFiltro: puntaje });
+const zonaDescartada = z.strictObject({ zona: z.string(), normativa: resultadoNormativa, puntajeSinFiltro: puntaje, puntajes: pesos });
 const posicion = z.array(z.number()).min(2);
 const zona = z.strictObject({
   id: z.string(),
@@ -53,5 +53,6 @@ export const ResultadoAnalisisSchema = z.strictObject({
   top: z.array(zonaRankeada).max(3),
   todas: z.array(zonaRankeada),
   descartadas: z.array(zonaDescartada),
+  finalistas: z.array(z.string()).max(8),
   explicacion: z.strictObject({ porZona: z.array(cita), descartadaDestacada: cita.optional() }),
 }) satisfies z.ZodType<ResultadoAnalisis>;

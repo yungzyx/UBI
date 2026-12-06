@@ -1,4 +1,4 @@
-import { zonasEnRadio, type PerfilConUbicacion } from "@/lib/motor";
+import { elegirFinalistas, zonasEnRadio, type PerfilConUbicacion } from "@/lib/motor";
 import type { Perfil, ResultadoAnalisis, Zona, ZonaDescartada, ZonaRankeada } from "@/lib/types";
 import type { ConfigDemo } from "./config";
 import { explicar, type ResultadoExplicador } from "./explicador";
@@ -28,23 +28,20 @@ export async function analizar(texto: string, deps: DependenciasAnalisis): Promi
   const { perfil, zonas } = acotarAlRadio(interpretado, await deps.obtenerZonas());
   const { top, todas, descartadas } = deps.analizarZonas(perfil, zonas);
   const { explicacion, ...explicador } = await explicar({ perfil, top, descartadas, zonas }, { llm: deps.llm });
-  const resultado = { perfil, zonas, top, todas, descartadas, explicacion };
+  const resultado = { perfil, zonas, top, todas, descartadas, finalistas: elegirFinalistas(todas), explicacion };
   return { resultado: perfil.ubicacion ? resultado : recortarEvidencia(resultado), interprete, explicador };
 }
-
-export const TAMANO_SHORTLIST = 8;
 
 /**
  * Sin ubicación se evalúa la comuna entera y la respuesta pasa de 8 MB (Vercel corta en ~4,5 MB).
  * `todas` y `descartadas` conservan el vector de puntajes y el dictamen normativo (razón, artículo y
- * fuente) de cada zona, pero la evidencia completa queda solo en la shortlist (las primeras
- * `TAMANO_SHORTLIST` de `todas`), el top y la descartada destacada. Las demás llevan
- * `normativa.evidencia: []` y `resultados: []` (sus puntajes siguen en `puntajes`).
+ * fuente) de cada zona, pero la evidencia completa queda solo en los `finalistas` (top incluido) y
+ * la descartada destacada. Las demás llevan `normativa.evidencia: []` y `resultados: []` (sus
+ * puntajes siguen en `puntajes`).
  */
 export function recortarEvidencia(resultado: ResultadoAnalisis): ResultadoAnalisis {
   const conservar = new Set([
-    ...resultado.todas.slice(0, TAMANO_SHORTLIST).map((z) => z.zona),
-    ...resultado.top.map((z) => z.zona),
+    ...resultado.finalistas,
     ...(resultado.explicacion.descartadaDestacada ? [resultado.explicacion.descartadaDestacada.zona] : []),
   ]);
   const sinEvidencia = <T extends { evidencia: unknown[] }>(r: T): T => ({ ...r, evidencia: [] });

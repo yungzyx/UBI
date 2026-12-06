@@ -1743,8 +1743,23 @@
         "razon": "La zona ZR-1 es residencial exclusiva: el PRC no permite comercio ni locales de alimentos, así que una cafetería no puede obtener patente aquí.",
         "articulo": "Art. 12, Ordenanza Local PRC Ñuñoa (dato de ejemplo)"
       },
-      "puntajeSinFiltro": 88.7
+      "puntajeSinFiltro": 88.7,
+      "puntajes": {
+        "demanda": 88.7,
+        "competencia": 88.7,
+        "costo": 88.7,
+        "accesibilidad": 88.7
+      }
     }
+  ],
+  "finalistas": [
+    "hex-nunoa-02",
+    "hex-nunoa-01",
+    "hex-nunoa-03",
+    "hex-nunoa-04",
+    "hex-nunoa-05",
+    "hex-nunoa-07",
+    "hex-nunoa-06"
   ],
   "explicacion": {
     "porZona": [

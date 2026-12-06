@@ -92,6 +92,7 @@ const zonaDescartada: z.ZodType<ZonaDescartada> = z.strictObject({
   zona: z.string(),
   normativa: resultadoNormativa,
   puntajeSinFiltro: puntaje,
+  puntajes: pesosPonderados,
 });
 
 const cita = z.strictObject({ zona: z.string(), texto: z.string(), citas: z.array(fuente) });
@@ -102,6 +103,7 @@ const resultadoAnalisis: z.ZodType<ResultadoAnalisis> = z.strictObject({
   top: z.array(zonaRankeada),
   todas: z.array(zonaRankeada),
   descartadas: z.array(zonaDescartada),
+  finalistas: z.array(z.string()).max(8),
   explicacion: z.strictObject({ porZona: z.array(cita), descartadaDestacada: cita.optional() }),
 });
 

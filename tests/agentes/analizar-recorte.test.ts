@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { analizar, TAMANO_SHORTLIST } from "@/lib/agentes/analizar";
+import { analizar } from "@/lib/agentes/analizar";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
 
 const LIMITE_SIN_UBICACION = 2.5 * 1024 * 1024;
@@ -13,11 +13,8 @@ describe("recorte de evidencia sin ubicación", () => {
     expect(Buffer.byteLength(JSON.stringify(resultado))).toBeLessThan(LIMITE_SIN_UBICACION);
 
     const destacada = resultado.explicacion.descartadaDestacada?.zona;
-    const conservar = new Set([
-      ...resultado.todas.slice(0, TAMANO_SHORTLIST).map((z) => z.zona),
-      ...resultado.top.map((z) => z.zona),
-      ...(destacada ? [destacada] : []),
-    ]);
+    const conservar = new Set([...resultado.finalistas, ...(destacada ? [destacada] : [])]);
+    for (const t of resultado.top) expect(conservar.has(t.zona)).toBe(true);
     for (const z of resultado.todas) {
       expect(Object.keys(z.puntajes)).toHaveLength(4);
       expect(z.normativa.razon).toBeTruthy();
