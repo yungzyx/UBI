@@ -54,10 +54,10 @@ export type Evaluador = (perfil: Perfil, zonas: Zona[]) => ResultadoEvaluador[];
 
 export interface ZonaRankeada {
   zona: string;
-  puntajeFinal: number;                         // suma ponderada 0-100
-  puntajes: Record<DimensionPonderada, number>;
+  puntajeFinal: number;                         // suma ponderada 0-100 de `puntajes`
+  puntajes: Record<DimensionPonderada, number>; // percentil 0-100 de cada departamento entre las zonas analizadas
   normativa: ResultadoNormativa;
-  resultados: ResultadoEvaluador[];
+  resultados: ResultadoEvaluador[];            // puntaje crudo y evidencia de cada evaluador
 }
 
 export interface ZonaDescartada {

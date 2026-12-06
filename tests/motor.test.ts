@@ -15,6 +15,8 @@ import {
   FUENTE_MOCK,
   normalizarPesos,
   RAZON_SIN_NORMATIVA,
+  reescalarPorPercentil,
+  sumaPonderada,
 } from "@/lib/motor";
 import { zonasMock } from "@/lib/mock";
 
@@ -88,10 +90,11 @@ describe("calcularRanking: filtro duro normativo", () => {
     ]);
     expect(r.todas).toEqual([]);
     expect(r.top).toEqual([]);
+    // percentiles entre las 3: y es la más alta (100); x y z empatan abajo y comparten 25
     expect(r.descartadas.map((d) => [d.zona, d.puntajeSinFiltro])).toEqual([
-      ["y", 90],
-      ["x", 40],
-      ["z", 40],
+      ["y", 100],
+      ["x", 25],
+      ["z", 25],
     ]);
   });
 });
@@ -105,7 +108,7 @@ describe("calcularRanking: normativa ambigua", () => {
     expect(r.descartadas).toEqual([]);
     expect(r.todas.map((z) => z.zona)).toEqual(["a", "b"]);
     expect(r.todas[0].normativa.permitido).toBe("ambiguo");
-    expect(r.todas[0].puntajeFinal).toBe(81.8);
+    expect(r.todas[0].puntajeFinal).toBe(100);
   });
 
   it("una zona ambigua no entra al top aunque tenga el mejor puntaje; el top no se rellena con ambiguas", () => {
@@ -132,16 +135,28 @@ describe("calcularRanking: normativa ambigua", () => {
       permitido: "ambiguo",
       razon: RAZON_SIN_NORMATIVA,
     });
-    expect(r.todas[0].puntajeFinal).toBe(70);
+    expect(r.todas[0].resultados.map((x) => x.puntaje)).toEqual([70]);
   });
 });
 
 describe("calcularRanking: ponderación", () => {
   it("calcula la suma ponderada 0-100 redondeada a 1 decimal", () => {
-    const r = calcularRanking(perfil(), [zona("a")], evaluada("a", COMPLETOS));
     // 85*0.35 + 80*0.25 + 72*0.2 + 88*0.2 = 81.75
-    expect(r.todas[0].puntajeFinal).toBe(81.8);
-    expect(r.todas[0].puntajes).toEqual(COMPLETOS);
+    expect(sumaPonderada(COMPLETOS, normalizarPesos(PESOS_DEMO))).toBe(81.8);
+  });
+
+  it("pondera percentiles: `puntajes` es la posición entre las zonas y `resultados` guarda el puntaje crudo", () => {
+    const r = calcularRanking(perfil(), [zona("a"), zona("b")], [
+      ...evaluada("a", COMPLETOS),
+      ...evaluada("b", { demanda: 10, competencia: 90, costo: 10, accesibilidad: 10 }),
+    ]);
+    expect(r.todas.map((z) => [z.zona, z.puntajes])).toEqual([
+      ["a", { demanda: 100, competencia: 0, costo: 100, accesibilidad: 100 }],
+      ["b", { demanda: 0, competencia: 100, costo: 0, accesibilidad: 0 }],
+    ]);
+    // a: 100*(0.35 + 0.2 + 0.2) = 75; b: 100*0.25 = 25
+    expect(r.todas.map((z) => z.puntajeFinal)).toEqual([75, 25]);
+    expect(r.todas[0].resultados.map((x) => x.puntaje)).toEqual([85, 80, 72, 88]);
     expect(r.todas[0].resultados.map((x) => x.dimension)).toEqual([
       "demanda",
       "competencia",
@@ -162,10 +177,30 @@ describe("calcularRanking: ponderación", () => {
     expect(porCosto.top[0].zona).toBe("barata");
   });
 
-  it("acota a 0-100 los puntajes fuera de rango", () => {
-    const r = calcularRanking(perfil(), [zona("a")], evaluada("a", { demanda: 150, competencia: -20, costo: 100, accesibilidad: 0 }));
-    expect(r.todas[0].puntajes).toEqual({ demanda: 100, competencia: 0, costo: 100, accesibilidad: 0 });
-    expect(r.todas[0].puntajeFinal).toBe(55);
+  it("acota a 0-100 los puntajes fuera de rango antes de reescalar", () => {
+    const r = calcularRanking(perfil(), [zona("a"), zona("b")], [
+      ...evaluada("a", { demanda: 150, competencia: -20 }),
+      ...evaluada("b", { demanda: 100, competencia: 0 }),
+    ]);
+    const [a, b] = ["a", "b"].map((id) => r.todas.find((z) => z.zona === id)!);
+    expect(a.puntajes).toEqual(b.puntajes);
+    expect(a.puntajeFinal).toBe(b.puntajeFinal);
+  });
+
+  it("un departamento comprimido pesa lo que dice su peso", () => {
+    // Demanda casi igual en todas (25-27) y Competencia muy dispersa (0-100), con el mismo peso:
+    // sin reescalar, Competencia decidiría sola; con percentiles, la zona mejor en Demanda empata.
+    const pesos = { demanda: 0.5, competencia: 0.5, costo: 0, accesibilidad: 0 };
+    const r = calcularRanking(perfil(pesos), [zona("dem"), zona("med"), zona("com")], [
+      ...evaluada("dem", { demanda: 27, competencia: 0 }),
+      ...evaluada("med", { demanda: 26, competencia: 50 }),
+      ...evaluada("com", { demanda: 25, competencia: 100 }),
+    ]);
+    expect(r.todas.map((z) => [z.zona, z.puntajeFinal])).toEqual([
+      ["com", 50],
+      ["dem", 50],
+      ["med", 50],
+    ]);
   });
 });
 
@@ -177,8 +212,10 @@ describe("calcularRanking: normalización de pesos", () => {
       costo: 0.25,
       accesibilidad: 0,
     });
-    const escalados = calcularRanking(perfil({ demanda: 35, competencia: 25, costo: 20, accesibilidad: 20 }), [zona("a")], evaluada("a", COMPLETOS));
-    expect(escalados.todas[0].puntajeFinal).toBe(81.8);
+    const zonas = [zona("a"), zona("b")];
+    const resultados = [...evaluada("a", COMPLETOS), ...evaluada("b", { demanda: 10, competencia: 90, costo: 10, accesibilidad: 10 })];
+    const escalados = calcularRanking(perfil({ demanda: 35, competencia: 25, costo: 20, accesibilidad: 20 }), zonas, resultados);
+    expect(escalados).toEqual(calcularRanking(perfil(), zonas, resultados));
   });
 
   it("trata pesos negativos o no finitos como 0", () => {
@@ -204,9 +241,9 @@ describe("calcularRanking: normalización de pesos", () => {
 
 describe("calcularRanking: dimensión faltante", () => {
   it("renormaliza los pesos sobre las dimensiones presentes de la zona y deja 0 en puntajes", () => {
-    const r = calcularRanking(perfil(), [zona("a")], evaluada("a", { demanda: 85, competencia: 80, costo: 72 }));
     // (85*0.35 + 80*0.25 + 72*0.2) / 0.8 = 80.1875
-    expect(r.todas[0].puntajeFinal).toBe(80.2);
+    expect(sumaPonderada({ demanda: 85, competencia: 80, costo: 72 }, normalizarPesos(PESOS_DEMO))).toBe(80.2);
+    const r = calcularRanking(perfil(), [zona("a")], evaluada("a", { demanda: 85, competencia: 80, costo: 72 }));
     expect(r.todas[0].puntajes.accesibilidad).toBe(0);
     expect(r.todas[0].resultados.map((x) => x.dimension)).not.toContain("accesibilidad");
   });
@@ -224,14 +261,16 @@ describe("calcularRanking: dimensión faltante", () => {
   });
 
   it("un puntaje no finito cuenta como dimensión faltante", () => {
-    const r = calcularRanking(perfil(), [zona("a")], evaluada("a", { demanda: 85, competencia: 80, costo: 72, accesibilidad: Number.NaN }));
-    expect(r.todas[0].puntajeFinal).toBe(80.2);
+    const zonas = [zona("a"), zona("b")];
+    const sinAcc = [...evaluada("a", { demanda: 85, competencia: 80, costo: 72 }), ...evaluada("b", { demanda: 60, competencia: 90, costo: 50 })];
+    const conNaN = [...sinAcc, resultado("a", "accesibilidad", Number.NaN)];
+    expect(calcularRanking(perfil(), zonas, conNaN)).toEqual(calcularRanking(perfil(), zonas, sinAcc));
   });
 
   it("una zona sin ninguna dimensión ponderada queda con puntaje 0", () => {
     const r = calcularRanking(perfil(), [zona("a"), zona("b")], [normativa("a", true), ...evaluada("b", { demanda: 10 })]);
     expect(r.todas.map((z) => [z.zona, z.puntajeFinal])).toEqual([
-      ["b", 10],
+      ["b", 50],
       ["a", 0],
     ]);
   });
@@ -301,7 +340,8 @@ describe("calcularRanking: empates y determinismo", () => {
       normativa("a", false),
       ...evaluada("fantasma", COMPLETOS),
     ]);
-    expect(r.todas.map((z) => [z.zona, z.puntajeFinal])).toEqual([["a", 81.8]]);
+    expect(r.todas.map((z) => z.zona)).toEqual(["a"]);
+    expect(r.todas[0].resultados.find((x) => x.dimension === "demanda")!.puntaje).toBe(85);
     expect(r.descartadas).toEqual([]);
   });
 });
@@ -363,6 +403,29 @@ describe("finalistas y vector de las descartadas", () => {
   });
 
   it("las descartadas traen el vector de puntajes igual que las rankeadas", () => {
-    expect(r.descartadas[0].puntajes).toEqual({ demanda: 98, competencia: 0, costo: 10, accesibilidad: 0 });
+    // demanda 98 es la 2.ª más alta de 12 valores → 100*10/11 = 90.9; costo solo lo tiene ella → 50
+    expect(r.descartadas[0].puntajes).toEqual({ demanda: 90.9, competencia: 0, costo: 50, accesibilidad: 0 });
+  });
+});
+
+describe("reescalarPorPercentil", () => {
+  const pct = (valores: number[]) => [...reescalarPorPercentil(new Map(valores.map((v, i) => [`z${i}`, v]))).values()];
+
+  it("lleva el mínimo a 0, el máximo a 100 y reparte el resto por posición", () => {
+    expect(pct([10, 30, 20, 40, 50])).toEqual([0, 50, 25, 75, 100]);
+  });
+
+  it("los empates comparten puntaje y todos iguales dan 50", () => {
+    expect(pct([5, 5, 9])).toEqual([25, 25, 100]);
+    expect(pct([7, 7, 7])).toEqual([50, 50, 50]);
+  });
+
+  it("con un solo valor da 50 y sin valores no devuelve nada", () => {
+    expect(pct([80])).toEqual([50]);
+    expect(pct([])).toEqual([]);
+  });
+
+  it("solo depende del orden, no de la escala", () => {
+    expect(pct([25, 26, 27])).toEqual(pct([0, 50, 100]));
   });
 });

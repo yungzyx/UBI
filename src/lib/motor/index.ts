@@ -93,6 +93,11 @@ export function esResultadoNormativa(r: ResultadoEvaluador): r is ResultadoNorma
  *   indica derivar a la DOM, pero nunca entra a `top`: solo se recomiendan zonas con permitido === true.
  * - Zona sin resultado normativo válido: se trata como "ambiguo" (nunca se afirma que está permitido).
  * - Puntajes fuera de 0-100 se acotan; puntajes no finitos cuentan como dimensión faltante.
+ * - Reescalado: antes de ponderar, el puntaje de cada departamento se convierte en su percentil
+ *   entre todas las zonas analizadas en la llamada, descartadas incluidas (`reescalarPorPercentil`).
+ *   Así los pesos del Perfil pesan lo que dicen aunque un departamento venga comprimido (ej.
+ *   Demanda dentro de un radio). `puntajes` guarda el percentil; `resultados` y su evidencia
+ *   guardan el puntaje y los datos crudos de cada evaluador.
  * - Si llegan varios resultados para la misma zona y dimensión, vale el primero.
  * - `resultados` de cada zona trae solo las dimensiones ponderadas usadas, en orden fijo
  *   (demanda, competencia, costo, accesibilidad); la normativa va aparte en `normativa`.
@@ -112,17 +117,14 @@ export function calcularRanking(
   for (const z of zonas) porZona.set(z.id, []);
   for (const r of resultados) porZona.get(r.zona)?.push(r);
 
-  const todas: ZonaRankeada[] = [];
-  const descartadas: ZonaDescartada[] = [];
-
-  for (const [zona, propios] of porZona) {
+  const evaluadas = [...porZona].map(([zona, propios]) => {
     const normativa = propios.find(esResultadoNormativa) ?? normativaFaltante(zona);
-    const presentes: Partial<Record<DimensionPonderada, number>> = {};
+    const crudos: Partial<Record<DimensionPonderada, number>> = {};
     const usados: ResultadoEvaluador[] = [];
     for (const r of propios) {
-      if (r.dimension === "normativa" || presentes[r.dimension] !== undefined) continue;
+      if (r.dimension === "normativa" || crudos[r.dimension] !== undefined) continue;
       if (typeof r.puntaje !== "number" || !Number.isFinite(r.puntaje)) continue;
-      presentes[r.dimension] = acotar(r.puntaje);
+      crudos[r.dimension] = acotar(r.puntaje);
       usados.push(r);
     }
     usados.sort(
@@ -130,6 +132,27 @@ export function calcularRanking(
         DIMENSIONES_PONDERADAS.indexOf(a.dimension as DimensionPonderada) -
         DIMENSIONES_PONDERADAS.indexOf(b.dimension as DimensionPonderada),
     );
+    return { zona, normativa, crudos, usados };
+  });
+
+  const percentiles = Object.fromEntries(
+    DIMENSIONES_PONDERADAS.map((d) => [
+      d,
+      reescalarPorPercentil(
+        new Map(evaluadas.flatMap((e) => (e.crudos[d] === undefined ? [] : [[e.zona, e.crudos[d]] as const]))),
+      ),
+    ]),
+  ) as Record<DimensionPonderada, Map<string, number>>;
+
+  const todas: ZonaRankeada[] = [];
+  const descartadas: ZonaDescartada[] = [];
+
+  for (const { zona, normativa, usados } of evaluadas) {
+    const presentes: Partial<Record<DimensionPonderada, number>> = {};
+    for (const d of DIMENSIONES_PONDERADAS) {
+      const p = percentiles[d].get(zona);
+      if (p !== undefined) presentes[d] = p;
+    }
     const puntajeFinal = sumaPonderada(presentes, pesos);
     const puntajes = Object.fromEntries(
       DIMENSIONES_PONDERADAS.map((d) => [d, presentes[d] ?? 0]),
@@ -152,6 +175,38 @@ export function calcularRanking(
 
   const top = todas.filter((z) => z.normativa.permitido === true).slice(0, TAMANO_TOP);
   return { top, todas, descartadas };
+}
+
+/**
+ * Percentil 0-100 de cada valor entre todos los valores (más alto → más puntaje), redondeado a 1
+ * decimal: 100 × (valores menores + ½ × otros valores iguales) / (N − 1). Los empates comparten
+ * puntaje; con un solo valor el puntaje es 50.
+ */
+export function reescalarPorPercentil(valores: Map<string, number>): Map<string, number> {
+  const orden = [...valores.values()].sort((a, b) => a - b);
+  const n = orden.length;
+  /** Primer índice de `orden` que cumple `cumple` (búsqueda binaria; `cumple` es monótona). */
+  const primerIndice = (cumple: (x: number) => boolean) => {
+    let lo = 0;
+    let hi = n;
+    while (lo < hi) {
+      const m = (lo + hi) >> 1;
+      if (cumple(orden[m])) hi = m;
+      else lo = m + 1;
+    }
+    return lo;
+  };
+  const salida = new Map<string, number>();
+  for (const [id, v] of valores) {
+    if (n <= 1) {
+      salida.set(id, 50);
+      continue;
+    }
+    const menores = primerIndice((x) => x >= v);
+    const iguales = primerIndice((x) => x > v) - menores;
+    salida.set(id, redondear((100 * (menores + (iguales - 1) / 2)) / (n - 1)));
+  }
+  return salida;
 }
 
 /**

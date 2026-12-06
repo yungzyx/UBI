@@ -18,7 +18,6 @@ import {
   ARTICULO_UPR_ER,
   FUENTE_PRC_PROVIDENCIA,
   PERFIL_RESTAURANTE,
-  PUNTAJES_PROVIDENCIA,
   registroProvidencia,
   ZONA_BARROS_BORGONO,
   ZONA_ZUSP,
@@ -69,16 +68,10 @@ describe("registro de evaluadores", () => {
 describe("caso whoa de punta a punta: restaurante en Providencia (fixture)", () => {
   const ranking = analizarZonas(PERFIL_RESTAURANTE, ZONAS_PROVIDENCIA, registroProvidencia());
   const pesos = normalizarPesos(PERFIL_RESTAURANTE.pesos);
-  const puntajeDe = (zona: string) =>
-    sumaPonderada(
-      {
-        demanda: PUNTAJES_PROVIDENCIA.demanda[zona],
-        competencia: PUNTAJES_PROVIDENCIA.competencia[zona],
-        costo: PUNTAJES_PROVIDENCIA.costo[zona],
-        accesibilidad: PUNTAJES_PROVIDENCIA.accesibilidad[zona],
-      },
-      pesos,
-    );
+  const puntajeDe = (zona: string) => {
+    const z = [...ranking.todas, ...ranking.descartadas].find((x) => x.zona === zona)!;
+    return sumaPonderada(z.puntajes, pesos);
+  };
 
   it("sin filtro normativo, Barros Borgoño sería la mejor zona", () => {
     const sinFiltro = analizarZonas(
@@ -101,7 +94,7 @@ describe("caso whoa de punta a punta: restaurante en Providencia (fixture)", () 
     expect(whoa.normativa.fuente).toEqual([FUENTE_PRC_PROVIDENCIA]);
   });
 
-  it("su puntajeSinFiltro es el de la suma ponderada y supera a todas las zonas del top", () => {
+  it("su puntajeSinFiltro es la suma ponderada de su vector y supera a todas las zonas del top", () => {
     const [whoa] = ranking.descartadas;
     expect(whoa.puntajeSinFiltro).toBe(puntajeDe(ZONA_BARROS_BORGONO));
     expect(ranking.top).toHaveLength(3);
