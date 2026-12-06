@@ -114,6 +114,8 @@
 }
 
 .rankingNumero {
+  font-family: var(--fuente-cifras, ui-monospace), ui-monospace, monospace;
+  letter-spacing: -0.02em;
   display: grid;
   place-items: center;
   width: 1.9rem;
@@ -142,6 +144,8 @@
 }
 
 .rankingPuntaje {
+  font-family: var(--fuente-cifras, ui-monospace), ui-monospace, monospace;
+  letter-spacing: -0.02em;
   font-weight: 800;
   font-size: 1.15rem;
   font-variant-numeric: tabular-nums;
@@ -207,6 +211,8 @@
 }
 
 .rankingHabria strong {
+  font-family: var(--fuente-cifras, ui-monospace), ui-monospace, monospace;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   color: var(--rojo);
 }
@@ -269,6 +275,8 @@
 }
 
 .detalleCifra {
+  font-family: var(--fuente-cifras, ui-monospace), ui-monospace, monospace;
+  letter-spacing: -0.02em;
   font-size: 2.4rem;
   font-weight: 800;
   line-height: 1;
