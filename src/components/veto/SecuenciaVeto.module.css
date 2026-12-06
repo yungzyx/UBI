@@ -1,0 +1,157 @@
+.tarjeta {
+  position: absolute;
+  left: 0.8rem;
+  bottom: 2.4rem;
+  z-index: 3;
+  width: min(360px, calc(100% - 1.6rem));
+  padding: 0.9rem 1rem 0.85rem;
+  border-radius: 14px;
+  background: #fff;
+  color: #0f172a;
+  box-shadow:
+    0 0 0 3px #dc2626,
+    0 12px 32px rgba(15, 23, 42, 0.28);
+  transition:
+    box-shadow 0.45s ease,
+    background-color 0.45s ease;
+}
+
+.tarjeta[data-fase="espera"] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.tarjeta[data-fase="brillo"] {
+  background: #fffbeb;
+  box-shadow:
+    0 0 0 3px #f59e0b,
+    0 0 28px 6px rgba(250, 204, 21, 0.75);
+}
+
+.cerrar {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.45rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #64748b;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cerrar:hover {
+  background: #f1f5f9;
+}
+
+.sello {
+  display: inline-block;
+  margin: 0 0 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  transition: background-color 0.45s ease;
+}
+
+.tarjeta[data-fase="brillo"] .sello {
+  background: #d97706;
+}
+
+.nombre {
+  margin: 0 1.6rem 0.2rem 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.chip {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.puntaje {
+  margin: 0;
+  font-weight: 700;
+}
+
+.tachado {
+  color: #dc2626;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.norma {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid #fecaca;
+  transition:
+    opacity 0.45s ease 0.15s,
+    transform 0.45s ease 0.15s;
+}
+
+.tarjeta[data-fase="brillo"] .norma {
+  display: none;
+}
+
+.articulo {
+  margin: 0;
+  color: #dc2626;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.razon,
+.nota {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.nota {
+  color: #64748b;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+.acciones button {
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.acciones button:hover {
+  background: #f1f5f9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta,
+  .sello,
+  .norma {
+    transition: none;
+  }
+}

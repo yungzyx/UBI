@@ -300,7 +300,7 @@ export interface ParametrosFactores {
   - **GSAP** (`gsap`) para secuencias coreografiadas: el veto del PRC que apaga en rojo la zona ganadora.
   - Anime.js solo si hace falta algo SVG puntual.
   - Respetar `prefers-reduced-motion`; **el demo debe funcionar sin animaciones**.
-  - *Pendiente:* `pnpm add motion gsap`.
+  - `gsap` ya está instalado. *Pendiente:* `pnpm add motion`.
 - **LLM:** Inkling 2 Mini (compatible con OpenAI) para el Intérprete, el Explicador y la Deliberación.
   - Es un modelo de razonamiento: con el esfuerzo por defecto gastaba hasta 8.000 tokens pensando y la respuesta salía cortada o vacía. El Explicador y la Deliberación piden `esfuerzo: "low"` (`reasoning_effort`, solo se envía a modelos Inkling) y `completarJSON` reintenta una vez si el JSON viene malo. Resultado medido: análisis completo en 5-11 s, con explicación y deliberación del LLM.
 - **Voz:** ElevenLabs Scribe para transcribir; el chat escrito es el respaldo.
@@ -359,7 +359,7 @@ No se agregan features grandes. El impacto ahora sale de que el jurado **vea** l
 | 5 | ✅ Hecho (persona 2): `porque/Deliberacion.tsx` en el detalle de cada zona del top: una tarjeta por departamento con su postura (color + ícono + texto), peso, citas plegables y el moderador al final; entran en secuencia con CSS (sin `motion`) y respetan `prefers-reduced-motion`. Avisa si el texto vino de plantilla | 3 · UI | — |
 | 6 | Radar del vector `puntajes` por zona (Motion) | 3 · UI | En el detalle de cada zona del top |
 | 7 | Mapa animado: las zonas se pintan por departamento antes del color final | 3 · UI | Animación de menos de 3 s, desactivable |
-| 8 | Secuencia del veto con GSAP: la mejor `puntajeSinFiltro` se ilumina, se apaga en rojo y aparece el artículo | 3 · UI | Funciona con el caso `restaurante-metro` |
+| 8 | ✅ Hecho: `components/veto/SecuenciaVeto.tsx` (timeline GSAP ~3,5 s): `descartadas[0]` se ilumina en dorado en el mapa y en una tarjeta con su `posicionSinFiltro`, se apaga en rojo y aparece el artículo; «Ver de nuevo». Con `prefers-reduced-motion` o sin GSAP muestra directo el estado final | 3 · UI | — |
 | 9 | Deploy en Vercel con las variables de entorno | 4 · Entrega | URL pública que se actualiza con cada push a `main` |
 | 10 | ✅ Hecho: `ui/voz` integrada; el micrófono va en el chat por defecto. Falta `ELEVENLABS_API_KEY` en el deploy | 4 · Entrega | — |
 | 11 | Pitch: `pitch/guion.md`, slides (problema, usuario, demo, diferenciador, ingresos) y tabla de competencia | 4 · Entrega | Ensayado en menos de 3 min |

@@ -6,6 +6,7 @@ import { EntradaChat, type SlotMicrofono } from "@/components/chat/EntradaChat";
 import { PerfilInterpretado } from "@/components/perfil/PerfilInterpretado";
 import type { InfoZona } from "@/components/porque/modelo";
 import { PanelPorque } from "@/components/porque/PanelPorque";
+import { TarjetaVeto, useSecuenciaVeto } from "@/components/veto/SecuenciaVeto";
 import { BotonMicrofono } from "@/components/voz";
 import type { MultiPolygon, Polygon } from "geojson";
 import type { ResultadoAnalisis } from "@/lib/types";
@@ -70,6 +71,7 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
   const [zonasLocales, setZonasLocales] = useState<string[] | null>(null);
   const ultimoIntentoRef = useRef("");
   const controladorRef = useRef<AbortController | null>(null);
+  const secuenciaVeto = useSecuenciaVeto(resultado);
 
   const infoZonas = useMemo(() => {
     const info: Record<string, InfoZona> = {};
@@ -153,7 +155,19 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
               seleccion={seleccion}
               onSeleccionar={setSeleccion}
               cargando={cargando}
+              veto={secuenciaVeto.estado}
             />
+            {resultado && secuenciaVeto.descartada && secuenciaVeto.estado && !secuenciaVeto.cerrada ? (
+              <TarjetaVeto
+                resultado={resultado}
+                descartada={secuenciaVeto.descartada}
+                fase={secuenciaVeto.estado.fase}
+                tarjetaRef={secuenciaVeto.tarjetaRef}
+                onRepetir={secuenciaVeto.repetir}
+                onCerrar={secuenciaVeto.cerrar}
+                onVerDetalle={setSeleccion}
+              />
+            ) : null}
           </div>
           {zonasLocales && resultado ? (
             <SlotMarketplace

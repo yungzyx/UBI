@@ -13,6 +13,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatearNumero } from "@/components/porque/formato";
 import type { ResultadoAnalisis } from "@/lib/types";
+import type { EstadoVeto, FaseVeto } from "@/components/veto/SecuenciaVeto";
 import { colorPara, crearEscala } from "./escala";
 import { LeyendaMapa } from "./LeyendaMapa";
 import estilos from "./MapaZonas.module.css";
@@ -23,6 +24,7 @@ export interface MapaZonasProps {
   seleccion: string | null;
   onSeleccionar: (zona: string) => void;
   cargando?: boolean;
+  veto?: EstadoVeto | null;
 }
 
 interface PropiedadesZona {
@@ -51,6 +53,13 @@ setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url)
 const CENTRO_POR_DEFECTO: [number, number] = [-70.6483, -33.4569];
 const RAYADO = "rayado-descartada";
 const CAPAS_CLIC = ["zonas-relleno", "descartadas-relleno"];
+
+/** Pintura de la zona del veto en cada fase: dorada cuando «habría ganado», roja cuando la norma la apaga. */
+const PINTURA_VETO: Record<FaseVeto, { relleno: string; opacidad: number; linea: string; ancho: number; difuso: number }> = {
+  brillo: { relleno: "#facc15", opacidad: 0.75, linea: "#f59e0b", ancho: 12, difuso: 5 },
+  veto: { relleno: "#dc2626", opacidad: 0.72, linea: "#dc2626", ancho: 8, difuso: 3 },
+  final: { relleno: "#dc2626", opacidad: 0.5, linea: "#dc2626", ancho: 5, difuso: 1 },
+};
 
 function limitesDe(geometrias: (Polygon | MultiPolygon)[]): LngLatBoundsLike | null {
   let oeste = Infinity;
@@ -153,13 +162,21 @@ function construirCapa(resultado: ResultadoAnalisis | null) {
   };
 }
 
-export default function MapaZonas({ contornoComuna, resultado, seleccion, onSeleccionar, cargando }: MapaZonasProps) {
+export default function MapaZonas({
+  contornoComuna,
+  resultado,
+  seleccion,
+  onSeleccionar,
+  cargando,
+  veto = null,
+}: MapaZonasProps) {
   const contenedorRef = useRef<HTMLDivElement>(null);
   const mapaRef = useRef<MapaMapLibre | null>(null);
   const seleccionarRef = useRef(onSeleccionar);
   const elementosMarcaRef = useRef(new Map<string, HTMLElement>());
   const contornoRef = useRef(contornoComuna);
   const limitesResultadoRef = useRef<LngLatBoundsLike | null>(null);
+  const faseVetoAnteriorRef = useRef<FaseVeto | null>(null);
   const [listo, setListo] = useState(false);
   const [sobre, setSobre] = useState<string | null>(null);
 
@@ -258,6 +275,34 @@ export default function MapaZonas({ contornoComuna, resultado, seleccion, onSele
         paint: { "line-color": "#dc2626", "line-width": 3.5 },
       });
       mapa.addLayer({
+        id: "veto-relleno",
+        type: "fill",
+        source: "zonas",
+        filter: ["==", ["get", "id"], ""],
+        paint: {
+          "fill-color": PINTURA_VETO.final.relleno,
+          "fill-opacity": 0,
+          "fill-color-transition": { duration: 600, delay: 0 },
+          "fill-opacity-transition": { duration: 600, delay: 0 },
+        },
+      });
+      mapa.addLayer({
+        id: "veto-brillo",
+        type: "line",
+        source: "zonas",
+        filter: ["==", ["get", "id"], ""],
+        paint: {
+          "line-color": PINTURA_VETO.final.linea,
+          "line-width": PINTURA_VETO.final.ancho,
+          "line-blur": PINTURA_VETO.final.difuso,
+          "line-opacity": 0,
+          "line-color-transition": { duration: 600, delay: 0 },
+          "line-width-transition": { duration: 600, delay: 0 },
+          "line-blur-transition": { duration: 600, delay: 0 },
+          "line-opacity-transition": { duration: 600, delay: 0 },
+        },
+      });
+      mapa.addLayer({
         id: "seleccion-halo",
         type: "line",
         source: "zonas",
@@ -352,6 +397,38 @@ export default function MapaZonas({ contornoComuna, resultado, seleccion, onSele
       elemento.classList.toggle(estilos.marcaActiva, id === seleccion);
     });
   }, [seleccion, listo, marcas]);
+
+  useEffect(() => {
+    const mapa = mapaRef.current;
+    if (!mapa || !listo) return;
+    const fase = veto?.fase ?? null;
+    const anterior = faseVetoAnteriorRef.current;
+    faseVetoAnteriorRef.current = fase;
+    const filtro: Filtro = ["==", ["get", "id"], veto && fase ? veto.zona : ""];
+    mapa.setFilter("veto-relleno", filtro);
+    mapa.setFilter("veto-brillo", filtro);
+    if (!veto || !fase) return;
+    const transicion = { duration: veto.animar ? 600 : 0, delay: 0 };
+    for (const propiedad of ["fill-color", "fill-opacity"] as const)
+      mapa.setPaintProperty("veto-relleno", `${propiedad}-transition`, transicion);
+    for (const propiedad of ["line-color", "line-width", "line-blur", "line-opacity"] as const)
+      mapa.setPaintProperty("veto-brillo", `${propiedad}-transition`, transicion);
+    const pintura = PINTURA_VETO[fase];
+    mapa.setPaintProperty("veto-relleno", "fill-color", pintura.relleno);
+    mapa.setPaintProperty("veto-relleno", "fill-opacity", pintura.opacidad);
+    mapa.setPaintProperty("veto-brillo", "line-color", pintura.linea);
+    mapa.setPaintProperty("veto-brillo", "line-width", pintura.ancho);
+    mapa.setPaintProperty("veto-brillo", "line-blur", pintura.difuso);
+    mapa.setPaintProperty("veto-brillo", "line-opacity", 1);
+    if (!veto.animar) return;
+    if (fase === "brillo") {
+      const centroide = resultado?.zonas.find((z) => z.id === veto.zona)?.centroide;
+      if (centroide) mapa.easeTo({ center: centroide, zoom: Math.max(mapa.getZoom(), 15.3), duration: 900 });
+    } else if (fase === "final" && anterior === "veto") {
+      const limites = limitesResultadoRef.current;
+      if (limites) mapa.fitBounds(limites, { padding: 48, duration: 1200, maxZoom: 15 });
+    }
+  }, [veto, listo, resultado]);
 
   const infoSobre = sobre ? coleccion.features.find((f) => f.properties.id === sobre)?.properties : undefined;
 
