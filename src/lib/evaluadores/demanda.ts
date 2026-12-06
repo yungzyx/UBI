@@ -1,4 +1,6 @@
+import { distance } from "@turf/turf";
 import datos from "../../../data/demanda-ine.json";
+import { zonasProvidencia } from "../zonas";
 import type { Evaluador, Evidencia, Fuente, Perfil, ResultadoEvaluador, Zona } from "../types";
 import { parsearDemandaIne, type DemandaIne, type VariableCenso } from "./demanda-esquema";
 
@@ -21,7 +23,8 @@ export const MAPEO_PUBLICOS: Record<string, readonly VariableCenso[]> = {
 };
 
 /**
- * Puntaje de demanda (0-100).
+ * Puntaje de demanda (0-100), sobre la tabla que recibe (`evaluarDemanda` le pasa la de vecindario
+ * a 400 m, ver `agregarVecindario`).
  * - Por público: min-max de la suma de sus variables entre todas las zonas de la comuna
  *   presentes en data/demanda-ine.json: 0 = la zona con menos, 100 = la zona con más.
  * - Si todas las zonas tienen el mismo valor, o el público no tiene mapeo, o la zona o la
@@ -103,5 +106,61 @@ export function crearEvaluadorDemanda(tabla: DemandaIne) {
   return evaluar satisfies Evaluador;
 }
 
+/** Radio del vecindario de Demanda: unos 5 minutos a pie, el mismo de Competencia. */
+export const RADIO_DEMANDA_M = 400;
+
+const METROS_POR_GRADO_CONSERVADOR = 110_000;
+
+/**
+ * Tabla de vecindario: cada zona pasa a valer la suma de las zonas de la tabla cuyo centroide está
+ * a `radioM` o menos del suyo (ella incluida). Así Demanda mide «cuánta gente del público vive a
+ * pasos» y no depende del tamaño del trozo de manzana (de 17 m² a 1 km²). Las zonas sin centroide
+ * conocido quedan fuera. El nombre y el detalle de cada variable dicen el radio, y la evidencia lo
+ * hereda.
+ */
+export function agregarVecindario(
+  tabla: DemandaIne,
+  centroides: ReadonlyMap<string, [number, number]>,
+  radioM = RADIO_DEMANDA_M,
+): DemandaIne {
+  const ubicadas = tabla.zonas.flatMap((z) => {
+    const c = centroides.get(z.zona);
+    return c ? [{ ...z, c }] : [];
+  });
+  const zonas = ubicadas.map(({ zona, c }) => {
+    const dLat = radioM / METROS_POR_GRADO_CONSERVADOR;
+    const dLng = radioM / (METROS_POR_GRADO_CONSERVADOR * Math.cos((c[1] * Math.PI) / 180));
+    const valores: Record<string, number> = {};
+    for (const vecina of ubicadas) {
+      if (Math.abs(vecina.c[0] - c[0]) > dLng || Math.abs(vecina.c[1] - c[1]) > dLat) continue;
+      if (distance(c, vecina.c, { units: "meters" }) > radioM) continue;
+      for (const [codigo, valor] of Object.entries(vecina.valores)) valores[codigo] = (valores[codigo] ?? 0) + valor;
+    }
+    return { zona, valores };
+  });
+  const enRadio = `suma de las zonas con centroide a ${radioM} m o menos del centroide de la zona`;
+  return {
+    ...tabla,
+    variables: tabla.variables.map((v) => ({
+      ...v,
+      nombre: `${v.nombre} a ${radioM} m o menos`,
+      detalle: v.detalle ? `${v.detalle}; ${enRadio}` : enRadio,
+    })),
+    zonas,
+  };
+}
+
 export const tablaDemanda = parsearDemandaIne(datos);
-export const evaluarDemanda = crearEvaluadorDemanda(tablaDemanda);
+
+let evaluarVecindario: Evaluador | undefined;
+
+/**
+ * Evaluador de Demanda con el Censo 2024 de Providencia agregado a 400 m. Los centroides salen de
+ * data/zonas.geojson; la tabla de vecindario se arma una vez, en la primera llamada.
+ */
+export const evaluarDemanda: Evaluador = (perfil, zonas) => {
+  evaluarVecindario ??= crearEvaluadorDemanda(
+    agregarVecindario(tablaDemanda, new Map(zonasProvidencia().map((z) => [z.id, z.centroide]))),
+  );
+  return evaluarVecindario(perfil, zonas);
+};

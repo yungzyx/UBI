@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import datosReales from "../../../../data/demanda-ine.json";
-import { MAPEO_PUBLICOS, PUNTAJE_NEUTRO_DEMANDA, VARIABLES_CENSO, crearEvaluadorDemanda, evaluarDemanda, parsearDemandaIne } from "..";
+import { MAPEO_PUBLICOS, PUNTAJE_NEUTRO_DEMANDA, VARIABLES_CENSO, agregarVecindario, crearEvaluadorDemanda, evaluarDemanda, parsearDemandaIne } from "..";
 import { DEMANDA_INVENTADA, perfil, zona } from "./fixture-demanda";
 
 const tabla = parsearDemandaIne(DEMANDA_INVENTADA);
@@ -115,5 +115,39 @@ describe("esquema de data/demanda-ine.json", () => {
     const dup = structuredClone(DEMANDA_INVENTADA);
     dup.zonas.push(dup.zonas[0]);
     expect(() => parsearDemandaIne(dup)).toThrow(/duplicada/);
+  });
+});
+
+describe("agregarVecindario (fixture inventado)", () => {
+  // z-baja y z-media a ~110 m; z-incompleta a ~110 m de z-baja; z-alta a ~2 km de todas
+  const centroides = new Map<string, [number, number]>([
+    ["z-baja", [-70.6, -33.43]],
+    ["z-media", [-70.6, -33.429]],
+    ["z-incompleta", [-70.6, -33.431]],
+    ["z-alta", [-70.58, -33.43]],
+  ]);
+  const vecindario = agregarVecindario(tabla, centroides, 400);
+  const valores = (id: string) => vecindario.zonas.find((z) => z.zona === id)!.valores;
+
+  it("cada zona suma las zonas a 400 m o menos, ella incluida", () => {
+    expect(valores("z-baja")).toEqual({ personas_0_5: 70, personas_6_13: 80, personas_14_17: 80, personas_60_mas: 480 });
+    expect(valores("z-alta")).toEqual(DEMANDA_INVENTADA.zonas[2].valores);
+  });
+
+  it("con radio chico cada zona queda con sus propios valores", () => {
+    const solo = agregarVecindario(tabla, centroides, 10);
+    expect(solo.zonas.map((z) => z.valores)).toEqual(tabla.zonas.map((z) => z.valores));
+  });
+
+  it("deja fuera las zonas sin centroide y anota el radio en las variables", () => {
+    const parcial = agregarVecindario(tabla, new Map([["z-alta", [-70.58, -33.43] as [number, number]]]), 400);
+    expect(parcial.zonas.map((z) => z.zona)).toEqual(["z-alta"]);
+    expect(vecindario.variables[0].nombre).toBe("Personas de 0 a 5 años a 400 m o menos");
+    expect(vecindario.variables[0].detalle).toContain("400 m");
+  });
+
+  it("el evaluador sobre la tabla de vecindario cita el radio en la evidencia", () => {
+    const [r] = crearEvaluadorDemanda(vecindario)(perfil(["familias_jovenes"]), [zona("z-baja")]);
+    expect(r.evidencia[0]).toMatchObject({ valor: 70, dato: expect.stringContaining("a 400 m o menos") });
   });
 });
