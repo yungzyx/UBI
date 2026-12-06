@@ -2,21 +2,16 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { COMUNAS_UBI, type ComunaUBI } from "@/lib/comunas";
 import { formatearRestante, progresoEstimado } from "./ndjson";
 import type { EstadoEnVivo, EtapaUI } from "./useAnalisisEnVivo";
 import estilos from "./BarraEtapas.module.css";
 
 const ORDEN: EtapaUI[] = ["interprete", "motor", "textos", "listo"];
-const fmt = new Intl.NumberFormat("es-CL");
 
-function etiqueta(etapa: EtapaUI, zonas: number | null, comunas: ComunaUBI[]): string {
+// Sin cifras de zonas ni de comunas: la barra dice qué se está haciendo, no cuánto se recorre.
+function etiqueta(etapa: EtapaUI): string {
   if (etapa === "interprete") return "Entendiendo tu negocio";
-  if (etapa === "motor") {
-    if (!zonas) return "Revisando zonas y Plan Regulador";
-    const nombres = comunas.length === 1 ? COMUNAS_UBI[comunas[0]]?.nombre ?? comunas[0] : `${comunas.length} comunas`;
-    return `Revisando ${fmt.format(zonas)} zonas en ${nombres}`;
-  }
+  if (etapa === "motor") return "Revisando zonas y Plan Regulador";
   if (etapa === "textos") return "Los departamentos deliberan";
   return "Listo";
 }
@@ -61,13 +56,13 @@ export function BarraEtapas({ vivo, visible }: { vivo: EstadoEnVivo; visible: bo
                   <AnimatePresence mode="wait" initial={false}>
                     {estado === "activa" ? (
                       <motion.span
-                        key={etiqueta(etapa, vivo.zonasPorAnalizar, vivo.comunas)}
+                        key={etiqueta(etapa)}
                         className={estilos.texto}
                         initial={{ opacity: 0, x: 6 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: -6 }}
                       >
-                        {etiqueta(etapa, vivo.zonasPorAnalizar, vivo.comunas)}
+                        {etiqueta(etapa)}
                       </motion.span>
                     ) : null}
                   </AnimatePresence>
