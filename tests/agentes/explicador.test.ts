@@ -96,46 +96,25 @@ describe("explicar con LLM", () => {
     expect(r.problemas.filter((p) => p.includes("cifra fuera de la evidencia citada"))).toHaveLength(3);
   });
 
-  it("no deja pasar los números de la lista de referencias del detalle, como un rol del SII", async () => {
+  it("no muestra fuente.detalle al LLM ni admite sus cifras (roles del SII, códigos OSM)", async () => {
+    const DETALLE = "admin_level=8, código comunal 13123; de 13 roles muestreados; referencias: rol 15103-86-1";
     const [primera, ...resto] = entrada.top;
-    const conRol = {
+    const conDetalle = {
       ...primera,
       resultados: primera.resultados.map((r) => ({
         ...r,
-        evidencia: r.evidencia.map((e) => ({ ...e, fuente: { ...e.fuente, detalle: "Rango en la comuna: 120 a 480; referencias: rol 15103-86-1" } })),
+        evidencia: r.evidencia.map((e) => ({ ...e, fuente: { ...e.fuente, detalle: DETALLE } })),
       })),
     };
-    const r = await explicar(
-      { ...entrada, top: [conRol, ...resto] },
-      {
-        llm: redactorHonesto((zona, b) => {
-          if (zona === primera.zona) b.texto += " Hay 86 referencias.";
-        }),
-      },
-    );
-    expect(r.problemas).toContain(`${primera.zona}: cifra fuera de la evidencia citada: 86`);
-    expect(r.explicacion.porZona[0].texto).not.toContain("86 referencias");
-  });
-
-  it("sí admite las cifras del detalle fuera de la lista de referencias, como un rango", async () => {
-    const [primera, ...resto] = entrada.top;
-    const conRango = {
-      ...primera,
-      resultados: primera.resultados.map((r) => ({
-        ...r,
-        evidencia: r.evidencia.map((e) => ({ ...e, fuente: { ...e.fuente, detalle: "Rango en la comuna: 120 a 480; referencias: rol 15103-86-1" } })),
-      })),
-    };
-    const r = await explicar(
-      { ...entrada, top: [conRango, ...resto] },
-      {
-        llm: redactorHonesto((zona, b) => {
-          if (zona === primera.zona) b.texto += " El rango va de 120 a 480.";
-        }),
-      },
-    );
-    expect(r.problemas.filter((p) => p.startsWith(primera.zona))).toEqual([]);
-    expect(r.explicacion.porZona[0].texto).toContain("de 120 a 480");
+    const llm = redactorHonesto((zona, b) => {
+      if (zona === primera.zona) b.texto += " Hay 8 locales y 13 propiedades.";
+    });
+    const r = await explicar({ ...entrada, top: [conDetalle, ...resto] }, { llm });
+    expect(llm.llamadas[0].usuario).not.toContain("13123");
+    expect(llm.llamadas[0].usuario).not.toContain("15103");
+    expect(r.problemas).toContain(`${primera.zona}: cifra fuera de la evidencia citada: 8`);
+    expect(r.explicacion.porZona[0].texto).not.toContain("8 locales");
+    expect(r.explicacion.porZona[0].citas.some((c) => c.detalle === DETALLE)).toBe(true);
   });
 
   it("registra cuando el LLM no entrega borrador para una zona", async () => {

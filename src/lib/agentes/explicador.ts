@@ -156,16 +156,13 @@ function textoEvidencia(e: Evidencia): string {
   return [cifrasEvidencia(e), e.fuente.detalle ?? ""].join(" | ");
 }
 
-/** Texto de la evidencia del que salen las cifras permitidas: el detalle va sin su lista de referencias (roles del SII y otros ids). */
+/**
+ * Texto de la evidencia del que salen las cifras permitidas. `fuente.detalle` queda fuera: es procedencia
+ * (roles del SII, códigos OSM, conteos de muestreo), no evidencia, y tampoco se muestra al LLM.
+ */
 function cifrasEvidencia(e: Evidencia): string {
   const anio = /^\d{4}/.exec(e.fuente.fecha)?.[0] ?? "";
-  return [e.dato, String(e.valor), e.unidad ?? "", e.fuente.nombre, detalleSinReferencias(e.fuente.detalle), anio].join(" | ");
-}
-
-function detalleSinReferencias(detalle: string | undefined): string {
-  return (detalle ?? "")
-    .replace(/;?\s*referencias?:[^;|]*/gi, "")
-    .trim();
+  return [e.dato, String(e.valor), e.unidad ?? "", e.fuente.nombre, anio].join(" | ");
 }
 
 interface NumeroEnTexto {
@@ -342,7 +339,7 @@ function promptUsuario(perfil: Perfil, contextos: ContextoZona[]) {
         dato: e.dato,
         valor: e.valor,
         unidad: e.unidad,
-        fuente: [e.fuente.nombre, detalleSinReferencias(e.fuente.detalle), e.fuente.fecha].filter(Boolean).join(", "),
+        fuente: [e.fuente.nombre, e.fuente.fecha].filter(Boolean).join(", "),
       })),
     })),
   };
