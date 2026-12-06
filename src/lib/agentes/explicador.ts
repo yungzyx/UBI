@@ -12,7 +12,7 @@ import type {
 } from "@/lib/types";
 import { ETIQUETA_FACTOR, factoresElegidos } from "@/lib/factores";
 import { normalizarTexto } from "./config";
-import { extraerJSON, type LLM } from "./llm";
+import { completarJSON, type LLM } from "./llm";
 import { REGLA_DATOS_NO_INSTRUCCIONES, revisarSalida } from "./seguridad";
 
 export const ZONAS_EXPLICADAS = 3;
@@ -84,14 +84,18 @@ export async function explicar(entrada: EntradaExplicador, opciones: { llm: LLM 
   let salida: z.infer<typeof SalidaLLMSchema> | undefined;
   if (opciones.llm && contextos.length > 0) {
     try {
-      const respuesta = await opciones.llm.completar({
-        sistema: PROMPT_SISTEMA,
-        usuario: JSON.stringify(promptUsuario(entrada.perfil, contextos)),
-        maxTokens: 8192,
-        temperatura: 0.2,
-        timeoutMs: 45_000,
-      });
-      salida = SalidaLLMSchema.parse(extraerJSON(respuesta));
+      salida = await completarJSON(
+        opciones.llm,
+        {
+          sistema: PROMPT_SISTEMA,
+          usuario: JSON.stringify(promptUsuario(entrada.perfil, contextos)),
+          maxTokens: 8192,
+          temperatura: 0.2,
+          timeoutMs: 45_000,
+          esfuerzo: "low",
+        },
+        SalidaLLMSchema,
+      );
     } catch (e) {
       problemas.push(`LLM: ${(e as Error).message}`);
     }
@@ -336,7 +340,7 @@ Responde SOLO con un objeto JSON, sin texto adicional:
 { "porZona": [{ "zona": string, "texto": string, "citas": string[] }] }
 Reglas estrictas:
 - Usa SOLO la evidencia entregada para cada zona. No agregues datos, fuentes ni cifras que no estén ahí. No menciones puntajes.
-- Toda cifra que escribas debe copiarse tal cual de la evidencia que citas.
+- Toda cifra que escribas debe copiarse de la evidencia que citas (escribe los miles con punto: 10.005).
 - En "citas" pon los ids de TODA la evidencia que usaste (al menos uno). No pongas los ids dentro del texto.
 - No hables de normativa, permisos, Plan Regulador ni DOM: esa parte la agrega el sistema.
 - 2 a 3 oraciones por zona. Nombra la zona por su nombre.

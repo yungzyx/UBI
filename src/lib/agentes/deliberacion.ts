@@ -12,7 +12,7 @@ import type {
   ZonaRankeada,
 } from "@/lib/types";
 import { AVISO_DOM, deduplicar, fraseEvidencia, limpiarTexto, marcarEjemplo, validarContraEvidencia } from "./explicador";
-import { extraerJSON, type LLM } from "./llm";
+import { completarJSON, type LLM } from "./llm";
 import { REGLA_DATOS_NO_INSTRUCCIONES } from "./seguridad";
 
 /**
@@ -98,14 +98,11 @@ export async function deliberar(entrada: EntradaDeliberacion, opciones: { llm: L
     salida = cache.get(usuario);
     if (!salida) {
       try {
-        const respuesta = await opciones.llm.completar({
-          sistema: PROMPT_SISTEMA,
-          usuario,
-          maxTokens: 8192,
-          temperatura: 0,
-          timeoutMs: 45_000,
-        });
-        salida = SalidaLLMSchema.parse(extraerJSON(respuesta));
+        salida = await completarJSON(
+          opciones.llm,
+          { sistema: PROMPT_SISTEMA, usuario, maxTokens: 8192, temperatura: 0, timeoutMs: 45_000, esfuerzo: "low" },
+          SalidaLLMSchema,
+        );
         if (cache.size >= MAX_CACHE) cache.delete(cache.keys().next().value!);
         cache.set(usuario, salida);
       } catch (e) {

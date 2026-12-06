@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { crearLLM } from "@/lib/agentes/llm";
+import { z } from "zod";
+import { completarJSON, crearLLM, ErrorLLM } from "@/lib/agentes/llm";
+import { llmFalso, llmQueFalla } from "./llm-falso";
 
 function fetchOpenAI() {
   const fetchFalso = vi.fn(async (_url: string, _init: RequestInit) =>
@@ -59,5 +61,44 @@ describe("crearLLM", () => {
     expect(url).toBe("https://api.openai.com/v1/chat/completions");
     expect(JSON.parse(String(init.body))).toMatchObject({ model: "gpt-4o-mini", max_tokens: 4096 });
     expect(llm!.nombre).toBe("openai:gpt-4o-mini");
+  });
+});
+
+describe("completarJSON", () => {
+  const schema = z.object({ ok: z.boolean() });
+
+  it("reintenta una vez si el JSON viene mal y avisa al modelo", async () => {
+    const respuestas = ['{"ok": tr', '{"ok": true}'];
+    const llm = llmFalso(() => respuestas.shift()!);
+    await expect(completarJSON(llm, { sistema: "S", usuario: "U" }, schema)).resolves.toEqual({ ok: true });
+    expect(llm.llamadas).toHaveLength(2);
+    expect(llm.llamadas[1].sistema).toMatch(/^S\n.*JSON válido/);
+    expect(llm.llamadas[1].usuario).toBe("U");
+  });
+
+  it("reintenta si el JSON no cumple el esquema y se rinde tras el segundo intento", async () => {
+    const llm = llmFalso('{"ok": "si"}');
+    await expect(completarJSON(llm, { sistema: "S", usuario: "U" }, schema)).rejects.toThrow();
+    expect(llm.llamadas).toHaveLength(2);
+  });
+
+  it("no reintenta errores de red", async () => {
+    const llm = llmQueFalla(new ErrorLLM("timeout", "red"));
+    await expect(completarJSON(llm, { sistema: "S", usuario: "U" }, schema)).rejects.toThrow("timeout");
+    expect(llm.llamadas).toHaveLength(1);
+  });
+});
+
+describe("esfuerzo de razonamiento", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it.each([
+    ["inkling-2-mini", "low"],
+    ["gpt-4o-mini", undefined],
+  ])("con %s envía reasoning_effort = %s", async (modelo, esperado) => {
+    const fetchFalso = fetchOpenAI();
+    const llm = crearLLM({ LLM_API_KEY: "k", LLM_PROVIDER: "openai", LLM_MODEL: modelo });
+    await llm!.completar({ sistema: "s", usuario: "u", esfuerzo: "low" });
+    expect(JSON.parse(String(fetchFalso.mock.calls[0][1].body)).reasoning_effort).toBe(esperado);
   });
 });

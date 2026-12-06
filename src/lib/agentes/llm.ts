@@ -1,3 +1,5 @@
+import type { ZodType } from "zod";
+
 export type ProveedorLLM = "anthropic" | "openai";
 
 export const PROVEEDOR_POR_DEFECTO: ProveedorLLM = "openai";
@@ -16,6 +18,17 @@ export interface PeticionLLM {
   maxTokens?: number;
   temperatura?: number;
   timeoutMs?: number;
+  /**
+   * Cuánto razona el modelo antes de responder. Inkling 2 Mini razona por defecto y puede gastar
+   * casi todo `maxTokens` pensando (respuesta cortada o vacía). Solo se envía a modelos que lo
+   * soportan (`aceptaEsfuerzo`); el resto lo ignora.
+   */
+  esfuerzo?: "low" | "medium" | "high";
+}
+
+/** Modelos compatibles con OpenAI que aceptan `reasoning_effort` (otros, como gpt-4o-mini, responden 400). */
+export function aceptaEsfuerzo(modelo: string): boolean {
+  return /inkling/i.test(modelo);
 }
 
 export interface LLM {
@@ -87,6 +100,7 @@ function crearOpenAI(apiKey: string, modelo: string, timeoutMs: number, baseUrl?
           model: modelo,
           max_tokens: p.maxTokens ?? 4096,
           temperature: p.temperatura ?? 0,
+          ...(p.esfuerzo && aceptaEsfuerzo(modelo) ? { reasoning_effort: p.esfuerzo } : {}),
           messages: [
             { role: "system", content: p.sistema },
             { role: "user", content: p.usuario },
@@ -136,4 +150,26 @@ export function extraerJSON(texto: string): unknown {
   } catch (e) {
     throw new ErrorLLM(`JSON inválido del LLM: ${(e as Error).message}`, "json");
   }
+}
+
+const AVISO_REINTENTO =
+  "IMPORTANTE: tu respuesta anterior no era un JSON válido con la forma pedida. Responde SOLO con el objeto JSON, completo y bien cerrado, sin texto antes ni después.";
+
+/**
+ * Pide JSON al LLM y lo valida con `schema`. Si la respuesta no trae JSON válido o no cumple el
+ * esquema, reintenta (por defecto una vez) avisándole al modelo. Los errores de red, HTTP o timeout
+ * no se reintentan: sumarían latencia y los cubre el respaldo de cada agente.
+ */
+export async function completarJSON<T>(llm: LLM, peticion: PeticionLLM, schema: ZodType<T>, intentos = 2): Promise<T> {
+  let ultimo: unknown;
+  for (let i = 0; i < intentos; i++) {
+    const p = i === 0 ? peticion : { ...peticion, sistema: `${peticion.sistema}\n${AVISO_REINTENTO}` };
+    const respuesta = await llm.completar(p);
+    try {
+      return schema.parse(extraerJSON(respuesta));
+    } catch (e) {
+      ultimo = e;
+    }
+  }
+  throw ultimo;
 }
