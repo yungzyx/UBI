@@ -1,7 +1,7 @@
 import type { Polygon, MultiPolygon } from "geojson";
 
 export interface Fuente {
-  nombre: string;        // "PRC Ñuñoa, Ordenanza Local", "Censo 2024 INE", "OpenStreetMap"
+  nombre: string;        // "PRC Providencia, Ordenanza Local", "Censo 2024 INE", "OpenStreetMap"
   detalle?: string;      // artículo, tabla, capa o consulta
   url?: string;
   fecha: string;         // vigencia o fecha de descarga, ISO
@@ -11,7 +11,7 @@ export type Dimension = "normativa" | "demanda" | "competencia" | "costo" | "acc
 export type DimensionPonderada = Exclude<Dimension, "normativa">;
 
 export interface Perfil {                       // salida del Intérprete, validada con Zod
-  giro: string;                                 // código interno del giro del demo, ej. "cafeteria"
+  giro: string;                                 // código interno del giro del demo, ej. "restaurante"
   descripcionGiro: string;
   publicoObjetivo: string[];                    // ej. ["familias_jovenes"]
   presupuestoArriendoMensualCLP?: number;
@@ -20,12 +20,12 @@ export interface Perfil {                       // salida del Intérprete, valid
   textoOriginal: string;
 }
 
-export interface Zona {                         // unidad de análisis (manzana INE o hexágono)
+export interface Zona {                         // unidad de análisis: manzana del Censo partida por zona PRC
   id: string;
   nombre?: string;
   geometria: Polygon | MultiPolygon;
   centroide: [number, number];                  // [lng, lat]
-  zonaPRC?: string;                             // código de zona del PRC, ej. "Z-3"
+  zonaPRC?: string;                             // sigla de la ordenanza, ej. "UpR y Er"; sin ella → "ambiguo"
 }
 
 export interface Evidencia {

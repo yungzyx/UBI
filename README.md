@@ -11,7 +11,12 @@ Otros tracks de la hackathon: Gobierno listo para agentes, Infraestructura para 
 
 ## Proyecto
 
-UBI es una plataforma donde cualquier empresa describe lo que quiere lograr y un sistema de agentes le recomienda el mejor lugar para instalarse, explica con datos reales por qué y la conecta con locales disponibles donde su giro está permitido. El contexto completo está en [AGENTS.md](AGENTS.md) y los contratos entre módulos en [docs/CONTRATOS.md](docs/CONTRATOS.md).
+El emprendedor describe su negocio con sus palabras y UBI le recomienda las mejores zonas para instalarse, explica con datos reales por qué (Censo 2024, Plan Regulador, OpenStreetMap, SII) y le muestra locales disponibles donde su giro está permitido. El demo es un **restaurante en Providencia**: 1.523 zonas reales, con el Plan Regulador como veto.
+
+- [AGENTS.md](AGENTS.md): contexto completo, arquitectura, datos, estado y pendientes por persona. **Es la fuente de verdad.**
+- [docs/CONTRATOS.md](docs/CONTRATOS.md): tipos y APIs entre módulos.
+- [docs/decisiones/](docs/decisiones/): decisiones de diseño (departamentos de agentes y consenso).
+- [scripts/datos/README.md](scripts/datos/README.md): cómo se construyen las zonas y de dónde sale cada dato.
 
 ## Cómo correrlo
 
@@ -45,17 +50,24 @@ El proveedor es **Inkling 2 Mini** de Velum Labs, compatible con la API de OpenA
 
 ## Estructura
 
-- `src/lib/types.ts`: tipos compartidos, copia literal de [docs/CONTRATOS.md](docs/CONTRATOS.md). Si los cambias, actualiza ese archivo y los mocks en el mismo commit.
-- `data/mock/`: datos de ejemplo tipados para trabajar en paralelo mientras los módulos reales no existen: `resultado-analisis.json` (8 zonas hexagonales ficticias en Ñuñoa, top 3 y una zona descartada por normativa; Ñuñoa y «cafetería» son solo relleno mientras la comuna y el giro del demo siguen por confirmar), `zonas.json` (geometrías de esas zonas) y `avisos.json` (5 avisos con Sello). Todo es «dato de ejemplo» y sus fuentes van marcadas como mock. `tests/mocks.test.ts` los valida contra los tipos con Zod.
-- `src/lib/mock.ts`: los mocks importados con sus tipos.
-- `POST /api/analizar` y `GET /api/avisos`: stubs que devuelven los mocks.
-- `src/app/(ui)/page.tsx`: página `/` provisoria (título y JSON del mock); la reemplaza el módulo de Mapa, Marketplace y UX.
-- Cada carpeta de la tabla de dueños existe con un `index.ts` o `.gitkeep` vacío.
+- `src/lib/types.ts`: tipos compartidos, copia literal del bloque de tipos de [docs/CONTRATOS.md](docs/CONTRATOS.md). Si los cambias, actualiza ese archivo y los mocks en el mismo commit.
+- `src/app/api/analizar/` → `src/lib/agentes/`: el pipeline real: Intérprete, motor, Explicador y plan B (`endpoint.ts`, `analizar.ts`).
+- `src/lib/motor/`: ranking (`index.ts`), registro de evaluadores (`registro.ts`) y radio por ubicación (`ubicacion.ts`).
+- `src/lib/evaluadores/`: Demanda, Competencia, Costo y Accesibilidad. `src/lib/normativa/`: veto del PRC y Sello UBI.
+- `src/lib/zonas.ts`: carga las 1.523 zonas de `data/zonas.geojson`.
+- `data/`: datos precargados (zonas, PRC, censo, OSM, costo). `data/demo-cache/`: los 3 casos del plan B y su generador.
+- `data/mock/` y `src/lib/mock.ts`: datos **ficticios** (8 hexágonos en Ñuñoa) solo para tests y para la UI sin backend. `tests/mocks.test.ts` los valida contra los tipos.
+- **Todavía provisorio en `main`:** `src/app/(ui)/page.tsx` muestra el JSON del mock y `GET /api/avisos` devuelve `avisosMock`. Las versiones reales están en las ramas `ui/pantalla-principal` y `ui/marketplace` (pendientes 1 y 2 de AGENTS.md).
+
+### Plan B
+Si falla el LLM o el pipeline, `POST /api/analizar` sirve uno de los 3 casos de `data/demo-cache/` cuando el texto coincide exacto. Para forzarlo, usa `UBI_PLAN_B=1` en `.env`, `?planB=1`, el header `x-ubi-plan-b: 1` o `planB: true` en el body. Los textos de los casos están en la sección 4 de AGENTS.md.
 
 ## Deploy
 
 Pendiente: el deploy a Vercel aún no está configurado. Para activarlo, importa el repo en Vercel (framework Next.js, `pnpm install` y `pnpm build` se detectan solos) y carga las variables de `.env.example` en el proyecto.
 
 ## Equipo
+
+4 personas, todas con Claude Code y push directo a `main`. El reparto por persona está en la sección 9 de [AGENTS.md](AGENTS.md).
 
 - [@yungzyx](https://github.com/yungzyx)
