@@ -91,7 +91,8 @@ describe("Radar del vector", () => {
 
   it("no dibuja radar con menos de 3 factores", async () => {
     const { RadarFactores } = await import("@/components/porque/RadarFactores");
-    const pesos = { ...resultado.perfil.pesos, demanda: 0.5, competencia: 0.5, atractores: 0, costo: 0, acceso_metro: 0, acceso_buses: 0, acceso_vehicular: 0 };
+    // Todos los factores del perfil en 0 salvo dos (el caso del plan B puede usar factores fuera de los 7 de base).
+    const pesos = { ...Object.fromEntries(Object.keys(resultado.perfil.pesos).map((f) => [f, 0])), demanda: 0.5, competencia: 0.5 } as typeof resultado.perfil.pesos;
     const html = renderToStaticMarkup(createElement(RadarFactores, { pesos, puntajes: resultado.top[0].puntajes, etiqueta: "Zona" }));
     expect(html).toBe("");
   });
