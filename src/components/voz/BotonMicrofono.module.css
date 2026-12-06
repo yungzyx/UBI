@@ -1,0 +1,161 @@
+.contenedor {
+  position: relative;
+  display: inline-flex;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.6rem;
+  padding: 0.55rem 0.9rem;
+  border: 1.5px solid var(--borde-fuerte, #cbd5e1);
+  border-radius: 10px;
+  background: var(--panel, #fff);
+  color: var(--tinta, #0f172a);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    color 0.15s;
+}
+
+.boton:hover:not(:disabled) {
+  border-color: var(--acento, #1d4ed8);
+  color: var(--acento, #1d4ed8);
+}
+
+.boton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--acento-suave, #dbeafe);
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.boton[data-estado="grabando"] {
+  border-color: var(--rojo, #dc2626);
+  background: var(--rojo-suave, #fef2f2);
+  color: var(--rojo, #dc2626);
+  font-variant-numeric: tabular-nums;
+}
+
+.boton[data-estado="grabando"]:hover:not(:disabled) {
+  border-color: var(--rojo, #dc2626);
+  color: #991b1b;
+}
+
+.boton[data-estado="transcribiendo"],
+.boton[data-estado="pidiendo_permiso"] {
+  opacity: 1;
+  border-color: var(--acento, #1d4ed8);
+  background: var(--acento-suave, #dbeafe);
+  color: var(--acento-oscuro, #1e3a8a);
+}
+
+.boton[data-estado="no_disponible"] {
+  border-style: dashed;
+  color: var(--tinta-tenue, #64748b);
+}
+
+.boton[data-estado="no_disponible"]:hover {
+  border-color: var(--borde-fuerte, #cbd5e1);
+  color: var(--tinta-tenue, #64748b);
+}
+
+.icono {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.punto {
+  position: relative;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--rojo, #dc2626);
+  flex-shrink: 0;
+}
+
+.punto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--rojo, #dc2626);
+  animation: latido 1.2s ease-out infinite;
+}
+
+@keyframes latido {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2.5px solid rgba(29, 78, 216, 0.25);
+  border-top-color: var(--acento, #1d4ed8);
+  animation: girar 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.aviso {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 5;
+  width: max-content;
+  max-width: 17rem;
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: var(--sombra, 0 4px 16px rgba(15, 23, 42, 0.12));
+}
+
+.aviso[data-tipo="error"] {
+  background: var(--rojo-suave, #fef2f2);
+  border: 1px solid #fecaca;
+  color: #7f1d1d;
+}
+
+.aviso[data-tipo="info"] {
+  background: var(--verde-suave, #f0fdf4);
+  border: 1px solid #bbf7d0;
+  color: #14532d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .punto::after,
+  .spinner {
+    animation: none;
+  }
+}
