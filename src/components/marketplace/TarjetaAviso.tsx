@@ -5,6 +5,7 @@ import type { AvisoConSello, Perfil } from "@/lib/types";
 import { calcularCalce, giroPermitido } from "./calce";
 import { DatoDeEjemplo } from "./DatoDeEjemplo";
 import { FotoAviso } from "./FotoAviso";
+import { OrigenAviso } from "./OrigenAviso";
 import { formatoCLP, formatoM2 } from "./formato";
 import { PlanTramites } from "@/components/porque/PlanTramites";
 import { SelloUBI } from "./SelloUBI";
@@ -41,18 +42,23 @@ export function TarjetaAviso({ aviso, giro, perfil, tramites }: Props) {
     { texto: textoPrecio(desglose.precio, aviso, perfil), ok: desglose.precio === 100 },
     { texto: textoSuperficie(desglose.superficie, aviso, perfil), ok: desglose.superficie === 100 },
   ].filter((m): m is { texto: string; ok: boolean } => m.texto !== null);
+  const ejemplo = aviso.datoDeEjemplo;
   const nivel = aviso.calce >= 75 ? s.calceAlto : aviso.calce >= 40 ? s.calceMedio : s.calceBajo;
 
   return (
     <article className={`${s.tarjeta} ${permitido ? "" : s.tarjetaBloqueada}`}>
-      <FotoAviso src={aviso.fotos[0]} alt={`Foto del local en ${aviso.direccion}`} />
+      <FotoAviso
+        src={aviso.fotos[0]}
+        alt={`Foto del local en ${aviso.direccion}`}
+        marca={aviso.origen ? `Foto · ${aviso.origen.portal}` : undefined}
+      />
       <div className={s.tarjetaCuerpo}>
         <div className={s.tarjetaTitulo}>
           <div>
             <h3 className={s.direccion}>{aviso.direccion}</h3>
             <p className={s.uso}>
               {aviso.usoActual}
-              {aviso.rolSII ? ` · Rol SII ${aviso.rolSII}` : ""} <DatoDeEjemplo />
+              {aviso.rolSII ? ` · Rol SII ${aviso.rolSII}` : ""} <DatoDeEjemplo visible={ejemplo} />
             </p>
           </div>
           <div className={`${s.calce} ${nivel}`} title="Calce con tu perfil, de 0 a 100">
@@ -64,13 +70,13 @@ export function TarjetaAviso({ aviso, giro, perfil, tramites }: Props) {
         <dl className={s.datos}>
           <div>
             <dt>
-              Superficie <DatoDeEjemplo />
+              Superficie <DatoDeEjemplo visible={ejemplo} />
             </dt>
             <dd>{formatoM2(aviso.superficieM2)}</dd>
           </div>
           <div>
             <dt>
-              Arriendo mensual <DatoDeEjemplo />
+              Arriendo mensual <DatoDeEjemplo visible={ejemplo} />
             </dt>
             <dd>{formatoCLP(aviso.precioArriendoMensualCLP)}</dd>
           </div>
@@ -88,8 +94,10 @@ export function TarjetaAviso({ aviso, giro, perfil, tramites }: Props) {
 
         <SelloUBI sello={aviso.sello} giro={giro} />
 
+        <OrigenAviso aviso={aviso} />
+
         <p className={s.contacto}>
-          Contacto: {aviso.contacto} <DatoDeEjemplo />
+          Contacto: {aviso.contacto} <DatoDeEjemplo visible={ejemplo} />
         </p>
 
         {permitido ? (

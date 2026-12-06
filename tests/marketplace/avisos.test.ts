@@ -128,3 +128,64 @@ describe("data/avisos.geojson", () => {
     expect(negativos.length).toBeLessThanOrEqual(3);
   });
 });
+
+describe("locales de ejemplo en zonas sin avisos", () => {
+  const avisos = [aviso("ideal", [-70.612, -33.462], 1_200_000, 90)];
+
+  it("agrega un local de ejemplo en cada zona pedida sin avisos, marcado como tal", () => {
+    const r = construirAvisosConSello(avisos, zonas, { giro: "restaurante", zonas: ["z-comercial", "z-residencial"] });
+    expect(r.map((a) => a.id).sort()).toEqual(["ejemplo-z-residencial", "ideal"]);
+    const ejemplo = r.find((a) => a.id === "ejemplo-z-residencial")!;
+    expect(ejemplo.datoDeEjemplo).toBe(true);
+    expect(ejemplo.zona).toBe("z-residencial");
+    expect(asignarZona(ejemplo.coordenadas, zonas)?.id).toBe("z-residencial");
+    expect(ejemplo.sello.zonaPRC).toBe("UR");
+  });
+
+  it("es determinista y no rellena sin zonas pedidas o con rellenar: false", () => {
+    const una = construirAvisosConSello(avisos, zonas, { zonas: ["z-residencial"] });
+    const otra = construirAvisosConSello(avisos, zonas, { zonas: ["z-residencial"] });
+    expect(una).toEqual(otra);
+    expect(construirAvisosConSello(avisos, zonas, {}).map((a) => a.id)).toEqual(["ideal"]);
+    expect(construirAvisosConSello(avisos, zonas, { zonas: ["z-residencial"], rellenar: false })).toEqual([]);
+  });
+
+  it("a igual calce pone primero el aviso real", () => {
+    const r = construirAvisosConSello(
+      [aviso("real", [-70.612, -33.462], 5_000_000, 90)].map((a) => ({ ...a, datoDeEjemplo: false })),
+      zonas,
+      { zonas: ["z-comercial", "z-residencial"] },
+    );
+    expect(r[0].datoDeEjemplo).toBe(false);
+  });
+});
+
+describe("avisos reales de portales", () => {
+  it("se ubican en las cuatro comunas, con su portal y enlace, sin marca de ejemplo", async () => {
+    const { avisosReales } = await import("@/components/marketplace/avisosReales");
+    const { buscarAvisosConSello } = await import("@/components/marketplace/avisos");
+    const reales = avisosReales();
+    expect(reales.length).toBeGreaterThan(200);
+    for (const a of reales) {
+      expect(a.datoDeEjemplo).toBe(false);
+      expect(a.origen?.url).toMatch(/^https:\/\//);
+      expect(a.superficieM2).toBeGreaterThan(0);
+      expect(a.precioArriendoMensualCLP).toBeGreaterThan(0);
+    }
+    const conSello = buscarAvisosConSello({ giro: "restaurante" }).filter((a) => !a.datoDeEjemplo);
+    const comunas = new Set(conSello.map((a) => a.zona.slice(3, 8)));
+    expect([...comunas].sort()).toEqual(["13110", "13114", "13120", "13123"]);
+  });
+});
+
+describe("buscarAviso (trámites)", () => {
+  it("encuentra un aviso real y regenera un local de ejemplo desde su id", async () => {
+    const { buscarAviso } = await import("@/components/marketplace/avisos");
+    const { avisosReales } = await import("@/components/marketplace/avisosReales");
+    const real = avisosReales()[0];
+    expect(buscarAviso(real.id)?.id).toBe(real.id);
+    const ejemplo = buscarAviso("ejemplo-mz-13123021005011");
+    expect(ejemplo).toMatchObject({ datoDeEjemplo: true, zonaPRC: "UpR y Er" });
+    expect(buscarAviso("ejemplo-no-existe")).toBeUndefined();
+  });
+});

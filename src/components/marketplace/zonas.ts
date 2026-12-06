@@ -1,9 +1,10 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { booleanPointInPolygon, centroid, point } from "@turf/turf";
 import { z } from "zod";
 import type { Zona } from "@/lib/types";
 import { zonasMock } from "@/lib/mock";
+import { zonasUBI } from "@/lib/zonas";
 
 export const RUTA_ZONAS_GEOJSON = path.join(process.cwd(), "data", "zonas.geojson");
 
@@ -40,9 +41,9 @@ export function hayZonasReales(): boolean {
   return existsSync(RUTA_ZONAS_GEOJSON);
 }
 
+/** Zonas de todas las comunas cargadas (Providencia, Ñuñoa, Las Condes y La Florida). Sin datos, las mock. */
 export function cargarZonas(): Zona[] {
-  if (hayZonasReales()) return parsearZonasGeojson(JSON.parse(readFileSync(RUTA_ZONAS_GEOJSON, "utf8")));
-  return zonasMock;
+  return hayZonasReales() ? zonasUBI() : zonasMock;
 }
 
 export function asignarZona(coordenadas: [number, number], zonas: Zona[]): Zona | undefined {

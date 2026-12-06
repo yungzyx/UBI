@@ -23,7 +23,7 @@ Si dos personas tocan el mismo archivo: `git pull --rebase` antes de subir y res
   - Headers de la respuesta: `x-ubi-origen-perfil`, `x-ubi-origen-explicacion` y `x-ubi-origen-deliberacion` (LLM o respaldo), `x-ubi-plan-b` y `x-ubi-caso` cuando se sirvió el plan B.
   - Sin comuna ni ubicación en el texto se analizan **todas las comunas cargadas** y se muestra la comuna de la #1. Con comuna («en Ñuñoa») el top sale solo de esa comuna y, si la mejor zona del motor está en otra, viaja `comparacion` (y esa zona en `zonas`, la única ajena).
 - `POST /api/analizar/stream { texto, historial?, planB? }` → el mismo análisis, en vivo, como NDJSON (`application/x-ndjson`, una línea JSON por evento). Ver «Análisis en vivo» abajo. Es lo que usa la pantalla principal.
-- `GET /api/avisos?giro=&zonas=id1,id2&radio=&presupuesto=&superficieMin=` → `AvisoConSello[]`, ordenados por `calce`. Con `radio` (m) incluye también los avisos a esa distancia o menos del centroide de las zonas pedidas. `giro` es una fila de la tabla de usos (`Perfil.factores.giroNormativa`).
+- `GET /api/avisos?giro=&zonas=id1,id2&radio=&presupuesto=&superficieMin=` → `AvisoConSello[]`, ordenados por `calce`. Con `radio` (m) incluye también los avisos a esa distancia o menos del centroide de las zonas pedidas. Mezcla los avisos reales de `data/avisos/<comuna>.json` (4 comunas, `datoDeEjemplo: false`) con los predios de ejemplo de `data/avisos.geojson`; cada zona pedida sin ningún aviso recibe un local de ejemplo determinista (`id = "ejemplo-<zona.id>"`, precio = mediana del arriendo/m² real de su comuna). El Sello usa la tabla de usos de la comuna de la zona. A igual `calce`, primero los reales. `giro` es una fila de la tabla de usos (`Perfil.factores.giroNormativa`).
 
 ## Catálogo de factores
 - `FactorId` es el catálogo fijo (`src/lib/factores.ts`: `FACTORES`, etiquetas y descripciones). El Intérprete elige cuáles aplican (`Perfil.pesos[f] > 0`), sus parámetros y una justificación por factor; el código valida etiquetas OSM contra `data/osm/negocios-meta.json`, acota radios a 150-2000 m y solo acepta un `giroNormativa` que exista en `data/prc-usos.json`.
@@ -271,16 +271,18 @@ export interface ComparacionPreferencia {
 }
 
 export interface Aviso {
-  id: string;
-  direccion: string;                            // predio real
+  id: string;                                   // real: "<portal>-<hash>"; ejemplo: "ejemplo-<zona.id>" o "aviso-prov-NN"
+  direccion: string;
   rolSII?: string;
   coordenadas: [number, number];
   superficieM2: number;
-  precioArriendoMensualCLP: number;             // dato de ejemplo
+  precioArriendoMensualCLP: number;             // precio pedido en el aviso (o de ejemplo)
   usoActual: string;
-  fotos: string[];                              // dato de ejemplo
-  contacto: string;                             // dato de ejemplo
-  datoDeEjemplo: true;
+  fotos: string[];
+  contacto: string;
+  datoDeEjemplo: boolean;                       // true: ficticio, se marca «dato de ejemplo»; false: publicado en un portal
+  origen?: { portal: string; url: string; fecha: string }; // solo reales: portal, aviso original, fecha de extracción
+  descripcion?: string;
 }
 
 export interface SelloUBI {

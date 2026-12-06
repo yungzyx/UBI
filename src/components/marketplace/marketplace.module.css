@@ -418,3 +418,14 @@
   font-size: 0.8125rem;
   color: var(--no);
 }
+
+.origen {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.origen a {
+  color: inherit;
+  text-decoration: underline;
+}

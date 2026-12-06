@@ -1,4 +1,4 @@
-import { cargarAvisos } from "@/components/marketplace/avisos";
+import { buscarAviso } from "@/components/marketplace/avisos";
 import { atenderTramites } from "@/lib/agentes/endpoint-tramites";
 import { crearLLM } from "@/lib/agentes/llm";
 import { cargarTablaTramites } from "@/lib/tramites";
@@ -12,6 +12,7 @@ export async function POST(req: Request) {
     llm: crearLLM(),
     obtenerZonas: zonasUBI,
     obtenerTabla: () => cargarTablaTramites(),
-    obtenerAvisos: cargarAvisos,
+    obtenerAvisos: () => [],
+    obtenerAviso: buscarAviso,
   });
 }

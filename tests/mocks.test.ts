@@ -147,7 +147,9 @@ const avisoConSello: z.ZodType<AvisoConSello> = z.strictObject({
   usoActual: z.string(),
   fotos: z.array(z.string()),
   contacto: z.string(),
-  datoDeEjemplo: z.literal(true),
+  datoDeEjemplo: z.boolean(),
+  origen: z.strictObject({ portal: z.string(), url: z.string(), fecha: z.string() }).optional(),
+  descripcion: z.string().optional(),
   zona: z.string(),
   sello: z.strictObject({
     girosPermitidos: z.array(z.string()),

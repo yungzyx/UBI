@@ -286,7 +286,7 @@ export interface ParametrosFactores {
 | Gastronomía, Metro, paraderos, vías, límite comunal | `data/osm/*.json` | OpenStreetMap vía Overpass |
 | Valor del suelo | `data/costo/*.json` | SII vía Croma; avisos como respaldo |
 | Lugares de referencia («Metro Manuel Montt») | `data/demo-cache/lugares-providencia.json` | OpenStreetMap |
-| Locales del marketplace | `data/avisos.geojson` (rama `ui/marketplace`) | 16 predios reales de OSM con su zona PRC. **Precios, fotos y contacto son dato de ejemplo** |
+| Locales del marketplace | `data/avisos/<comuna>.json` + `data/avisos.geojson` | Avisos reales de Toctoc y Chilepropiedades en las 4 comunas (precio pedido, foto y enlace al original) más 16 predios de OSM con datos de ejemplo. Las zonas pedidas sin avisos reciben un local de ejemplo generado (`ejemplo-<zona>`). **Todo lo de ejemplo se marca en pantalla** |
 | Trámites, permisos y patentes (8) | `data/tramites.json` | Leyes, ordenanzas y páginas oficiales (SII, SEREMI de Salud, Municipalidad de Providencia, ChileAtiende). **Escrito y verificado a mano**, con fuente por trámite |
 | Matriz zona × factor precalculada (Costo, Metro, Buses y Auto, ~10.000 zonas) | `data/precalculado/factores-lugar.json` | Los mismos evaluadores del motor, vía `bun scripts/datos/precalcular-factores.ts`. **Regenerarla si cambian las zonas o esos datos**: `tests/motor-precalculado.test.ts` falla si quedó desactualizada |
 | Mocks para tests y UI sin backend | `data/mock/` | Ficticios: 8 hexágonos en Ñuñoa. **No se usan en el flujo real** |
@@ -306,7 +306,7 @@ export interface ParametrosFactores {
 - **Sello UBI:** cada aviso se cruza con el PRC (con el mismo filtro normativo del evaluador) y muestra los giros permitidos en esa dirección. Siempre indica su fuente y que la confirmación final corresponde a la DOM.
 - **Cierre:** la empresa elige un local de una zona recomendada → «Reservar visita» → pago de reserva en modo demostración, marcado como tal.
 - **Ingresos (pitch):** comisión por cierre pagada por el propietario, plan para empresas grandes y avisos destacados.
-- **No se scrapean portales inmobiliarios** (riesgo legal).
+- **Avisos de portales (dom 06:00):** el marketplace muestra los avisos extraídos de Toctoc y Chilepropiedades tal como se publicaron (foto, precio pedido, corredora) con enlace al original y fecha de extracción. Antes la regla era no scrapear portales por riesgo legal: se cambió a pedido del equipo, y el riesgo sigue (fotos y textos son de terceros). Donde no hay avisos se muestra un local de ejemplo marcado.
 
 ---
 

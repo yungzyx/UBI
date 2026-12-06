@@ -3,7 +3,7 @@
 import { useState } from "react";
 import s from "./marketplace.module.css";
 
-export function FotoAviso({ src, alt }: { src?: string; alt: string }) {
+export function FotoAviso({ src, alt, marca = "Foto · dato de ejemplo" }: { src?: string; alt: string; marca?: string }) {
   const [fallo, setFallo] = useState(false);
   return (
     <div className={s.foto}>
@@ -14,7 +14,7 @@ export function FotoAviso({ src, alt }: { src?: string; alt: string }) {
           ▦
         </div>
       )}
-      <span className={s.fotoMarca}>Foto · dato de ejemplo</span>
+      <span className={s.fotoMarca}>{marca}</span>
     </div>
   );
 }

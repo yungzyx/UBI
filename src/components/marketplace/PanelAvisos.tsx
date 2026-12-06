@@ -90,7 +90,8 @@ export function PanelAvisos({ zonas, giro, perfil, titulo = "Locales disponibles
         </div>
       )}
       <p className={s.nota}>
-        Superficie, uso, precio, fotos y contacto son datos de ejemplo. No se publican avisos de portales.
+        Los avisos reales vienen de Toctoc y Chilepropiedades: precios pedidos, confirmar en el aviso original. Donde
+        no hay avisos publicados mostramos un local de ejemplo, marcado como «dato de ejemplo».
       </p>
     </section>
   );

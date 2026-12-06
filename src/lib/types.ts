@@ -170,15 +170,19 @@ export interface ComparacionPreferencia {
 
 export interface Aviso {
   id: string;
-  direccion: string;                            // predio real
+  direccion: string;
   rolSII?: string;
   coordenadas: [number, number];
   superficieM2: number;
-  precioArriendoMensualCLP: number;             // dato de ejemplo
+  precioArriendoMensualCLP: number;             // precio pedido en el aviso (o de ejemplo)
   usoActual: string;
-  fotos: string[];                              // dato de ejemplo
-  contacto: string;                             // dato de ejemplo
-  datoDeEjemplo: true;
+  fotos: string[];
+  contacto: string;
+  /** true: local de ejemplo (precio, fotos y contacto inventados); false: aviso publicado en un portal. */
+  datoDeEjemplo: boolean;
+  /** Solo avisos reales: portal, enlace al aviso original y fecha de extracción. */
+  origen?: { portal: string; url: string; fecha: string };
+  descripcion?: string;
 }
 
 export interface SelloUBI {

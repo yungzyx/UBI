@@ -17,6 +17,8 @@ export interface DependenciasTramites {
   obtenerZonas: () => Zona[];
   obtenerTabla: () => TablaTramites | undefined;
   obtenerAvisos?: () => Aviso[];
+  /** Busca un aviso por id (incluye los locales de ejemplo, que no están en ninguna lista). */
+  obtenerAviso?: (id: string) => Aviso | undefined;
 }
 
 const texto = (max: number) => z.string().trim().min(1).max(max);
@@ -75,7 +77,7 @@ export async function atenderTramites(req: Request, deps: DependenciasTramites):
 
   let aviso: Aviso | undefined;
   if (avisoId) {
-    aviso = deps.obtenerAvisos?.().find((a) => a.id === avisoId);
+    aviso = deps.obtenerAviso?.(avisoId) ?? deps.obtenerAvisos?.().find((a) => a.id === avisoId);
     if (!aviso) return error(400, `El aviso ${avisoId} no existe.`);
   }
 
