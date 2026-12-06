@@ -31,7 +31,7 @@ La persona 2 lo agrega a `types.ts` y a este archivo en el mismo commit que el m
 ```ts
 export interface IntervencionAgente {
   departamento: Dimension;            // incluye "normativa" para explicar el veto
-  zona: string;                       // Zona.id de una zona del top (5 a 8)
+  zona: string;                       // Zona.id de una de `ResultadoAnalisis.finalistas`
   postura: "a_favor" | "en_contra" | "neutral";
   texto: string;                      // solo con la evidencia de ese departamento
   citas: Fuente[];

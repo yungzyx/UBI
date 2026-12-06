@@ -115,20 +115,22 @@ Los evaluadores **no son agentes**: son funciones de código. El proveedor LLM e
 Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/agentes-departamentos-vector.md).
 
 - **Departamentos:** cada evaluador es el departamento de su factor y calcula con código un valor de 0 a 100 por zona, con `evidencia` y `Fuente`.
-- **Vector por zona:** `ZonaRankeada.puntajes` guarda `{ demanda, competencia, costo, accesibilidad }`.
+- **Vector por zona:** `ZonaRankeada.puntajes` (y `ZonaDescartada.puntajes`) guarda `{ demanda, competencia, costo, accesibilidad }` como **percentil 0-100 entre las zonas analizadas**; el puntaje crudo de cada evaluador y su evidencia quedan en `resultados`.
 - **Veto:** Normativa no entra al vector. `permitido === false` → `ZonaDescartada`, con `puntajeSinFiltro` para el momento whoa. `"ambiguo"` se muestra en el mapa pero **nunca** entra al top.
 - **Consenso = motor:**
-  - normaliza los pesos del Perfil y calcula `puntajeFinal = Σ peso × puntaje`;
-  - si a una zona le falta una dimensión, ese peso se reparte entre las presentes;
+  - reescala cada departamento a su percentil entre las zonas analizadas (descartadas incluidas), para que los pesos pesen lo que dicen aunque un departamento venga comprimido dentro del radio;
+  - normaliza los pesos del Perfil y calcula `puntajeFinal = Σ peso × percentil`;
+  - si a una zona le falta una dimensión, ese peso se reparte entre las presentes; si un departamento ponderado lanza un error, se sigue sin él (si falla Normativa, entra el plan B);
+  - **finalistas** = las primeras 8 permitidas (`elegirFinalistas`, campo `ResultadoAnalisis.finalistas`): es la shortlist de la Deliberación, del recorte de evidencia y de la UI. Las ambiguas nunca son finalistas;
   - es determinista y testeado.
-- **Deliberación (opción A, vigente):** el LLM delibera solo sobre el top 5 a 8, en la voz de cada departamento, y no cambia números.
+- **Deliberación (opción A, vigente):** el LLM delibera solo sobre los `finalistas`, en la voz de cada departamento, y no cambia números.
   - La **opción B** (ajuste ±15% con fuente) rompe la regla 2: no se implementa salvo que el equipo lo pida.
 - **Nunca** un debate libre entre LLMs decide el ranking ni el valor de un departamento: no es reproducible, no es comparable entre zonas y no escala a 1.523 zonas.
 
 ### Cómo puntúa cada departamento
-- **Demanda:** suma las personas de los tramos de edad del Censo que representan al público objetivo y escala con min-max dentro de la comuna (0 la zona con menos, 100 la con más). Si un público no se mide con el censo (por ejemplo, oficinistas), le pone 50 y lo anota en la evidencia.
+- **Demanda:** suma las personas de los tramos de edad del Censo que representan al público objetivo y que viven **a 400 m o menos** del centroide de la zona (el mismo radio de Competencia; no depende del tamaño del trozo de manzana), y escala con min-max dentro de la comuna. Si un público no se mide con el censo (por ejemplo, oficinistas), le pone 50 y lo anota en la evidencia.
 - **Competencia:** cuenta los locales gastronómicos de OSM a 400 m y asigna el puntaje por percentil inverso: menos competencia, más puntaje.
-- **Costo:** valor por m² del SII (vía Croma), con los avisos como respaldo. Más barato, más puntaje.
+- **Costo:** valor por m² del SII (vía Croma), con los avisos como respaldo. Más barato, más puntaje. **El presupuesto del Perfil no entra aquí** (no hay arriendo real por zona): se aplica en el marketplace, en el `calce` de cada aviso.
 - **Accesibilidad:** combina Metro (100 cerca, baja lineal con la distancia), paraderos en un radio y vía principal cercana (100 o 0).
 - **Normativa:** zona PRC de la zona → `data/prc-usos.json` → permitido, prohibido o ambiguo, con el artículo.
 
@@ -219,7 +221,8 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
 ### Hecho (en `main`)
 - **Datos base:** 1.523 zonas, PRC, Censo, OSM y costo.
 - **Evaluadores reales:** Normativa (veto y Sello), Demanda, Competencia, Costo y Accesibilidad.
-- **Motor:** veto, suma ponderada, ambiguas fuera del top y radio por ubicación. Tests y regresión del caso whoa con datos reales.
+- **Motor:** veto, percentiles por departamento, suma ponderada, ambiguas fuera del top, finalistas, radio por ubicación y departamentos que fallan sin tumbar el análisis. Tests y regresión del caso whoa con datos reales.
+- **`feat/cableado-final` integrada:** casos de demo con ubicación y recorte de evidencia sin ubicación (respuesta bajo el límite de Vercel), con los finalistas como shortlist.
 - **Agentes:** Intérprete (con ubicación) y Explicador validado.
 - **API:** `POST /api/analizar` completo con datos reales, plan B con 3 casos regenerados con LLM, CI.
 
@@ -228,7 +231,7 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
 | --- | --- | --- | --- |
 | 1 | Integrar `ui/pantalla-principal` (chat, perfil, mapa, panel del porqué) y conectarla a `/api/analizar` real | 3 · UI | `/` muestra el flujo real; la página provisoria desaparece |
 | 2 | Integrar `ui/marketplace`: `/api/avisos` real con Sello, `data/avisos.geojson`, reserva simulada | 3 · UI | `/api/avisos` deja de devolver `avisosMock` |
-| 3 | Revisar `feat/cableado-final` (recorte del plan B) e integrarla o descartarla | 1 · Datos | Rama integrada o borrada; CI verde |
+| 3 | ✅ Hecho: `feat/cableado-final` integrada (recorte con `finalistas`, plan B regenerado con LLM) | 2 · Agentes | — |
 | 4 | **Deliberación:** tipo `Deliberacion` en `types.ts` (ver CONTRATOS), módulo `agentes/deliberacion.ts`, campo en `ResultadoAnalisis`, mock en `data/mock/` y casos de plan B regenerados | 2 · Agentes | `/api/analizar` devuelve la deliberación del top, con respaldo sin LLM |
 | 5 | UI de la deliberación: tarjetas por departamento que entran en secuencia (Motion) | 3 · UI | Se ve con el mock y con la API real |
 | 6 | Radar del vector `puntajes` por zona (Motion) | 3 · UI | En el detalle de cada zona del top |
