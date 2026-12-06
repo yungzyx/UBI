@@ -32,6 +32,16 @@ pnpm dev               # http://localhost:3000
 
 CI (GitHub Actions) corre `install`, `typecheck`, `test` y `build` en cada PR.
 
+### LLM (Intérprete y Explicador)
+
+El proveedor es compatible con la API de OpenAI (`/chat/completions`). Se configura en `.env`:
+
+| Variable | Uso |
+| --- | --- |
+| `LLM_API_KEY` | Clave del proveedor. Sin ella, `/api/analizar` funciona con el fallback determinista y el Plan B. |
+| `LLM_BASE_URL` | Base URL de la API compatible con OpenAI (opcional; por defecto `https://api.openai.com/v1`). |
+| `LLM_MODEL` | Modelo a usar (opcional; si va vacío se usa el default de `src/lib/agentes/llm.ts`). |
+
 ## Estructura
 
 - `src/lib/types.ts`: tipos compartidos, copia literal de [docs/CONTRATOS.md](docs/CONTRATOS.md). Solo los cambia Big Boss (UBIA-6).

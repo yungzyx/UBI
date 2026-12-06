@@ -1,6 +1,6 @@
 export type ProveedorLLM = "anthropic" | "openai";
 
-export const PROVEEDOR_POR_DEFECTO: ProveedorLLM = "anthropic";
+export const PROVEEDOR_POR_DEFECTO: ProveedorLLM = "openai";
 
 const MODELO_POR_DEFECTO: Record<ProveedorLLM, string> = {
   anthropic: "claude-sonnet-4-5",
