@@ -57,7 +57,7 @@ function evaluarConDatos(datos: DatosCosto, radioM: number) {
     detalle: datos.fuente.detalle ? `${datos.fuente.detalle}; ${detalle}` : detalle,
   });
 
-  return (perfil: Perfil, zona: Zona): ResultadoEvaluador | undefined => {
+  return (zona: Zona): ResultadoEvaluador | undefined => {
     const propios = puntosDeZona(zona, datos.puntos, radioM);
     if (propios.length === 0) return undefined;
 
@@ -74,37 +74,10 @@ function evaluarConDatos(datos: DatosCosto, radioM: number) {
       },
     ];
 
-    let puntaje = precio;
-    const presupuesto = perfil.presupuestoArriendoMensualCLP;
-    if (presupuesto !== undefined && presupuesto > 0) {
-      const superficie = perfil.superficieMinM2 ?? datos.superficieReferenciaM2;
-      if (datos.tipo === "arriendo" && superficie !== undefined && superficie > 0) {
-        const estimado = Math.round(v * superficie);
-        const calce = estimado <= presupuesto ? 100 : Math.max(0, Math.round(100 * (2 - estimado / presupuesto)));
-        puntaje = Math.round(0.5 * precio + 0.5 * calce);
-        evidencia.push({
-          dato: `Arriendo mensual estimado para ${superficie} m² frente al presupuesto de ${clp.format(presupuesto)} CLP${sufijo}`,
-          valor: estimado,
-          unidad: "CLP/mes",
-          fuente: fuente(`Mediana por m² × ${superficie} m²; calce con el presupuesto ${calce}/100`),
-        });
-      } else {
-        evidencia.push({
-          dato: "El presupuesto de arriendo no se compara con esta referencia",
-          valor: "sin dato",
-          fuente: fuente(
-            datos.tipo === "avaluo"
-              ? "El avalúo fiscal por m² no es un arriendo mensual; solo cuenta el costo relativo"
-              : "Falta la superficie para estimar el arriendo",
-          ),
-        });
-      }
-    }
-
     return {
       zona: zona.id,
       dimension: "costo",
-      puntaje: Math.min(100, Math.max(0, puntaje)),
+      puntaje: Math.min(100, Math.max(0, precio)),
       evidencia,
       fuente: [datos.fuente],
     };
@@ -124,14 +97,9 @@ function evaluarConDatos(datos: DatosCosto, radioM: number) {
  * 3. Puntaje por precio = 100 · (máx − v) / (máx − mín), con mín y máx de todos los puntos
  *    de la comuna (no solo de las zonas evaluadas, para que el puntaje de una zona no dependa
  *    de qué otras zonas se pidan). Más barato → más puntaje. Si máx = mín: 50.
- * 4. Calce con el presupuesto, solo si `datos.tipo` es "arriendo" y el Perfil trae
- *    `presupuestoArriendoMensualCLP`: arriendo estimado = v · superficie, con superficie =
- *    `perfil.superficieMinM2` o, si no viene, `datos.superficieReferenciaM2` (mediana de los
- *    avisos). Calce = 100 si el estimado cabe en el presupuesto; si lo excede, baja en línea
- *    recta hasta 0 cuando el estimado llega al doble del presupuesto. Puntaje final =
- *    0,5 · precio + 0,5 · calce.
- *    Con `tipo` "avaluo" (SII) no hay calce: el avalúo fiscal por m² de terreno no es un
- *    arriendo mensual, así que solo cuenta el precio relativo y la evidencia lo dice.
+ * 4. El presupuesto del Perfil no entra al puntaje: aquí no hay un arriendo real por zona (el
+ *    avalúo del SII es valor de terreno), así que Costo mide solo el nivel de precio relativo. El
+ *    presupuesto se aplica en el marketplace, donde cada aviso tiene su precio (`calce`).
  *
  * Si `datos.datoDeEjemplo` es true (precios de los avisos), cada evidencia lo indica.
  */
@@ -139,10 +107,10 @@ export function crearEvaluadorCosto(fuentes: DatosCosto | DatosCosto[], radioM =
   const lista = Array.isArray(fuentes) ? fuentes : [fuentes];
   const evaluadores = lista.map((datos) => evaluarConDatos(datos, radioM));
 
-  return (perfil: Perfil, zonas: Zona[]): ResultadoEvaluador[] =>
+  return (_perfil: Perfil, zonas: Zona[]): ResultadoEvaluador[] =>
     zonas.map((zona) => {
       for (const evaluar of evaluadores) {
-        const resultado = evaluar(perfil, zona);
+        const resultado = evaluar(zona);
         if (resultado) return resultado;
       }
       return {

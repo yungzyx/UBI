@@ -103,29 +103,12 @@ describe("evaluador de Costo", () => {
     expect(crearEvaluadorCosto(datosArriendo, 100)(perfil, [chica])[0].puntaje).toBe(PUNTAJE_NEUTRO);
   });
 
-  it("con presupuesto, castiga en línea recta lo que excede hasta el doble", () => {
-    const conPresupuesto = { ...perfil, presupuestoArriendoMensualCLP: 2_000_000 };
-    const r = porZona(crearEvaluadorCosto(datosArriendo)(conPresupuesto, zonas));
-    expect(r.barata.puntaje).toBe(Math.round(0.5 * 95 + 0.5 * 100));
-    expect(r.media.puntaje).toBe(Math.round(0.5 * 50 + 0.5 * 100));
-    expect(r.cara.puntaje).toBe(Math.round(0.5 * 0 + 0.5 * 50));
-    expect(r.cara.evidencia[1]).toMatchObject({ valor: 3_000_000, unidad: "CLP/mes" });
-  });
-
-  it("usa la superficie mínima del perfil para estimar el arriendo", () => {
-    const p = { ...perfil, presupuestoArriendoMensualCLP: 2_000_000, superficieMinM2: 200 };
-    const r = porZona(crearEvaluadorCosto(datosArriendo)(p, zonas));
-    expect(r.media.evidencia[1].valor).toBe(4_000_000);
-    expect(r.media.puntaje).toBe(25);
-  });
-
-  it("con avalúo SII no compara contra el presupuesto de arriendo", () => {
-    const avaluo: DatosCosto = { ...datosArriendo, tipo: "avaluo", datoDeEjemplo: false, superficieReferenciaM2: undefined };
-    const p = { ...perfil, presupuestoArriendoMensualCLP: 100 };
-    const r = porZona(crearEvaluadorCosto(avaluo)(p, zonas));
-    expect(r.barata.puntaje).toBe(95);
-    expect(r.barata.evidencia[1].valor).toBe("sin dato");
-    expect(r.barata.evidencia[0].dato).not.toContain("dato de ejemplo");
+  it("el presupuesto no cambia el puntaje: Costo mide el nivel de precio y el presupuesto se aplica en el marketplace", () => {
+    const sin = crearEvaluadorCosto(datosArriendo)(perfil, zonas);
+    const con = crearEvaluadorCosto(datosArriendo)({ ...perfil, presupuestoArriendoMensualCLP: 100, superficieMinM2: 200 }, zonas);
+    expect(con).toEqual(sin);
+    expect(porZona(sin).barata.puntaje).toBe(95);
+    expect(porZona(sin).barata.evidencia).toHaveLength(1);
   });
 });
 
