@@ -12,6 +12,9 @@ import {
 } from "@/components/porque/formato";
 import estilos from "./PerfilInterpretado.module.css";
 
+const NOTA_NORMATIVA =
+  "La normativa no tiene peso: es un filtro. Si el Plan Regulador no permite tu giro, la zona se descarta.";
+
 export function PerfilInterpretado({ perfil, cargando }: { perfil: Perfil | null; cargando?: boolean }) {
   if (!perfil) {
     return (
@@ -39,82 +42,67 @@ export function PerfilInterpretado({ perfil, cargando }: { perfil: Perfil | null
 
   return (
     <section className={`${estilos.perfil} ${cargando ? estilos.atenuado : ""}`} aria-busy={cargando}>
-      <h2 className={estilos.titulo}>Lo que entendimos</h2>
-      <dl className={estilos.datos}>
-        <div className={estilos.giro}>
-          <dt>Giro</dt>
-          <dd>
-            {perfil.descripcionGiro}
-            <span
-              className={estilos.codigo}
-              title="Fila de usos del Plan Regulador con que se revisa cada zona"
-            >
-              {perfil.factores.giroNormativa
-                ? `Plan Regulador: ${etiquetaGiro(perfil.factores.giroNormativa)}`
-                : "Plan Regulador: sin uso equivalente → DOM"}
-            </span>
-          </dd>
-        </div>
-        <div className={estilos.ancho}>
-          <dt>Público objetivo</dt>
-          <dd className={estilos.chips}>
-            {perfil.publicoObjetivo.length === 0 ? (
-              <span className={estilos.noIndicado}>No indicado</span>
-            ) : (
-              perfil.publicoObjetivo.map((p) => (
-                <span key={p} className={estilos.chip}>
-                  {etiquetaPublico(p)}
-                </span>
-              ))
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt>Presupuesto de arriendo</dt>
-          <dd className={estilos.cifra}>
-            {perfil.presupuestoArriendoMensualCLP !== undefined ? (
-              <>
-                {formatearCLP(perfil.presupuestoArriendoMensualCLP)}
-                <small> /mes</small>
-              </>
-            ) : (
-              <span className={estilos.noIndicado}>No indicado</span>
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt>Superficie mínima</dt>
-          <dd className={estilos.cifra}>
-            {perfil.superficieMinM2 !== undefined ? (
-              <>{formatearNumero(perfil.superficieMinM2)} m²</>
-            ) : (
-              <span className={estilos.noIndicado}>No indicada</span>
-            )}
-          </dd>
-        </div>
-      </dl>
+      <h2 className={estilos.titulo}>
+        Lo que entendimos <span className={estilos.origenTitulo}>· de tu mensaje</span>
+      </h2>
+      <p className={estilos.giro} title={perfil.descripcionGiro}>
+        {perfil.descripcionGiro}
+      </p>
+      <ul className={estilos.chips} aria-label="Datos del negocio">
+        <li className={estilos.codigo} title="Fila de usos del Plan Regulador con que se revisa cada zona">
+          {perfil.factores.giroNormativa
+            ? `Plan Regulador: ${etiquetaGiro(perfil.factores.giroNormativa)}`
+            : "Plan Regulador: sin uso equivalente → DOM"}
+        </li>
+        {perfil.publicoObjetivo.map((p) => (
+          <li key={p} className={estilos.chip} title="Público objetivo">
+            {etiquetaPublico(p)}
+          </li>
+        ))}
+        {perfil.presupuestoArriendoMensualCLP !== undefined ? (
+          <li className={estilos.chipCifra} title="Presupuesto de arriendo">
+            {formatearCLP(perfil.presupuestoArriendoMensualCLP)}
+            <small>/mes</small>
+          </li>
+        ) : null}
+        {perfil.superficieMinM2 !== undefined ? (
+          <li className={estilos.chipCifra} title="Superficie mínima">
+            {formatearNumero(perfil.superficieMinM2)} m²
+          </li>
+        ) : null}
+      </ul>
 
-      <h3 className={estilos.subtitulo}>Lo que importa para tu negocio</h3>
+      <h3 className={estilos.subtitulo}>
+        Lo que importa{" "}
+        <span
+          className={estilos.info}
+          tabIndex={0}
+          role="note"
+          aria-label={NOTA_NORMATIVA}
+          title={NOTA_NORMATIVA}
+        >
+          i
+        </span>
+      </h3>
       {origen === "generico" && <p className={estilos.aviso}>{AVISO_SIN_IA}: todos los factores pesan lo mismo.</p>}
       <ul className={estilos.pesos}>
         {pesos.map((dimension) => (
-          <li key={dimension} title={DESCRIPCION_DIMENSION[dimension]}>
-            <span className={estilos.pesoEtiqueta}>{ETIQUETA_DIMENSION[dimension]}</span>
-            <span className={estilos.pesoBarra}>
-              <span style={{ width: `${(perfil.pesos[dimension] / maximo) * 100}%` }} />
-            </span>
-            <strong>{formatearPorcentaje(perfil.pesos[dimension])}</strong>
-            {justificacion[dimension] && <small className={estilos.justificacion}>{justificacion[dimension]}</small>}
+          <li key={dimension}>
+            <details className={estilos.factor}>
+              <summary title={DESCRIPCION_DIMENSION[dimension]}>
+                <span className={estilos.pesoEtiqueta}>{ETIQUETA_DIMENSION[dimension]}</span>
+                <span className={estilos.pesoBarra}>
+                  <span style={{ width: `${(perfil.pesos[dimension] / maximo) * 100}%` }} />
+                </span>
+                <strong>{formatearPorcentaje(perfil.pesos[dimension])}</strong>
+              </summary>
+              {justificacion[dimension] ? (
+                <p className={estilos.justificacion}>{justificacion[dimension]}</p>
+              ) : null}
+            </details>
           </li>
         ))}
       </ul>
-      <p className={estilos.nota}>
-        La normativa no tiene peso: es un filtro. Si el Plan Regulador no permite tu giro, la zona se descarta.
-      </p>
-
-      <blockquote className={estilos.cita}>
-        «{perfil.textoOriginal}»<footer>Fuente: tu mensaje, interpretado por el agente Intérprete de UBI.</footer>
-      </blockquote>
     </section>
   );
 }
