@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AJUSTES_RAPIDOS, mensajeOtraComuna, otrasComunas } from "@/components/chat/ajustar";
 import { EntradaChat, type SlotMicrofono } from "@/components/chat/EntradaChat";
+import { Mascota } from "@/components/mascota/Mascota";
 import { PerfilInterpretado } from "@/components/perfil/PerfilInterpretado";
 import type { InfoZona } from "@/components/porque/modelo";
 import { PanelPorque } from "@/components/porque/PanelPorque";
@@ -281,6 +282,8 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
             />
           ) : null}
         </section>
+        {/* Ubi, la mascota: vive en su dock bajo el riel izquierdo y reacciona al análisis. */}
+        <Mascota cargando={cargando} error={Boolean(error)} aviso={aviso?.tipo ?? null} resultado={resultado} />
         {/* Riel derecho: una sola hoja de vidrio con el análisis. */}
         <aside className={estilos.rielDer} data-riel="der" data-vacio={!resultado && !cargando}>
           <PanelPorque

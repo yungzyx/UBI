@@ -10,6 +10,8 @@
   --ancho-der: clamp(360px, 28vw, 500px);
   --riel-izq: calc(var(--ancho-izq) + var(--margen));
   --riel-der: calc(var(--ancho-der) + var(--margen));
+  /* Alto reservado bajo el riel izquierdo para Ubi, la mascota (components/mascota). */
+  --dock-mascota: 100px;
   position: relative;
   height: 100dvh;
   overflow: hidden;
@@ -42,6 +44,7 @@
 /* El riel izquierdo no captura clics en sus huecos: entre las islas se sigue usando el mapa. */
 .rielIzq {
   left: var(--margen);
+  bottom: calc(var(--margen) + var(--dock-mascota));
   width: var(--ancho-izq);
   display: flex;
   flex-direction: column;
