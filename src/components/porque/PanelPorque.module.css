@@ -117,41 +117,73 @@
 }
 
 .rankingDescartada {
-  border-color: #fca5a5;
-  background: repeating-linear-gradient(135deg, var(--rojo-suave) 0 10px, #fff 10px 20px);
+  padding: 0.3rem 0.6rem;
+  gap: 0.55rem;
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.rankingDescartada:hover {
+  background: var(--rojo-suave);
 }
 
 .rankingDescartada[aria-pressed="true"] {
   border-color: var(--rojo);
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+  background: var(--rojo-suave);
+}
+
+.rankingSubtitulo {
+  margin: 0.5rem 0 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rojo);
+}
+
+.rankingDescartadaIcono {
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--rojo-suave);
+  color: var(--rojo);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.iconoAmbigua {
+  background: var(--ambar-suave, #fef3c7);
+  color: var(--ambar);
+}
+
+.rankingDescartadaNombre {
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.3;
+  font-size: 0.88rem;
+  color: var(--tinta-suave);
+}
+
+.rankingHabria {
+  font-size: 0.78rem;
+  color: var(--tinta-tenue);
+  white-space: nowrap;
+}
+
+.rankingHabria strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--rojo);
 }
 
 .tachado {
   text-decoration: line-through;
   text-decoration-color: rgba(220, 38, 38, 0.65);
   text-decoration-thickness: 2px;
-}
-
-.rankingDescartadaIcono {
-  display: grid;
-  place-items: center;
-  width: 1.9rem;
-  height: 1.9rem;
-  border-radius: 50%;
-  background: var(--rojo);
-  color: #fff;
-  font-weight: 800;
-}
-
-.rankingHabria {
-  font-size: 0.82rem;
-  color: var(--rojo);
-  text-align: right;
-}
-
-.rankingHabria strong {
-  display: block;
-  font-size: 1.15rem;
 }
 
 .detalle {

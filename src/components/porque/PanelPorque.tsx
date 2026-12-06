@@ -78,31 +78,32 @@ function ResumenRanking({
           </li>
         ))}
       </ol>
-      {visibles.map((zona) => (
-        <button
-          key={zona.zona}
-          type="button"
-          className={estilos.rankingDescartada}
-          aria-pressed={seleccion === zona.zona}
-          onClick={() => onSeleccionar(zona.zona)}
-        >
-          <span className={estilos.rankingDescartadaIcono} aria-hidden>
-            {zona.normativa.permitido === "ambiguo" ? "⚠" : "✕"}
-          </span>
-          <span className={estilos.rankingNombre}>
-            <span className={estilos.tachado}>{nombreDe(infoZonas, zona.zona)}</span>
-            <small>
-              {zona.normativa.permitido === "ambiguo" ? "Consultar con la DOM" : "Descartada por el Plan Regulador"}
-            </small>
-          </span>
-          <span className={estilos.rankingHabria}>
-            habría sacado <strong>{formatearNumero(zona.puntajeSinFiltro)}</strong>
-          </span>
-        </button>
-      ))}
+      {visibles.length > 0 ? <h3 className={estilos.rankingSubtitulo}>Descartadas por el Plan Regulador</h3> : null}
+      {visibles.map((zona) => {
+        const ambigua = zona.normativa.permitido === "ambiguo";
+        const nombre = nombreDe(infoZonas, zona.zona);
+        return (
+          <button
+            key={zona.zona}
+            type="button"
+            className={estilos.rankingDescartada}
+            aria-pressed={seleccion === zona.zona}
+            onClick={() => onSeleccionar(zona.zona)}
+            title={`${nombre}: ${ambigua ? "consultar con la DOM" : "descartada por el Plan Regulador"}`}
+          >
+            <span className={`${estilos.rankingDescartadaIcono} ${ambigua ? estilos.iconoAmbigua : ""}`} aria-hidden>
+              {ambigua ? "!" : "✕"}
+            </span>
+            <span className={estilos.rankingDescartadaNombre}>{nombre}</span>
+            <span className={estilos.rankingHabria}>
+              habría sacado <strong>{formatearNumero(zona.puntajeSinFiltro)}</strong>
+            </span>
+          </button>
+        );
+      })}
       {ocultas > 0 ? (
         <button type="button" className={estilos.verMasDescartadas} onClick={() => setVerTodas(true)}>
-          Ver {ocultas} zonas descartadas más
+          Ver {ocultas} más
         </button>
       ) : null}
     </section>
@@ -156,7 +157,9 @@ function DetalleRankeada({
         </strong>
         <span>
           {datos.normativa.razon}
-          {datos.normativa.articulo ? ` (${datos.normativa.articulo})` : ""}
+          {datos.normativa.articulo && !datos.normativa.razon.includes(datos.normativa.articulo)
+            ? ` (${datos.normativa.articulo})`
+            : ""}
         </span>
         <EvidenciaPlegada resultado={datos.normativa} />
       </div>

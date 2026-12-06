@@ -1,5 +1,6 @@
 import type { PerfilConUbicacion } from "@/lib/motor";
 import type { ResultadoAnalisis } from "@/lib/types";
+import { COMUNA_POR_DEFECTO, COMUNAS_UBI } from "@/lib/comunas";
 import { factoresElegidos, formatearNumero } from "./formato";
 import estilos from "./FranjaImpacto.module.css";
 
@@ -34,29 +35,28 @@ export function cifrasImpacto(resultado: ResultadoAnalisis): CifrasImpacto {
 
 export function FranjaImpacto({ resultado }: { resultado: ResultadoAnalisis }) {
   const c = cifrasImpacto(resultado);
-  const ubicacion = (resultado.perfil as PerfilConUbicacion).ubicacion;
+  const { ubicacion, comuna } = resultado.perfil as PerfilConUbicacion;
+  const alcance = ubicacion
+    ? `a ${formatearNumero(ubicacion.radioM)} m de ${ubicacion.referencia}`
+    : `en ${COMUNAS_UBI[comuna ?? COMUNA_POR_DEFECTO].nombre}`;
   const items = [
-    {
-      valor: c.analizadas,
-      etiqueta: ubicacion
-        ? `zonas analizadas a ${formatearNumero(ubicacion.radioM)} m de ${ubicacion.referencia}`
-        : "zonas analizadas en Providencia",
-    },
-    { valor: c.descartadas, etiqueta: "descartadas por el Plan Regulador", tono: estilos.rojo },
-    { valor: c.ambiguas, etiqueta: "a consultar con la DOM", tono: estilos.ambar },
-    { valor: c.factores, etiqueta: "factores ponderados" },
-    { valor: c.fuentes, etiqueta: "fuentes cruzadas" },
+    { valor: c.analizadas, etiqueta: "zonas", detalle: `zonas analizadas ${alcance}` },
+    { valor: c.descartadas, etiqueta: "descartadas", detalle: "descartadas por el Plan Regulador", tono: estilos.rojo },
+    { valor: c.ambiguas, etiqueta: "a la DOM", detalle: "normativa ambigua: consultar con la DOM", tono: estilos.ambar },
+    { valor: c.factores, etiqueta: "factores", detalle: "factores ponderados" },
+    { valor: c.fuentes, etiqueta: "fuentes", detalle: "fuentes de datos cruzadas" },
   ];
   return (
     <section className={estilos.franja} aria-label="Resumen del análisis">
       <ul className={estilos.lista}>
         {items.map((item) => (
-          <li key={item.etiqueta} className={estilos.item}>
+          <li key={item.etiqueta} className={estilos.item} title={item.detalle}>
             <strong className={`${estilos.valor} ${item.tono ?? ""}`}>{formatearNumero(item.valor)}</strong>
             <span className={estilos.etiqueta}>{item.etiqueta}</span>
           </li>
         ))}
       </ul>
+      <p className={estilos.alcance}>{alcance}</p>
     </section>
   );
 }
