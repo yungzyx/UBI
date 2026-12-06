@@ -169,71 +169,70 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className={estilos.pantalla}>
-        <header className={estilos.cabecera}>
-          <span className={estilos.marca}>UBI</span>
-          <span className={estilos.lema}>Dónde instalar tu negocio, con el Plan Regulador primero</span>
-        </header>
-        <main className={estilos.cuerpo}>
-          <aside className={estilos.columnaEntrada}>
-            <EntradaChat
-              texto={texto}
-              onTextoChange={setTexto}
-              onEnviar={alEnviar}
-              cargando={cargando}
-              error={error}
-              onReintentar={reintentar}
-              slotMicrofono={slotMicrofono}
-            />
-            <PerfilInterpretado perfil={resultado?.perfil ?? null} cargando={cargando} />
-          </aside>
-          <section className={estilos.columnaMapa}>
-            <div className={estilos.mapa}>
-              <MapaZonas
-                contornoComuna={contornoComuna}
-                resultado={resultado}
-                seleccion={seleccion}
-                onSeleccionar={setSeleccion}
-                cargando={cargando}
-                veto={estadoVeto}
-                pintura={pintura.paso}
-                onSaltarPintura={pintura.saltar}
-              />
-              {resultado && secuenciaVeto.descartada && estadoVeto && !secuenciaVeto.cerrada ? (
-                <TarjetaVeto
-                  resultado={resultado}
-                  descartada={secuenciaVeto.descartada}
-                  fase={estadoVeto.fase}
-                  tarjetaRef={secuenciaVeto.tarjetaRef}
-                  onRepetir={secuenciaVeto.repetir}
-                  onCerrar={secuenciaVeto.cerrar}
-                  onVerDetalle={setSeleccion}
-                />
-              ) : null}
-            </div>
-            {zonasLocales && resultado ? (
-              <SlotMarketplace
-                zonaIds={zonasLocales}
-                giro={resultado.perfil.factores.giroNormativa ?? resultado.perfil.giro}
-                perfil={resultado.perfil}
-                infoZonas={infoZonas}
-                alternativas={resultado.top.map((z) => ({ id: z.zona, nombre: infoZonas[z.zona]?.nombre }))}
-                onCerrar={() => setZonasLocales(null)}
-              />
-            ) : null}
-          </section>
-          <aside className={estilos.columnaPanel}>
-            <PanelPorque
+      <main className={estilos.pantalla}>
+        {/* Riel izquierdo: islas de vidrio flotando sobre el mapa. */}
+        <aside className={estilos.rielIzq} data-riel="izq">
+          <header className={estilos.marca}>
+            <span className={estilos.logo}>UBI</span>
+            <span className={estilos.lema}>Dónde instalar tu negocio, con el Plan Regulador primero</span>
+          </header>
+          <EntradaChat
+            texto={texto}
+            onTextoChange={setTexto}
+            onEnviar={alEnviar}
+            cargando={cargando}
+            error={error}
+            onReintentar={reintentar}
+            slotMicrofono={slotMicrofono}
+          />
+          <PerfilInterpretado perfil={resultado?.perfil ?? null} cargando={cargando} />
+        </aside>
+        {/* El mapa es la capa base y ocupa toda la pantalla. */}
+        <section className={estilos.capaMapa}>
+          <MapaZonas
+            contornoComuna={contornoComuna}
+            resultado={resultado}
+            seleccion={seleccion}
+            onSeleccionar={setSeleccion}
+            cargando={cargando}
+            veto={estadoVeto}
+            pintura={pintura.paso}
+            onSaltarPintura={pintura.saltar}
+          />
+          {resultado && secuenciaVeto.descartada && estadoVeto && !secuenciaVeto.cerrada ? (
+            <TarjetaVeto
               resultado={resultado}
-              infoZonas={infoZonas}
-              seleccion={seleccion}
-              onSeleccionar={setSeleccion}
-              onVerLocales={setZonasLocales}
-              cargando={cargando}
+              descartada={secuenciaVeto.descartada}
+              fase={estadoVeto.fase}
+              tarjetaRef={secuenciaVeto.tarjetaRef}
+              onRepetir={secuenciaVeto.repetir}
+              onCerrar={secuenciaVeto.cerrar}
+              onVerDetalle={setSeleccion}
             />
-          </aside>
-        </main>
-      </div>
+          ) : null}
+          {zonasLocales && resultado ? (
+            <SlotMarketplace
+              zonaIds={zonasLocales}
+              giro={resultado.perfil.factores.giroNormativa ?? resultado.perfil.giro}
+              perfil={resultado.perfil}
+              infoZonas={infoZonas}
+              alternativas={resultado.top.map((z) => ({ id: z.zona, nombre: infoZonas[z.zona]?.nombre }))}
+              onCerrar={() => setZonasLocales(null)}
+            />
+          ) : null}
+        </section>
+        {/* Riel derecho: una sola hoja de vidrio con el análisis. */}
+        <aside className={estilos.rielDer} data-riel="der">
+          <PanelPorque
+            resultado={resultado}
+            infoZonas={infoZonas}
+            seleccion={seleccion}
+            onSeleccionar={setSeleccion}
+            onVerLocales={setZonasLocales}
+            cargando={cargando}
+          />
+        </aside>
+      </main>
     </MotionConfig>
   );
 }

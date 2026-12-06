@@ -4,8 +4,10 @@
   gap: 0.7rem;
   padding: 1rem 1.1rem 1.2rem;
   border-radius: var(--radio-isla);
-  background: var(--panel);
-  box-shadow: var(--isla);
+  background: var(--vidrio);
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
+  box-shadow: var(--vidrio-sombra);
   transition: opacity 0.2s;
 }
 

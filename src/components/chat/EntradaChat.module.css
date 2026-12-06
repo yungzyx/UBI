@@ -4,8 +4,10 @@
   gap: 0.55rem;
   padding: 1rem 1.1rem;
   border-radius: var(--radio-isla);
-  background: var(--panel);
-  box-shadow: var(--isla);
+  background: var(--vidrio);
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
+  box-shadow: var(--vidrio-sombra);
 }
 
 .etiqueta {

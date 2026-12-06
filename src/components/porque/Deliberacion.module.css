@@ -49,9 +49,9 @@
 .moderador {
   padding: 0.65rem 0.8rem;
   border-radius: 10px;
-  border: 1px solid var(--borde);
-  border-left-width: 4px;
-  background: var(--panel);
+  border: 1px solid var(--linea);
+  border-left-width: 3px;
+  background: var(--hoja);
   animation: entrar 0.32s ease-out both;
 }
 

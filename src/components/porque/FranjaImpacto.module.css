@@ -1,8 +1,7 @@
 .franja {
-  border-radius: var(--radio-isla);
-  box-shadow: var(--isla);
-  background: var(--panel);
-  padding: 0.6rem 0.7rem;
+  /* Va dentro de la hoja de vidrio: sin caja propia, solo una línea que la separa del ranking. */
+  padding: 0.2rem 0.1rem 0.9rem;
+  border-bottom: 1px solid var(--linea);
 }
 
 .lista {

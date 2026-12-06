@@ -27,6 +27,14 @@
   --isla:
     inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(15, 23, 42, 0.06), 0 0 0 5px rgba(255, 255, 255, 0.6),
     0 0 0 6px rgba(15, 23, 42, 0.05), 0 22px 44px -22px rgba(15, 23, 42, 0.22);
+  /* Vidrio: hojas translúcidas sobre el mapa, con filo claro, aro fino y sombra difusa. */
+  --vidrio: rgba(255, 255, 255, 0.74);
+  --vidrio-denso: rgba(255, 255, 255, 0.86);
+  --desenfoque: blur(20px) saturate(1.7);
+  --vidrio-sombra:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 0 1px rgba(15, 23, 42, 0.08), 0 24px 48px -24px rgba(15, 23, 42, 0.38);
+  --hoja: rgba(255, 255, 255, 0.62);
+  --linea: rgba(15, 23, 42, 0.08);
   color-scheme: light;
 }
 
@@ -94,3 +102,9 @@ select {
   font-family: inherit;
 }
 
+
+/* Los controles de MapLibre se corren para no quedar debajo del riel derecho de vidrio. */
+.maplibregl-map .maplibregl-ctrl-top-right,
+.maplibregl-map .maplibregl-ctrl-bottom-right {
+  right: var(--riel-der, 0px);
+}

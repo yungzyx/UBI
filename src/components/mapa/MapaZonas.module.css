@@ -1,4 +1,12 @@
+/*
+ * El mapa ocupa toda la pantalla y los rieles de vidrio tapan sus bordes: los avisos flotantes
+ * se centran en el espacio libre entre --riel-izq y --riel-der (0 si no hay rieles).
+ */
 .envoltorio {
+  --libre-izq: var(--riel-izq, 0px);
+  --libre-der: var(--riel-der, 0px);
+  --centro-libre: calc(var(--libre-izq) + (100% - var(--libre-izq) - var(--libre-der)) / 2);
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -65,8 +73,8 @@
 
 .tooltip {
   position: absolute;
-  top: 0.8rem;
-  left: 0.8rem;
+  top: 0.9rem;
+  left: calc(var(--libre-izq) + 1.4rem);
   display: flex;
   flex-direction: column;
   padding: 0.5rem 0.75rem;
@@ -83,16 +91,27 @@
   font-size: 0.82rem;
 }
 
+/* Leyenda: placa de vidrio flotando al pie del espacio libre. */
 .leyenda {
-  flex: 0 0 auto;
+  position: absolute;
+  z-index: 2;
+  left: var(--centro-libre);
+  bottom: 0.9rem;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - var(--libre-izq) - var(--libre-der) - 2.8rem);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.4rem;
-  padding: 0.6rem 1rem;
-  background: var(--panel);
-  border-top: 1px solid var(--borde);
-  font-size: 0.82rem;
+  justify-content: center;
+  gap: 0.45rem 1.2rem;
+  padding: 0.55rem 1rem;
+  border-radius: 16px;
+  background: var(--vidrio, rgba(255, 255, 255, 0.8));
+  -webkit-backdrop-filter: var(--desenfoque, blur(16px));
+  backdrop-filter: var(--desenfoque, blur(16px));
+  box-shadow: var(--vidrio-sombra, var(--sombra));
+  font-size: 0.8rem;
 }
 
 .leyendaTitulo {
@@ -218,7 +237,7 @@
 
 .pintura {
   position: absolute;
-  left: 50%;
+  left: var(--centro-libre);
   top: 0.8rem;
   transform: translateX(-50%);
   z-index: 2;
@@ -227,7 +246,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.3rem 0.75rem;
-  max-width: calc(100% - 6rem);
+  max-width: calc(100% - var(--libre-izq) - var(--libre-der) - 3rem);
   padding: 0.5rem 0.6rem 0.5rem 1rem;
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.9);
@@ -275,7 +294,7 @@
 
 .aviso {
   position: absolute;
-  left: 50%;
+  left: var(--centro-libre);
   top: 1rem;
   transform: translateX(-50%);
   z-index: 2;
@@ -285,7 +304,7 @@
   color: #fff;
   font-size: 0.95rem;
   white-space: nowrap;
-  max-width: calc(100% - 2rem);
+  max-width: calc(100% - var(--libre-izq) - var(--libre-der) - 3rem);
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -298,6 +317,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
+  padding: 0 var(--libre-der) 0 var(--libre-izq);
   background: rgba(238, 241, 245, 0.6);
   backdrop-filter: blur(1.5px);
   font-weight: 700;
@@ -335,5 +355,21 @@
     white-space: normal;
     border-radius: 12px;
     text-align: center;
+  }
+}
+
+/* Sin rieles (pantalla angosta) la leyenda vuelve al pie del mapa, para no tapar la tarjeta del veto. */
+@media (max-width: 1100px) {
+  .leyenda {
+    position: static;
+    transform: none;
+    width: auto;
+    max-width: none;
+    justify-content: flex-start;
+    border-radius: 0;
+    background: var(--panel);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: inset 0 1px 0 var(--linea);
   }
 }

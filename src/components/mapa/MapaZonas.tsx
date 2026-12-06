@@ -121,6 +121,24 @@ function limitesDe(geometrias: (Polygon | MultiPolygon)[]): LngLatBoundsLike | n
   ];
 }
 
+/**
+ * Margen para encuadrar el mapa: además de 48 px, lo que tapan los rieles de vidrio
+ * (data-riel) por cada lado, para que las zonas queden en el espacio libre.
+ */
+function margenEncuadre(contenedor: HTMLElement | null) {
+  const margen = { top: 48, bottom: 72, left: 48, right: 48 };
+  if (!contenedor) return margen;
+  const mapa = contenedor.getBoundingClientRect();
+  for (const riel of document.querySelectorAll<HTMLElement>("[data-riel]")) {
+    const r = riel.getBoundingClientRect();
+    const solapa = r.bottom > mapa.top && r.top < mapa.bottom && r.right > mapa.left && r.left < mapa.right;
+    if (!solapa || getComputedStyle(riel).position !== "absolute") continue;
+    if (riel.dataset.riel === "izq") margen.left = Math.max(margen.left, r.right - mapa.left + 32);
+    else margen.right = Math.max(margen.right, mapa.right - r.left + 32);
+  }
+  return margen;
+}
+
 function crearRayado() {
   const lado = 16;
   const datos = new Uint8Array(lado * lado * 4);
@@ -254,7 +272,7 @@ export default function MapaZonas({
         },
         layers: [{ id: "osm", type: "raster", source: "osm", paint: { "raster-saturation": -0.65 } }],
       },
-      ...(limites ? { bounds: limites, fitBoundsOptions: { padding: 40 } } : { center: CENTRO_POR_DEFECTO, zoom: 12 }),
+      ...(limites ? { bounds: limites, fitBoundsOptions: { padding: margenEncuadre(contenedor) } } : { center: CENTRO_POR_DEFECTO, zoom: 12 }),
       attributionControl: { compact: false },
       locale: {
         "NavigationControl.ZoomIn": "Acercar",
@@ -403,7 +421,7 @@ export default function MapaZonas({
       clearTimeout(espera);
       espera = setTimeout(() => {
         const limitesResultado = limitesResultadoRef.current;
-        if (limitesResultado) mapa.fitBounds(limitesResultado, { padding: 48, duration: 400, maxZoom: 15 });
+        if (limitesResultado) mapa.fitBounds(limitesResultado, { padding: margenEncuadre(contenedor), duration: 400, maxZoom: 15 });
       }, 150);
     });
     observador.observe(contenedor);
@@ -424,7 +442,7 @@ export default function MapaZonas({
     const limites = limitesDe(coleccion.features.map((f) => f.geometry));
     limitesResultadoRef.current = limites;
     mapa.resize();
-    if (limites) mapa.fitBounds(limites, { padding: 48, duration: 900, maxZoom: 15 });
+    if (limites) mapa.fitBounds(limites, { padding: margenEncuadre(mapa.getContainer()), duration: 900, maxZoom: 15 });
 
     const elementos = elementosMarcaRef.current;
     const creadas = marcas.map((marca) => {
@@ -510,10 +528,19 @@ export default function MapaZonas({
     if (!veto.animar) return;
     if (fase === "brillo") {
       const centroide = resultado?.zonas.find((z) => z.id === veto.zona)?.centroide;
-      if (centroide) mapa.easeTo({ center: centroide, zoom: Math.max(mapa.getZoom(), 15.3), duration: 900 });
+      if (centroide) {
+        // offset y no padding: el padding de easeTo queda fijo en la cámara y se sumaría al de fitBounds.
+        const m = margenEncuadre(mapa.getContainer());
+        mapa.easeTo({
+          center: centroide,
+          zoom: Math.max(mapa.getZoom(), 15.3),
+          duration: 900,
+          offset: [(m.left - m.right) / 2, (m.top - m.bottom) / 2],
+        });
+      }
     } else if (fase === "final" && anterior === "veto") {
       const limites = limitesResultadoRef.current;
-      if (limites) mapa.fitBounds(limites, { padding: 48, duration: 1200, maxZoom: 15 });
+      if (limites) mapa.fitBounds(limites, { padding: margenEncuadre(mapa.getContainer()), duration: 1200, maxZoom: 15 });
     }
   }, [veto, listo, resultado]);
 
