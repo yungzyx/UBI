@@ -102,11 +102,87 @@
   z-index: -1;
   border-radius: inherit;
   background: var(--gota);
-  box-shadow: var(--gota-sombra), inset 3px 0 0 var(--seleccion);
+  box-shadow: var(--gota-sombra);
 }
 
 .rankingDescartada .indicador {
-  box-shadow: var(--gota-sombra), inset 3px 0 0 var(--rojo);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(254, 226, 226, 0.7));
+}
+
+/*
+ * Luz de la mejor opción: un degradado cónico gira detrás de una máscara de anillo de 1,5 px,
+ * así solo se ve en el borde. Gira con «rotate» (lo compone la GPU) y a velocidad variable:
+ * se demora en las esquinas y acelera en los lados largos.
+ */
+.aura {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1.5px;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgba(249, 115, 22, 0.16);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.aura::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 230deg,
+    rgba(251, 146, 60, 0.35) 275deg,
+    rgba(249, 115, 22, 0.95) 325deg,
+    #fff7ed 345deg,
+    transparent 360deg
+  );
+  animation: luzBorde 9s infinite;
+}
+
+@keyframes luzBorde {
+  0% {
+    rotate: 0deg;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  30% {
+    rotate: 110deg;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6);
+  }
+  48% {
+    rotate: 150deg;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  78% {
+    rotate: 310deg;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  100% {
+    rotate: 360deg;
+  }
+}
+
+.rankingMejor .rankingNumero {
+  background: linear-gradient(160deg, #fb923c, #c2410c);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 10px -4px rgba(194, 65, 12, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura::before {
+    animation: none;
+    rotate: 40deg;
+  }
 }
 
 .rankingNumero {
@@ -193,11 +269,13 @@
   white-space: nowrap;
 }
 
-.rankingHabria strong {
+.rankingHabria s {
   font-family: var(--fuente-cifras, ui-monospace), ui-monospace, monospace;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+  font-weight: 600;
   color: var(--rojo);
+  text-decoration-thickness: 1.5px;
 }
 
 .tachado {
@@ -451,6 +529,7 @@
 }
 
 .barra {
+  display: block;
   margin-top: 0.25rem;
   height: 0.5rem;
   border-radius: 999px;
@@ -459,6 +538,7 @@
 }
 
 .barraRelleno {
+  display: block;
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #41b6c4, #253494);
@@ -552,125 +632,92 @@
   margin: 0;
 }
 
-.descartada,
-.descartadaAmbigua {
+/* Zona vetada: misma estructura plana que el detalle, sin caja roja. */
+.descartada {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
-  padding: 1.2rem;
-  border-radius: var(--radio);
-  background: #fff;
-  box-shadow:
-    0 0 0 3px var(--rojo),
-    0 10px 30px rgba(220, 38, 38, 0.18);
-  animation: entrada 0.35s ease-out;
-}
-
-.descartadaAmbigua {
-  box-shadow:
-    0 0 0 3px var(--ambar),
-    0 10px 30px rgba(180, 83, 9, 0.15);
-}
-
-@keyframes entrada {
-  from {
-    transform: translateY(6px);
-    opacity: 0;
-  }
+  padding: 1rem 0.3rem 0;
+  border-top: 1px solid var(--linea);
 }
 
 .descartadaSello {
-  align-self: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.45rem;
+  width: fit-content;
+  max-width: 100%;
   margin: 0;
-  padding: 0.35rem 0.7rem;
-  border-radius: 6px;
-  background: var(--rojo);
-  color: #fff;
-  font-weight: 800;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  border-radius: 16px;
+  font-size: 0.88rem;
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--rojo);
 }
 
-.descartadaAmbigua .descartadaSello {
-  background: var(--ambar);
-}
-
-.descartadaNombre {
-  margin: 0;
-  font-size: 1.4rem;
-  line-height: 1.2;
+.descartada[data-tono="ambiguo"] .descartadaSello {
+  background: rgba(180, 83, 9, 0.1);
+  color: var(--ambar);
 }
 
 .descartadaPuntaje {
-  display: grid;
-  gap: 0.1rem;
-  padding: 0.8rem 1rem;
-  border-radius: 10px;
-  background: repeating-linear-gradient(135deg, var(--rojo-suave) 0 12px, #fff 12px 24px);
-  border: 1px solid #fecaca;
-}
-
-.descartadaHabria {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--rojo);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.7rem;
+  margin: 0;
 }
 
 .descartadaCifra {
-  font-size: 3.2rem;
-  font-weight: 900;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
   line-height: 1;
   color: var(--rojo);
   font-variant-numeric: tabular-nums;
 }
 
 .descartadaCifra small {
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--tinta-tenue);
 }
 
 .descartadaPuesto {
-  font-weight: 700;
+  font-weight: 650;
   color: var(--tinta);
 }
 
-.descartadaNorma {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.35rem 0.9rem;
+/* La cita textual de la ordenanza, como cita y no como caja. */
+.descartadaCita {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--tinta);
 }
 
-.descartadaNorma dt {
-  font-weight: 700;
+.descartadaCita::before {
+  content: "«";
+}
+
+.descartadaCita::after {
+  content: "»";
+}
+
+.descartadaMas {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
   color: var(--tinta-suave);
 }
 
-.descartadaNorma dd {
+.descartadaMas p {
   margin: 0;
-}
-
-.descartadaExplicacion > p {
-  margin: 0;
-  line-height: 1.5;
-}
-
-.descartadaMoraleja {
-  margin: 0;
-  padding: 0.6rem 0.8rem;
-  border-left: 4px solid var(--rojo);
-  background: var(--rojo-suave);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.descartadaAmbigua .descartadaMoraleja {
-  border-left-color: var(--ambar);
-  background: var(--ambar-suave);
 }
 
 .verMasDescartadas {
@@ -687,7 +734,35 @@
 
 .factor {
   display: grid;
+}
+
+.factorPlegable > summary,
+div.factorPlegable {
+  display: grid;
   gap: 0.3rem;
+  padding: 0.5rem 0.4rem;
+  border-radius: 14px;
+}
+
+.factorPlegable > summary {
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.2s var(--curva);
+}
+
+.factorPlegable > summary::-webkit-details-marker {
+  display: none;
+}
+
+.factorPlegable > summary:hover,
+.factorPlegable[open] > summary {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.factorPlegable[open] > ul,
+.factorPlegable[open] > ol,
+.factorPlegable[open] > div {
+  padding: 0.3rem 0.4rem 0.5rem;
 }
 
 .factorCifra {

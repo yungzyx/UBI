@@ -37,12 +37,52 @@
 }
 
 .tarjeta {
+  border-top: 1px solid var(--linea);
+  animation: entrar 0.32s var(--curva) both;
+}
+
+.intervencion > summary {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0.7rem;
-  padding: 0.7rem 0.1rem;
-  border-top: 1px solid var(--linea);
-  animation: entrar 0.32s var(--curva) both;
+  padding: 0.7rem 0.4rem;
+  border-radius: 14px;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.2s var(--curva);
+}
+
+.intervencion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.intervencion > summary:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* Cerrada, el argumento se corta en dos líneas; abierta, se lee entero. */
+.intervencion:not([open]) .texto {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.abierto {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0 0.4rem 0.7rem calc(1.6rem + 1.1rem);
+}
+
+.fuenteCorta {
+  margin-left: auto;
+  max-width: 7.5rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--tinta-tenue);
 }
 
 .tarjeta:first-child {
@@ -76,11 +116,12 @@
 }
 
 .cuerpo {
+  display: grid;
+  gap: 0.15rem;
   min-width: 0;
 }
 
 .departamento {
-  margin: 0 0 0.15rem;
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -113,6 +154,7 @@
 }
 
 .texto {
+  display: block;
   margin: 0;
   font-size: 0.92rem;
   line-height: 1.45;
@@ -138,7 +180,7 @@
   padding: 0.8rem 0.9rem;
   border-radius: 18px;
   background: var(--gota);
-  box-shadow: var(--gota-sombra), inset 3px 0 0 var(--acento);
+  box-shadow: var(--gota-sombra);
   animation: entrar 0.32s var(--curva) both;
 }
 

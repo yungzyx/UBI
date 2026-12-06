@@ -1,7 +1,7 @@
 import type { Explicacion, ZonaDescartada } from "@/lib/types";
 import { EvidenciaEvaluador } from "./EvidenciaEvaluador";
 import { ListaFuentes } from "./ListaFuentes";
-import { estadoNormativa, formatearNumero } from "./formato";
+import { citaNormativa, formatearNumero } from "./formato";
 import estilos from "./PanelPorque.module.css";
 import { Icono } from "@/components/ui/Icono";
 
@@ -13,55 +13,51 @@ interface Props {
   puestoSinFiltro: number;
 }
 
+/**
+ * Zona vetada, sin repetir: dictamen y artículo en una línea, el puntaje que habría sacado tachado,
+ * la cita textual de la ordenanza y, al desplegar, la explicación y la evidencia con sus fuentes.
+ */
 export function TarjetaDescartada({ descartada, nombre, zonaPRC, explicacion, puestoSinFiltro }: Props) {
   const { normativa } = descartada;
   const ambigua = normativa.permitido === "ambiguo";
   const textoExplicacion = explicacion && explicacion.zona === descartada.zona ? explicacion : null;
   return (
-    <section className={ambigua ? estilos.descartadaAmbigua : estilos.descartada} aria-labelledby="titulo-descartada">
+    <section className={estilos.descartada} data-tono={ambigua ? "ambiguo" : "prohibido"} aria-labelledby="titulo-descartada">
       <p className={estilos.descartadaSello}>
-        <Icono nombre={ambigua ? "alerta" : "prohibido"} />{" "}
-        {ambigua ? "Consultar con la DOM" : "Descartada por el Plan Regulador"}
+        <Icono nombre={ambigua ? "alerta" : "prohibido"} />
+        <strong>{ambigua ? "Consultar con la DOM" : "Prohibido por el Plan Regulador"}</strong>
+        {normativa.articulo ? <span className={estilos.normaArticulo}>{normativa.articulo}</span> : null}
       </p>
-      <h2 id="titulo-descartada" className={estilos.descartadaNombre}>
-        {nombre}
-        {zonaPRC ? <span className={estilos.chipPRC}>Zona PRC {zonaPRC}</span> : null}
-      </h2>
-      <div className={estilos.descartadaPuntaje}>
-        <span className={estilos.descartadaHabria}>Habría sacado</span>
+      <div>
+        <h2 id="titulo-descartada" className={estilos.detalleNombre}>
+          {nombre}
+        </h2>
+        {zonaPRC ? <p className={estilos.detalleZonaPRC}>Zona PRC {zonaPRC}</p> : null}
+      </div>
+      <p className={estilos.descartadaPuntaje}>
         <span className={estilos.descartadaCifra}>
           <span className={estilos.tachado}>{formatearNumero(descartada.puntajeSinFiltro)}</span>
           <small>/100</small>
         </span>
-        {puestoSinFiltro === 1 ? (
-          <span className={estilos.descartadaPuesto}>y habría sido tu recomendación n.º 1</span>
-        ) : (
-          <span className={estilos.descartadaPuesto}>y habría quedado en el puesto {puestoSinFiltro}</span>
-        )}
-      </div>
-      <dl className={estilos.descartadaNorma}>
-        {normativa.articulo ? (
-          <>
-            <dt>Artículo</dt>
-            <dd>{normativa.articulo}</dd>
-          </>
-        ) : null}
-        <dt>Razón</dt>
-        <dd>{normativa.razon}</dd>
-        <dt>Estado</dt>
-        <dd>{estadoNormativa(normativa).titulo}</dd>
-      </dl>
-      {textoExplicacion ? (
-        <div className={estilos.descartadaExplicacion}>
-          <p>{textoExplicacion.texto}</p>
-          <ListaFuentes fuentes={textoExplicacion.citas} titulo="Citas" />
-        </div>
-      ) : null}
-      <p className={estilos.descartadaMoraleja}>
-        Sin el filtro normativo, esta zona parecía {puestoSinFiltro === 1 ? "la mejor" : "una buena opción"}. Por eso
-        UBI revisa el Plan Regulador antes de recomendar. La confirmación final corresponde a la DOM.
+        <span className={estilos.descartadaPuesto}>
+          {puestoSinFiltro === 1 ? "habría sido tu #1" : `habría quedado #${puestoSinFiltro}`}
+        </span>
       </p>
-      <EvidenciaEvaluador resultado={normativa} />
+      <blockquote className={estilos.descartadaCita}>{citaNormativa(normativa.razon)}</blockquote>
+      <p className={estilos.textoTenue}>La confirmación final corresponde a la DOM.</p>
+      <details className={estilos.plegable}>
+        <summary>Ver explicación y evidencia</summary>
+        <div className={estilos.descartadaMas}>
+          <p>{normativa.razon}</p>
+          {textoExplicacion ? (
+            <>
+              <p>{textoExplicacion.texto}</p>
+              <ListaFuentes fuentes={textoExplicacion.citas} titulo="Citas" />
+            </>
+          ) : null}
+          <EvidenciaEvaluador resultado={normativa} />
+        </div>
+      </details>
     </section>
   );
 }

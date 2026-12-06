@@ -2,6 +2,7 @@
 
 import type { Deliberacion as DatosDeliberacion, Dimension, Perfil, Postura } from "@/lib/types";
 import type { NombreIcono } from "@/components/ui/Icono";
+import { fuenteCorta } from "./EvidenciaEvaluador";
 import { ListaFuentes } from "./ListaFuentes";
 import { ETIQUETA_DIMENSION, formatearPorcentaje } from "./formato";
 import estilos from "./Deliberacion.module.css";
@@ -79,29 +80,29 @@ export function DeliberacionZona({ deliberacion, perfil, zona, nombreGanadora, o
               className={`${estilos.tarjeta} ${estilos[intervencion.postura]}`}
               style={{ animationDelay: `${i * 140}ms` }}
             >
-              <span className={estilos.posturaIcono} title={postura.etiqueta} aria-hidden>
-                <Icono nombre={postura.icono} />
-              </span>
-              <div className={estilos.cuerpo}>
-                <p className={estilos.departamento}>
-                  {ETIQUETA_DIMENSION[intervencion.departamento]}
-                  <span className={estilos.postura}>{postura.etiqueta}</span>
-                  {peso ? <span className={estilos.peso}>· {peso}</span> : null}
-                </p>
-                <p className={estilos.texto}>{argumento.primera}</p>
-              {argumento.resto || intervencion.citas.length > 0 ? (
-                <details className={estilos.citas}>
-                  <summary>
-                    {argumento.resto ? "Leer argumento" : `Fuentes (${intervencion.citas.length})`}
-                    {argumento.resto && intervencion.citas.length > 0
-                      ? ` · ${intervencion.citas.length} ${intervencion.citas.length === 1 ? "fuente" : "fuentes"}`
-                      : ""}
-                  </summary>
+              {/* Toda la fila se abre: el argumento completo y sus citas. Cerrada, el argumento ocupa dos líneas. */}
+              <details className={estilos.intervencion}>
+                <summary>
+                  <span className={estilos.posturaIcono} title={postura.etiqueta} aria-hidden>
+                    <Icono nombre={postura.icono} />
+                  </span>
+                  <span className={estilos.cuerpo}>
+                    <span className={estilos.departamento}>
+                      {ETIQUETA_DIMENSION[intervencion.departamento]}
+                      <span className={estilos.postura}>{postura.etiqueta}</span>
+                      {peso ? <span className={estilos.peso}>· {peso}</span> : null}
+                      {intervencion.citas[0] ? (
+                        <span className={estilos.fuenteCorta}>{fuenteCorta(intervencion.citas[0])}</span>
+                      ) : null}
+                    </span>
+                    <span className={estilos.texto}>{argumento.primera}</span>
+                  </span>
+                </summary>
+                <div className={estilos.abierto}>
                   {argumento.resto ? <p className={estilos.texto}>{argumento.resto}</p> : null}
                   {intervencion.citas.length > 0 ? <ListaFuentes fuentes={intervencion.citas} titulo="Citas" /> : null}
-                </details>
-              ) : null}
-              </div>
+                </div>
+              </details>
             </li>
           );
         })}

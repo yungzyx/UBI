@@ -80,24 +80,38 @@ export function FilaFactor({
   peso: number;
 }) {
   const cifra = resultado ? cifraPrincipal(resultado.evidencia) : undefined;
-  return (
-    <li className={estilos.factor}>
-      <div className={estilos.dimensionFila} title={DESCRIPCION_DIMENSION[dimension]}>
+  const resumen = (
+    <>
+      <span className={estilos.dimensionFila} title={DESCRIPCION_DIMENSION[dimension]}>
         <span>{ETIQUETA_DIMENSION[dimension]}</span>
         <span className={estilos.dimensionPeso}>peso {formatearPorcentaje(peso)}</span>
         <strong title="Percentil entre las zonas analizadas">{formatearNumero(percentil)}</strong>
-      </div>
-      <div className={estilos.barra}>
-        <div className={estilos.barraRelleno} style={{ width: `${Math.max(0, Math.min(100, percentil))}%` }} />
-      </div>
+      </span>
+      <span className={estilos.barra}>
+        <span className={estilos.barraRelleno} style={{ width: `${Math.max(0, Math.min(100, percentil))}%` }} />
+      </span>
       {cifra ? (
-        <p className={estilos.factorCifra}>
+        <span className={estilos.factorCifra}>
           <strong>{formatearValor(cifra.valor, cifra.unidad)}</strong>
           <span className={estilos.factorDato}>{cifra.dato}</span>
           <span className={estilos.factorFuente}>{fuenteCorta(cifra.fuente)}</span>
-        </p>
+        </span>
       ) : null}
-      {resultado ? <EvidenciaPlegada resultado={resultado} /> : null}
+    </>
+  );
+  // Toda la fila abre la evidencia completa: sin un enlace «Ver evidencia» extra por factor.
+  return (
+    <li className={estilos.factor}>
+      {resultado && resultado.evidencia.length > 0 ? (
+        <details className={estilos.factorPlegable}>
+          <summary title={`Ver evidencia (${resultado.evidencia.length})`}>
+            {resumen}
+          </summary>
+          <ListaEvidencia resultado={resultado} />
+        </details>
+      ) : (
+        <div className={estilos.factorPlegable}>{resumen}</div>
+      )}
     </li>
   );
 }

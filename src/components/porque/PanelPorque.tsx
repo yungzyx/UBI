@@ -78,11 +78,13 @@ function ResumenRanking({
           <li key={zona.zona}>
             <button
               type="button"
-              className={estilos.rankingItem}
+              className={`${estilos.rankingItem} ${i === 0 ? estilos.rankingMejor : ""}`}
               aria-pressed={seleccion === zona.zona}
               onClick={() => onSeleccionar(zona.zona)}
             >
               {seleccion === zona.zona ? <IndicadorSeleccion /> : null}
+              {/* La mejor opción lleva una luz que recorre su borde. */}
+              {i === 0 ? <span className={estilos.aura} aria-hidden /> : null}
               <span className={estilos.rankingNumero}>{i + 1}</span>
               <span className={estilos.rankingNombre}>
                 {nombreDe(infoZonas, zona.zona)}
@@ -113,7 +115,7 @@ function ResumenRanking({
             className={estilos.rankingDescartada}
             aria-pressed={seleccion === zona.zona}
             onClick={() => onSeleccionar(zona.zona)}
-            title={`${nombre}: ${ambigua ? "consultar con la DOM" : "descartada por el Plan Regulador"}`}
+            title={`${nombre}: ${ambigua ? "consultar con la DOM" : "descartada por el Plan Regulador"} · habría sacado ${formatearNumero(zona.puntajeSinFiltro)}`}
           >
             {seleccion === zona.zona ? <IndicadorSeleccion /> : null}
             <span className={`${estilos.rankingDescartadaIcono} ${ambigua ? estilos.iconoAmbigua : ""}`} aria-hidden>
@@ -121,7 +123,8 @@ function ResumenRanking({
             </span>
             <span className={estilos.rankingDescartadaNombre}>{nombre}</span>
             <span className={estilos.rankingHabria}>
-              habría sacado <strong>{formatearNumero(zona.puntajeSinFiltro)}</strong>
+              <span className="solo-lectores">habría sacado </span>
+              <s>{formatearNumero(zona.puntajeSinFiltro)}</s>
             </span>
           </motion.button>
         );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { formatearNumero } from "@/components/porque/formato";
+import { citaNormativa, formatearNumero } from "@/components/porque/formato";
 import type { ResultadoAnalisis, ZonaDescartada } from "@/lib/types";
 import estilos from "./SecuenciaVeto.module.css";
 import { Icono } from "@/components/ui/Icono";
@@ -129,8 +129,10 @@ export function TarjetaVeto({ resultado, descartada, fase, tarjetaRef, onRepetir
       </p>
       <div className={estilos.norma} aria-hidden={!vetada}>
         {normativa.articulo ? <p className={estilos.articulo}>{normativa.articulo}</p> : null}
-        <p className={estilos.razon}>{normativa.razon}</p>
-        <p className={estilos.nota}>Por eso UBI no la recomienda. La confirmación final corresponde a la DOM.</p>
+        <p className={estilos.razon} title={normativa.razon}>
+          «{citaNormativa(normativa.razon)}»
+        </p>
+        <p className={estilos.nota}>La confirmación final corresponde a la DOM.</p>
       </div>
       {fase === "final" ? (
         <div className={estilos.acciones}>

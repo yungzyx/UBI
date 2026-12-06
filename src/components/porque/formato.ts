@@ -85,3 +85,11 @@ export function estadoNormativa(normativa: ResultadoNormativa): { tono: TonoNorm
   }
   return { tono: "prohibido", titulo: "No permitido por el Plan Regulador" };
 }
+
+/**
+ * La cita textual de la ordenanza que trae la razón normativa («restaurantes diurnos y nocturnos…»),
+ * para no repetir la zona y el artículo que ya se muestran aparte. Sin comillas, la razón completa.
+ */
+export function citaNormativa(razon: string): string {
+  return razon.match(/«([^»]+)»/)?.[1] ?? razon;
+}
