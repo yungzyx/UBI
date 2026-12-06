@@ -338,7 +338,7 @@ Analiza qué necesita el negocio que describe el usuario y elige, del catálogo 
   "giro": string,                    // nombre corto del negocio en español, ej. "tienda de zapatos"
   "descripcionGiro": string,         // descripción breve del negocio, con las palabras del usuario
   "publicoObjetivo": string[],       // códigos de la lista de públicos
-  "giroNormativa": string | null,    // código de la tabla de usos del Plan Regulador SOLO si el negocio es exactamente ese uso; si no, null
+  "giroNormativa": string | null,    // código de la tabla de usos del Plan Regulador SOLO si el negocio es ese uso o una actividad que la fila nombra (una zapatería es tienda de calzado); si no, null
   "factores": {                      // incluye SOLO los factores que aplican; los que no aplican se omiten
     "<factor>": { "peso": number, "justificacion": string, ...parámetros del factor }
   },

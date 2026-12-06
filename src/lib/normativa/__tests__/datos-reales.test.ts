@@ -27,6 +27,27 @@ describe("filtro normativo con los datos reales de data/", () => {
     }
   });
 
+  it("los giros genéricos (F3) tienen fila con artículo y cita textual en cada zona PRC", () => {
+    const genericos = ["comercio_menor", "oficina", "servicios_personales", "centro_medico", "veterinaria", "gimnasio"];
+    expect(tablaUsos.giros).toHaveLength(12);
+    for (const g of genericos) {
+      expect(tablaUsos.giros.map((x) => x.codigo)).toContain(g);
+      for (const z of tablaUsos.zonas) {
+        const fila = z.usos.find((u) => u.giro === g);
+        expect(fila, `${g} en ${z.codigo}`).toBeDefined();
+        expect(fila!.articulo).toMatch(/^Art\. 6\.2\.1\d, cuadro 3\d$/);
+        expect(fila!.razon).toContain(z.codigo);
+        expect(fila!.razon).toMatch(/«.+»/);
+      }
+    }
+  });
+
+  it("una tienda de zapatos tiene zonas permitidas con los datos reales (top no vacío)", () => {
+    const rs = evaluarNormativa(perfil("comercio_menor"), zonas);
+    expect(rs.some((r) => r.permitido === true)).toBe(true);
+    expect(rs.some((r) => r.permitido === false)).toBe(true);
+  });
+
   it("hay zonas permitidas y descartadas para algún giro (momento whoa)", () => {
     const algunGiro = tablaUsos.giros.some((g) => {
       const rs = evaluarNormativa(perfil(g.codigo), zonas);

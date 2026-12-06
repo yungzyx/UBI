@@ -32,6 +32,30 @@
     {
       "codigo": "panaderia",
       "nombre": "Panadería o pastelería"
+    },
+    {
+      "codigo": "comercio_menor",
+      "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+    },
+    {
+      "codigo": "oficina",
+      "nombre": "Oficina o agencia (servicios profesionales)"
+    },
+    {
+      "codigo": "servicios_personales",
+      "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+    },
+    {
+      "codigo": "centro_medico",
+      "nombre": "Centro médico, dental o de estética"
+    },
+    {
+      "codigo": "veterinaria",
+      "nombre": "Consulta o clínica veterinaria"
+    },
+    {
+      "codigo": "gimnasio",
+      "nombre": "Gimnasio"
     }
   ],
   "zonas": [
@@ -74,6 +98,42 @@
           "permitido": false,
           "articulo": "Art. 6.2.12, cuadro 32",
           "razon": "La zona UR (Art. 6.2.12, cuadro 32) prohíbe los «talleres artesanales de producción, panaderías, pastelerías» (uso Actividades productivas)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": false,
+          "articulo": "Art. 6.2.12, cuadro 32",
+          "razon": "La zona UR (Art. 6.2.12, cuadro 32) prohíbe la «compraventa de mercaderías y elementos diversos tales como bazar, paquetería, librería, boutique, ferreterías, almacén, frutas y verduras, farmacias, tiendas de vestuario y calzado, tiendas especializadas» (uso Comercio)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": false,
+          "articulo": "Art. 6.2.12, cuadro 32",
+          "razon": "La zona UR (Art. 6.2.12, cuadro 32) prohíbe las «oficinas, agencias» (uso Servicios)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": false,
+          "articulo": "Art. 6.2.12, cuadro 32",
+          "razon": "La zona UR (Art. 6.2.12, cuadro 32) prohíbe los «salones de belleza, lavasecos, tintorerías» (uso Servicios)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": false,
+          "articulo": "Art. 6.2.12, cuadro 32",
+          "razon": "La zona UR (Art. 6.2.12, cuadro 32) prohíbe los «centros médicos, dentales, de estética» (uso Servicios)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": false,
+          "articulo": "Art. 6.2.12, cuadro 32",
+          "razon": "La zona UR (Art. 6.2.12, cuadro 32) prohíbe las «consultas o clínicas veterinarias» (uso Salud)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": false,
+          "articulo": "Art. 6.2.12, cuadro 32",
+          "razon": "La zona UR (Art. 6.2.12, cuadro 32) prohíbe los «gimnasios» (uso Deporte)."
         }
       ]
     },
@@ -116,6 +176,42 @@
           "permitido": true,
           "articulo": "Art. 6.2.14, cuadro 34",
           "razon": "La zona UpR y Er (Art. 6.2.14, cuadro 34) permite los «talleres artesanales de producción, panaderías, pastelerías» (uso Actividades productivas)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 6.2.14, cuadro 34",
+          "razon": "La zona UpR y Er (Art. 6.2.14, cuadro 34) permite la «compraventa de mercaderías y elementos diversos tales como bazar, paquetería, librería, boutique, ferreterías, almacén, frutas y verduras, farmacias, tiendas de vestuario y calzado, tiendas especializadas» (uso Comercio)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 6.2.14, cuadro 34",
+          "razon": "La zona UpR y Er (Art. 6.2.14, cuadro 34) permite las «oficinas, agencias» (uso Servicios)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 6.2.14, cuadro 34",
+          "razon": "La zona UpR y Er (Art. 6.2.14, cuadro 34) permite los «salones de belleza, lavasecos, tintorerías» (uso Servicios)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 6.2.14, cuadro 34",
+          "razon": "La zona UpR y Er (Art. 6.2.14, cuadro 34) permite los «centros médicos, dentales, de estética» (uso Servicios)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": false,
+          "articulo": "Art. 6.2.14, cuadro 34",
+          "razon": "La zona UpR y Er (Art. 6.2.14, cuadro 34) prohíbe las «consultas o clínicas veterinarias» (uso Salud)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": false,
+          "articulo": "Art. 6.2.14, cuadro 34",
+          "razon": "La zona UpR y Er (Art. 6.2.14, cuadro 34) prohíbe los «gimnasios» (uso Deporte)."
         }
       ]
     },
@@ -158,6 +254,42 @@
           "permitido": true,
           "articulo": "Art. 6.2.15, cuadro 35",
           "razon": "La zona UpR y E (Art. 6.2.15, cuadro 35) permite los «talleres artesanales de producción, panaderías, pastelerías» (uso Actividades productivas)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 6.2.15, cuadro 35",
+          "razon": "La zona UpR y E (Art. 6.2.15, cuadro 35) permite la «compraventa de mercaderías y elementos diversos tales como bazar, paquetería, librería, boutique, ferreterías, almacén, frutas y verduras, farmacias, tiendas de vestuario y calzado, tiendas especializadas» (uso Comercio)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 6.2.15, cuadro 35",
+          "razon": "La zona UpR y E (Art. 6.2.15, cuadro 35) permite las «oficinas, agencias» (uso Servicios)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 6.2.15, cuadro 35",
+          "razon": "La zona UpR y E (Art. 6.2.15, cuadro 35) permite los «salones de belleza, lavasecos, tintorerías» (uso Servicios)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 6.2.15, cuadro 35",
+          "razon": "La zona UpR y E (Art. 6.2.15, cuadro 35) permite los «centros médicos, dentales, de estética» (uso Servicios)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 6.2.15, cuadro 35",
+          "razon": "La zona UpR y E (Art. 6.2.15, cuadro 35) permite las «consultas o clínicas veterinarias» (uso Salud)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 6.2.15, cuadro 35",
+          "razon": "La zona UpR y E (Art. 6.2.15, cuadro 35) permite los «gimnasios» (uso Deporte)."
         }
       ]
     },
@@ -200,6 +332,42 @@
           "permitido": true,
           "articulo": "Art. 6.2.16, cuadro 36",
           "razon": "La zona UpR y ECr (Art. 6.2.16, cuadro 36) permite los «talleres artesanales de producción, panaderías, pastelerías» (uso Actividades productivas)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 6.2.16, cuadro 36",
+          "razon": "La zona UpR y ECr (Art. 6.2.16, cuadro 36) permite la «compraventa de mercaderías y elementos diversos tales como bazar, paquetería, librería, boutique, ferreterías, almacén, frutas y verduras, farmacias, tiendas de vestuario y calzado, tiendas especializadas» (uso Comercio)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 6.2.16, cuadro 36",
+          "razon": "La zona UpR y ECr (Art. 6.2.16, cuadro 36) permite las «oficinas, agencias» (uso Servicios)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 6.2.16, cuadro 36",
+          "razon": "La zona UpR y ECr (Art. 6.2.16, cuadro 36) permite los «salones de belleza, lavasecos, tintorerías» (uso Servicios)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 6.2.16, cuadro 36",
+          "razon": "La zona UpR y ECr (Art. 6.2.16, cuadro 36) permite los «centros médicos, dentales, de estética» (uso Servicios)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 6.2.16, cuadro 36",
+          "razon": "La zona UpR y ECr (Art. 6.2.16, cuadro 36) permite las «consultas o clínicas veterinarias» (uso Salud)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 6.2.16, cuadro 36",
+          "razon": "La zona UpR y ECr (Art. 6.2.16, cuadro 36) permite los «gimnasios» (uso Deporte)."
         }
       ]
     },
@@ -242,6 +410,42 @@
           "permitido": true,
           "articulo": "Art. 6.2.17, cuadro 37",
           "razon": "La zona UpEC (Art. 6.2.17, cuadro 37) permite los «talleres artesanales de producción, panaderías, pastelerías» (uso Actividades productivas)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 6.2.17, cuadro 37",
+          "razon": "La zona UpEC (Art. 6.2.17, cuadro 37) permite la «compraventa de mercaderías y elementos diversos tales como bazar, paquetería, librería, boutique, ferreterías, almacén, frutas y verduras, farmacias, tiendas de vestuario y calzado; tiendas especializadas» (uso Comercio)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 6.2.17, cuadro 37",
+          "razon": "La zona UpEC (Art. 6.2.17, cuadro 37) permite las «oficinas, agencias» (uso Servicios)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 6.2.17, cuadro 37",
+          "razon": "La zona UpEC (Art. 6.2.17, cuadro 37) permite los «salones de belleza, lavasecos, tintorerías» (uso Servicios)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 6.2.17, cuadro 37",
+          "razon": "La zona UpEC (Art. 6.2.17, cuadro 37) permite los «centros médicos, dentales, de estética» (uso Servicios)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 6.2.17, cuadro 37",
+          "razon": "La zona UpEC (Art. 6.2.17, cuadro 37) permite las «consultas o clínicas veterinarias» (uso Salud)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 6.2.17, cuadro 37",
+          "razon": "La zona UpEC (Art. 6.2.17, cuadro 37) permite los «gimnasios» (uso Deporte)."
         }
       ]
     },
@@ -284,6 +488,42 @@
           "permitido": true,
           "articulo": "Art. 6.2.18, cuadro 38",
           "razon": "La zona UpAP e Ir (Art. 6.2.18, cuadro 38) permite los «talleres artesanales de producción, panaderías, pastelerías» (uso Actividades productivas)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 6.2.18, cuadro 38",
+          "razon": "La zona UpAP e Ir (Art. 6.2.18, cuadro 38) permite la «compraventa de mercaderías y elementos diversos tales como bazar, paquetería, librería, boutique, ferreterías, almacén, frutas y verduras, farmacias, tiendas de vestuario y calzado, tiendas especializadas» (uso Comercio)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 6.2.18, cuadro 38",
+          "razon": "La zona UpAP e Ir (Art. 6.2.18, cuadro 38) permite las «oficinas, agencias» (uso Servicios)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 6.2.18, cuadro 38",
+          "razon": "La zona UpAP e Ir (Art. 6.2.18, cuadro 38) permite los «salones de belleza, lavasecos, tintorerías» (uso Servicios)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 6.2.18, cuadro 38",
+          "razon": "La zona UpAP e Ir (Art. 6.2.18, cuadro 38) permite los «centros médicos, dentales, de estética» (uso Servicios)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": false,
+          "articulo": "Art. 6.2.18, cuadro 38",
+          "razon": "La zona UpAP e Ir (Art. 6.2.18, cuadro 38) prohíbe las «consultas o clínicas veterinarias» (uso Salud)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 6.2.18, cuadro 38",
+          "razon": "La zona UpAP e Ir (Art. 6.2.18, cuadro 38) permite los «gimnasios» (uso Deporte)."
         }
       ]
     }

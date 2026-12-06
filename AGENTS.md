@@ -162,7 +162,7 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
 
 **Resuelto:** ya no hay dimensiones fijas ni catálogo de giros; un negocio que no conoce nadie («zapatería») ya no cae en silencio a restaurante. Código: `src/lib/factores.ts` (catálogo), `agentes/interprete.ts` (elige y valida), `evaluadores/atractores.ts`, `competencia.ts`, `accesibilidad.ts` (acceso_*), `motor/registro.ts` (solo corre factores con peso > 0).
 
-**⚠️ Falta para que sirva de verdad con cualquier giro (persona 1):** `data/prc-usos.json` tiene solo 6 filas (restaurante, cafetería, jardín infantil, bar, botillería, panadería). Para «tienda de zapatos» o «veterinaria» no hay fila → todas las zonas quedan «ambiguo» → **el top sale vacío**. Hay que agregar filas genéricas de la ordenanza (por ejemplo, comercio minorista, servicios, salud veterinaria) con su artículo; el Intérprete las ofrece solas al LLM.
+**✅ Filas genéricas en `data/prc-usos.json` (dom 00:50):** a los 6 giros (restaurante, cafetería, jardín infantil, bar, botillería, panadería) se suman 6 genéricos de los cuadros 32 a 38, con cita textual y artículo: `comercio_menor` («compraventa de mercaderías…», tiendas de vestuario y calzado, farmacias, librerías…), `oficina` («oficinas, agencias»), `servicios_personales` («salones de belleza, lavasecos, tintorerías»), `centro_medico` («centros médicos, dentales, de estética»), `veterinaria` y `gimnasio`. Salen de la tabla de la persona 1 (`data/normativa/providencia/usos.json`), verificada contra el PDF. «Tienda de zapatos» y «veterinaria» ya tienen zonas permitidas. El Intérprete las ofrece solas al LLM; un giro que no calza con ninguna fila sigue «ambiguo» → DOM.
 
 **Catálogo de factores** (todos se calculan con código y datos ya precargados):
 
@@ -263,7 +263,7 @@ export interface ParametrosFactores {
 | --- | --- | --- |
 | Zonas de análisis | `data/zonas.geojson` | Censo 2024 INE (manzanas) × capa PRC MINVU; calles OSM para los nombres |
 | Polígonos del PRC (478) | `data/prc-zonas.geojson` | MINVU, IDE SMA, capa 425 (2019) |
-| Usos permitidos por zona y giro (6 giros) | `data/prc-usos.json` | Ordenanza Local refundida del PRC de Providencia, mayo 2025, cuadros 32 a 38. **Escrito y verificado a mano** |
+| Usos permitidos por zona y giro (12 giros) | `data/prc-usos.json` | Ordenanza Local refundida del PRC de Providencia, mayo 2025, cuadros 32 a 38. **Escrito y verificado a mano** |
 | Población y hogares por zona | `data/demanda-ine.json` | Censo 2024 INE, leído de la réplica de SENAPRED (ArcGIS), no del archivo oficial |
 | Gastronomía, Metro, paraderos, vías, límite comunal | `data/osm/*.json` | OpenStreetMap vía Overpass |
 | Valor del suelo | `data/costo/*.json` | SII vía Croma; avisos como respaldo |
@@ -342,7 +342,7 @@ No se agregan features grandes. El impacto ahora sale de que el jurado **vea** l
 | --- | --- | --- | --- |
 | 1 | **Pendientes 5 y 8:** UI de la deliberación (✅ 5) y secuencia del veto | 3 | Son el diferenciador (Creatividad) y el momento whoa (Impacto). El backend y el mock están listos. Hoy el jurado no ve ninguno |
 | 2 | ✅ **W1:** whoa robusto con `posicionSinFiltro` | 2 | Hoy la descartada gana por 66,4 contra 66,2 y depende de los pesos del LLM. Con el puesto que habría tenido, el veto funciona siempre |
-| 3 | **F3 mínimo:** filas «comercio minorista» y «servicios» en `prc-usos.json`, con su artículo | 1 | Si el jurado escribe «tienda de zapatos», hoy el top sale vacío y se cae la promesa central |
+| 3 | ✅ **F3 mínimo:** filas «comercio minorista» y «servicios» en `prc-usos.json`, con su artículo | 1 | Si el jurado escribe «tienda de zapatos», hoy el top sale vacío y se cae la promesa central |
 | 4 | **Pendiente 9:** deploy en Vercel | 4 | Sin URL no hay QA ni video (pendiente 12) |
 | 5 | ✅ **C1:** Costo sin dato = neutro de verdad | 2 | Hoy una zona sin datos de costo queda en percentil 80 y la deliberación lo muestra «a favor». Rompe el «ranking auditable» |
 | 6 | **I1:** franja de impacto (antes y después) | 3 + 4 | La rúbrica pide un antes y después visible. Ver I1 en la tabla |
@@ -366,7 +366,7 @@ No se agregan features grandes. El impacto ahora sale de que el jurado **vea** l
 | 12 | QA del flujo en el deploy con los 3 casos y video de respaldo | 4 · Entrega | Video grabado antes de las 09:00 |
 | **F1** | ✅ Hecho: `FactorId`, `Perfil.factores`, `CONTRATOS.md` y mocks; el motor pondera sobre `FactorId` (peso 0 = no aplica) | 2 · Agentes | — |
 | **F2** | ✅ Hecho: el Intérprete elige factores, pesos, parámetros, `giroNormativa` y justificación; el código valida. Sin LLM: perfil genérico con `AVISO_SIN_IA`. Probado con LLM: zapatos, veterinaria y bar dan factores distintos | 2 · Agentes | — |
-| **F3** | ✅ Hecho (lo hizo la persona 2 para cerrar F1): atractores, competencia con etiquetas/radio/sentido, demanda con radio, acceso_metro/buses/vehicular, normativa con `giroNormativa`. **Falta de datos:** filas genéricas en `data/prc-usos.json` (ver ⚠️ en la sección 4) | 1 · Datos | Zapatería y veterinaria con top no vacío |
+| **F3** | ✅ Hecho (lo hizo la persona 2 para cerrar F1): atractores, competencia con etiquetas/radio/sentido, demanda con radio, acceso_metro/buses/vehicular, normativa con `giroNormativa`. Datos: 6 filas genéricas en `data/prc-usos.json` (comercio minorista, oficina, servicios personales, centro médico, veterinaria, gimnasio; ver sección 4) | 1 · Datos | — |
 | **F4** | En parte: el perfil muestra los factores elegidos con peso y justificación (y el aviso sin IA); el panel del porqué solo muestra factores con peso > 0. Falta el radar | 3 · UI | Radar con los factores de peso > 0 |
 | **W1** | ✅ Hecho: `ZonaDescartada.posicionSinFiltro` (puesto entre las zonas permitidas; 1 = habría sido la #1) lo calcula el motor; la descartada destacada dice «habría sido tu mejor opción» o «habría quedado #N», y `TarjetaDescartada` usa el mismo campo. **Persona 3:** la secuencia del veto toma `descartadas[0]` y muestra su `posicionSinFiltro`; no asumas que le gana a la #1 (en el plan B actual: metro #1, oficinas #1, barato #6; cambia con cada regeneración) | 2 · Agentes | — |
 | **C1** | ✅ Hecho: `ResultadoEvaluador.sinDato`; Costo lo marca cuando no hay referencias y el motor le da percentil 50 sin meterla al ranking de precios (antes quedaba en ~80) | 2 · Agentes | — |
@@ -375,7 +375,7 @@ No se agregan features grandes. El impacto ahora sale de que el jurado **vea** l
 | **T1** | **Tabla de trámites:** `data/tramites.json` con los candidatos de la sección 4 verificados contra la fuente oficial, y su test de forma | 1 · Datos | Cada trámite con `Fuente` oficial y fecha; ninguno sin verificar |
 | **T2** | **Gestor de trámites:** contrato `PlanTramites` en `types.ts`, `agentes/tramites.ts` (condiciones con LLM y plantilla, selección y orden por código, borrador de consulta a la DOM) y `POST /api/tramites`, con mock | 2 · Agentes | Restaurante con alcohol y sin alcohol dan planes distintos; zona ambigua parte por la DOM; sin LLM responde con plantilla |
 | **T3** | **UI de trámites:** botón «Qué necesito para abrir aquí» en la zona y en el aviso, checklist en orden con fuentes y la advertencia visible | 3 · UI | Se ve con el mock y con la API real |
-| **F5** | **Plan B y guion:** casos nuevos con pregunta abierta y giros distintos (por ejemplo, «¿Dónde instalo mi tienda de zapatos?», «Quiero abrir un hospital veterinario»), sin ubicación; guion del demo arranca con una pregunta abierta | 2 · Agentes + 4 · Entrega | 3 o más casos regenerados con LLM. **Bloqueado** por las filas de `prc-usos.json` (sin ellas el top de zapatos sale vacío). Los 3 casos de restaurante ya están regenerados con el contrato nuevo |
+| **F5** | **Plan B y guion:** casos nuevos con pregunta abierta y giros distintos (por ejemplo, «¿Dónde instalo mi tienda de zapatos?», «Quiero abrir un hospital veterinario»), sin ubicación; guion del demo arranca con una pregunta abierta | 2 · Agentes + 4 · Entrega | 3 o más casos regenerados con LLM. Ya no está bloqueado: `prc-usos.json` tiene `comercio_menor` y `veterinaria`. Los 3 casos de restaurante ya están regenerados con el contrato nuevo |
 
 **Personas:** 1 = Datos y Evaluadores · 2 = Motor y Agentes · 3 = UI y Animación · 4 = Pitch, Voz y Deploy. Las personas 2 y 3 comparten solo el contrato `Deliberacion`. La persona 3 trabaja contra el mock mientras la 2 construye.
 
