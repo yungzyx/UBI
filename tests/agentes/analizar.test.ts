@@ -232,10 +232,8 @@ describe("Plan B: data/demo-cache", () => {
   // Mientras el caché no se regenere con los textos actuales (bun data/demo-cache/generar.ts, con LLM_API_KEY),
   // estos tests se saltan; el generador ya exige un top no vacío y menos de 3,8 MB por caso antes de escribir.
   const cacheAlDia = CASOS_DEMO.every((c, i) => c.texto === CASOS_DEMO_TEXTOS[i]?.texto);
-  // PENDIENTE: al sumar las 29 comunas del Gran Santiago, las zonas de borde de las 4 comunas por defecto ganaron vecinos
-  // (Demanda y Costo miran más allá del límite comunal) y sus puntajes cambian ~0,1. El caché sigue siendo servible, pero
-  // hay que regenerarlo con un LLM_API_KEY válido (`bun data/demo-cache/generar.ts`) y poner esto en true.
-  const CACHE_REGENERADO = false;
+  // Caché regenerado con las 33 comunas y el top separado (dom 6 dic). Si el motor cambia, regenerar y dejar en true.
+  const CACHE_REGENERADO = true;
 
   it.runIf(cacheAlDia && CACHE_REGENERADO)("el caché usa los textos actuales: con ubicación, las zonas del radio; sin ella, las comunas visibles", () => {
     for (const caso of CASOS_DEMO) {
@@ -246,8 +244,8 @@ describe("Plan B: data/demo-cache", () => {
       expect(r.zonas.map((z) => z.id)).toEqual(esperadas.map((z) => z.id));
       expect(r.top.length).toBeGreaterThan(0);
     }
-    // Corre el motor sobre todas las comunas por cada caso: en el runner de CI pasa de 30 s.
-  }, 120_000);
+    // Corre el motor sobre todas las comunas por cada caso: con las 33 comunas pasa de 120 s.
+  }, 300_000);
 
   it.runIf(CACHE_REGENERADO)("usa las zonas reales de las comunas cargadas y coincide con el motor actual (si falla: bun data/demo-cache/generar.ts)", () => {
     const ids = new Set(zonasUBI().map((z) => z.id));
