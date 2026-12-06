@@ -28,7 +28,37 @@ export async function analizar(texto: string, deps: DependenciasAnalisis): Promi
   const { perfil, zonas } = acotarAlRadio(interpretado, await deps.obtenerZonas());
   const { top, todas, descartadas } = deps.analizarZonas(perfil, zonas);
   const { explicacion, ...explicador } = await explicar({ perfil, top, descartadas, zonas }, { llm: deps.llm });
-  return { resultado: { perfil, zonas, top, todas, descartadas, explicacion }, interprete, explicador };
+  const resultado = { perfil, zonas, top, todas, descartadas, explicacion };
+  return { resultado: perfil.ubicacion ? resultado : recortarEvidencia(resultado), interprete, explicador };
+}
+
+export const TAMANO_SHORTLIST = 8;
+
+/**
+ * Sin ubicación se evalúa la comuna entera y la respuesta pasa de 8 MB (Vercel corta en ~4,5 MB).
+ * `todas` y `descartadas` conservan el vector de puntajes y el dictamen normativo (razón, artículo y
+ * fuente) de cada zona, pero la evidencia completa queda solo en la shortlist (las primeras
+ * `TAMANO_SHORTLIST` de `todas`), el top y la descartada destacada. Las demás llevan
+ * `normativa.evidencia: []` y `resultados: []` (sus puntajes siguen en `puntajes`).
+ */
+export function recortarEvidencia(resultado: ResultadoAnalisis): ResultadoAnalisis {
+  const conservar = new Set([
+    ...resultado.todas.slice(0, TAMANO_SHORTLIST).map((z) => z.zona),
+    ...resultado.top.map((z) => z.zona),
+    ...(resultado.explicacion.descartadaDestacada ? [resultado.explicacion.descartadaDestacada.zona] : []),
+  ]);
+  const sinEvidencia = <T extends { evidencia: unknown[] }>(r: T): T => ({ ...r, evidencia: [] });
+  return {
+    ...resultado,
+    todas: resultado.todas.map((z) =>
+      conservar.has(z.zona)
+        ? z
+        : { ...z, normativa: sinEvidencia(z.normativa), resultados: [] },
+    ),
+    descartadas: resultado.descartadas.map((d) =>
+      conservar.has(d.zona) ? d : { ...d, normativa: sinEvidencia(d.normativa) },
+    ),
+  };
 }
 
 /** Zonas dentro del radio de la ubicación; si ninguna cae dentro, se ignora la ubicación y se evalúan todas. */
