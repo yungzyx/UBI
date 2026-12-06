@@ -4,7 +4,7 @@
 
 Auditoría del dom 06-12 a las 02:40 sobre `main` (`a25d12d`), con el skill `high-end-visual-design`. Reemplaza la versión anterior, hecha con `ui-ux-pro-max`. La app se midió en 1280×800 con el caso `restaurante-metro` y la zona #1 abierta. Este plan lo ejecuta otra sesión.
 
-**Estado (dom 06-12):** ✅ Lote 1 completo (T1 `603731c`, T2 `eb76efd`, T4 `0ac8263`, T3 `01b2507`, T6 `b9aa251`, T5 + A6 en el commit que sube este archivo). Panel derecho de 2.345 a ~750 palabras; perfil de 226 a 52. Sigue A3, A5, A4 y el Lote 2.
+**Estado (dom 06-12, 03:10):** ✅ Lote 1 completo (T1 `603731c`, T2 `eb76efd`, T4 `0ac8263`, T3 `01b2507`, T6 `b9aa251`, T5 + A6 `2914b57`). ✅ A3, A4, A5 (`0f0048a`). ✅ Lote 2: V1 Geist (`afcace0`), V2 íconos (`e1278c4`), V4 + presión con `motion` y `@gsap/react` (`1047b86`), V3 islas y píldoras solo con CSS (`562f71b`). Pendiente: reemplazar los colores escritos a mano por tokens (parte de V1), A7 (otras resoluciones) y el Lote 3.
 
 ## Reglas para quien ejecuta
 
