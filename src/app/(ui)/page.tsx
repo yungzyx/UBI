@@ -1,11 +1,9 @@
-import { resultadoAnalisisMock } from "@/lib/mock";
+import type { FeatureCollection, MultiPolygon } from "geojson";
+import limite from "@data/osm/limite.json";
+import { PantallaPrincipal } from "./PantallaPrincipal";
+
+const contornoComuna = (limite as FeatureCollection<MultiPolygon>).features[0]?.geometry;
 
 export default function Home() {
-  return (
-    <main style={{ fontFamily: "system-ui, sans-serif", padding: 24 }}>
-      <h1>UBI</h1>
-      <p>Esqueleto: respuesta mock de POST /api/analizar (dato de ejemplo).</p>
-      <pre style={{ fontSize: 12, overflow: "auto" }}>{JSON.stringify(resultadoAnalisisMock, null, 2)}</pre>
-    </main>
-  );
+  return <PantallaPrincipal contornoComuna={contornoComuna} />;
 }

@@ -1,0 +1,77 @@
+:root {
+  --tinta: #0f172a;
+  --tinta-suave: #334155;
+  --tinta-tenue: #64748b;
+  --borde: #e2e8f0;
+  --borde-fuerte: #cbd5e1;
+  --fondo: #eef1f5;
+  --panel: #ffffff;
+  --acento: #1d4ed8;
+  --acento-oscuro: #1e3a8a;
+  --acento-suave: #dbeafe;
+  --rojo: #dc2626;
+  --rojo-suave: #fef2f2;
+  --ambar: #b45309;
+  --ambar-suave: #fffbeb;
+  --verde: #15803d;
+  --verde-suave: #f0fdf4;
+  --seleccion: #f97316;
+  --seleccion-oscuro: #c2410c;
+  --radio: 12px;
+  --sombra: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.06);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+@media (min-width: 1700px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--fondo);
+}
+
+body {
+  font-family:
+    "Inter",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: var(--tinta);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+textarea,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--seleccion);
+  outline-offset: 2px;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 0.75rem;
+}
