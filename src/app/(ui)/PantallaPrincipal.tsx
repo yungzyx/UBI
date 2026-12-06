@@ -6,7 +6,8 @@ import { EntradaChat, type SlotMicrofono } from "@/components/chat/EntradaChat";
 import { PerfilInterpretado } from "@/components/perfil/PerfilInterpretado";
 import type { InfoZona } from "@/components/porque/modelo";
 import { PanelPorque } from "@/components/porque/PanelPorque";
-import type { ResultadoAnalisis, Zona } from "@/lib/types";
+import type { MultiPolygon, Polygon } from "geojson";
+import type { ResultadoAnalisis } from "@/lib/types";
 import { SlotMarketplace } from "./SlotMarketplace";
 import estilos from "./PantallaPrincipal.module.css";
 
@@ -16,7 +17,7 @@ const MapaZonas = dynamic(() => import("@/components/mapa/MapaZonas"), {
 });
 
 export interface PantallaPrincipalProps {
-  zonas: Zona[];
+  contornoComuna?: Polygon | MultiPolygon;
   slotMicrofono?: SlotMicrofono;
 }
 
@@ -30,6 +31,7 @@ function esResultadoAnalisis(valor: unknown): valor is ResultadoAnalisis {
     Array.isArray(r.top) &&
     Array.isArray(r.todas) &&
     Array.isArray(r.descartadas) &&
+    Array.isArray(r.zonas) &&
     typeof explicacion === "object" &&
     explicacion !== null &&
     Array.isArray(explicacion.porZona)
@@ -48,7 +50,7 @@ async function describirError(respuesta: Response): Promise<string> {
   return `El servidor respondió con el código ${respuesta.status}.`;
 }
 
-export function PantallaPrincipal({ zonas, slotMicrofono }: PantallaPrincipalProps) {
+export function PantallaPrincipal({ contornoComuna, slotMicrofono }: PantallaPrincipalProps) {
   const [texto, setTexto] = useState("");
   const [resultado, setResultado] = useState<ResultadoAnalisis | null>(null);
   const [cargando, setCargando] = useState(false);
@@ -60,9 +62,10 @@ export function PantallaPrincipal({ zonas, slotMicrofono }: PantallaPrincipalPro
 
   const infoZonas = useMemo(() => {
     const info: Record<string, InfoZona> = {};
-    for (const zona of zonas) info[zona.id] = { nombre: zona.nombre ?? zona.id, zonaPRC: zona.zonaPRC };
+    for (const zona of resultado?.zonas ?? [])
+      info[zona.id] = { nombre: zona.nombre ?? zona.id, zonaPRC: zona.zonaPRC };
     return info;
-  }, [zonas]);
+  }, [resultado]);
 
   const enviar = useCallback(async (entrada: string) => {
     const limpio = entrada.trim();
@@ -134,7 +137,7 @@ export function PantallaPrincipal({ zonas, slotMicrofono }: PantallaPrincipalPro
         <section className={estilos.columnaMapa}>
           <div className={estilos.mapa}>
             <MapaZonas
-              zonas={zonas}
+              contornoComuna={contornoComuna}
               resultado={resultado}
               seleccion={seleccion}
               onSeleccionar={setSeleccion}

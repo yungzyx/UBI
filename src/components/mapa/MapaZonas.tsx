@@ -12,13 +12,13 @@ import {
 } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatearNumero } from "@/components/porque/formato";
-import type { ResultadoAnalisis, Zona } from "@/lib/types";
+import type { ResultadoAnalisis } from "@/lib/types";
 import { colorPara, crearEscala } from "./escala";
 import { LeyendaMapa } from "./LeyendaMapa";
 import estilos from "./MapaZonas.module.css";
 
 export interface MapaZonasProps {
-  zonas: Zona[];
+  contornoComuna?: Polygon | MultiPolygon;
   resultado: ResultadoAnalisis | null;
   seleccion: string | null;
   onSeleccionar: (zona: string) => void;
@@ -93,10 +93,10 @@ function crearRayado() {
   return { width: lado, height: lado, data: datos };
 }
 
-function construirCapa(zonas: Zona[], resultado: ResultadoAnalisis | null) {
-  const porId = new Map(zonas.map((z) => [z.id, z]));
+function construirCapa(resultado: ResultadoAnalisis | null) {
   const vacia: Coleccion = { type: "FeatureCollection", features: [] };
   if (!resultado) return { coleccion: vacia, escala: [], marcas: [] as Marca[], hayAmbiguas: false };
+  const porId = new Map(resultado.zonas.map((z) => [z.id, z]));
 
   const escala = crearEscala(resultado.todas.map((z) => z.puntajeFinal));
   const puestos = new Map(resultado.top.map((z, i) => [z.zona, i + 1]));
@@ -153,12 +153,12 @@ function construirCapa(zonas: Zona[], resultado: ResultadoAnalisis | null) {
   };
 }
 
-export default function MapaZonas({ zonas, resultado, seleccion, onSeleccionar, cargando }: MapaZonasProps) {
+export default function MapaZonas({ contornoComuna, resultado, seleccion, onSeleccionar, cargando }: MapaZonasProps) {
   const contenedorRef = useRef<HTMLDivElement>(null);
   const mapaRef = useRef<MapaMapLibre | null>(null);
   const seleccionarRef = useRef(onSeleccionar);
   const elementosMarcaRef = useRef(new Map<string, HTMLElement>());
-  const limitesInicialesRef = useRef(limitesDe(zonas.map((z) => z.geometria)));
+  const contornoRef = useRef(contornoComuna);
   const limitesResultadoRef = useRef<LngLatBoundsLike | null>(null);
   const [listo, setListo] = useState(false);
   const [sobre, setSobre] = useState<string | null>(null);
@@ -167,12 +167,13 @@ export default function MapaZonas({ zonas, resultado, seleccion, onSeleccionar, 
     seleccionarRef.current = onSeleccionar;
   }, [onSeleccionar]);
 
-  const { coleccion, escala, marcas, hayAmbiguas } = useMemo(() => construirCapa(zonas, resultado), [zonas, resultado]);
+  const { coleccion, escala, marcas, hayAmbiguas } = useMemo(() => construirCapa(resultado), [resultado]);
 
   useEffect(() => {
     const contenedor = contenedorRef.current;
     if (!contenedor) return;
-    const limites = limitesInicialesRef.current;
+    const contorno = contornoRef.current;
+    const limites = contorno ? limitesDe([contorno]) : null;
     const mapa = new MapaMapLibre({
       container: contenedor,
       style: {
@@ -201,6 +202,15 @@ export default function MapaZonas({ zonas, resultado, seleccion, onSeleccionar, 
 
     mapa.on("load", () => {
       mapa.addImage(RAYADO, crearRayado());
+      if (contorno) {
+        mapa.addSource("comuna", { type: "geojson", data: { type: "Feature", geometry: contorno, properties: {} } });
+        mapa.addLayer({
+          id: "comuna-borde",
+          type: "line",
+          source: "comuna",
+          paint: { "line-color": "#1e3a8a", "line-width": 2.5, "line-opacity": 0.8, "line-dasharray": [3, 2] },
+        });
+      }
       mapa.addSource("zonas", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       mapa.addLayer({
         id: "zonas-relleno",
