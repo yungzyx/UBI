@@ -362,7 +362,7 @@ No se agregan features grandes. El impacto ahora sale de que el jurado **vea** l
 | 1 | **Pendientes 5 y 8:** UI de la deliberación (✅ 5) y secuencia del veto | 3 | Son el diferenciador (Creatividad) y el momento whoa (Impacto). El backend y el mock están listos. Hoy el jurado no ve ninguno |
 | 2 | ✅ **W1:** whoa robusto con `posicionSinFiltro` | 2 | Hoy la descartada gana por 66,4 contra 66,2 y depende de los pesos del LLM. Con el puesto que habría tenido, el veto funciona siempre |
 | 3 | ✅ **F3 mínimo:** filas «comercio minorista» y «servicios» en `prc-usos.json`, con su artículo | 1 | Si el jurado escribe «tienda de zapatos», hoy el top sale vacío y se cae la promesa central |
-| 4 | **Pendiente 9:** deploy en Vercel | 4 | Sin URL no hay QA ni video (pendiente 12) |
+| 4 | ✅ **Pendiente 9:** deploy en Vercel (https://ubi-infrafuturo.vercel.app) | 4 | Sin URL no hay QA ni video (pendiente 12) |
 | 5 | ✅ **C1:** Costo sin dato = neutro de verdad | 2 | Hoy una zona sin datos de costo queda en percentil 80 y la deliberación lo muestra «a favor». Rompe el «ranking auditable» |
 | 6 | **I1:** franja de impacto (antes y después) | 3 + 4 | La rúbrica pide un antes y después visible. Ver I1 en la tabla |
 | 7 | ✅ **S1 mínimo:** filtro de código, texto aislado en JSON, 422 y tests. ✅ Guardián LLM (capa 2) | 2 | Protege el demo en vivo |
@@ -379,7 +379,7 @@ No se agregan features grandes. El impacto ahora sale de que el jurado **vea** l
 | 6 | ✅ Hecho (persona 2): `porque/RadarFactores.tsx` en el detalle de cada zona: SVG propio (sin dependencias) con un eje por factor elegido (peso > 0, mínimo 3), percentil 0-100, y la #1 punteada para comparar; entra con CSS y respeta `prefers-reduced-motion` | 3 · UI | — |
 | 7 | ✅ Hecho: al llegar un resultado, el mapa se pinta por el percentil de cada factor elegido (de mayor a menor peso, ~0,37-0,55 s c/u, ≤ 2,6 s en total) con la etiqueta «Demanda · peso 23%», y luego queda el color final por `puntajeFinal`; la secuencia del veto parte al terminar. Se salta con «Saltar» o con cualquier clic en el mapa; con `prefers-reduced-motion` no corre (`mapa/usePinturaFactores.ts`) | 3 · UI | — |
 | 8 | ✅ Hecho: `components/veto/SecuenciaVeto.tsx` (timeline GSAP ~3,5 s): `descartadas[0]` se ilumina en dorado en el mapa y en una tarjeta con su `posicionSinFiltro`, se apaga en rojo y aparece el artículo; «Ver de nuevo». Con `prefers-reduced-motion` o sin GSAP muestra directo el estado final | 3 · UI | — |
-| 9 | Deploy en Vercel con las variables de entorno | 4 · Entrega | URL pública que se actualiza con cada push a `main` |
+| 9 | ✅ Hecho: https://ubi-infrafuturo.vercel.app (proyecto `ubi`, conectado a GitHub: cada push a `main` despliega solo). Variables: `LLM_API_KEY`, `LLM_PROVIDER`, `LLM_BASE_URL`, `LLM_MODEL` y `ELEVENLABS_API_KEY`. Sin `LLM_BASE_URL` la clave va a OpenAI y todo cae al plan B | 4 · Entrega | — |
 | 10 | ✅ Hecho: `ui/voz` integrada; el micrófono va en el chat por defecto. Falta `ELEVENLABS_API_KEY` en el deploy | 4 · Entrega | — |
 | 11 | Pitch: `pitch/guion.md`, slides (problema, usuario, demo, diferenciador, ingresos) y tabla de competencia | 4 · Entrega | Ensayado en menos de 3 min |
 | 12 | QA del flujo en el deploy con los 3 casos y video de respaldo | 4 · Entrega | Video grabado antes de las 09:00 |
