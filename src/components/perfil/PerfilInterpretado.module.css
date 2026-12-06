@@ -150,6 +150,34 @@
   transform-origin: left center;
 }
 
+/* Qué incluye el factor: va antes de la justificación de la IA, para que cualquiera entienda qué se mide. */
+.ficha {
+  margin: 0.35rem 0 0.15rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 12px;
+  background: var(--vidrio-tenue);
+  box-shadow: var(--gota-sombra);
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--tinta-suave);
+}
+
+.ficha p {
+  margin: 0;
+}
+
+.pregunta {
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.rotulo {
+  font-weight: 600;
+  color: var(--tinta-tenue);
+}
+
 .justificacion {
   margin: 0.25rem 0 0.15rem;
   line-height: 1.4;

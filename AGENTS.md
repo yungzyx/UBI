@@ -177,7 +177,9 @@ Detalle en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/age
 
 **✅ Filas genéricas en `data/prc-usos.json` (dom 00:50):** a los 6 giros (restaurante, cafetería, jardín infantil, bar, botillería, panadería) se suman 6 genéricos de los cuadros 32 a 38, con cita textual y artículo: `comercio_menor` («compraventa de mercaderías…», tiendas de vestuario y calzado, farmacias, librerías…), `oficina` («oficinas, agencias»), `servicios_personales` («salones de belleza, lavasecos, tintorerías»), `centro_medico` («centros médicos, dentales, de estética»), `veterinaria` y `gimnasio`. Salen de la tabla de la persona 1 (`data/normativa/providencia/usos.json`), verificada contra el PDF. «Tienda de zapatos» y «veterinaria» ya tienen zonas permitidas. El Intérprete las ofrece solas al LLM; un giro que no calza con ninguna fila sigue «ambiguo» → DOM.
 
-**Catálogo de factores** (todos se calculan con código y datos ya precargados):
+**🆕 36 factores (dom 05:30):** a los 7 de la tabla se suman 29 factores sin parámetros (oficinas, colegios, salud, vida nocturna, movimiento en la calle, frente a avenida, pocos vecinos, locales disponibles, arriendo por m², estacionamientos, parques, bicicleta, carga, nivel del barrio…). Cada factor tiene una ficha en `CATALOGO_FACTORES` (`src/lib/factores.ts`): nombre descriptivo, pregunta, qué incluye, a quién le sirve y fuente. La lista completa está en [docs/FACTORES.md](docs/FACTORES.md) (generado: `bun scripts/factores-md.ts`; un test falla si queda desactualizado). El perfil muestra la ficha al abrir cada factor. Sin IA se usan solo los 7 de base. **Pendiente:** `data/osm/extra.json` está vacío (Overpass no respondió), así que estacionamientos, parques, bicicleta y carga salen `sinDato` (neutros) hasta correr `node scripts/datos/osm-extra.ts`.
+
+**Catálogo de factores de base** (todos se calculan con código y datos ya precargados):
 
 | Factor (`FactorId`) | Qué mide | Parámetros que elige la IA | Datos |
 | --- | --- | --- | --- |

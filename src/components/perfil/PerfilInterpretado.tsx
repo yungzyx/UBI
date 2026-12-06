@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import type { Perfil } from "@/lib/types";
-import { AVISO_SIN_IA } from "@/lib/factores";
+import { AVISO_SIN_IA, CATALOGO_FACTORES, FACTORES_BASE } from "@/lib/factores";
 import { etiquetaGiro } from "@/components/marketplace/giros";
 import {
   DESCRIPCION_DIMENSION,
@@ -85,7 +85,7 @@ export function PerfilInterpretado({ perfil, cargando }: { perfil: Perfil | null
           i
         </span>
       </h3>
-      {origen === "generico" && <p className={estilos.aviso}>{AVISO_SIN_IA}: todos los factores pesan lo mismo.</p>}
+      {origen === "generico" && <p className={estilos.aviso}>{AVISO_SIN_IA}: se usan los {FACTORES_BASE.length} factores básicos, todos con el mismo peso.</p>}
       <ul className={estilos.pesos}>
         {pesos.map((dimension) => (
           <li key={dimension}>
@@ -102,6 +102,15 @@ export function PerfilInterpretado({ perfil, cargando }: { perfil: Perfil | null
                 </span>
                 <strong>{formatearPorcentaje(perfil.pesos[dimension])}</strong>
               </summary>
+              <div className={estilos.ficha}>
+                <p className={estilos.pregunta}>{CATALOGO_FACTORES[dimension].pregunta}</p>
+                <p>
+                  <span className={estilos.rotulo}>Incluye:</span> {CATALOGO_FACTORES[dimension].incluye.join(", ")}
+                </p>
+                <p>
+                  <span className={estilos.rotulo}>Le sirve a:</span> {CATALOGO_FACTORES[dimension].sirveA.join(", ")}
+                </p>
+              </div>
               {justificacion[dimension] ? (
                 <p className={estilos.justificacion}>{justificacion[dimension]}</p>
               ) : null}
