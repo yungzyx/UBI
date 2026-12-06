@@ -123,6 +123,18 @@ export interface ResultadoAnalisis {
   finalistas: string[];                         // ids de las primeras 8 permitidas (top incluido): base de la deliberación
   explicacion: Explicacion;
   deliberacion?: Deliberacion;                  // opcional: no existe si el top está vacío; la UI debe funcionar sin ella
+  comparacion?: ComparacionPreferencia;         // solo si el usuario prefiere una comuna y la mejor zona global queda fuera
+}
+
+/**
+ * Preferencia del usuario frente a la mejor zona del motor. La preferencia manda en el top; esto es el
+ * contraste. Las cifras salen del código (percentiles), la frase es una plantilla.
+ */
+export interface ComparacionPreferencia {
+  preferencia: { comunas: string[]; mejor?: ZonaRankeada };   // sin `mejor` si la preferencia no tiene zonas permitidas
+  motor: { comuna: string; mejor: ZonaRankeada };
+  diferencia: { puntajeFinal: number; porFactor: Partial<Record<FactorId, number>> }; // motor − preferencia
+  frase: string;
 }
 
 export interface Aviso {
