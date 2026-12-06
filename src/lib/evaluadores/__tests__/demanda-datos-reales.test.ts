@@ -30,5 +30,5 @@ describe("evaluador de Demanda con los datos reales de data/", () => {
       expect(numericas.length).toBeGreaterThan(zonas.length / 2);
       expect(new Set(rs.map((r) => r.puntaje)).size).toBeGreaterThan(10);
     }
-  });
+  }, 30_000); // recorre las 1.523 zonas una vez por público: ~5 s, más con la máquina cargada
 });
