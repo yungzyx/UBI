@@ -63,6 +63,13 @@ const deliberacion = z.strictObject({
   origen: z.enum(["llm", "plantilla", "mixto"]),
 });
 
+const comparacion = z.strictObject({
+  preferencia: z.strictObject({ comunas: z.array(z.string()).min(1), mejor: zonaRankeada.optional() }),
+  motor: z.strictObject({ comuna: z.string(), mejor: zonaRankeada }),
+  diferencia: z.strictObject({ puntajeFinal: z.number(), porFactor: z.partialRecord(z.enum(FACTORES as [FactorId, ...FactorId[]]), z.number()) }),
+  frase: z.string().min(1),
+});
+
 export const ResultadoAnalisisSchema = z.strictObject({
   perfil: PerfilSchema,
   zonas: z.array(zona).min(1),
@@ -72,4 +79,5 @@ export const ResultadoAnalisisSchema = z.strictObject({
   finalistas: z.array(z.string()).max(8),
   explicacion: z.strictObject({ porZona: z.array(cita), descartadaDestacada: cita.optional() }),
   deliberacion: deliberacion.optional(),
+  comparacion: comparacion.optional(),
 }) satisfies z.ZodType<ResultadoAnalisis>;

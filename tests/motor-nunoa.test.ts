@@ -50,8 +50,18 @@ describe("Ñuñoa conectada al motor", () => {
     for (const z of resultado.top) expect(z.normativa.permitido).toBe(true);
   }, 60_000);
 
-  it("sin comuna ni ubicación sigue analizando Providencia", async () => {
-    const { resultado } = await analizar("Quiero abrir una cafetería", sinLLM());
-    expect(resultado.zonas.every((z) => comunaDeZona(z.id) === "providencia")).toBe(true);
+  // Diseño 2026-12-06 (refinar, comparar y analizar en vivo): sin comuna ni ubicación se analizan todas
+  // las comunas cargadas y se muestra la comuna de la #1, sin comparación.
+  it("sin comuna ni ubicación analiza todas las comunas y muestra la de la #1", async () => {
+    const etapas: string[][] = [];
+    const { resultado } = await analizar("Quiero abrir una cafetería", sinLLM(), {
+      alEtapa: (e) => {
+        if (e.tipo === "perfil") etapas.push(e.comunas);
+      },
+    });
+    expect(etapas[0].sort()).toEqual(["nunoa", "providencia"]);
+    const comuna = comunaDeZona(resultado.top[0].zona);
+    expect(resultado.zonas.every((z) => comunaDeZona(z.id) === comuna)).toBe(true);
+    expect(resultado.comparacion).toBeUndefined();
   }, 60_000);
 });

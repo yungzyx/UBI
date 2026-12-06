@@ -5,7 +5,7 @@ import { POST } from "@/app/api/analizar/route";
 import type { DependenciasAnalisis } from "@/lib/agentes/analizar";
 import { CASOS_DEMO_TEXTOS } from "@/lib/agentes/casos-demo";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
-import { zonasProvidencia } from "@/lib/zonas";
+import { comunaDeZona, zonasProvidencia, zonasUBI } from "@/lib/zonas";
 import { analizarZonas, zonasEnRadio } from "@/lib/motor";
 import { atenderAnalizar } from "@/lib/agentes/endpoint";
 import { ErrorLLM, type PeticionLLM } from "@/lib/agentes/llm";
@@ -101,7 +101,7 @@ describe("atenderAnalizar", () => {
   it.each([
     ["con LLM", () => llmFalso(respuestaFalsa)],
     ["en el fallback", () => null],
-  ])("%s devuelve en zonas todas las zonas evaluadas, con su geometría", async (_caso, crearLlm) => {
+  ])("%s evalúa todas las comunas cargadas y devuelve con geometría las zonas de la comuna mostrada", async (_caso, crearLlm) => {
     const evaluadas: string[][] = [];
     const base = dependenciasDemo();
     const analizarZonas: DependenciasAnalisis["analizarZonas"] = (perfil, zonas) => {
@@ -109,8 +109,12 @@ describe("atenderAnalizar", () => {
       return base.analizarZonas(perfil, zonas);
     };
     const r = await leer(await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps({ llm: crearLlm(), analizarZonas })));
-    expect(evaluadas).toEqual([zonasProvidencia().map((z) => z.id)]);
-    expect(r.zonas).toEqual(zonasProvidencia());
+    expect(evaluadas).toEqual([zonasUBI().map((z) => z.id)]);
+    // Sin preferencia se muestra la comuna de la #1, con todas sus zonas y su geometría.
+    const comuna = comunaDeZona(r.top[0].zona);
+    const deLaComuna = zonasUBI().filter((z) => comunaDeZona(z.id) === comuna);
+    expect(r.zonas.filter((z) => comunaDeZona(z.id) === comuna)).toEqual(deLaComuna);
+    expect(r.comparacion).toBeUndefined();
     const ids = new Set(r.zonas.map((z) => z.id));
     for (const z of [...r.todas, ...r.descartadas]) expect(ids.has(z.zona)).toBe(true);
   });

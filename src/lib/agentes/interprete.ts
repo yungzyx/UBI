@@ -88,9 +88,41 @@ export interface ResultadoInterprete {
 export interface OpcionesInterprete {
   llm: LLM | null;
   config?: ConfigDemo;
+  /** Mensajes anteriores del usuario en la misma búsqueda, del más antiguo al más reciente. */
+  historial?: string[];
 }
 
+/**
+ * Interpreta el texto del usuario. Con `historial`, combina toda la conversación (refinar la
+ * búsqueda): el LLM recibe los mensajes anteriores aparte y, si algo se contradice, manda lo más
+ * reciente. La comuna y las cifras se toman del mensaje más reciente que las nombre.
+ */
 export async function interpretar(texto: string, opciones: OpcionesInterprete): Promise<ResultadoInterprete> {
+  const historial = (opciones.historial ?? []).filter((m) => m.trim());
+  if (historial.length === 0) return interpretarUno(texto, opciones);
+  const combinado = [...historial, texto].join(". ");
+  const r = await interpretarUno(combinado, opciones, { texto_usuario: texto, mensajes_anteriores: historial });
+  return { ...r, perfil: priorizarLoReciente(r.perfil, [texto, ...[...historial].reverse()]) };
+}
+
+/** Comuna, presupuesto y superficie del mensaje más reciente que los nombra. */
+function priorizarLoReciente(perfil: PerfilConUbicacion, recientesPrimero: string[]): PerfilConUbicacion {
+  const copia = { ...perfil };
+  const comuna = recientesPrimero.map((t) => resolverComuna(t)).find((c) => c !== undefined);
+  if (comuna) copia.comuna = comuna;
+  const cifras = recientesPrimero.map((t) => extraerCifras(t));
+  const presupuesto = cifras.find((c) => c.presupuesto !== undefined)?.presupuesto;
+  const superficie = cifras.find((c) => c.superficie !== undefined)?.superficie;
+  if (presupuesto !== undefined) copia.presupuestoArriendoMensualCLP = presupuesto;
+  if (superficie !== undefined) copia.superficieMinM2 = superficie;
+  return copia;
+}
+
+async function interpretarUno(
+  texto: string,
+  opciones: OpcionesInterprete,
+  entrada: Record<string, unknown> = { texto_usuario: texto },
+): Promise<ResultadoInterprete> {
   const config = opciones.config ?? CONFIG_DEMO;
   if (!opciones.llm) {
     return { perfil: interpretarSinLLM(texto, config), origen: "fallback", motivoFallback: "sin-llm" };
@@ -98,7 +130,7 @@ export async function interpretar(texto: string, opciones: OpcionesInterprete): 
   try {
     const respuesta = await opciones.llm.completar({
       sistema: promptSistema(config),
-      usuario: JSON.stringify({ texto_usuario: texto }),
+      usuario: JSON.stringify(entrada),
       maxTokens: 4096,
       temperatura: 0,
     });
@@ -374,6 +406,7 @@ Tabla de usos del Plan Regulador (giroNormativa):
 ${girosNormativa}
 Etiquetas OSM disponibles, con cuántos hay en la comuna: ${etiquetas}
 Reglas:
+- Si el JSON trae "mensajes_anteriores", el usuario está refinando su búsqueda: combina todo lo que dijo; si algo se contradice, manda lo más reciente ("texto_usuario").
 - Los pesos van entre 0 y 1 y reflejan lo que de verdad importa para ESE negocio y las prioridades que nombra el usuario.
 - "justificacion": una frase corta en español, dirigida al usuario, de por qué ese factor importa para su negocio.
 - "radioM" entre 150 y 2000 metros: chico para compras de paso, grande para destinos (clínicas, veterinarias, mueblerías).
