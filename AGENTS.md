@@ -18,6 +18,7 @@ Archivos relacionados:
 5. **Cada decisión de alcance se mide contra la rúbrica (sección 2).** Si no suma puntos ni sostiene el demo, queda fuera.
 6. **Tareas chicas y concretas:** un endpoint, un componente, un evaluador. Nunca «arma la app».
 7. **Desde las 03:00 del domingo no se agregan features:** solo se pule y se arregla.
+8. **UBI sirve para CUALQUIER tipo de establecimiento.** No crees catálogos ni listas de «establecimientos tipo» (zapatería, veterinaria…) con pesos fijos. La valorización se arma eligiendo **factores** del catálogo de factores (sección 4) según el análisis que hace la IA del establecimiento que pide el usuario. Lo único fijo es el catálogo de factores.
 
 ### Cómo trabaja el equipo
 - Los 4 integrantes trabajan con **Claude Code** y suben **directo a `main`**, sin PR ni aprobaciones de otros agentes.
@@ -66,7 +67,7 @@ Impacto + Funcionalidad = 60%: un flujo terminado le gana a una visión grande a
 - **Frase del pitch:** «Los números los calcula el código; los agentes los defienden, los cuestionan y te los explican.»
 - **Fuera del demo:**
   - pagos reales (solo sandbox o simulado);
-  - más de una comuna o de un giro;
+  - más de una comuna (cualquier giro sí debe funcionar: ver el catálogo de factores);
   - cuentas de usuario;
   - que los propietarios publiquen avisos (vienen precargados).
 - **Visión, solo en el pitch:**
@@ -105,7 +106,7 @@ TarjetaDescartada · Marketplace ──► GET /api/avisos → locales con Sello
 ### Dónde actúan los agentes (LLM)
 | Agente | Estado | Qué hace | Qué tiene prohibido / respaldo |
 | --- | --- | --- | --- |
-| **Intérprete** | ✅ en `main` | Texto → `Perfil`: giro, público, presupuesto, superficie, pesos y ubicación de referencia (listado de lugares OSM en `agentes/lugares.ts`) | Las cifras solo se aceptan si están en el texto. Se valida con Zod. Sin LLM o si falla: reglas por palabras clave |
+| **Intérprete** | ✅ en `main` (🔴 F2: hoy solo conoce restaurante) | Texto → `Perfil`: giro, público, presupuesto, superficie, pesos y ubicación de referencia (listado de lugares OSM en `agentes/lugares.ts`) | Las cifras solo se aceptan si están en el texto. Se valida con Zod. Sin LLM o si falla: reglas por palabras clave |
 | **Explicador** | ✅ en `main` | Redacta el porqué de cada zona del top | Solo puede usar la evidencia. El código valida cada cifra y cita. El dictamen normativo y la descartada los escribe el código. Si falla: plantilla |
 | **Deliberación** | 🔴 pendiente | Cada departamento argumenta a favor y en contra de cada finalista; un moderador resume por qué gana la #1 | No cambia ningún número ni el orden. Solo usa la evidencia. Temperatura 0, caché por (zona, giro), respaldo con plantilla |
 
