@@ -28,12 +28,12 @@ export interface OpcionesCompetencia {
   radioMetros?: number;
 }
 
-const METROS_POR_GRADO = 111_320;
+const METROS_POR_GRADO_CONSERVADOR = 110_000;
 
 /** Cuenta los puntos a `radioMetros` o menos de `centro` ([lng, lat]); prefiltra por bbox y mide con Turf. */
 export function contarEnRadio(puntos: [number, number][], centro: [number, number], radioMetros: number): number {
-  const dLat = radioMetros / METROS_POR_GRADO;
-  const dLng = radioMetros / (METROS_POR_GRADO * Math.cos((centro[1] * Math.PI) / 180));
+  const dLat = radioMetros / METROS_POR_GRADO_CONSERVADOR;
+  const dLng = radioMetros / (METROS_POR_GRADO_CONSERVADOR * Math.cos((centro[1] * Math.PI) / 180));
   let n = 0;
   for (const p of puntos) {
     if (Math.abs(p[0] - centro[0]) > dLng || Math.abs(p[1] - centro[1]) > dLat) continue;

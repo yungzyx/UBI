@@ -1,3 +1,4 @@
+import { destination } from "@turf/turf";
 import { describe, expect, it } from "vitest";
 import { contarEnRadio, crearEvaluadorCompetencia, puntajePorPercentil } from "../competencia";
 import { ZONA_A, ZONA_B, ZONA_C, fuenteFixture, gastronomiaFixture, perfil } from "./fixture-competencia";
@@ -11,6 +12,14 @@ describe("contarEnRadio", () => {
     expect(contarEnRadio(puntos, ZONA_A.centroide, 500)).toBe(5);
     expect(contarEnRadio(puntos, ZONA_A.centroide, 75)).toBe(1);
     expect(contarEnRadio(puntos, ZONA_C.centroide, 400)).toBe(0);
+  });
+
+  it("no pierde locales en el borde del radio medido con Turf, en cualquier rumbo", () => {
+    for (const rumbo of [0, 45, 90, 135, 180, 270]) {
+      const dentro = destination(ZONA_A.centroide, 399.9, rumbo, { units: "meters" }).geometry.coordinates as [number, number];
+      const fuera = destination(ZONA_A.centroide, 400.1, rumbo, { units: "meters" }).geometry.coordinates as [number, number];
+      expect(contarEnRadio([dentro, fuera], ZONA_A.centroide, 400)).toBe(1);
+    }
   });
 });
 
