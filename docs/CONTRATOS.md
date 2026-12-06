@@ -13,7 +13,7 @@ Orientación para repartirse el trabajo, no permisos: cualquiera puede tocar cua
 | `data/`, `scripts/datos/`, `src/lib/zonas.ts`, `src/lib/evaluadores/`, `src/lib/normativa/` (filtro PRC + Sello) | **Datos y Evaluadores** · 1 |
 | `src/lib/motor/`, `src/lib/agentes/` (Intérprete, Explicador, Deliberación, plan B), `src/app/api/analizar/`, `data/demo-cache/` | **Motor y Agentes** · 2 |
 | `src/app/(ui)`, `src/components/`, `src/app/api/avisos/`, `src/app/api/reserva/`, `data/avisos.geojson`, `src/lib/pagos/` | **UI, Animación y Marketplace** · 3 |
-| `pitch/`, `src/app/api/voz/`, `src/lib/voz/`, deploy | **Pitch, Voz y Deploy** · 4 |
+| `src/app/api/voz/`, `src/lib/voz/`, deploy (el pitch va fuera del repo) | **Pitch, Voz y Deploy** · 4 |
 | `src/lib/types.ts`, `package.json`, config, `AGENTS.md`, `README.md`, `docs/` | **Compartido** |
 
 Si dos personas tocan el mismo archivo: `git pull --rebase` antes de subir y resolver el conflicto conservando ambos cambios.

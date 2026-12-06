@@ -11,7 +11,19 @@ Otros tracks de la hackathon: Gobierno listo para agentes, Infraestructura para 
 
 ## Proyecto
 
-El emprendedor describe su negocio con sus palabras y UBI le recomienda las mejores zonas para instalarse, explica con datos reales por qué (Censo 2024, Plan Regulador, OpenStreetMap, SII) y le muestra locales disponibles donde su giro está permitido. El demo es un **restaurante en Providencia**: 1.523 zonas reales, con el Plan Regulador como veto.
+El emprendedor describe su negocio con sus palabras y UBI le recomienda las mejores zonas para instalarse, explica con datos reales por qué (Censo 2024, Plan Regulador, OpenStreetMap, SII, GTFS del DTPM), le muestra locales disponibles donde su giro está permitido y le dice qué permisos necesita para abrir ahí. Sirve para cualquier tipo de negocio: la IA elige los factores que importan y el código calcula el ranking, con el Plan Regulador como veto.
+
+Cubre las 33 comunas del Gran Santiago. En 7 la normativa está leída de la ordenanza (Providencia, Ñuñoa, Las Condes, La Florida, Santiago, Maipú y San Bernardo); en las otras 26 es inferida de la capa del MINVU y se rotula en pantalla como dato de ejemplo.
+
+## Cómo probar el demo
+
+1. Abre https://ubi-infrafuturo.vercel.app y espera unos 30 segundos antes de la primera búsqueda (cada deploy parte en frío).
+2. Escribe o dicta tu negocio («¿Dónde instalo mi tienda de zapatos en Providencia?») o toca uno de los ejemplos bajo el botón. El análisis tarda entre 15 y 35 segundos.
+3. Elige una de las 3 zonas del mapa: verás el porqué con sus fuentes, el radar de factores y el debate de los departamentos.
+4. Ajusta la búsqueda con los cambios de un toque («Más cerca del Metro») o escribiendo otro mensaje.
+5. «Ver locales disponibles» abre los avisos con Sello UBI; «Qué necesito para abrir aquí» arma el plan de trámites; «Reservar visita» es un pago en modo demostración.
+
+Si el LLM no responde, `/?planB=1` sirve 5 casos precalculados con datos reales.
 
 - [AGENTS.md](AGENTS.md): contexto completo, arquitectura, datos, estado y pendientes por persona. **Es la fuente de verdad.**
 - [docs/CONTRATOS.md](docs/CONTRATOS.md): tipos y APIs entre módulos.
@@ -24,7 +36,7 @@ Requisitos: Node 24 y pnpm 12 (`corepack enable` toma la versión de `packageMan
 
 ```bash
 pnpm install
-cp .env.example .env   # completa las claves; .env nunca se commitea
+cp .env.example .env   # completa las claves; .env nunca se commitea. Sin LLM_BASE_URL la clave va a OpenAI y el análisis cae al respaldo
 pnpm dev               # http://localhost:3000
 ```
 
@@ -57,7 +69,7 @@ El proveedor es **Inkling 2 Mini** de Velum Labs, compatible con la API de OpenA
 - `src/lib/marketplace/`: lógica de servidor del marketplace (avisos, Sello, calce, zonas de cada aviso). `src/lib/tramites/`: selección y orden de trámites.
 - `src/components/`: solo UI (React y CSS), una carpeta por pantalla o panel.
 - `src/lib/zonas.ts`: carga las zonas de cada comuna (`data/zonas.geojson` para Providencia, `data/zonas-<comuna>.geojson` para las demás).
-- `data/`: datos precargados (zonas, PRC, censo, OSM, costo). `data/demo-cache/`: los 5 casos del plan B y su generador.
+- `data/`: datos precargados (zonas, PRC, censo, OSM, costo). `data/demo-cache/`: los 5 casos del plan B y su generador. Qué es real y qué es de ejemplo: [data/README.md](data/README.md).
 - `tests/`: todos los tests, con las mismas carpetas que `src/lib` (`tests/motor/`, `tests/evaluadores/`, `tests/normativa/`, `tests/agentes/`…), más `tests/datos/` para los datos y scripts, y `tests/helpers/` y `tests/fixtures/` compartidos.
 - `data/mock/` y `src/lib/mock.ts`: datos **ficticios** (8 hexágonos en Ñuñoa) solo para tests y para la UI sin backend. `tests/mocks.test.ts` los valida contra los tipos.
 

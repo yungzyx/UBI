@@ -56,5 +56,6 @@ y la normativa. Cambios para hacerlo rápido:
 - `suelo-providencia.ts --grilla 250 --paralelo 3`: una consulta al SII por celda de 250 m en vez de una por manzana.
 - `prc-inferido.ts --comuna <slug>`: normativa **inferida** de la capa del MINVU (campos `UPERM`/`UPROH`); `datoDeEjemplo: true`. Las comunas con ordenanza leída (`prc-<slug>.ts`) no la usan.
 - `zonas-comuna.ts` con `SIN_CALLES=1` omite Overpass (las zonas quedan sin nombre de calle). `OVERPASS_URL` cambia de servidor en los scripts de OSM.
+- `nombres-paraderos.ts`: nombra las zonas que quedaron sin calle con el paradero o estación más cercana del GTFS («Cerca de Copiapó con Lira»; a más de 300 m, «A 450 m de…»). No toca las que ya tienen nombre. Correrlo después de `zonas-comuna.ts` con `SIN_CALLES=1`.
 - `lugares-gtfs.ts`: gazetteer mínimo (estaciones de Metro del GTFS) sin Overpass.
 - `registrar-comunas.ts`: escribe los `*.generado.ts` que conectan al motor las comunas con todos sus archivos.

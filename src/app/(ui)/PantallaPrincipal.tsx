@@ -268,7 +268,7 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
           />
           <BarraEtapas vivo={vivo} visible={cargando} />
           <AnimatePresence>
-            {resultado?.comparacion && verComparacion && !cargando ? (
+            {resultado?.comparacion && verComparacion && !cargando && !zonasLocales ? (
               <TarjetaComparacion
                 key="comparacion"
                 comparacion={resultado.comparacion}

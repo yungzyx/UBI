@@ -288,7 +288,7 @@ export interface ParametrosFactores {
 
 | Dato | Archivo | Fuente |
 | --- | --- | --- |
-| Zonas de análisis | `data/zonas.geojson` | Censo 2024 INE (manzanas) × capa PRC MINVU; calles OSM para los nombres |
+| Zonas de análisis | `data/zonas.geojson`, `data/zonas-<comuna>.geojson` | Censo 2024 INE (manzanas) × capa PRC MINVU; calles OSM para los nombres. En las 28 comunas donde Overpass no respondió, el nombre sale del paradero o estación más cercana del GTFS del DTPM («Cerca de Copiapó con Lira»; `node scripts/datos/nombres-paraderos.ts`). Un test falla si alguna zona queda sin nombre. En las comunas de más de 4.000 zonas (Maipú, Puente Alto) el nombre viaja solo para las finalistas, para caber bajo el límite de Vercel; el mapa rotula el resto «Manzana en <comuna>» |
 | Contorno de cada comuna cargada (vista de la región al entrar; las 4 predeterminadas, más marcadas) | `data/comunas-contorno.json` | Calculado de los centroides de `data/zonas.geojson` (envolvente cóncava suavizada); se regenera con `bun scripts/datos/contornos-comunas.ts` |
 | Polígonos del PRC (478) | `data/prc-zonas.geojson` | MINVU, IDE SMA, capa 425 (2019) |
 | Usos permitidos por zona y giro (12 giros) | `data/prc-usos.json` | Ordenanza Local refundida del PRC de Providencia, mayo 2025, cuadros 32 a 38. **Escrito y verificado a mano** |
@@ -315,7 +315,7 @@ export interface ParametrosFactores {
 
 - **Dos lados:** empresas que buscan dónde instalarse y propietarios o corredores con locales disponibles.
 - **Sello UBI:** cada aviso se cruza con el PRC (con el mismo filtro normativo del evaluador) y muestra los giros permitidos en esa dirección. Siempre indica su fuente y que la confirmación final corresponde a la DOM.
-- **Cierre:** la empresa elige un local de una zona recomendada → «Reservar visita» → pago de reserva en modo demostración, marcado como tal.
+- **Cierre:** la empresa elige un local de una zona recomendada → «Reservar visita» → pago de reserva en modo demostración, marcado como tal. Con los locales abiertos, la tarjeta de comparación se oculta para no taparlos.
 - **Ingresos (pitch):** comisión por cierre pagada por el propietario, plan para empresas grandes y avisos destacados.
 - **Avisos de portales (dom 06:00):** el marketplace muestra los avisos extraídos de Toctoc y Chilepropiedades tal como se publicaron (foto, precio pedido, corredora) con enlace al original y fecha de extracción. Antes la regla era no scrapear portales por riesgo legal: se cambió a pedido del equipo, y el riesgo sigue (fotos y textos son de terceros). Donde no hay avisos se muestra un local de ejemplo marcado.
 
@@ -392,7 +392,7 @@ No se agregan features grandes. El impacto ahora sale de que el jurado **vea** l
 | 8 | ✅ Hecho: `components/veto/SecuenciaVeto.tsx` (timeline GSAP ~3,5 s): `descartadas[0]` se ilumina en dorado en el mapa y en una tarjeta con su `posicionSinFiltro`, se apaga en rojo y aparece el artículo; «Ver de nuevo». Con `prefers-reduced-motion` o sin GSAP muestra directo el estado final | 3 · UI | — |
 | 9 | ✅ Hecho: https://ubi-infrafuturo.vercel.app (proyecto `ubi`, conectado a GitHub: cada push a `main` despliega solo). Variables: `LLM_API_KEY`, `LLM_PROVIDER`, `LLM_BASE_URL`, `LLM_MODEL` y `ELEVENLABS_API_KEY`. Sin `LLM_BASE_URL` la clave va a OpenAI y todo cae al plan B | 4 · Entrega | — |
 | 10 | ✅ Hecho: `ui/voz` integrada; el micrófono va en el chat por defecto. Falta `ELEVENLABS_API_KEY` en el deploy | 4 · Entrega | — |
-| 11 | Pitch: `pitch/guion.md`, slides (problema, usuario, demo, diferenciador, ingresos) y tabla de competencia | 4 · Entrega | Ensayado en menos de 3 min |
+| 11 | Pitch (fuera del repo: la carpeta `pitch/` se eliminó): guion, slides (problema, usuario, demo, diferenciador, ingresos) y tabla de competencia | 4 · Entrega | Ensayado en menos de 3 min |
 | 12 | QA del flujo en el deploy con los 5 casos y video de respaldo | 4 · Entrega | Video grabado antes de las 09:00 |
 | **F1** | ✅ Hecho: `FactorId`, `Perfil.factores`, `CONTRATOS.md` y mocks; el motor pondera sobre `FactorId` (peso 0 = no aplica) | 2 · Agentes | — |
 | **F2** | ✅ Hecho: el Intérprete elige factores, pesos, parámetros, `giroNormativa` y justificación; el código valida. Sin LLM: perfil genérico con `AVISO_SIN_IA`. Probado con LLM: zapatos, veterinaria y bar dan factores distintos | 2 · Agentes | — |

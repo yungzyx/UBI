@@ -23,7 +23,7 @@ export function SelloUBI({ sello, giro }: Props) {
           <p className={s.selloVeredicto}>
             {permitido === null
               ? `Zona PRC ${sello.zonaPRC}`
-              : `${etiquetaGiro(giro!)} ${permitido ? "permitida" : "no permitida"} en zona ${sello.zonaPRC}`}
+              : `${etiquetaGiro(giro!)}: ${permitido ? "uso permitido" : "uso no permitido"} en zona ${sello.zonaPRC}`}
           </p>
         </div>
       </header>

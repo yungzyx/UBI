@@ -184,7 +184,12 @@ export function recortarEvidencia(resultado: ResultadoAnalisis): ResultadoAnalis
     Object.fromEntries(conPeso.map((f) => [f, p[f] ?? 0])) as ZonaRankeada["puntajes"];
   return {
     ...resultado,
-    zonas: resultado.zonas.map((z) => (conservar.has(z.id) ? z : { ...z, geometria: simplificar(z.geometria, gruesa) })),
+    zonas: resultado.zonas.map((z) => {
+      if (conservar.has(z.id)) return z;
+      // En una comuna enorme tampoco viaja el nombre de las zonas que no son finalistas (~300 KB): el mapa las rotula por su comuna.
+      const { nombre: _nombre, ...sinNombre } = z;
+      return { ...(gruesa ? sinNombre : z), geometria: simplificar(z.geometria, gruesa) };
+    }),
     todas: resultado.todas.map((z) =>
       conservar.has(z.zona) ? z : { ...z, puntajes: soloConPeso(z.puntajes), normativa: compacta(z.normativa), resultados: [] },
     ),

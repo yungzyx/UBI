@@ -15,7 +15,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatearNumero } from "@/components/porque/formato";
 import { ETIQUETA_FACTOR, FACTORES } from "@/lib/factores";
-import { COMUNAS_PREDETERMINADAS, comunaDeZona, esComunaVerificada } from "@/lib/comunas";
+import { COMUNAS_PREDETERMINADAS, COMUNAS_UBI, comunaDeZona, esComunaVerificada } from "@/lib/comunas";
 import type { FactorId, ResultadoAnalisis } from "@/lib/types";
 import type { EstadoVeto, FaseVeto } from "@/components/veto/SecuenciaVeto";
 import { animarRevelado, dibujarComparacion, MS_HASTA_ALZA, rebote } from "@/components/vivo/revelado";
@@ -268,7 +268,8 @@ export function construirCapa(resultado: ResultadoAnalisis | null) {
     const zona = porId.get(rankeada.zona);
     if (!zona) continue;
     const puesto = puestos.get(rankeada.zona) ?? 0;
-    const nombre = zona.nombre ?? zona.id;
+    // En las comunas enormes el nombre solo viaja para las finalistas: el resto se rotula por su comuna.
+    const nombre = zona.nombre ?? `Manzana en ${COMUNAS_UBI[comunaDeZona(zona.id)].nombre}`;
     features.push({
       type: "Feature",
       geometry: zona.geometria,
