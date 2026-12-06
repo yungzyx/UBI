@@ -66,7 +66,7 @@ export async function guardian(texto: string, opciones: OpcionesGuardian): Promi
         {
           sistema: PROMPT_GUARDIAN,
           usuario: JSON.stringify({ texto_usuario: texto }),
-          maxTokens: 512,
+          maxTokens: 1024,
           temperatura: 0,
           timeoutMs,
           esfuerzo: "low",
