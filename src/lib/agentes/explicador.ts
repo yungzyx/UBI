@@ -153,8 +153,13 @@ function construirContextos(entrada: EntradaExplicador): ContextoZona[] {
 }
 
 function textoEvidencia(e: Evidencia): string {
+  return [cifrasEvidencia(e), e.fuente.detalle ?? ""].join(" | ");
+}
+
+/** Texto de la evidencia del que salen las cifras permitidas: sin `fuente.detalle`, que trae ids como roles del SII. */
+function cifrasEvidencia(e: Evidencia): string {
   const anio = /^\d{4}/.exec(e.fuente.fecha)?.[0] ?? "";
-  return [e.dato, String(e.valor), e.unidad ?? "", e.fuente.nombre, e.fuente.detalle ?? "", anio].join(" | ");
+  return [e.dato, String(e.valor), e.unidad ?? "", e.fuente.nombre, anio].join(" | ");
 }
 
 interface NumeroEnTexto {
@@ -216,7 +221,7 @@ function validarBorrador(borrador: BorradorLLM, ctx: ContextoZona): string[] {
   }
   const respaldo = citadas.map((r) => textoEvidencia(r.evidencia)).join(" | ");
   const permitidos = [
-    ...extraerNumeros(respaldo).flatMap((n) => n.valores),
+    ...extraerNumeros(citadas.map((r) => cifrasEvidencia(r.evidencia)).join(" | ")).flatMap((n) => n.valores),
     ...citadas.flatMap(({ evidencia: e }) => (typeof e.valor === "number" ? [e.valor] : [])),
   ];
   const textoSinIdentificadores = [ctx.nombre, ctx.zona, `#${ctx.puesto}`, ...citadas.map((r) => r.evidencia.fuente.fecha)]

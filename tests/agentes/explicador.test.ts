@@ -96,6 +96,27 @@ describe("explicar con LLM", () => {
     expect(r.problemas.filter((p) => p.includes("cifra fuera de la evidencia citada"))).toHaveLength(3);
   });
 
+  it("no deja pasar cifras que solo aparecen en el detalle de la fuente, como un rol del SII", async () => {
+    const [primera, ...resto] = entrada.top;
+    const conRol = {
+      ...primera,
+      resultados: primera.resultados.map((r) => ({
+        ...r,
+        evidencia: r.evidencia.map((e) => ({ ...e, fuente: { ...e.fuente, detalle: "referencias: rol 15103-86-1" } })),
+      })),
+    };
+    const r = await explicar(
+      { ...entrada, top: [conRol, ...resto] },
+      {
+        llm: redactorHonesto((zona, b) => {
+          if (zona === primera.zona) b.texto += " Hay 86 referencias.";
+        }),
+      },
+    );
+    expect(r.problemas).toContain(`${primera.zona}: cifra fuera de la evidencia citada: 86`);
+    expect(r.explicacion.porZona[0].texto).not.toContain("86 referencias");
+  });
+
   it("registra cuando el LLM no entrega borrador para una zona", async () => {
     const r = await explicar(entrada, { llm: llmFalso(JSON.stringify({ porZona: [] })) });
     expect(r.origen).toBe("plantilla");
