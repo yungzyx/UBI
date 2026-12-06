@@ -21,6 +21,8 @@ Si dos personas tocan el mismo archivo: `git pull --rebase` antes de subir y res
 ## Flujo de datos
 - `POST /api/analizar { texto, planB? }` → Intérprete → `Perfil` (+ `ubicacion`, ver abajo) → zonas en el radio → evaluadores → motor → Explicador y Deliberación (en paralelo) → `ResultadoAnalisis`.
   - Headers de la respuesta: `x-ubi-origen-perfil`, `x-ubi-origen-explicacion` y `x-ubi-origen-deliberacion` (LLM o respaldo), `x-ubi-plan-b` y `x-ubi-caso` cuando se sirvió el plan B.
+  - Sin comuna ni ubicación en el texto se analizan **todas las comunas cargadas** y se muestra la comuna de la #1. Con comuna («en Ñuñoa») el top sale solo de esa comuna y, si la mejor zona del motor está en otra, viaja `comparacion` (y esa zona en `zonas`, la única ajena).
+- `POST /api/analizar/stream { texto, historial?, planB? }` → el mismo análisis, en vivo, como NDJSON (`application/x-ndjson`, una línea JSON por evento). Ver «Análisis en vivo» abajo. Es lo que usa la pantalla principal.
 - `GET /api/avisos?giro=&zonas=id1,id2&radio=&presupuesto=&superficieMin=` → `AvisoConSello[]`, ordenados por `calce`. Con `radio` (m) incluye también los avisos a esa distancia o menos del centroide de las zonas pedidas. `giro` es una fila de la tabla de usos (`Perfil.factores.giroNormativa`).
 
 ## Catálogo de factores
@@ -101,6 +103,18 @@ export interface PlanTramites {
 //   503: data/tramites.json todavía no existe · Headers: x-ubi-origen-tramites = origen, x-ubi-seguridad.
 ```
 Reglas: los pasos, requisitos, plazos y costos salen solo de `data/tramites.json`; la normativa de la zona la calcula el código con `perfil.factores.giroNormativa` (si no está en `prc-usos.json`, «ambiguo»). El LLM detecta condiciones (lista cerrada; no puede bajar a «no» lo que implica el giro: bar/botillería → alcohol, restaurante/cafetería/panadería → elabora alimentos) y redacta `explicacion`, `soluciones` y `consultaDOM`. Cada texto se valida: cifras y palabras de plazo o costo solo si están en los datos, sin URLs ni fuga del prompt; lo que no valida vuelve a plantilla, pieza por pieza. Sin LLM: condiciones «a_confirmar» salvo las que implica el giro y `atiende_publico` «si».
+
+## Análisis en vivo (`POST /api/analizar/stream`, `src/lib/agentes/endpoint-stream.ts`)
+- Body: `{ texto, historial?: string[] (máx. 5, 1-2000 caracteres c/u), planB? }`. `historial` son los mensajes anteriores de la misma búsqueda: el Intérprete los combina y, si algo se contradice, manda lo más reciente (comuna, presupuesto y superficie salen del último mensaje que los nombra).
+- Todo mensaje pasa por Seguridad; un bloqueo responde **422** antes de abrir el stream (igual que `/api/analizar`).
+- Eventos (`EventoVivo`), en orden:
+  - `{ tipo: "inicio", etapas: ["interprete","motor","textos"], estimacionMs }`
+  - `{ tipo: "perfil", perfil, zonasPorAnalizar, comunas, estimacionRestanteMs }`
+  - `{ tipo: "ranking", resultado: ResultadoAnalisis sin explicacion ni deliberacion, estimacionRestanteMs }` (el mapa ya puede armar el top)
+  - `{ tipo: "resultado", resultado: ResultadoAnalisis, planB? }` (último evento)
+  - `{ tipo: "error", mensaje, planB, bloqueado? }`
+- Plan B (`?planB=1`, `UBI_PLAN_B` o caída del LLM): repite los 4 eventos del caché con pausas de 0,6 / 1,2 / 1,5 s. Para trabajar la UI sin backend, usar `?planB=1`.
+- Cliente: `src/components/vivo/useAnalisisEnVivo.ts` (estado de etapas, historial y `nuevaBusqueda`).
 
 ## Tipos
 ```ts
@@ -229,6 +243,16 @@ export interface ResultadoAnalisis {
   finalistas: string[];                         // ids de las primeras 8 permitidas (top incluido): base de la deliberación
   explicacion: Explicacion;
   deliberacion?: Deliberacion;                  // opcional: no existe si el top está vacío; la UI debe funcionar sin ella
+  comparacion?: ComparacionPreferencia;         // solo si el usuario nombró una comuna y la mejor zona del motor está en otra
+}
+
+// Preferencia del usuario frente a la mejor opción del motor (src/lib/motor/preferencia.ts).
+// La preferencia manda en el top; el motor queda como contraste. La frase la arma el código (plantilla).
+export interface ComparacionPreferencia {
+  preferencia: { comunas: string[]; mejor?: ZonaRankeada };   // sin `mejor` si en esa comuna no hay zonas permitidas
+  motor: { comuna: string; mejor: ZonaRankeada };
+  diferencia: { puntajeFinal: number; porFactor: Partial<Record<FactorId, number>> }; // motor − preferencia, 1 decimal, factores con peso > 0
+  frase: string;                                              // «Si consideras Ñuñoa, ganarías 9,4 puntos, sobre todo en costo (+45,8)…»
 }
 
 export interface Aviso {

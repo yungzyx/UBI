@@ -100,7 +100,10 @@ export function useAnalisisEnVivo({ onResultado, onParcial }: OpcionesEnVivo) {
     };
 
     try {
-      const respuesta = await fetch("/api/analizar/stream", {
+      // `/?planB=1` en la página fuerza el plan B también en el stream (para trabajar la UI sin backend).
+      const planB = new URLSearchParams(window.location.search).get("planB");
+      const ruta = planB ? `/api/analizar/stream?planB=${encodeURIComponent(planB)}` : "/api/analizar/stream";
+      const respuesta = await fetch(ruta, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(previos.length ? { texto, historial: previos } : { texto }),

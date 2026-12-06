@@ -86,14 +86,16 @@ Impacto + Funcionalidad = 60%: un flujo terminado le gana a una visión grande a
 ### Flujo de una consulta
 ```
 NAVEGADOR                                  SERVIDOR (Next.js, runtime Node)
-EntradaChat (texto, o voz → /api/voz) ──► POST /api/analizar { texto }
+EntradaChat (texto, o voz → /api/voz) ──► POST /api/analizar/stream { texto, historial? }  (NDJSON en vivo; la UI usa este)
+                                          o POST /api/analizar { texto }                    (JSON de una vez)
                                             src/app/api/analizar/route.ts → src/lib/agentes/endpoint.ts
+                                            src/app/api/analizar/stream/route.ts → src/lib/agentes/endpoint-stream.ts
                                             ├ Zod valida el body · plan B si se fuerza o si cae el LLM
                                             └► src/lib/agentes/analizar.ts
                                                 0. 🛡️ Seguridad    agentes/seguridad.ts    filtro de código → 422 o deja pasar
                                                    🤖 Guardián     agentes/guardian.ts     en paralelo con 1; bloquear/fuera_de_tema → 422
                                                 1. 🤖 Intérprete   agentes/interprete.ts   texto → Perfil (+ ubicacion)
-                                                2. Zonas           lib/zonas.ts            1.523 zonas de data/zonas.geojson
+                                                2. Zonas           lib/zonas.ts            todas las comunas cargadas (lib/comunas.ts); con comuna, solo esa
                                                 3. Radio           motor/ubicacion.ts      zonas a radioM de la referencia
                                                 4. ⚙️ Motor         motor/index.ts + motor/registro.ts
                                                    ├ Normativa     lib/normativa/          veto: permitido / prohibido / ambiguo
@@ -102,13 +104,22 @@ EntradaChat (texto, o voz → /api/voz) ──► POST /api/analizar { texto }
                                                    ├ Costo         evaluadores/costo.ts        │ 0-100 + evidencia + Fuente
                                                    └ Accesibilidad evaluadores/accesibilidad.ts┘
                                                    → top 3, todas, descartadas
+                                                   └ Preferencia  motor/preferencia.ts    la comuna pedida manda en el top; si el motor tiene algo mejor fuera → comparacion
                                                 5. 🤖 Explicador   agentes/explicador.ts   texto por zona, solo con la evidencia
                                                 6. 🤖 Deliberación  agentes/deliberacion.ts departamentos discuten el top (en paralelo con 5)
-MapaZonas · PerfilInterpretado · PanelPorque ◄── ResultadoAnalisis (JSON)
+BarraEtapas · revelado del top en el mapa ◄── eventos inicio → perfil → ranking (en vivo, con tiempo estimado)
+MapaZonas · PerfilInterpretado · PanelPorque · TarjetaComparacion ◄── ResultadoAnalisis (evento resultado)
 TarjetaDescartada · Marketplace ──► GET /api/avisos → locales con Sello UBI
 «Qué necesito para abrir aquí» ──► POST /api/tramites { perfil, zona, avisoId?, alternativas? } (✅ T1, T2 y T3)
                                      🤖 Gestor de trámites: condiciones del negocio → ⚙️ código elige pasos de data/tramites.json → PlanTramites
 ```
+
+### Análisis en vivo, refinar y comparar (diseño 2026-12-06)
+- **En vivo:** la pantalla principal consume `/api/analizar/stream` (`components/vivo/`): barra de etapas con cuenta regresiva, revelado del top en el mapa (ondas, destello del veto, alza 3D) y, al final, la tarjeta de comparación. Contrato de eventos en `docs/CONTRATOS.md`.
+- **Refinar:** cada mensaje después de un resultado se manda con `historial` (máx. 5). El Intérprete combina todo y manda lo más reciente. «Nueva búsqueda» borra el historial.
+- **Comparar:** si el usuario nombra una comuna, su preferencia manda en el top; si la mejor zona del motor está en otra comuna, llega `comparacion` y el mapa dibuja un arco hacia ella.
+- **Sin comuna ni ubicación:** se analizan **todas** las comunas cargadas y se muestra la de la #1 (antes era solo Providencia).
+- **UI sin backend:** abrir `/?planB=1`.
 
 ### Dónde actúan los agentes (LLM)
 | Agente | Estado | Qué hace | Qué tiene prohibido / respaldo |
