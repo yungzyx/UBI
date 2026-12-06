@@ -286,6 +286,7 @@ export interface ParametrosFactores {
 | Lugares de referencia («Metro Manuel Montt») | `data/demo-cache/lugares-providencia.json` | OpenStreetMap |
 | Locales del marketplace | `data/avisos.geojson` (rama `ui/marketplace`) | 16 predios reales de OSM con su zona PRC. **Precios, fotos y contacto son dato de ejemplo** |
 | Trámites, permisos y patentes (8) | `data/tramites.json` | Leyes, ordenanzas y páginas oficiales (SII, SEREMI de Salud, Municipalidad de Providencia, ChileAtiende). **Escrito y verificado a mano**, con fuente por trámite |
+| Matriz zona × factor precalculada (Costo, Metro, Buses y Auto, ~10.000 zonas) | `data/precalculado/factores-lugar.json` | Los mismos evaluadores del motor, vía `bun scripts/datos/precalcular-factores.ts`. **Regenerarla si cambian las zonas o esos datos**: `tests/motor-precalculado.test.ts` falla si quedó desactualizada |
 | Mocks para tests y UI sin backend | `data/mock/` | Ficticios: 8 hexágonos en Ñuñoa. **No se usan en el flujo real** |
 
 ### Limitaciones conocidas (decirlas con honestidad si el jurado pregunta)

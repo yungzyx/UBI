@@ -50,7 +50,6 @@ describe("registro de evaluadores", () => {
     expect(evaluadores.normativa).toBe(evaluarNormativa);
     expect(evaluadores.competencia).toBe(evaluarCompetenciaOsm);
     expect(evaluadores.atractores).toBe(evaluarAtractores);
-    expect(evaluadores.acceso_vehicular).toBe(evaluarAccesoVehicular);
   });
 
   it("los factores con caché por zona entregan lo mismo que el evaluador real, también la segunda vez", () => {
@@ -61,6 +60,7 @@ describe("registro de evaluadores", () => {
       [evaluadores.costo, evaluarCostoSii],
       [evaluadores.acceso_metro, evaluarAccesoMetroGtfs],
       [evaluadores.acceso_buses, evaluarAccesoBusesGtfs],
+      [evaluadores.acceso_vehicular, evaluarAccesoVehicular],
     ];
     for (const [conCache, real] of pares) {
       for (const perfil of [PERFIL_RESTAURANTE, conPresupuesto]) {

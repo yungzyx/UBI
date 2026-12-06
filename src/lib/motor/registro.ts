@@ -17,6 +17,7 @@ import {
 } from "@/lib/evaluadores";
 import { publicosDelPerfil, radioDelPerfil } from "@/lib/evaluadores/demanda-censo";
 import { FACTORES } from "@/lib/factores";
+import { desdeMatriz } from "./precalculado-datos";
 import { evaluarNormativa } from "@/lib/normativa";
 
 /**
@@ -24,6 +25,10 @@ import { evaluarNormativa } from "@/lib/normativa";
  * (permitido, razon, articulo), que el motor usa como filtro duro.
  */
 export type EvaluadorNormativa = (perfil: Perfil, zonas: Zona[]) => ResultadoNormativa[];
+
+function sinClave(): string {
+  return "";
+}
 
 export type RegistroEvaluadores = Record<FactorId, Evaluador> & {
   normativa: EvaluadorNormativa;
@@ -40,10 +45,10 @@ export const evaluadores: RegistroEvaluadores = {
   demanda: memoPorZona(evaluarDemandaCenso, (p) => `${publicosDelPerfil(p).join(",")}|${radioDelPerfil(p)}`),
   atractores: evaluarAtractores,
   competencia: evaluarCompetenciaOsm,
-  costo: memoPorZona(evaluarCostoSii, (p) => (p.presupuestoArriendoMensualCLP ? "con-presupuesto" : "")),
-  acceso_metro: memoPorZona(evaluarAccesoMetroGtfs),
-  acceso_buses: memoPorZona(evaluarAccesoBusesGtfs),
-  acceso_vehicular: evaluarAccesoVehicular,
+  costo: memoPorZona(evaluarCostoSii, (p) => (p.presupuestoArriendoMensualCLP ? "con-presupuesto" : ""), desdeMatriz("costo")),
+  acceso_metro: memoPorZona(evaluarAccesoMetroGtfs, sinClave, desdeMatriz("acceso_metro")),
+  acceso_buses: memoPorZona(evaluarAccesoBusesGtfs, sinClave, desdeMatriz("acceso_buses")),
+  acceso_vehicular: memoPorZona(evaluarAccesoVehicular, sinClave, desdeMatriz("acceso_vehicular")),
 };
 
 /**
@@ -51,21 +56,34 @@ export const evaluadores: RegistroEvaluadores = {
  * en cada búsqueda: Costo, Metro y Buses miden el lugar, no el negocio; Demanda depende además de los
  * públicos y el radio. La caché va por objeto de zona
  * (las zonas de `zonasUBI` se cargan una vez), así que una zona distinta con el mismo id no la reutiliza.
- * Los resultados se congelan: nadie aguas abajo puede modificarlos.
+ * Los resultados se congelan: nadie aguas abajo puede modificarlos. Con `precalculado`, una zona que no
+ * está en la caché se busca primero en la matriz precalculada (`precalculado.ts`) y solo si no está ahí
+ * se calcula con el evaluador.
  */
-export function memoPorZona(evaluador: Evaluador, clave: (perfil: Perfil) => string = () => ""): Evaluador {
+export function memoPorZona(
+  evaluador: Evaluador,
+  clave: (perfil: Perfil) => string = sinClave,
+  precalculado?: (clave: string, zona: string) => ResultadoEvaluador | undefined,
+): Evaluador {
   const cache = new WeakMap<Zona, Map<string, ResultadoEvaluador>>();
   return (perfil, zonas) => {
     const k = clave(perfil);
-    const faltan = zonas.filter((z) => !cache.get(z)?.has(k));
+    const guardar = (z: Zona, r: ResultadoEvaluador) => {
+      let deZona = cache.get(z);
+      if (!deZona) cache.set(z, (deZona = new Map()));
+      deZona.set(k, congelar(r));
+    };
+    const faltan = zonas.filter((z) => {
+      if (cache.get(z)?.has(k)) return false;
+      const r = precalculado?.(k, z.id);
+      if (r) guardar(z, r);
+      return !r;
+    });
     if (faltan.length > 0) {
       const porId = new Map(evaluador(perfil, faltan).map((r) => [r.zona, r]));
       for (const z of faltan) {
         const r = porId.get(z.id);
-        if (!r) continue;
-        let deZona = cache.get(z);
-        if (!deZona) cache.set(z, (deZona = new Map()));
-        deZona.set(k, congelar(r));
+        if (r) guardar(z, r);
       }
     }
     return zonas.flatMap((z) => cache.get(z)?.get(k) ?? []);
