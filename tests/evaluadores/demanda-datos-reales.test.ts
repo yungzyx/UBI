@@ -2,11 +2,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
 import { describe, expect, it } from "vitest";
-import type { Zona } from "../../types";
-import { MAPEO_PUBLICOS, evaluarDemanda, tablaDemanda } from "..";
+import type { Zona } from "@/lib/types";
+import { MAPEO_PUBLICOS, evaluarDemanda, tablaDemanda } from "@/lib/evaluadores";
 import { perfil } from "./fixture-demanda";
 
-const geo = JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "..", "..", "data", "zonas.geojson"), "utf8")) as {
+const geo = JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "data", "zonas.geojson"), "utf8")) as {
   features: Feature<Polygon | MultiPolygon, Omit<Zona, "geometria">>[];
 };
 const zonas: Zona[] = geo.features.map((f) => ({ ...f.properties, geometria: f.geometry }));

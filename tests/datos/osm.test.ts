@@ -1,8 +1,8 @@
 import type { Feature, Point } from "geojson";
 import { describe, expect, it } from "vitest";
 import { datosOsm } from "@/lib/evaluadores/osm-datos";
-import { cajaComunas } from "../../tests/helpers/caja";
-import { COMUNAS } from "./comunas";
+import { cajaComunas } from "../helpers/caja";
+import { COMUNAS } from "../../scripts/datos/comunas";
 
 describe("data/osm", () => {
   it("trae la fuente con fecha ISO", () => {

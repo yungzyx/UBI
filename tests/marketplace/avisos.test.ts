@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { Aviso, Zona } from "@/lib/types";
-import { construirAvisosConSello } from "@/components/marketplace/avisos";
-import { parsearAvisosGeojson } from "@/components/marketplace/avisosGeojson";
+import { construirAvisosConSello } from "@/lib/marketplace/avisos";
+import { parsearAvisosGeojson } from "@/lib/marketplace/avisosGeojson";
 import { readFileSync } from "node:fs";
 import { calcularSello, tablaUsos } from "@/lib/normativa";
-import { asignarZona, parsearZonasGeojson } from "@/components/marketplace/zonas";
+import { asignarZona, parsearZonasGeojson } from "@/lib/marketplace/zonas";
 import { avisosMock, zonasMock } from "@/lib/mock";
 
 function cuadrado(id: string, zonaPRC: string, lng: number, lat: number): Zona {
@@ -162,8 +162,8 @@ describe("locales de ejemplo en zonas sin avisos", () => {
 
 describe("avisos reales de portales", () => {
   it("se ubican en las cuatro comunas, con su portal y enlace, sin marca de ejemplo", async () => {
-    const { avisosReales } = await import("@/components/marketplace/avisosReales");
-    const { buscarAvisosConSello } = await import("@/components/marketplace/avisos");
+    const { avisosReales } = await import("@/lib/marketplace/avisosReales");
+    const { buscarAvisosConSello } = await import("@/lib/marketplace/avisos");
     const reales = avisosReales();
     expect(reales.length).toBeGreaterThan(200);
     for (const a of reales) {
@@ -181,8 +181,8 @@ describe("avisos reales de portales", () => {
 
 describe("buscarAviso (trámites)", () => {
   it("encuentra un aviso real y regenera un local de ejemplo desde su id", async () => {
-    const { buscarAviso } = await import("@/components/marketplace/avisos");
-    const { avisosReales } = await import("@/components/marketplace/avisosReales");
+    const { buscarAviso } = await import("@/lib/marketplace/avisos");
+    const { avisosReales } = await import("@/lib/marketplace/avisosReales");
     const real = avisosReales()[0];
     expect(buscarAviso(real.id)?.id).toBe(real.id);
     const ejemplo = buscarAviso("ejemplo-mz-13123021005011");

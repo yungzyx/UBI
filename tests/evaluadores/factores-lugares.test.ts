@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Perfil, Zona } from "@/lib/types";
-import type { DatosNegocios } from "../osm-datos";
-import { crearEvaluadoresLugares, ETIQUETAS_LUGARES, expandirEtiquetas } from "../factores-lugares";
+import type { DatosNegocios } from "@/lib/evaluadores/osm-datos";
+import { crearEvaluadoresLugares, ETIQUETAS_LUGARES, expandirEtiquetas } from "@/lib/evaluadores/factores-lugares";
 
 const fuente = { nombre: "OSM de prueba", fecha: "2026-12-06" };
 const perfil = {} as Perfil;

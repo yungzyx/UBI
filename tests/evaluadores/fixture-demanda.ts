@@ -1,5 +1,5 @@
-import { factoresDePrueba, pesosCon } from "../../../../tests/helpers/perfil";
-import type { Perfil, Zona } from "../../types";
+import { factoresDePrueba, pesosCon } from "../helpers/perfil";
+import type { Perfil, Zona } from "@/lib/types";
 
 /**
  * FIXTURE INVENTADO, solo para tests. Las cifras no provienen del censo

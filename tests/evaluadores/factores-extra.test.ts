@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Perfil, Zona } from "@/lib/types";
-import { crearEvaluadoresExtra, type DatosExtra } from "../factores-extra";
+import { crearEvaluadoresExtra, type DatosExtra } from "@/lib/evaluadores/factores-extra";
 
 const fuente = { nombre: "OSM de prueba", fecha: "2026-12-06" };
 const perfil = {} as Perfil;

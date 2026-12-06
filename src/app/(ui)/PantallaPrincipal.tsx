@@ -255,7 +255,7 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
           ) : null}
         </section>
         {/* Riel derecho: una sola hoja de vidrio con el análisis. */}
-        <aside className={estilos.rielDer} data-riel="der">
+        <aside className={estilos.rielDer} data-riel="der" data-vacio={!resultado && !cargando}>
           <PanelPorque
             resultado={resultado}
             infoZonas={infoZonas}

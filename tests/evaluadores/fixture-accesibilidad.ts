@@ -1,7 +1,7 @@
-import { factoresDePrueba, pesosCon } from "../../../../tests/helpers/perfil";
+import { factoresDePrueba, pesosCon } from "../helpers/perfil";
 import type { FeatureCollection, LineString, Point } from "geojson";
-import type { Fuente, Perfil, Zona } from "../../types";
-import type { PropiedadesMetro, PropiedadesParadero, PropiedadesVia } from "../osm-datos";
+import type { Fuente, Perfil, Zona } from "@/lib/types";
+import type { PropiedadesMetro, PropiedadesParadero, PropiedadesVia } from "@/lib/evaluadores/osm-datos";
 
 export const CENTRO: [number, number] = [-70.61, -33.43];
 const M_LAT = 1 / 111_320;

@@ -15,15 +15,17 @@ const POSTURA: Record<Postura, { etiqueta: string; icono: NombreIcono }> = {
 };
 
 const MAX_PALABRAS = 30;
+/** En el debate cada tarjeta muestra menos: el resto se lee al abrirla. */
+export const MAX_PALABRAS_DEBATE = 15;
 
 // Fin de oración: punto seguido de mayúscula, salvo abreviaturas («Art. 6.2.14», «Dr. Manuel»).
 const FIN_ORACION = /(?<!\b(?:Art|Arts|N|Nº|núm|Av|Sr|Sra|Dr|Dra|Gral|Pdte|etc)\.)(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«])/;
 
 /** Primera oración (máx. ~30 palabras) y el resto, para leer el debate de un vistazo. */
-export function partirArgumento(texto: string): { primera: string; resto: string } {
+export function partirArgumento(texto: string, maxPalabras = MAX_PALABRAS): { primera: string; resto: string } {
   const [primeraOracion = texto, ...demas] = texto.trim().split(FIN_ORACION);
   const palabras = primeraOracion.split(/\s+/);
-  let corte = MAX_PALABRAS;
+  let corte = maxPalabras;
   // No separa una cifra de su unidad («190 m»).
   while (corte < palabras.length && /\d$/.test(palabras[corte - 1]!)) corte++;
   if (palabras.length <= corte) return { primera: primeraOracion, resto: demas.join(" ") };
@@ -53,6 +55,7 @@ export function DeliberacionZona({ deliberacion, perfil, zona, nombreGanadora, o
   if (intervenciones.length === 0) return null;
   const { resumen } = deliberacion;
   const esGanadora = resumen.zonaGanadora === zona;
+  const moderador = partirArgumento(resumen.texto, MAX_PALABRAS_DEBATE + 10);
 
   return (
     <section className={estilos.deliberacion} aria-labelledby="titulo-deliberacion">
@@ -60,7 +63,7 @@ export function DeliberacionZona({ deliberacion, perfil, zona, nombreGanadora, o
         <h3 id="titulo-deliberacion" className="solo-lectores">
           Los departamentos deliberan
         </h3>
-        <p className={estilos.nota}>El código fija la postura y los números; el debate no los cambia.</p>
+        <p className={estilos.nota}>Las cifras y la postura las fija el código.</p>
         {deliberacion.origen !== "llm" ? (
           <span className={estilos.origen} title="Parte del texto viene de una plantilla porque el asistente de IA no respondió a tiempo">
             {deliberacion.origen === "plantilla" ? "texto de plantilla" : "parte con plantilla"}
@@ -73,14 +76,14 @@ export function DeliberacionZona({ deliberacion, perfil, zona, nombreGanadora, o
         {intervenciones.map((intervencion, i) => {
           const postura = POSTURA[intervencion.postura];
           const peso = pesoDe(perfil, intervencion.departamento);
-          const argumento = partirArgumento(intervencion.texto);
+          const argumento = partirArgumento(intervencion.texto, MAX_PALABRAS_DEBATE);
           return (
             <li
               key={`${intervencion.departamento}-${i}`}
               className={`${estilos.tarjeta} ${estilos[intervencion.postura]}`}
               style={{ animationDelay: `${i * 140}ms` }}
             >
-              {/* Toda la fila se abre: el argumento completo y sus citas. Cerrada, el argumento ocupa dos líneas. */}
+              {/* Cerrada: departamento, postura y el inicio del argumento. Abierta: el resto, el peso y las citas. */}
               <details className={estilos.intervencion}>
                 <summary>
                   <span className={estilos.posturaIcono} title={postura.etiqueta} aria-hidden>
@@ -90,16 +93,17 @@ export function DeliberacionZona({ deliberacion, perfil, zona, nombreGanadora, o
                     <span className={estilos.departamento}>
                       {ETIQUETA_DIMENSION[intervencion.departamento]}
                       <span className={estilos.postura}>{postura.etiqueta}</span>
-                      {peso ? <span className={estilos.peso}>· {peso}</span> : null}
-                      {intervencion.citas[0] ? (
-                        <span className={estilos.fuenteCorta}>{fuenteCorta(intervencion.citas[0])}</span>
-                      ) : null}
                     </span>
                     <span className={estilos.texto}>{argumento.primera}</span>
                   </span>
                 </summary>
                 <div className={estilos.abierto}>
                   {argumento.resto ? <p className={estilos.texto}>{argumento.resto}</p> : null}
+                  {peso || intervencion.citas[0] ? (
+                    <p className={estilos.peso}>
+                      {[peso, intervencion.citas[0] ? fuenteCorta(intervencion.citas[0]) : null].filter(Boolean).join(" · ")}
+                    </p>
+                  ) : null}
                   {intervencion.citas.length > 0 ? <ListaFuentes fuentes={intervencion.citas} titulo="Citas" /> : null}
                 </div>
               </details>
@@ -116,11 +120,12 @@ export function DeliberacionZona({ deliberacion, perfil, zona, nombreGanadora, o
         <p className={estilos.moderadorTitulo}>
           Moderador · por qué gana la #1{esGanadora ? "" : `: ${nombreGanadora}`}
         </p>
-        <p className={estilos.texto}>{resumen.texto}</p>
-        {resumen.citas.length > 0 ? (
+        <p className={estilos.texto}>{moderador.primera}</p>
+        {moderador.resto || resumen.citas.length > 0 ? (
           <details className={estilos.citas}>
-            <summary>Fuentes ({resumen.citas.length})</summary>
-            <ListaFuentes fuentes={resumen.citas} titulo="Citas" />
+            <summary>{moderador.resto ? "Leer más" : `Fuentes (${resumen.citas.length})`}</summary>
+            {moderador.resto ? <p className={estilos.texto}>{moderador.resto}</p> : null}
+            {resumen.citas.length > 0 ? <ListaFuentes fuentes={resumen.citas} titulo="Citas" /> : null}
           </details>
         ) : null}
         {esGanadora ? null : (

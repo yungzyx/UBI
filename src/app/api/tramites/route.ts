@@ -1,4 +1,4 @@
-import { buscarAviso } from "@/components/marketplace/avisos";
+import { buscarAviso } from "@/lib/marketplace/avisos";
 import { atenderTramites } from "@/lib/agentes/endpoint-tramites";
 import { crearLLM } from "@/lib/agentes/llm";
 import { cargarTablaTramites } from "@/lib/tramites";

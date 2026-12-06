@@ -49,7 +49,6 @@ export function FranjaImpacto({ resultado }: { resultado: ResultadoAnalisis }) {
     { valor: c.analizadas, etiqueta: "zonas", detalle: `zonas analizadas ${alcance}` },
     { valor: c.descartadas, etiqueta: "descartadas", detalle: "descartadas por el Plan Regulador", tono: estilos.rojo },
     { valor: c.ambiguas, etiqueta: "a la DOM", detalle: "normativa ambigua: consultar con la DOM", tono: estilos.ambar },
-    { valor: c.factores, etiqueta: "factores", detalle: "factores ponderados" },
     { valor: c.fuentes, etiqueta: "fuentes", detalle: "fuentes de datos cruzadas" },
   ];
   return (

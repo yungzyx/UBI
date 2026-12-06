@@ -20,21 +20,17 @@ const NOTA_NORMATIVA =
 
 export function PerfilInterpretado({ perfil, cargando }: { perfil: Perfil | null; cargando?: boolean }) {
   if (!perfil) {
+    // Antes de la primera búsqueda no hay nada que mostrar: la tarjeta aparece al interpretar.
+    if (!cargando) return null;
     return (
       <section className={estilos.perfil} aria-busy={cargando}>
         <h2 className={estilos.subtitulo}>Lo que entendimos</h2>
-        {cargando ? (
-          <div className={estilos.esqueleto} aria-label="Interpretando tu mensaje">
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-        ) : (
-          <p className={estilos.vacio}>
-            Aquí verás tu negocio y cuánto pesa cada factor.
-          </p>
-        )}
+        <div className={estilos.esqueleto} aria-label="Interpretando tu mensaje">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
       </section>
     );
   }

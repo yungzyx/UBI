@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { buscarAvisosConSello } from "@/components/marketplace/avisos";
+import { buscarAvisosConSello } from "@/lib/marketplace/avisos";
 
 const listaIds = z
   .string()

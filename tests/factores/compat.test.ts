@@ -4,7 +4,7 @@ import { CASOS_DEMO } from "@/lib/agentes/plan-b";
 import { resultadoAnalisisMock } from "@/lib/mock";
 import { FACTORES_BASE } from "@/lib/factores";
 import type { ResultadoAnalisis } from "@/lib/types";
-import { ResultadoAnalisisSchema } from "./agentes/esquema-resultado";
+import { ResultadoAnalisisSchema } from "../agentes/esquema-resultado";
 
 describe("resultados guardados con los 7 factores de antes", () => {
   it("completarVectores agrega los factores nuevos en 0 sin tocar los 7 de siempre", () => {

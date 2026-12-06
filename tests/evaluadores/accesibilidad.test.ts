@@ -1,6 +1,6 @@
 import { destination, distance } from "@turf/turf";
 import { describe, expect, it } from "vitest";
-import { crearEvaluadoresAcceso, crearMedidor, puntajeAccesibilidad } from "../accesibilidad";
+import { crearEvaluadoresAcceso, crearMedidor, puntajeAccesibilidad } from "@/lib/evaluadores/accesibilidad";
 import { ZONA_A, ZONA_B, ZONA_C, datosFixture, fuenteFixture, perfil } from "./fixture-accesibilidad";
 
 const medir = crearMedidor(datosFixture);

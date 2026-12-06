@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calcularCalce, puntajePrecio, puntajeSuperficie } from "@/components/marketplace/calce";
+import { calcularCalce, puntajePrecio, puntajeSuperficie } from "@/lib/marketplace/calce";
 
 describe("puntajePrecio", () => {
   it("da 100 si el arriendo cabe en el presupuesto", () => {

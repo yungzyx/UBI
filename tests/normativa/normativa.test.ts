@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import datosReales from "../../../../data/prc-usos.json";
+import datosReales from "../../data/prc-usos.json";
 import {
   ADVERTENCIA_SELLO,
   PUNTAJE_NORMATIVA,
@@ -9,7 +9,7 @@ import {
   crearEvaluadorNormativa,
   evaluarNormativa,
   parsearTablaUsos,
-} from "..";
+} from "@/lib/normativa";
 import { TABLA_INVENTADA, perfil, zona } from "./fixture-usos";
 
 const tabla = parsearTablaUsos(TABLA_INVENTADA);

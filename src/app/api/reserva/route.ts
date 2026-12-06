@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { buscarAvisoConSello } from "@/components/marketplace/avisos";
+import { buscarAvisoConSello } from "@/lib/marketplace/avisos";
 import { MONTO_RESERVA_CLP, type Reserva } from "@/lib/pagos";
 
 const solicitud = z.object({

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { buscarAvisoConSello } from "@/components/marketplace/avisos";
+import { buscarAvisoConSello } from "@/lib/marketplace/avisos";
 import { formatoCLP } from "@/components/marketplace/formato";
 import { BannerDemo } from "@/components/marketplace/reserva";
 import s from "@/components/marketplace/reserva/reserva.module.css";

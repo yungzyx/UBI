@@ -1,10 +1,10 @@
-import { factoresDePrueba, pesosCon } from "../../../../tests/helpers/perfil";
+import { factoresDePrueba, pesosCon } from "../helpers/perfil";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
 import { describe, expect, it } from "vitest";
-import { zonasMock } from "../../mock";
-import type { Evaluador, Perfil, ResultadoEvaluador, Zona } from "../../types";
+import { zonasMock } from "@/lib/mock";
+import type { Evaluador, Perfil, ResultadoEvaluador, Zona } from "@/lib/types";
 
 const perfil = (): Perfil => ({
   giro: "restaurante",

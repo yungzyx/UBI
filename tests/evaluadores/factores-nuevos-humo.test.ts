@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Perfil } from "@/lib/types";
 import { zonasDeComuna } from "@/lib/zonas";
-import { evaluadoresEntorno } from "../factores-entorno";
-import { evaluadoresLugares } from "../factores-lugares";
+import { evaluadoresEntorno } from "@/lib/evaluadores/factores-entorno";
+import { evaluadoresLugares } from "@/lib/evaluadores/factores-lugares";
 
 // Humo con datos reales: 150 zonas de Providencia, para cada factor nuevo con datos en la comuna.
 describe("factores nuevos con datos reales (Providencia)", () => {

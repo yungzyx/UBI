@@ -24,7 +24,7 @@ export const COMUNAS_PREDETERMINADAS: ComunaUBI[] = ["providencia", "nunoa", "la
  * Comunas donde UBI busca: su normativa sale de la Ordenanza Local, leída y verificada a mano
  * (`datoDeEjemplo: false` en data/normativa/<comuna>/prc-usos.json; Providencia, en data/prc-usos.json).
  * Las demás están cargadas con normativa inferida de la capa del MINVU: el mapa las muestra (todo
- * Santiago), pero UBI no recomienda zonas ahí. tests/comunas-verificadas.test.ts las mantiene al día.
+ * Santiago), pero UBI no recomienda zonas ahí. tests/comunas/verificadas.test.ts las mantiene al día.
  */
 export const COMUNAS_VERIFICADAS: ComunaUBI[] = [
   "providencia",

@@ -57,7 +57,7 @@ function IndicadorSeleccion() {
 }
 
 /** Descartadas que se listan antes de «Ver más»: las de mayor puntaje sin filtro (van ordenadas así). */
-const DESCARTADAS_VISIBLES = 3;
+const DESCARTADAS_VISIBLES = 2;
 
 function ResumenRanking({
   resultado,
@@ -109,7 +109,7 @@ function ResumenRanking({
         return (
           <motion.button
             key={zona.zona}
-            // Las que aparecen con «Ver N más» se despliegan en cascada; las 3 primeras ya estaban.
+            // Las que aparecen con «Ver N más» se despliegan en cascada; las primeras ya estaban.
             initial={nueva ? { opacity: 0, y: -6 } : false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1], delay: nueva ? Math.min((i - DESCARTADAS_VISIBLES) * 0.025, 0.35) : 0 }}
@@ -364,12 +364,7 @@ export function PanelPorque({
           </section>
         ) : (
           <section className={estilos.vacio}>
-            <h2>El porqué de cada zona</h2>
-            <ol>
-              <li>Describe tu negocio</li>
-              <li>Revisamos el Plan Regulador</li>
-              <li>Te explicamos cada cifra</li>
-            </ol>
+            <h2>Tus mejores zonas aparecerán aquí</h2>
           </section>
         )}
       </div>

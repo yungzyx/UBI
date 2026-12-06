@@ -1,6 +1,6 @@
-import type { Perfil } from "../../types";
-import { evaluarAtractores } from "../atractores";
-import { evaluarCompetencia } from "../competencia";
+import type { Perfil } from "@/lib/types";
+import { evaluarAtractores } from "@/lib/evaluadores/atractores";
+import { evaluarCompetencia } from "@/lib/evaluadores/competencia";
 import { humoOsm } from "./humo-osm";
 
 const conParametros = (perfil: Perfil): Perfil => ({

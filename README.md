@@ -54,16 +54,19 @@ El proveedor es **Inkling 2 Mini** de Velum Labs, compatible con la API de OpenA
 - `src/app/api/analizar/` → `src/lib/agentes/`: el pipeline real: Intérprete, motor, Explicador y plan B (`endpoint.ts`, `analizar.ts`).
 - `src/lib/motor/`: ranking (`index.ts`), registro de evaluadores (`registro.ts`) y radio por ubicación (`ubicacion.ts`).
 - `src/lib/evaluadores/`: Demanda, Competencia, Costo y Accesibilidad. `src/lib/normativa/`: veto del PRC y Sello UBI.
-- `src/lib/zonas.ts`: carga las 1.523 zonas de `data/zonas.geojson`.
-- `data/`: datos precargados (zonas, PRC, censo, OSM, costo). `data/demo-cache/`: los 3 casos del plan B y su generador.
+- `src/lib/marketplace/`: lógica de servidor del marketplace (avisos, Sello, calce, zonas de cada aviso). `src/lib/tramites/`: selección y orden de trámites.
+- `src/components/`: solo UI (React y CSS), una carpeta por pantalla o panel.
+- `src/lib/zonas.ts`: carga las zonas de cada comuna (`data/zonas.geojson` para Providencia, `data/zonas-<comuna>.geojson` para las demás).
+- `data/`: datos precargados (zonas, PRC, censo, OSM, costo). `data/demo-cache/`: los 5 casos del plan B y su generador.
+- `tests/`: todos los tests, con las mismas carpetas que `src/lib` (`tests/motor/`, `tests/evaluadores/`, `tests/normativa/`, `tests/agentes/`…), más `tests/datos/` para los datos y scripts, y `tests/helpers/` y `tests/fixtures/` compartidos.
 - `data/mock/` y `src/lib/mock.ts`: datos **ficticios** (8 hexágonos en Ñuñoa) solo para tests y para la UI sin backend. `tests/mocks.test.ts` los valida contra los tipos.
 
 ### Plan B
-Si falla el LLM o el pipeline, `POST /api/analizar` sirve uno de los 3 casos de `data/demo-cache/` cuando el texto coincide exacto. Para forzarlo, usa `UBI_PLAN_B=1` en `.env`, `?planB=1`, el header `x-ubi-plan-b: 1` o `planB: true` en el body. Los textos de los casos están en la sección 4 de AGENTS.md.
+Si falla el LLM o el pipeline, `POST /api/analizar` sirve uno de los 5 casos de `data/demo-cache/` cuando el texto coincide exacto. Para forzarlo, usa `UBI_PLAN_B=1` en `.env`, `?planB=1`, el header `x-ubi-plan-b: 1` o `planB: true` en el body. Los textos de los casos están en la sección 4 de AGENTS.md.
 
 ## Deploy
 
-Pendiente: el deploy a Vercel aún no está configurado. Para activarlo, importa el repo en Vercel (framework Next.js, `pnpm install` y `pnpm build` se detectan solos) y carga las variables de `.env.example` en el proyecto.
+https://ubi-infrafuturo.vercel.app (proyecto `ubi` en Vercel, conectado a GitHub: cada push a `main` despliega solo). Las variables de `.env.example` se cargan en el proyecto de Vercel.
 
 ## Equipo
 

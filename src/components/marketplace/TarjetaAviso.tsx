@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { AvisoConSello, Perfil } from "@/lib/types";
-import { calcularCalce, giroPermitido } from "./calce";
+import { calcularCalce, giroPermitido } from "@/lib/marketplace/calce";
 import { DatoDeEjemplo } from "./DatoDeEjemplo";
 import { FotoAviso } from "./FotoAviso";
 import { OrigenAviso } from "./OrigenAviso";

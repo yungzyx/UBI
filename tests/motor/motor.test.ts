@@ -20,7 +20,7 @@ import {
 } from "@/lib/motor";
 import { FACTORES } from "@/lib/factores";
 import { zonasMock } from "@/lib/mock";
-import { factoresDePrueba, pesosCon } from "./helpers/perfil";
+import { factoresDePrueba, pesosCon } from "../helpers/perfil";
 
 const PESOS_DEMO: Perfil["pesos"] = pesosCon({ demanda: 0.35, competencia: 0.25, costo: 0.2, acceso_metro: 0.2 });
 

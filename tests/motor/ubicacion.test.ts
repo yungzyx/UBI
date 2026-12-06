@@ -14,7 +14,7 @@ import {
   registroProvidencia,
   ZONA_BARROS_BORGONO,
   ZONAS_PROVIDENCIA,
-} from "./fixtures/providencia-restaurante";
+} from "../fixtures/providencia-restaurante";
 
 const [BB_LNG, BB_LAT] = ZONAS_PROVIDENCIA.find((z) => z.id === ZONA_BARROS_BORGONO)!.centroide;
 const cerca = (radioM: number): PerfilConUbicacion => ({

@@ -1,6 +1,6 @@
 // Genera data/precalculado/factores-lugar.json: la matriz zona × factor de los factores que miden el
 // lugar (Costo, Metro, Buses y Auto), con los mismos evaluadores del motor. Correrlo cada vez que cambien
-// las zonas o los datos de esos factores; tests/motor-precalculado.test.ts avisa si quedó desactualizada.
+// las zonas o los datos de esos factores; tests/motor/precalculado.test.ts avisa si quedó desactualizada.
 //   bun scripts/datos/precalcular-factores.ts
 import { writeFileSync } from "node:fs";
 import { evaluarAccesoBusesGtfs, evaluarAccesoMetroGtfs, evaluarAccesoVehicular, evaluarCostoSii } from "@/lib/evaluadores";

@@ -1,4 +1,4 @@
-import type { ConsultaAvisos } from "@/components/marketplace/avisos";
+import type { ConsultaAvisos } from "@/lib/marketplace/avisos";
 
 export type ParamsBusqueda = Record<string, string | string[] | undefined>;
 

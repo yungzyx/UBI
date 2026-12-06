@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { DeliberacionZona, partirArgumento } from "@/components/porque/Deliberacion";
+import { DeliberacionZona, MAX_PALABRAS_DEBATE, partirArgumento } from "@/components/porque/Deliberacion";
 import type { ResultadoAnalisis } from "@/lib/types";
 import caso from "../../data/demo-cache/restaurante-metro.json";
 
@@ -27,7 +27,7 @@ describe("UI de la deliberación", () => {
     const propias = deliberacion.intervenciones.filter((i) => i.zona === zona);
     expect(propias.length).toBeGreaterThan(0);
     expect(html.match(/<li /g)?.length).toBe(propias.length);
-    for (const i of propias) expect(html).toContain(partirArgumento(i.texto).primera.slice(0, 40).replace(/&/g, "&amp;").replace(/"/g, "&quot;"));
+    for (const i of propias) expect(html).toContain(partirArgumento(i.texto, MAX_PALABRAS_DEBATE).primera.slice(0, 40).replace(/&/g, "&amp;").replace(/"/g, "&quot;"));
     expect(html).toContain("Moderador");
     expect(html).not.toContain("Ver la #1");
   });

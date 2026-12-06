@@ -30,7 +30,7 @@ import {
   ZONA_BARROS_BORGONO,
   ZONA_ZUSP,
   ZONAS_PROVIDENCIA,
-} from "./fixtures/providencia-restaurante";
+} from "../fixtures/providencia-restaurante";
 
 const porDimension = (rs: ResultadoEvaluador[], d: string) => rs.filter((r) => r.dimension === d);
 /** Normativa y los 4 factores con peso del perfil de prueba. */

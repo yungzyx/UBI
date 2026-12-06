@@ -290,7 +290,7 @@ export interface ParametrosFactores {
 | Lugares de referencia («Metro Manuel Montt») | `data/demo-cache/lugares-providencia.json` | OpenStreetMap |
 | Locales del marketplace | `data/avisos/<comuna>.json` + `data/avisos.geojson` | Avisos reales de Toctoc y Chilepropiedades en las 4 comunas (precio pedido, foto y enlace al original) más 16 predios de OSM con datos de ejemplo. Las zonas pedidas sin avisos reciben un local de ejemplo generado (`ejemplo-<zona>`). **Todo lo de ejemplo se marca en pantalla** |
 | Trámites, permisos y patentes (8) | `data/tramites.json` | Leyes, ordenanzas y páginas oficiales (SII, SEREMI de Salud, Municipalidad de Providencia, ChileAtiende). **Escrito y verificado a mano**, con fuente por trámite |
-| Matriz zona × factor precalculada (Costo, Metro, Buses y Auto, ~10.000 zonas) | `data/precalculado/factores-lugar.json` | Los mismos evaluadores del motor, vía `bun scripts/datos/precalcular-factores.ts`. **Regenerarla si cambian las zonas o esos datos**: `tests/motor-precalculado.test.ts` falla si quedó desactualizada |
+| Matriz zona × factor precalculada (Costo, Metro, Buses y Auto, ~10.000 zonas) | `data/precalculado/factores-lugar.json` | Los mismos evaluadores del motor, vía `bun scripts/datos/precalcular-factores.ts`. **Regenerarla si cambian las zonas o esos datos**: `tests/motor/precalculado.test.ts` falla si quedó desactualizada |
 | Mocks para tests y UI sin backend | `data/mock/` | Ficticios: 8 hexágonos en Ñuñoa. **No se usan en el flujo real** |
 
 ### Limitaciones conocidas (decirlas con honestidad si el jurado pregunta)

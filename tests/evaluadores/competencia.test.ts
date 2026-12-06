@@ -1,7 +1,7 @@
 import { destination } from "@turf/turf";
 import { describe, expect, it } from "vitest";
-import { crearEvaluadorAtractores } from "../atractores";
-import { contarEnRadio, crearEvaluadorCompetencia, puntajePorPercentil } from "../competencia";
+import { crearEvaluadorAtractores } from "@/lib/evaluadores/atractores";
+import { contarEnRadio, crearEvaluadorCompetencia, puntajePorPercentil } from "@/lib/evaluadores/competencia";
 import { ZONA_A, ZONA_B, ZONA_C, fuenteFixture, negociosFixture, perfil } from "./fixture-competencia";
 
 const datos = { fuente: fuenteFixture, negocios: negociosFixture };

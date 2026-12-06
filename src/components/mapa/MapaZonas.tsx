@@ -706,7 +706,7 @@ export default function MapaZonas({
           </div>
         ) : null}
         {!resultado && !cargando && !enVivo ? (
-          <div className={estilos.aviso}>Describe tu negocio y aquí verás las mejores zonas para instalarte.</div>
+          <div className={estilos.aviso}>Describe tu negocio para empezar</div>
         ) : null}
         {!resultado && !cargando && !enVivo && entradaLista && cobertura.pendientes > 0 ? (
           <div className={estilos.leyendaRegion} role="note">

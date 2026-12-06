@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Perfil, Zona } from "@/lib/types";
-import { crearEvaluadoresEntorno, puntajeLineal, type DatosEntorno } from "../factores-entorno";
+import { crearEvaluadoresEntorno, puntajeLineal, type DatosEntorno } from "@/lib/evaluadores/factores-entorno";
 
 const fuente = { nombre: "Fuente de prueba", fecha: "2026-12-06" };
 const perfil = {} as Perfil;

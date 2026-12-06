@@ -1,6 +1,6 @@
 # Catálogo de factores de UBI
 
-<!-- Generado desde src/lib/factores.ts. No editar a mano: correr `bun scripts/factores-md.ts` o `ACTUALIZAR_DOCS=1 npx vitest run tests/factores-doc.test.ts`. -->
+<!-- Generado desde src/lib/factores.ts. No editar a mano: correr `bun scripts/factores-md.ts` o `ACTUALIZAR_DOCS=1 npx vitest run tests/factores/doc.test.ts`. -->
 
 UBI evalúa cada zona con 36 factores. Para cada negocio, la IA elige los que importan y cuánto pesa cada uno; el código mide cada factor con datos reales y arma el ranking.
 

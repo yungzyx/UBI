@@ -69,6 +69,11 @@
   box-shadow: var(--vidrio-sombra);
 }
 
+/* Sin análisis el riel es una tarjeta chica: el mapa de la región queda a la vista. */
+.rielDer[data-vacio="true"] {
+  bottom: auto;
+}
+
 .marca {
   display: flex;
   align-items: center;
