@@ -83,6 +83,9 @@ export function esResultadoNormativa(r: ResultadoEvaluador): r is ResultadoNorma
   return r.dimension === "normativa" && (permitido === true || permitido === false || permitido === "ambiguo");
 }
 
+/** Percentil que recibe una zona cuyo evaluador no tiene datos (`ResultadoEvaluador.sinDato`). */
+export const PERCENTIL_SIN_DATO = 50;
+
 /**
  * Ranking de zonas.
  * - Normativa es filtro duro: permitido === false → `descartadas`, con `puntajeSinFiltro`.
@@ -97,6 +100,12 @@ export function esResultadoNormativa(r: ResultadoEvaluador): r is ResultadoNorma
  *   guardan el puntaje y los datos crudos de cada evaluador.
  * - Si llegan varios resultados para la misma zona y dimensión, vale el primero.
  * - Solo cuentan los factores con peso > 0; `puntajes` trae 0 en los que no aplican.
+ * - Un resultado con `sinDato` no entra al cálculo de percentiles de su factor: la zona recibe
+ *   percentil 50 (neutro) y conserva su evidencia «sin dato». Así una zona sin datos no sube ni
+ *   baja en el ranking por un valor que nadie midió.
+ * - `posicionSinFiltro` de cada descartada: el puesto que habría tenido entre las zonas que sí se
+ *   recomiendan (permitido === true) si la norma la permitiera. 1 = habría sido la #1 del top. Es la
+ *   única definición: la usan el Explicador, la UI y la secuencia del veto.
  * - `resultados` de cada zona trae solo los factores usados, en el orden de `FACTORES`; la
  *   normativa va aparte en `normativa`.
  * - Resultados de zonas que no están en `zonas` se ignoran.
@@ -118,9 +127,16 @@ export function calcularRanking(
   const evaluadas = [...porZona].map(([zona, propios]) => {
     const normativa = propios.find(esResultadoNormativa) ?? normativaFaltante(zona);
     const crudos: Partial<Record<FactorId, number>> = {};
+    const sinDato = new Set<FactorId>();
     const usados: ResultadoEvaluador[] = [];
     for (const r of propios) {
-      if (r.dimension === "normativa" || !(pesos[r.dimension] > 0) || crudos[r.dimension] !== undefined) continue;
+      if (r.dimension === "normativa" || !(pesos[r.dimension] > 0)) continue;
+      if (crudos[r.dimension] !== undefined || sinDato.has(r.dimension)) continue;
+      if (r.sinDato) {
+        sinDato.add(r.dimension);
+        usados.push(r);
+        continue;
+      }
       if (typeof r.puntaje !== "number" || !Number.isFinite(r.puntaje)) continue;
       crudos[r.dimension] = acotar(r.puntaje);
       usados.push(r);
@@ -130,7 +146,7 @@ export function calcularRanking(
         FACTORES.indexOf(a.dimension as FactorId) -
         FACTORES.indexOf(b.dimension as FactorId),
     );
-    return { zona, normativa, crudos, usados };
+    return { zona, normativa, crudos, sinDato, usados };
   });
 
   const percentiles = Object.fromEntries(
@@ -145,10 +161,10 @@ export function calcularRanking(
   const todas: ZonaRankeada[] = [];
   const descartadas: ZonaDescartada[] = [];
 
-  for (const { zona, normativa, usados } of evaluadas) {
+  for (const { zona, normativa, sinDato, usados } of evaluadas) {
     const presentes: Partial<Record<FactorId, number>> = {};
     for (const d of FACTORES) {
-      const p = percentiles[d].get(zona);
+      const p = sinDato.has(d) ? PERCENTIL_SIN_DATO : percentiles[d].get(zona);
       if (p !== undefined) presentes[d] = p;
     }
     const puntajeFinal = sumaPonderada(presentes, pesos);
@@ -157,7 +173,7 @@ export function calcularRanking(
     ) as Record<FactorId, number>;
 
     if (normativa.permitido === false) {
-      descartadas.push({ zona, normativa, puntajeSinFiltro: puntajeFinal, puntajes });
+      descartadas.push({ zona, normativa, puntajeSinFiltro: puntajeFinal, posicionSinFiltro: 0, puntajes });
       continue;
     }
     todas.push({ zona, puntajeFinal, puntajes, normativa, resultados: usados });
@@ -170,6 +186,8 @@ export function calcularRanking(
       compararId(a.zona, b.zona),
   );
   descartadas.sort((a, b) => b.puntajeSinFiltro - a.puntajeSinFiltro || compararId(a.zona, b.zona));
+  const permitidas = todas.filter((z) => z.normativa.permitido === true).map((z) => z.puntajeFinal);
+  for (const d of descartadas) d.posicionSinFiltro = permitidas.filter((p) => p > d.puntajeSinFiltro).length + 1;
 
   const top = todas.filter((z) => z.normativa.permitido === true).slice(0, TAMANO_TOP);
   return { top, todas, descartadas };

@@ -318,7 +318,11 @@ function descartadaDestacada(entrada: EntradaExplicador): Entrada | undefined {
   const norma = n.articulo ? `el ${n.articulo}` : `la normativa (${n.fuente[0]?.nombre ?? "PRC"})`;
   const razon = n.razon.trim().replace(/\.$/, "");
   const evidencia = n.evidencia.map(fraseEvidencia).join("; ");
-  const texto = `${nombre} parecía una buena opción, pero ${norma} no permite el giro aquí: ${razon}.${evidencia ? ` ${evidencia}.` : ""} ${AVISO_DOM}`;
+  const puesto =
+    d.posicionSinFiltro === 1
+      ? "habría sido tu mejor opción"
+      : `habría quedado #${d.posicionSinFiltro} entre las zonas donde sí puedes abrir`;
+  const texto = `${nombre} ${puesto}, pero ${norma} no permite el giro aquí: ${razon}.${evidencia ? ` ${evidencia}.` : ""} ${AVISO_DOM}`;
   const citas = deduplicar([...n.evidencia.map((e) => e.fuente), ...n.fuente]);
   return { zona: d.zona, texto: marcarEjemplo(texto.replace(/\.\./g, "."), citas), citas };
 }

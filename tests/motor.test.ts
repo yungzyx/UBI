@@ -435,3 +435,37 @@ describe("reescalarPorPercentil", () => {
     expect(pct([25, 26, 27])).toEqual(pct([0, 50, 100]));
   });
 });
+
+describe("calcularRanking: puesto sin filtro (W1)", () => {
+  it("cuenta solo las zonas permitidas con más puntaje, aunque no le gane a la #1", () => {
+    const r = calcularRanking(perfil({ demanda: 1 }), [zona("a"), zona("b"), zona("c"), zona("d")], [
+      ...evaluada("a", { demanda: 90 }),
+      ...evaluada("b", { demanda: 70 }, false),
+      ...evaluada("c", { demanda: 50 }),
+      ...evaluada("d", { demanda: 30 }, false),
+    ]);
+    expect(r.descartadas.map((d) => [d.zona, d.posicionSinFiltro])).toEqual([
+      ["b", 2],
+      ["d", 3],
+    ]);
+  });
+});
+
+describe("calcularRanking: factor sin dato (C1)", () => {
+  it("una zona sin dato recibe percentil 50 y no entra al cálculo de percentiles de las demás", () => {
+    const sinDato = (z: string): ResultadoEvaluador => ({ ...resultado(z, "costo", 50), sinDato: true });
+    const r = calcularRanking(perfil({ costo: 1 }), [zona("a"), zona("b"), zona("c")], [
+      normativa("a", true),
+      resultado("a", "costo", 10),
+      normativa("b", true),
+      resultado("b", "costo", 90),
+      normativa("c", true),
+      sinDato("c"),
+    ]);
+    const p = Object.fromEntries(r.todas.map((z) => [z.zona, z.puntajes.costo]));
+    expect(p).toEqual({ a: 0, b: 100, c: 50 });
+    const c = r.todas.find((z) => z.zona === "c")!;
+    expect(c.resultados.map((x) => x.dimension)).toEqual(["costo"]);
+    expect(c.puntajeFinal).toBe(50);
+  });
+});

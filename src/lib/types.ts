@@ -65,6 +65,7 @@ export interface ResultadoEvaluador {           // { zona, puntaje, evidencia, f
   puntaje: number;                              // 0-100
   evidencia: Evidencia[];
   fuente: Fuente[];
+  sinDato?: true;                               // el evaluador no tiene datos para esta zona: el motor le da percentil 50 (neutro)
 }
 
 export interface ResultadoNormativa extends ResultadoEvaluador {
@@ -88,6 +89,7 @@ export interface ZonaDescartada {
   zona: string;
   normativa: ResultadoNormativa;
   puntajeSinFiltro: number;                     // cuánto habría sacado: alimenta el momento «whoa»
+  posicionSinFiltro: number;                    // puesto que habría tenido entre las zonas permitidas si la norma la permitiera (1 = habría sido la #1)
   puntajes: Record<FactorId, number>;           // vector de factores, igual que en ZonaRankeada
 }
 

@@ -92,8 +92,9 @@ function evaluarConDatos(datos: DatosCosto, radioM: number) {
  * Fórmula, por zona:
  * 1. Referencias de la zona: los puntos dentro de su geometría o a menos de `radioM`
  *    (400 m por defecto) de su centroide. Valor de la zona `v` = mediana de su `valorM2`.
- * 2. Sin referencias en ningún set: puntaje neutro 50 y evidencia «sin dato». No se interpola ni se inventa
- *    un costo; 50 deja la dimensión sin efecto en el orden relativo del ranking.
+ * 2. Sin referencias en ningún set: puntaje neutro 50, `sinDato: true` y evidencia «sin dato». No se
+ *    interpola ni se inventa un costo; con `sinDato` el motor le da percentil 50, así la dimensión
+ *    queda sin efecto en el orden relativo del ranking.
  * 3. Puntaje por precio = 100 · (máx − v) / (máx − mín), con mín y máx de todos los puntos
  *    de la comuna (no solo de las zonas evaluadas, para que el puntaje de una zona no dependa
  *    de qué otras zonas se pidan). Más barato → más puntaje. Si máx = mín: 50.
@@ -117,6 +118,7 @@ export function crearEvaluadorCosto(fuentes: DatosCosto | DatosCosto[], radioM =
         zona: zona.id,
         dimension: "costo",
         puntaje: PUNTAJE_NEUTRO,
+        sinDato: true,
         evidencia: lista.map((datos) => ({
           dato: `${datos.descripcion}: sin referencias a menos de ${radioM} m${datos.datoDeEjemplo ? " (dato de ejemplo)" : ""}`,
           valor: "sin dato",

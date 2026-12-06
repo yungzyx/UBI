@@ -79,6 +79,7 @@ const resultadoEvaluadorShape = {
   puntaje,
   evidencia: z.array(evidencia),
   fuente: z.array(fuente).min(1),
+  sinDato: z.literal(true).optional(),
 };
 const resultadoEvaluador: z.ZodType<ResultadoEvaluador> = z.strictObject(resultadoEvaluadorShape);
 
@@ -102,6 +103,7 @@ const zonaDescartada: z.ZodType<ZonaDescartada> = z.strictObject({
   zona: z.string(),
   normativa: resultadoNormativa,
   puntajeSinFiltro: puntaje,
+  posicionSinFiltro: z.number().int().min(1),
   puntajes: pesosPonderados,
 });
 

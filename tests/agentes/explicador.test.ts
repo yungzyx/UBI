@@ -317,3 +317,16 @@ describe("extraerNumeros", () => {
     expect(extraerNumeros(token)[0].valores.sort()).toEqual(esperados.sort());
   });
 });
+
+describe("descartada destacada: puesto sin filtro", () => {
+  it("si habría sido la #1, lo dice", async () => {
+    const r = await explicar(entrada, { llm: null });
+    expect(r.explicacion.descartadaDestacada?.texto).toContain("habría sido tu mejor opción");
+  });
+
+  it("si no, dice el puesto entre las zonas donde sí puede abrir", async () => {
+    const descartadas = entrada.descartadas.map((d) => ({ ...d, posicionSinFiltro: 4 }));
+    const r = await explicar({ ...entrada, descartadas }, { llm: null });
+    expect(r.explicacion.descartadaDestacada?.texto).toContain("habría quedado #4 entre las zonas donde sí puedes abrir");
+  });
+});
