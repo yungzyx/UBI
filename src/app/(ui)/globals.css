@@ -27,13 +27,25 @@
   --isla:
     inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(15, 23, 42, 0.06), 0 0 0 5px rgba(255, 255, 255, 0.6),
     0 0 0 6px rgba(15, 23, 42, 0.05), 0 22px 44px -22px rgba(15, 23, 42, 0.22);
-  /* Vidrio: hojas translúcidas sobre el mapa, con filo claro, aro fino y sombra difusa. */
-  --vidrio: rgba(255, 255, 255, 0.74);
-  --vidrio-denso: rgba(255, 255, 255, 0.86);
-  --desenfoque: blur(20px) saturate(1.7);
+  /*
+   * Vidrio líquido: hoja muy translúcida con desenfoque fuerte y saturado, un brillo especular
+   * arriba a la izquierda (fijo aunque el contenido se desplace) y bordes de luz por dentro.
+   */
+  --brillo: radial-gradient(120% 60% at 12% -8%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 58%);
+  --vidrio: var(--brillo), linear-gradient(165deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.42));
+  --vidrio-denso: var(--brillo), linear-gradient(165deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.64));
+  --vidrio-tenue: linear-gradient(165deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.26));
+  --desenfoque: blur(26px) saturate(1.9) brightness(1.04);
   --vidrio-sombra:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 0 1px rgba(15, 23, 42, 0.08), 0 24px 48px -24px rgba(15, 23, 42, 0.38);
-  --hoja: rgba(255, 255, 255, 0.62);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3), 0 0 0 0.5px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05),
+    0 20px 44px -20px rgba(15, 23, 42, 0.4);
+  /* Gota: control de vidrio pequeño (pestaña activa, fila elegida, botón secundario). */
+  --gota: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.62));
+  --gota-sombra:
+    inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 0 0.5px rgba(15, 23, 42, 0.12),
+    0 6px 16px -8px rgba(15, 23, 42, 0.35);
+  --hoja: rgba(255, 255, 255, 0.5);
   --linea: rgba(15, 23, 42, 0.08);
   color-scheme: light;
 }
@@ -107,4 +119,14 @@ select {
 .maplibregl-map .maplibregl-ctrl-top-right,
 .maplibregl-map .maplibregl-ctrl-bottom-right {
   right: var(--riel-der, 0px);
+}
+
+/* Texto solo para lectores de pantalla: no ocupa espacio en pantalla. */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

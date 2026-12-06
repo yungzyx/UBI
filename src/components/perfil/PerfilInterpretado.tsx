@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "motion/react";
 import type { Perfil } from "@/lib/types";
 import { AVISO_SIN_IA } from "@/lib/factores";
 import { etiquetaGiro } from "@/components/marketplace/giros";
@@ -19,7 +22,7 @@ export function PerfilInterpretado({ perfil, cargando }: { perfil: Perfil | null
   if (!perfil) {
     return (
       <section className={estilos.perfil} aria-busy={cargando}>
-        <h2 className={estilos.titulo}>Lo que entendimos</h2>
+        <h2 className={estilos.subtitulo}>Lo que entendimos</h2>
         {cargando ? (
           <div className={estilos.esqueleto} aria-label="Interpretando tu mensaje">
             <span />
@@ -29,7 +32,7 @@ export function PerfilInterpretado({ perfil, cargando }: { perfil: Perfil | null
           </div>
         ) : (
           <p className={estilos.vacio}>
-            Aquí verás tu negocio interpretado: giro, público, presupuesto, superficie y cuánto pesa cada criterio.
+            Aquí verás tu negocio y cuánto pesa cada factor.
           </p>
         )}
       </section>
@@ -42,12 +45,10 @@ export function PerfilInterpretado({ perfil, cargando }: { perfil: Perfil | null
 
   return (
     <section className={`${estilos.perfil} ${cargando ? estilos.atenuado : ""}`} aria-busy={cargando}>
-      <h2 className={estilos.titulo}>
-        Lo que entendimos <span className={estilos.origenTitulo}>· de tu mensaje</span>
-      </h2>
-      <p className={estilos.giro} title={perfil.descripcionGiro}>
+      <h2 className={estilos.giro} title={perfil.descripcionGiro}>
+        <span className="solo-lectores">Lo que entendimos: </span>
         {perfil.descripcionGiro}
-      </p>
+      </h2>
       <ul className={estilos.chips} aria-label="Datos del negocio">
         <li className={estilos.codigo} title="Fila de usos del Plan Regulador con que se revisa cada zona">
           {perfil.factores.giroNormativa
@@ -92,7 +93,12 @@ export function PerfilInterpretado({ perfil, cargando }: { perfil: Perfil | null
               <summary title={DESCRIPCION_DIMENSION[dimension]}>
                 <span className={estilos.pesoEtiqueta}>{ETIQUETA_DIMENSION[dimension]}</span>
                 <span className={estilos.pesoBarra}>
-                  <span style={{ width: `${(perfil.pesos[dimension] / maximo) * 100}%` }} />
+                  {/* Crece con un resorte cuando llega un perfil nuevo: muestra que el peso cambió. */}
+                  <motion.span
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: perfil.pesos[dimension] / maximo }}
+                    transition={{ type: "spring", bounce: 0, visualDuration: 0.5 }}
+                  />
                 </span>
                 <strong>{formatearPorcentaje(perfil.pesos[dimension])}</strong>
               </summary>

@@ -56,16 +56,16 @@ export function DeliberacionZona({ deliberacion, perfil, zona, nombreGanadora, o
   return (
     <section className={estilos.deliberacion} aria-labelledby="titulo-deliberacion">
       <header className={estilos.cabecera}>
-        <h3 id="titulo-deliberacion" className={estilos.titulo}>
+        <h3 id="titulo-deliberacion" className="solo-lectores">
           Los departamentos deliberan
         </h3>
+        <p className={estilos.nota}>El código fija la postura y los números; el debate no los cambia.</p>
         {deliberacion.origen !== "llm" ? (
           <span className={estilos.origen} title="Parte del texto viene de una plantilla porque el asistente de IA no respondió a tiempo">
             {deliberacion.origen === "plantilla" ? "texto de plantilla" : "parte con plantilla"}
           </span>
         ) : null}
       </header>
-      <p className={estilos.nota}>La postura y los números los fija el código; el debate no los cambia.</p>
 
       {/* key: la secuencia de entrada se repite al cambiar de zona */}
       <ol className={estilos.lista} key={zona}>
@@ -79,26 +79,29 @@ export function DeliberacionZona({ deliberacion, perfil, zona, nombreGanadora, o
               className={`${estilos.tarjeta} ${estilos[intervencion.postura]}`}
               style={{ animationDelay: `${i * 140}ms` }}
             >
-              <div className={estilos.tarjetaCabecera}>
-                <span className={estilos.departamento}>
+              <span className={estilos.posturaIcono} title={postura.etiqueta} aria-hidden>
+                <Icono nombre={postura.icono} />
+              </span>
+              <div className={estilos.cuerpo}>
+                <p className={estilos.departamento}>
                   {ETIQUETA_DIMENSION[intervencion.departamento]}
-                  {peso ? <span className={estilos.peso}>{peso}</span> : null}
-                </span>
-                <span className={estilos.postura}>
-                  <Icono nombre={postura.icono} /> {postura.etiqueta}
-                </span>
-              </div>
-              <p className={estilos.texto}>{argumento.primera}</p>
+                  <span className={estilos.postura}>{postura.etiqueta}</span>
+                  {peso ? <span className={estilos.peso}>· {peso}</span> : null}
+                </p>
+                <p className={estilos.texto}>{argumento.primera}</p>
               {argumento.resto || intervencion.citas.length > 0 ? (
                 <details className={estilos.citas}>
                   <summary>
                     {argumento.resto ? "Leer argumento" : `Fuentes (${intervencion.citas.length})`}
-                    {argumento.resto && intervencion.citas.length > 0 ? ` · ${intervencion.citas.length} fuentes` : ""}
+                    {argumento.resto && intervencion.citas.length > 0
+                      ? ` · ${intervencion.citas.length} ${intervencion.citas.length === 1 ? "fuente" : "fuentes"}`
+                      : ""}
                   </summary>
                   {argumento.resto ? <p className={estilos.texto}>{argumento.resto}</p> : null}
                   {intervencion.citas.length > 0 ? <ListaFuentes fuentes={intervencion.citas} titulo="Citas" /> : null}
                 </details>
               ) : null}
+              </div>
             </li>
           );
         })}

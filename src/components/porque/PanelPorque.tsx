@@ -1,10 +1,10 @@
 "use client";
 
-import { motion } from "motion/react";
-import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useState, type KeyboardEvent } from "react";
 import type { ResultadoAnalisis } from "@/lib/types";
 import { EvidenciaPlegada, FilaFactor, fuenteCorta } from "./EvidenciaEvaluador";
-import { DeliberacionZona } from "./Deliberacion";
+import { DeliberacionZona, partirArgumento } from "./Deliberacion";
 import { FranjaImpacto } from "./FranjaImpacto";
 import { ListaFuentes } from "./ListaFuentes";
 import { PlanTramites } from "./PlanTramites";
@@ -42,6 +42,18 @@ function alternativasDe(resultado: ResultadoAnalisis, infoZonas: Record<string, 
   return resultado.top.map((z) => ({ id: z.zona, nombre: nombreDe(infoZonas, z.zona) }));
 }
 
+/** Gota de vidrio detrás de la fila elegida: se desliza de una fila a otra al cambiar la selección. */
+function IndicadorSeleccion() {
+  return (
+    <motion.span
+      layoutId="seleccion-ranking"
+      className={estilos.indicador}
+      transition={{ type: "spring", bounce: 0.18, visualDuration: 0.35 }}
+      aria-hidden
+    />
+  );
+}
+
 /** Descartadas que se listan antes de «Ver más»: las de mayor puntaje sin filtro (van ordenadas así). */
 const DESCARTADAS_VISIBLES = 3;
 
@@ -60,7 +72,7 @@ function ResumenRanking({
   const ocultas = resultado.descartadas.length - visibles.length;
   return (
     <section className={estilos.ranking} aria-label="Ranking de zonas">
-      <h2 className={estilos.tituloSeccion}>Tus mejores zonas</h2>
+      <h2 className="solo-lectores">Tus mejores zonas</h2>
       <ol className={estilos.rankingLista}>
         {resultado.top.map((zona, i) => (
           <li key={zona.zona}>
@@ -70,6 +82,7 @@ function ResumenRanking({
               aria-pressed={seleccion === zona.zona}
               onClick={() => onSeleccionar(zona.zona)}
             >
+              {seleccion === zona.zona ? <IndicadorSeleccion /> : null}
               <span className={estilos.rankingNumero}>{i + 1}</span>
               <span className={estilos.rankingNombre}>
                 {nombreDe(infoZonas, zona.zona)}
@@ -102,6 +115,7 @@ function ResumenRanking({
             onClick={() => onSeleccionar(zona.zona)}
             title={`${nombre}: ${ambigua ? "consultar con la DOM" : "descartada por el Plan Regulador"}`}
           >
+            {seleccion === zona.zona ? <IndicadorSeleccion /> : null}
             <span className={`${estilos.rankingDescartadaIcono} ${ambigua ? estilos.iconoAmbigua : ""}`} aria-hidden>
               <Icono nombre={ambigua ? "alerta" : "prohibido"} />
             </span>
@@ -121,6 +135,25 @@ function ResumenRanking({
   );
 }
 
+const PESTANAS = [
+  { id: "porque", etiqueta: "Por qué" },
+  { id: "debate", etiqueta: "Debate" },
+  { id: "factores", etiqueta: "Factores" },
+] as const;
+type IdPestana = (typeof PESTANAS)[number]["id"];
+
+/** Flechas izquierda y derecha mueven el foco entre pestañas y las activan (patrón de pestañas de la ARIA). */
+function moverConFlechas(evento: KeyboardEvent<HTMLDivElement>) {
+  if (evento.key !== "ArrowRight" && evento.key !== "ArrowLeft") return;
+  const botones = [...evento.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const actual = botones.indexOf(document.activeElement as HTMLButtonElement);
+  if (actual < 0) return;
+  const siguiente = botones[(actual + (evento.key === "ArrowRight" ? 1 : botones.length - 1)) % botones.length];
+  siguiente?.focus();
+  siguiente?.click();
+  evento.preventDefault();
+}
+
 function DetalleRankeada({
   resultado,
   zonaId,
@@ -135,6 +168,7 @@ function DetalleRankeada({
   onSeleccionar: (zona: string) => void;
 }) {
   const cascada = useCascada<HTMLElement>(zonaId);
+  const [pestana, setPestana] = useState<IdPestana>("porque");
   const encontrada = buscarZona(resultado, zonaId);
   if (!encontrada || encontrada.tipo !== "rankeada") return null;
   const { datos, puesto, total, enTop } = encontrada;
@@ -143,99 +177,147 @@ function DetalleRankeada({
   const estado = estadoNormativa(datos.normativa);
   const pesos = resultado.perfil.pesos;
 
+  const pestanas = PESTANAS.filter((p) => p.id !== "debate" || (resultado.deliberacion && enTop));
+  const activa = pestanas.some((p) => p.id === pestana) ? pestana : "porque";
+  const argumento = explicacion ? partirArgumento(explicacion.texto) : null;
+  // Las dos primeras fuentes a la vista y el resto como «+N»; la lista completa va al desplegar.
+  const nombresFuentes = explicacion ? [...new Set(explicacion.citas.map(fuenteCorta))] : [];
+  const fuentesExplicacion =
+    nombresFuentes.slice(0, 2).join(" · ") + (nombresFuentes.length > 2 ? ` +${nombresFuentes.length - 2}` : "");
+
   return (
     <section ref={cascada} className={estilos.detalle} aria-labelledby="titulo-detalle">
       <header className={estilos.detalleCabecera}>
         <div>
-          <p className={estilos.detallePuesto}>
-            {enTop ? `Recomendación n.º ${enTop}` : `Puesto ${puesto} de ${total}`}
-          </p>
+          <p className={estilos.detallePuesto}>{enTop ? `#${enTop}` : `Puesto ${puesto} de ${total}`}</p>
           <h2 id="titulo-detalle" className={estilos.detalleNombre}>
             {info?.nombre ?? zonaId}
-            {info?.zonaPRC ? <span className={estilos.chipPRC}>Zona PRC {info.zonaPRC}</span> : null}
           </h2>
+          {info?.zonaPRC ? <p className={estilos.detalleZonaPRC}>Zona PRC {info.zonaPRC}</p> : null}
         </div>
-        <div className={estilos.detallePuntaje} title="Suma ponderada según tus prioridades">
+        <div className={estilos.detallePuntaje} title="Puntaje UBI: suma ponderada de los factores según tus prioridades">
           <CifraAnimada valor={datos.puntajeFinal} formatear={formatearNumero} className={estilos.detalleCifra} />
           <span className={estilos.detalleSobre}>/100</span>
         </div>
       </header>
-      <p className={estilos.notaPuntaje}>Puntaje UBI: suma ponderada de los evaluadores según tus prioridades.</p>
 
-      <div className={estilos[`normativa_${estado.tono}`]}>
-        <strong>
-          <Icono nombre={estado.tono === "permitido" ? "check" : estado.tono === "ambiguo" ? "alerta" : "prohibido"} />{" "}
-          {estado.titulo}
-        </strong>
-        <span>
-          {datos.normativa.razon}
-          {datos.normativa.articulo && !datos.normativa.razon.includes(datos.normativa.articulo)
-            ? ` (${datos.normativa.articulo})`
-            : ""}
-        </span>
+      <details className={estilos.norma} data-tono={estado.tono}>
+        <summary>
+          <Icono nombre={estado.tono === "permitido" ? "check" : estado.tono === "ambiguo" ? "alerta" : "prohibido"} />
+          <strong>{estado.titulo}</strong>
+          {datos.normativa.articulo ? <span className={estilos.normaArticulo}>{datos.normativa.articulo}</span> : null}
+        </summary>
+        <p>{datos.normativa.razon}</p>
         <EvidenciaPlegada resultado={datos.normativa} />
+      </details>
+
+      <div className={estilos.acciones}>
+        <button type="button" className={estilos.botonLocales} onClick={() => onVerLocales([zonaId])}>
+          Ver locales disponibles
+          <span className={estilos.botonIcono} aria-hidden>
+            <Icono nombre="flecha" />
+          </span>
+        </button>
+        <PlanTramites perfil={resultado.perfil} zona={zonaId} alternativas={alternativasDe(resultado, infoZonas)} />
       </div>
 
-      <button type="button" className={estilos.botonLocales} onClick={() => onVerLocales([zonaId])}>
-        Ver locales disponibles
-        <span className={estilos.botonIcono} aria-hidden>
-          <Icono nombre="flecha" />
-        </span>
-      </button>
-
-      <PlanTramites perfil={resultado.perfil} zona={zonaId} alternativas={alternativasDe(resultado, infoZonas)} />
-
-      <h3 className={estilos.tituloSeccion}>Por qué esta zona</h3>
-      {explicacion ? (
-        <div className={estilos.explicacion}>
-          <p>{explicacion.texto}</p>
-          {explicacion.citas.length > 0 ? (
-            <details className={estilos.plegable}>
-              <summary>
-                Fuentes · {[...new Set(explicacion.citas.map(fuenteCorta))].join(" · ")}
-              </summary>
-              <ListaFuentes fuentes={explicacion.citas} titulo="Citas" />
-            </details>
-          ) : null}
+      <div>
+        <div className={estilos.pestanas} role="tablist" aria-label="Detalle de la zona" onKeyDown={moverConFlechas}>
+          {pestanas.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              role="tab"
+              id={`pestana-${p.id}`}
+              aria-selected={activa === p.id}
+              aria-controls={`panel-${p.id}`}
+              tabIndex={activa === p.id ? 0 : -1}
+              className={estilos.pestana}
+              onClick={() => setPestana(p.id)}
+            >
+              {activa === p.id ? (
+                <motion.span
+                  layoutId="pestana-activa"
+                  className={estilos.pestanaGota}
+                  transition={{ type: "spring", bounce: 0.2, visualDuration: 0.32 }}
+                  aria-hidden
+                />
+              ) : null}
+              <span className={estilos.pestanaTexto}>{p.etiqueta}</span>
+            </button>
+          ))}
         </div>
-      ) : (
-        <p className={estilos.textoTenue}>
-          No hay explicación redactada para esta zona; abajo están los datos de cada evaluador con sus fuentes.
-        </p>
-      )}
 
-      {resultado.deliberacion && enTop ? (
-        <DeliberacionZona
-          deliberacion={resultado.deliberacion}
-          perfil={resultado.perfil}
-          zona={zonaId}
-          nombreGanadora={nombreDe(infoZonas, resultado.deliberacion.resumen.zonaGanadora)}
-          onSeleccionar={onSeleccionar}
-        />
-      ) : null}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={activa}
+            role="tabpanel"
+            id={`panel-${activa}`}
+            aria-labelledby={`pestana-${activa}`}
+            className={estilos.panelPestana}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
+          >
+            {activa === "porque" ? (
+              argumento && explicacion ? (
+                <div className={estilos.explicacion}>
+                  <p>{argumento.primera}</p>
+                  {argumento.resto || explicacion.citas.length > 0 ? (
+                    <details className={estilos.plegable}>
+                      <summary>
+                        {argumento.resto ? "Leer más" : "Fuentes"}
+                        {fuentesExplicacion ? <span className={estilos.plegableFuentes}> · {fuentesExplicacion}</span> : null}
+                      </summary>
+                      {argumento.resto ? <p>{argumento.resto}</p> : null}
+                      {explicacion.citas.length > 0 ? <ListaFuentes fuentes={explicacion.citas} titulo="Citas" /> : null}
+                    </details>
+                  ) : null}
+                </div>
+              ) : (
+                <p className={estilos.textoTenue}>Sin explicación redactada: revisa la pestaña Factores.</p>
+              )
+            ) : null}
 
-      <h3 className={estilos.tituloSeccion}>Factores</h3>
-      <RadarFactores
-        pesos={pesos}
-        puntajes={datos.puntajes}
-        etiqueta={info?.nombre ?? zonaId}
-        comparacion={
-          resultado.top[0] && resultado.top[0].zona !== zonaId
-            ? { etiqueta: `#1 ${nombreDe(infoZonas, resultado.top[0].zona)}`, puntajes: resultado.top[0].puntajes }
-            : undefined
-        }
-      />
-      <ul className={estilos.dimensiones}>
-        {factoresElegidos(pesos).map((dimension) => (
-          <FilaFactor
-            key={dimension}
-            dimension={dimension}
-            resultado={datos.resultados.find((r) => r.dimension === dimension)}
-            percentil={datos.puntajes[dimension]}
-            peso={pesos[dimension]}
-          />
-        ))}
-      </ul>
+            {activa === "debate" && resultado.deliberacion ? (
+              <DeliberacionZona
+                deliberacion={resultado.deliberacion}
+                perfil={resultado.perfil}
+                zona={zonaId}
+                nombreGanadora={nombreDe(infoZonas, resultado.deliberacion.resumen.zonaGanadora)}
+                onSeleccionar={onSeleccionar}
+              />
+            ) : null}
+
+            {activa === "factores" ? (
+              <>
+                <RadarFactores
+                  pesos={pesos}
+                  puntajes={datos.puntajes}
+                  etiqueta={info?.nombre ?? zonaId}
+                  comparacion={
+                    resultado.top[0] && resultado.top[0].zona !== zonaId
+                      ? { etiqueta: `#1 ${nombreDe(infoZonas, resultado.top[0].zona)}`, puntajes: resultado.top[0].puntajes }
+                      : undefined
+                  }
+                />
+                <ul className={estilos.dimensiones}>
+                  {factoresElegidos(pesos).map((dimension) => (
+                    <FilaFactor
+                      key={dimension}
+                      dimension={dimension}
+                      resultado={datos.resultados.find((r) => r.dimension === dimension)}
+                      percentil={datos.puntajes[dimension]}
+                      peso={pesos[dimension]}
+                    />
+                  ))}
+                </ul>
+              </>
+            ) : null}
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </section>
   );
 }

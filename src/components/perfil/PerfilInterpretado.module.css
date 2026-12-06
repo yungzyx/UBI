@@ -1,9 +1,9 @@
 .perfil {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  padding: 1rem 1.1rem 1.2rem;
-  border-radius: var(--radio-isla);
+  gap: 0.75rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border-radius: 26px;
   background: var(--vidrio);
   -webkit-backdrop-filter: var(--desenfoque);
   backdrop-filter: var(--desenfoque);
@@ -15,18 +15,11 @@
   opacity: 0.55;
 }
 
-.titulo,
 .subtitulo {
-  margin: 0;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--tinta-tenue);
-}
-
-.subtitulo {
-  margin-top: 0.3rem;
 }
 
 .vacio {
@@ -35,17 +28,12 @@
   font-size: 0.92rem;
 }
 
-.origenTitulo {
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-
 .giro {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  line-height: 1.3;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -61,26 +49,26 @@
   gap: 0.35rem;
 }
 
+/* Chips como gotas de vidrio: sin color de fondo propio, solo luz y un filo fino. */
 .chips > li {
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  font-size: 0.82rem;
+  background: var(--vidrio-tenue);
+  box-shadow: var(--gota-sombra);
+  font-size: 0.8rem;
   line-height: 1.35;
 }
 
 .codigo {
-  background: var(--fondo);
   color: var(--tinta-suave);
   font-weight: 600;
 }
 
 .chip {
-  background: var(--acento-suave);
   color: var(--acento-oscuro);
 }
 
 .chipCifra {
-  background: var(--fondo);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -147,9 +135,10 @@
 }
 
 .pesoBarra {
-  height: 0.6rem;
+  height: 0.45rem;
   border-radius: 999px;
-  background: #e8edf3;
+  background: rgba(15, 23, 42, 0.07);
+  box-shadow: inset 0 1px 1px rgba(15, 23, 42, 0.08);
   overflow: hidden;
 }
 
@@ -157,7 +146,8 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--acento);
+  background: linear-gradient(90deg, #60a5fa, var(--acento));
+  transform-origin: left center;
 }
 
 .justificacion {

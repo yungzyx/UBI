@@ -1,17 +1,8 @@
 .panel {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
-  padding: 1.1rem 1.2rem 2rem;
-}
-
-.tituloSeccion {
-  margin: 0.4rem 0 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--tinta-tenue);
+  gap: 1rem;
+  padding: 1rem 1rem 1.6rem;
 }
 
 .textoTenue {
@@ -21,10 +12,7 @@
 }
 
 .vacio {
-  padding: 1.2rem;
-  border: 1px dashed var(--borde-fuerte);
-  border-radius: var(--radio);
-  background: var(--panel);
+  padding: 0.4rem 0.3rem;
 }
 
 .vacio h2 {
@@ -53,8 +41,8 @@
 
 .esqueletoRanking span {
   height: 3.1rem;
-  border-radius: 10px;
-  background: linear-gradient(90deg, #eef2f6 25%, #f7f9fb 50%, #eef2f6 75%);
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.35) 25%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0.35) 75%);
   background-size: 200% 100%;
   animation: brilloRanking 1.3s linear infinite;
 }
@@ -82,35 +70,43 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.4rem;
+  gap: 0.1rem;
 }
 
+/* Filas sin caja: solo la elegida lleva la gota de vidrio (.indicador), que se desliza entre filas. */
 .rankingItem,
 .rankingDescartada {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 0.7rem;
-  padding: 0.55rem 0.75rem;
-  border-radius: 12px;
-  border: 1px solid var(--linea);
-  background: var(--hoja);
+  padding: 0.55rem 0.7rem;
+  border-radius: 16px;
+  border: none;
+  background: transparent;
   text-align: left;
   cursor: pointer;
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
 }
 
 .rankingItem:hover,
 .rankingDescartada:hover {
-  border-color: var(--borde-fuerte);
+  background: rgba(255, 255, 255, 0.35);
 }
 
-.rankingItem[aria-pressed="true"] {
-  border-color: var(--seleccion);
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+.indicador {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--gota);
+  box-shadow: var(--gota-sombra), inset 3px 0 0 var(--seleccion);
+}
+
+.rankingDescartada .indicador {
+  box-shadow: var(--gota-sombra), inset 3px 0 0 var(--rojo);
 }
 
 .rankingNumero {
@@ -152,27 +148,14 @@
 }
 
 .rankingDescartada {
-  padding: 0.3rem 0.6rem;
+  padding: 0.35rem 0.7rem;
   gap: 0.55rem;
-  border: 1px solid transparent;
-  background: transparent;
-}
-
-.rankingDescartada:hover {
-  background: var(--rojo-suave);
-}
-
-.rankingDescartada[aria-pressed="true"] {
-  border-color: var(--rojo);
-  background: var(--rojo-suave);
 }
 
 .rankingSubtitulo {
-  margin: 0.5rem 0 0.1rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  margin: 0.6rem 0.7rem 0.1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--rojo);
 }
 
@@ -223,17 +206,26 @@
   text-decoration-thickness: 2px;
 }
 
+/* El detalle no es otra tarjeta: va directo sobre la hoja, separado del ranking por una línea. */
 .detalle {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.1rem;
-  border-radius: var(--radio-isla);
-  background: var(--vidrio-denso);
-  box-shadow:
-    inset 0 3px 0 var(--seleccion),
-    inset 0 0 0 1px var(--linea),
-    0 10px 28px -18px rgba(15, 23, 42, 0.35);
+  gap: 0.85rem;
+  padding: 1rem 0.3rem 0;
+  border-top: 1px solid var(--linea);
+}
+
+/* Lo usa la tarjeta de la descartada (TarjetaDescartada). */
+.chipPRC {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--tinta-suave);
+  vertical-align: middle;
 }
 
 .detalleCabecera {
@@ -244,31 +236,29 @@
 }
 
 .detallePuesto {
-  margin: 0;
-  font-size: 0.8rem;
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--seleccion);
+  color: #fff;
+  font-family: var(--fuente-cifras, ui-monospace), ui-monospace, monospace;
+  font-size: 0.78rem;
   font-weight: 700;
-  color: var(--seleccion-oscuro);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .detalleNombre {
-  margin: 0.15rem 0 0;
-  font-size: 1.35rem;
+  margin: 0;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
-.chipPRC {
-  display: inline-block;
-  margin-left: 0.5rem;
-  padding: 0.1rem 0.45rem;
-  border-radius: 6px;
-  background: var(--fondo);
-  border: 1px solid var(--borde);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--tinta-suave);
-  vertical-align: middle;
+.detalleZonaPRC {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  color: var(--tinta-tenue);
 }
 
 .detallePuntaje {
@@ -278,11 +268,10 @@
 
 .detalleCifra {
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   font-size: 2.4rem;
   font-weight: 800;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
 }
 
 .detalleSobre {
@@ -291,48 +280,101 @@
   font-weight: 600;
 }
 
-.notaPuntaje {
-  margin: -0.4rem 0 0;
-  font-size: 0.8rem;
-  color: var(--tinta-tenue);
-}
-
-.normativa_permitido,
-.normativa_ambiguo,
-.normativa_prohibido {
+/* Normativa en una línea (dictamen + artículo); el motivo y la evidencia se despliegan. */
+.norma > summary {
   display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.65rem 0.8rem;
-  border-radius: 10px;
-  font-size: 0.9rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.45rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.4rem 0.8rem;
+  border-radius: 16px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  list-style: none;
 }
 
-.normativa_permitido {
-  background: var(--verde-suave);
-  border: 1px solid #bbf7d0;
+.norma > summary::-webkit-details-marker {
+  display: none;
 }
 
-.normativa_permitido strong {
+.norma[data-tono="permitido"] > summary {
+  background: rgba(21, 128, 61, 0.1);
   color: var(--verde);
 }
 
-.normativa_ambiguo {
-  background: var(--ambar-suave);
-  border: 1.5px dashed var(--ambar);
-}
-
-.normativa_ambiguo strong {
+.norma[data-tono="ambiguo"] > summary {
+  background: rgba(180, 83, 9, 0.1);
   color: var(--ambar);
 }
 
-.normativa_prohibido {
-  background: var(--rojo-suave);
-  border: 1px solid #fecaca;
+.norma[data-tono="prohibido"] > summary {
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--rojo);
 }
 
-.normativa_prohibido strong {
-  color: var(--rojo);
+.normaArticulo {
+  color: var(--tinta-suave);
+  font-weight: 500;
+}
+
+.norma > p {
+  margin: 0.5rem 0.3rem 0.2rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Pestañas: canal hundido con una gota de vidrio que se desliza a la activa. */
+.pestanas {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.pestana {
+  position: relative;
+  isolation: isolate;
+  padding: 0.45rem 0.6rem;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--tinta-suave);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pestana[aria-selected="true"] {
+  color: var(--tinta);
+}
+
+.pestanaGota {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--gota);
+  box-shadow: var(--gota-sombra);
+}
+
+.panelPestana {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-top: 0.9rem;
 }
 
 .botonLocales {
@@ -371,10 +413,15 @@
   transform: translateX(2px) scale(1.05);
 }
 
-.explicacion > p {
-  margin: 0 0 0.6rem;
-  font-size: 1rem;
+.explicacion p {
+  margin: 0 0 0.5rem;
+  font-size: 0.98rem;
   line-height: 1.5;
+}
+
+.plegableFuentes {
+  font-weight: 500;
+  color: var(--tinta-tenue);
 }
 
 .dimensiones {

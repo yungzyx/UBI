@@ -61,8 +61,9 @@
   width: var(--ancho-der);
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-radius: 22px;
-  background: var(--vidrio);
+  scrollbar-width: thin;
+  border-radius: 26px;
+  background: var(--vidrio-denso);
   -webkit-backdrop-filter: var(--desenfoque);
   backdrop-filter: var(--desenfoque);
   box-shadow: var(--vidrio-sombra);
@@ -74,7 +75,7 @@
   gap: 0.75rem;
   align-self: flex-start;
   max-width: 100%;
-  padding: 0.4rem 1rem 0.4rem 0.45rem;
+  padding: 0.45rem 0.9rem;
   border-radius: 999px;
   background: var(--vidrio);
   -webkit-backdrop-filter: var(--desenfoque);
@@ -87,16 +88,7 @@
   display: block;
   flex: none;
   width: auto;
-  height: 1.9rem;
-  margin-left: 0.45rem;
-}
-
-.lema {
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--linea);
-  font-size: 0.8rem;
-  line-height: 1.25;
-  color: var(--tinta-suave);
+  height: 1.7rem;
 }
 
 /* Hoja de locales: flota al pie del espacio libre entre los rieles. */

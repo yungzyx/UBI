@@ -65,7 +65,7 @@ export function EntradaChat({
       }}
     >
       <label htmlFor="texto-negocio" className={estilos.etiqueta}>
-        Cuéntanos qué negocio quieres abrir
+        ¿Qué negocio quieres abrir?
       </label>
       <textarea
         id="texto-negocio"
@@ -111,8 +111,8 @@ export function EntradaChat({
         ))}
       </div>
       {cargando ? (
-        <p className={estilos.estado} role="status">
-          Revisando el Plan Regulador y cruzando los factores que importan para tu negocio…
+        <p className="solo-lectores" role="status">
+          Analizando zonas con el Plan Regulador y tus factores…
         </p>
       ) : null}
       {error ? (

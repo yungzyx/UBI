@@ -175,7 +175,6 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
           <header className={estilos.marca}>
             {/* eslint-disable-next-line @next/next/no-img-element -- SVG estático de la marca, no necesita optimización. */}
             <img className={estilos.logo} src="/marca/ubi-logo-claro.svg" alt="UBI" width={48} height={30} />
-            <span className={estilos.lema}>Dónde instalar tu negocio, con el Plan Regulador primero</span>
           </header>
           <EntradaChat
             texto={texto}
