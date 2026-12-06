@@ -1,0 +1,891 @@
+{
+  "comuna": "Providencia",
+  "consultaOverpass": "[out:json][timeout:60];\nrel[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"name\"=\"Providencia\"][\"dpachile:id\"=\"13123\"]->.r;\n.r map_to_area->.a;\n(\n  nwr[\"name\"~\"^(Costanera Center|Parque Bustamante|Parque Inés de Suárez|Plaza Las Lilas|Parque de las Esculturas|Parque Balmaceda|Plaza Pedro de Valdivia|Parque Uruguay|Plaza Baquedano|Hospital del Salvador)$\"](area.a);\n  nwr[\"place\"~\"^(neighbourhood|quarter)$\"](area.a);\n);\nout center tags;",
+  "lugares": [
+    {
+      "id": "node/1157168087",
+      "nombre": "Metro Baquedano",
+      "tipo": "metro",
+      "lng": -70.633411,
+      "lat": -33.437217,
+      "alias": [
+        "metro baquedano",
+        "estacion baquedano",
+        "estacion de metro baquedano",
+        "estacion del metro baquedano"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-05T23:54:19Z"
+      }
+    },
+    {
+      "id": "node/252527596",
+      "nombre": "Metro El Golf",
+      "tipo": "metro",
+      "lng": -70.596066,
+      "lat": -33.416683,
+      "alias": [
+        "metro el golf",
+        "estacion el golf",
+        "estacion de metro el golf",
+        "estacion del metro el golf"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-05T23:54:19Z"
+      }
+    },
+    {
+      "id": "node/252527597",
+      "nombre": "Metro Tobalaba",
+      "tipo": "metro",
+      "lng": -70.601648,
+      "lat": -33.418286,
+      "alias": [
+        "metro tobalaba",
+        "estacion tobalaba",
+        "estacion de metro tobalaba",
+        "estacion del metro tobalaba"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-05T23:54:19Z"
+      }
+    },
+    {
+      "id": "node/252527599",
+      "nombre": "Metro Pedro de Valdivia",
+      "tipo": "metro",
+      "lng": -70.613796,
+      "lat": -33.425483,
+      "alias": [
+        "metro pedro de valdivia",
+        "estacion pedro de valdivia",
+        "estacion de metro pedro de valdivia",
+        "estacion del metro pedro de valdivia"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-05T23:54:19Z"
+      }
+    },
+    {
+      "id": "node/252527600",
+      "nombre": "Metro Manuel Montt",
+      "tipo": "metro",
+      "lng": -70.619646,
+      "lat": -33.428553,
+      "alias": [
+        "metro manuel montt",
+        "estacion manuel montt",
+        "estacion de metro manuel montt",
+        "estacion del metro manuel montt"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-05T23:54:19Z"
+      }
+    },
+    {
+      "id": "node/252527603",
+      "nombre": "Metro Universidad Católica",
+      "tipo": "metro",
+      "lng": -70.639892,
+      "lat": -33.439762,
+      "alias": [
+        "metro universidad catolica",
+        "estacion universidad catolica",
+        "estacion de metro universidad catolica",
+        "estacion del metro universidad catolica"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-05T23:54:19Z"
+      }
+    },
+    {
+      "id": "node/252981526",
+      "nombre": "Metro Cristóbal Colón",
+      "tipo": "metro",
+      "lng": -70.590981,
+      "lat": -33.426316,
+      "alias": [
+        "metro cristobal colon",
+        "estacion cristobal colon",
+        "estacion de metro cristobal colon",
+        "estacion del metro cristobal colon"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-05T23:54:19Z"
+      }
+    },
+    {
+      "id": "node/252981531",
+      "nombre": "Metro Francisco Bilbao",
+      "tipo": "metro",
+      "lng": -70.584703,
+      "lat": -33.431793,
+      "alias": [
+        "metro francisco bilbao",
+        "estacion francisco bilbao",
+        "estacion de metro francisco bilbao",
+        "estacion del metro francisco bilbao"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-05T23:54:19Z"
+      }
+    },
+    {
+      "id": "node/253294531",
+      "nombre": "Metro Santa Isabel",
+      "tipo": "metro",
+      "lng": -70.630434,
+      "lat": -33.44712,
+      "alias": [
+        "metro santa isabel",
+        "estacion santa isabel",
+        "estacion de metro santa isabel",
+        "estacion del metro santa isabel"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-05T23:54:19Z"
+      }
+    },
+    {
+      "id": "node/475497992",
+      "nombre": "Metro Parque Bustamante",
+      "tipo": "metro",
+      "lng": -70.631959,
+      "lat": -33.442804,
+      "alias": [
+        "metro parque bustamante",
+        "estacion parque bustamante",
+        "estacion de metro parque bustamante",
+        "estacion del metro parque bustamante"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-05T23:54:19Z"
+      }
+    },
+    {
+      "id": "node/520459156",
+      "nombre": "Metro Salvador",
+      "tipo": "metro",
+      "lng": -70.626088,
+      "lat": -33.432719,
+      "alias": [
+        "metro salvador",
+        "estacion salvador",
+        "estacion de metro salvador",
+        "estacion del metro salvador"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-05T23:54:19Z"
+      }
+    },
+    {
+      "id": "node/5227884071",
+      "nombre": "Metro Los Leones",
+      "tipo": "metro",
+      "lng": -70.608561,
+      "lat": -33.422019,
+      "alias": [
+        "metro los leones",
+        "estacion los leones",
+        "estacion de metro los leones",
+        "estacion del metro los leones"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-05T23:54:19Z"
+      }
+    },
+    {
+      "id": "node/601294862",
+      "nombre": "Metro Inés de Suárez",
+      "tipo": "metro",
+      "lng": -70.607337,
+      "lat": -33.438721,
+      "alias": [
+        "metro ines de suarez",
+        "estacion ines de suarez",
+        "estacion de metro ines de suarez",
+        "estacion del metro ines de suarez"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-05T23:54:19Z"
+      }
+    },
+    {
+      "id": "node/13930198599",
+      "nombre": "Barrio Barros Borgoño",
+      "tipo": "barrio",
+      "lat": -33.430001,
+      "lng": -70.618559,
+      "alias": [
+        "barrio barros borgono",
+        "barros borgono"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/13691319505",
+      "nombre": "Barrio Dalmacia",
+      "tipo": "barrio",
+      "lat": -33.444575,
+      "lng": -70.615936,
+      "alias": [
+        "barrio dalmacia"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/13932546578",
+      "nombre": "Barrio Diego de Almagro",
+      "tipo": "barrio",
+      "lat": -33.439359,
+      "lng": -70.593219,
+      "alias": [
+        "barrio diego de almagro",
+        "diego de almagro"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/13073240728",
+      "nombre": "Barrio Divina Providencia",
+      "tipo": "barrio",
+      "lat": -33.429338,
+      "lng": -70.613625,
+      "alias": [
+        "barrio divina providencia",
+        "divina providencia"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/13932546577",
+      "nombre": "Barrio El Aguilucho",
+      "tipo": "barrio",
+      "lat": -33.444596,
+      "lng": -70.598675,
+      "alias": [
+        "barrio el aguilucho",
+        "el aguilucho"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/12030032595",
+      "nombre": "Barrio Inés de Suárez",
+      "tipo": "barrio",
+      "lat": -33.439986,
+      "lng": -70.611778,
+      "alias": [
+        "barrio ines de suarez"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/13932546574",
+      "nombre": "Barrio Infante",
+      "tipo": "barrio",
+      "lat": -33.442318,
+      "lng": -70.620438,
+      "alias": [
+        "barrio infante"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/13706130242",
+      "nombre": "Barrio Las Flores",
+      "tipo": "barrio",
+      "lat": -33.433098,
+      "lng": -70.589132,
+      "alias": [
+        "barrio las flores",
+        "las flores"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/12030032592",
+      "nombre": "Barrio Las Lilas",
+      "tipo": "barrio",
+      "lat": -33.427074,
+      "lng": -70.596526,
+      "alias": [
+        "barrio las lilas",
+        "las lilas"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/281246542",
+      "nombre": "Barrio Las Mil Calles",
+      "tipo": "barrio",
+      "lat": -33.44408,
+      "lng": -70.626717,
+      "alias": [
+        "barrio las mil calles",
+        "las mil calles"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/12030032594",
+      "nombre": "Barrio Los Estanques",
+      "tipo": "barrio",
+      "lat": -33.435197,
+      "lng": -70.609447,
+      "alias": [
+        "barrio los estanques",
+        "los estanques"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/12980588648",
+      "nombre": "Barrio Los Gráficos",
+      "tipo": "barrio",
+      "lat": -33.428178,
+      "lng": -70.627942,
+      "alias": [
+        "barrio los graficos",
+        "los graficos"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/13932546579",
+      "nombre": "Barrio Los Leones",
+      "tipo": "barrio",
+      "lat": -33.423194,
+      "lng": -70.604583,
+      "alias": [
+        "barrio los leones"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/12030032593",
+      "nombre": "Barrio Lyon",
+      "tipo": "barrio",
+      "lat": -33.428063,
+      "lng": -70.607538,
+      "alias": [
+        "barrio lyon"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/12033924033",
+      "nombre": "Barrio Manuel Montt",
+      "tipo": "barrio",
+      "lat": -33.437235,
+      "lng": -70.616681,
+      "alias": [
+        "barrio manuel montt"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/13930198556",
+      "nombre": "Barrio Paseo Providencia",
+      "tipo": "barrio",
+      "lat": -33.422516,
+      "lng": -70.612626,
+      "alias": [
+        "barrio paseo providencia",
+        "paseo providencia"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/12030032598",
+      "nombre": "Barrio Plaza de la Alcaldesa",
+      "tipo": "barrio",
+      "lat": -33.436253,
+      "lng": -70.600498,
+      "alias": [
+        "barrio plaza de la alcaldesa",
+        "plaza de la alcaldesa"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/10928012505",
+      "nombre": "Barrio Plaza Italia",
+      "tipo": "barrio",
+      "lat": -33.437106,
+      "lng": -70.634969,
+      "alias": [
+        "barrio plaza italia"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/12030032596",
+      "nombre": "Barrio Plaza Pedro de Valdivia",
+      "tipo": "barrio",
+      "lat": -33.438919,
+      "lng": -70.607291,
+      "alias": [
+        "barrio plaza pedro de valdivia"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/13932546580",
+      "nombre": "Barrio Regina Pacis",
+      "tipo": "barrio",
+      "lat": -33.443555,
+      "lng": -70.592113,
+      "alias": [
+        "barrio regina pacis",
+        "regina pacis"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/13930198532",
+      "nombre": "Barrio Suecia",
+      "tipo": "barrio",
+      "lat": -33.419784,
+      "lng": -70.608825,
+      "alias": [
+        "barrio suecia"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/12033924032",
+      "nombre": "Barrio Tajamar",
+      "tipo": "barrio",
+      "lat": -33.426784,
+      "lng": -70.619306,
+      "alias": [
+        "barrio tajamar"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/10916914348",
+      "nombre": "Barrio Triana",
+      "tipo": "barrio",
+      "lat": -33.433529,
+      "lng": -70.624411,
+      "alias": [
+        "barrio triana"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/11108403273",
+      "nombre": "Barrio Vaticano Chico",
+      "tipo": "barrio",
+      "lat": -33.437654,
+      "lng": -70.62933,
+      "alias": [
+        "barrio vaticano chico",
+        "vaticano chico"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "way/1149795722",
+      "nombre": "Costanera Center",
+      "tipo": "hito",
+      "lat": -33.417999,
+      "lng": -70.606711,
+      "alias": [
+        "costanera center"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "way/232168181",
+      "nombre": "Hospital del Salvador",
+      "tipo": "hito",
+      "lat": -33.437372,
+      "lng": -70.624016,
+      "alias": [
+        "hospital del salvador"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "relation/12184678",
+      "nombre": "Parque Balmaceda",
+      "tipo": "hito",
+      "lat": -33.434339,
+      "lng": -70.629337,
+      "alias": [
+        "parque balmaceda"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "way/41989182",
+      "nombre": "Parque Bustamante",
+      "tipo": "hito",
+      "lat": -33.440889,
+      "lng": -70.63213,
+      "alias": [
+        "parque bustamante"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "way/197933423",
+      "nombre": "Parque de las Esculturas",
+      "tipo": "hito",
+      "lat": -33.42017,
+      "lng": -70.613183,
+      "alias": [
+        "parque de las esculturas"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "way/582417570",
+      "nombre": "Parque Inés de Suárez",
+      "tipo": "hito",
+      "lat": -33.440325,
+      "lng": -70.611399,
+      "alias": [
+        "parque ines de suarez"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "way/23364920",
+      "nombre": "Parque Uruguay",
+      "tipo": "hito",
+      "lat": -33.419646,
+      "lng": -70.61271,
+      "alias": [
+        "parque uruguay"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/9001919208",
+      "nombre": "Pedro de Valdivia Norte",
+      "tipo": "barrio",
+      "lat": -33.417625,
+      "lng": -70.616984,
+      "alias": [
+        "pedro de valdivia norte"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "way/26103793",
+      "nombre": "Plaza Baquedano",
+      "tipo": "hito",
+      "lat": -33.436708,
+      "lng": -70.634075,
+      "alias": [
+        "plaza baquedano",
+        "plaza italia"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "way/13916885",
+      "nombre": "Plaza Las Lilas",
+      "tipo": "hito",
+      "lat": -33.428541,
+      "lng": -70.59432,
+      "alias": [
+        "plaza las lilas"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "way/180565682",
+      "nombre": "Plaza Pedro de Valdivia",
+      "tipo": "hito",
+      "lat": -33.438902,
+      "lng": -70.607326,
+      "alias": [
+        "plaza pedro de valdivia"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/13148278897",
+      "nombre": "Población Caja del Seguro Obrero",
+      "tipo": "barrio",
+      "lat": -33.436073,
+      "lng": -70.621512,
+      "alias": [
+        "poblacion caja del seguro obrero"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/13148278863",
+      "nombre": "Población León XIII",
+      "tipo": "barrio",
+      "lat": -33.431566,
+      "lng": -70.630047,
+      "alias": [
+        "poblacion leon xiii"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "node/13148278862",
+      "nombre": "Población William Noon",
+      "tipo": "barrio",
+      "lat": -33.432681,
+      "lng": -70.617036,
+      "alias": [
+        "poblacion william noon"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    },
+    {
+      "id": "way/594734805",
+      "nombre": "Unidad Vecinal Providencia",
+      "tipo": "barrio",
+      "lat": -33.428429,
+      "lng": -70.614826,
+      "alias": [
+        "unidad vecinal providencia"
+      ],
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Providencia; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T00:36:16Z"
+      }
+    }
+  ]
+}
