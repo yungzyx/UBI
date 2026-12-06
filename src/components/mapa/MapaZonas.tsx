@@ -690,6 +690,36 @@ export default function MapaZonas({
     };
   }, []);
 
+  // Mientras la cámara vuela o gira sola (análisis en vivo, resultado, zona elegida), las tarjetas se vuelven
+  // translúcidas para dejar ver el mapa; al pasar el cursor por una, vuelve a verse completa (globals.css).
+  // Va antes de los efectos que mueven la cámara, para alcanzar a oír su `movestart`.
+  const hayAnimacion = Boolean(resultado || revelado);
+  useEffect(() => {
+    const mapa = mapaRef.current;
+    if (!mapa || !listo || !hayAnimacion || movimientoReducido()) return;
+    const raiz = document.documentElement;
+    let apagar: ReturnType<typeof setTimeout> | undefined;
+    const alEmpezar = (evento: { originalEvent?: unknown }) => {
+      clearTimeout(apagar);
+      // Un gesto del usuario no es la animación: las tarjetas vuelven a verse completas.
+      if (evento.originalEvent) delete raiz.dataset.mapaAnimando;
+      else raiz.dataset.mapaAnimando = "";
+    };
+    // Entre el vuelo y el giro hay una pausa corta: se espera antes de devolver las tarjetas.
+    const alTerminar = () => {
+      clearTimeout(apagar);
+      apagar = setTimeout(() => delete raiz.dataset.mapaAnimando, 600);
+    };
+    mapa.on("movestart", alEmpezar);
+    mapa.on("moveend", alTerminar);
+    return () => {
+      mapa.off("movestart", alEmpezar);
+      mapa.off("moveend", alTerminar);
+      clearTimeout(apagar);
+      delete raiz.dataset.mapaAnimando;
+    };
+  }, [listo, hayAnimacion]);
+
   // Análisis en vivo: ondas desde el centro, veto y alza 3D del top (src/components/vivo/revelado.ts).
   useEffect(() => {
     const mapa = mapaRef.current;

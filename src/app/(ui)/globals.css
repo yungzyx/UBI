@@ -132,6 +132,24 @@ select {
   backdrop-filter: blur(8px);
 }
 
+/*
+ * Mientras la cámara del mapa vuela o gira sola (MapaZonas pone data-mapa-animando en <html>), las
+ * tarjetas flotantes se vuelven translúcidas para dejar ver el mapa. Siguen recibiendo clics y teclado, y
+ * al pasar el cursor por encima vuelven a verse completas. Solo con puntero y con los rieles flotando
+ * sobre el mapa (pantalla ancha).
+ */
+:where([data-riel="izq"] > *, [data-riel="der"], [data-riel="abajo"]) {
+  transition: opacity 0.45s ease;
+}
+
+@media (hover: hover) and (min-width: 1101px) {
+  html[data-mapa-animando] [data-riel="izq"]:not(:hover) > *,
+  html[data-mapa-animando] [data-riel="der"]:not(:hover),
+  html[data-mapa-animando] [data-riel="abajo"]:not(:hover) {
+    opacity: 0.38 !important;
+  }
+}
+
 /* Velo de grano: textura de papel muy tenue, fija y sin capturar clics. */
 body::after {
   content: "";
