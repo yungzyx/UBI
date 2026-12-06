@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { ResultadoAnalisis } from "@/lib/types";
-import { EvidenciaEvaluador } from "./EvidenciaEvaluador";
+import { EvidenciaPlegada, FilaFactor } from "./EvidenciaEvaluador";
 import { DeliberacionZona } from "./Deliberacion";
 import { FranjaImpacto } from "./FranjaImpacto";
 import { ListaFuentes } from "./ListaFuentes";
@@ -129,7 +129,6 @@ function DetalleRankeada({
   const explicacion = resultado.explicacion.porZona.find((e) => e.zona === zonaId);
   const estado = estadoNormativa(datos.normativa);
   const pesos = resultado.perfil.pesos;
-  const resultados = [datos.normativa, ...datos.resultados.filter((r) => r.dimension !== "normativa")];
 
   return (
     <section className={estilos.detalle} aria-labelledby="titulo-detalle">
@@ -159,6 +158,7 @@ function DetalleRankeada({
           {datos.normativa.razon}
           {datos.normativa.articulo ? ` (${datos.normativa.articulo})` : ""}
         </span>
+        <EvidenciaPlegada resultado={datos.normativa} />
       </div>
 
       <button type="button" className={estilos.botonLocales} onClick={() => onVerLocales([zonaId])}>
@@ -189,7 +189,7 @@ function DetalleRankeada({
         />
       ) : null}
 
-      <h3 className={estilos.tituloSeccion}>Puntaje por factor</h3>
+      <h3 className={estilos.tituloSeccion}>Factores</h3>
       <RadarFactores
         pesos={pesos}
         puntajes={datos.puntajes}
@@ -201,29 +201,16 @@ function DetalleRankeada({
         }
       />
       <ul className={estilos.dimensiones}>
-        {factoresElegidos(pesos).map((dimension) => {
-          const valor = datos.puntajes[dimension];
-          return (
-            <li key={dimension} title={DESCRIPCION_DIMENSION[dimension]}>
-              <div className={estilos.dimensionFila}>
-                <span>{ETIQUETA_DIMENSION[dimension]}</span>
-                <span className={estilos.dimensionPeso}>peso {formatearPorcentaje(pesos[dimension])}</span>
-                <strong>{formatearNumero(valor)}</strong>
-              </div>
-              <div className={estilos.barra}>
-                <div className={estilos.barraRelleno} style={{ width: `${Math.max(0, Math.min(100, valor))}%` }} />
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-
-      <h3 className={estilos.tituloSeccion}>Evidencia y fuentes</h3>
-      <div className={estilos.evaluadores}>
-        {resultados.map((r, i) => (
-          <EvidenciaEvaluador key={`${r.dimension}-${i}`} resultado={r} />
+        {factoresElegidos(pesos).map((dimension) => (
+          <FilaFactor
+            key={dimension}
+            dimension={dimension}
+            resultado={datos.resultados.find((r) => r.dimension === dimension)}
+            percentil={datos.puntajes[dimension]}
+            peso={pesos[dimension]}
+          />
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
