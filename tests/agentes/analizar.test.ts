@@ -5,6 +5,7 @@ import { POST } from "@/app/api/analizar/route";
 import { conPreferencia, type DependenciasAnalisis } from "@/lib/agentes/analizar";
 import { CASOS_DEMO_TEXTOS } from "@/lib/agentes/casos-demo";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
+import { COMUNAS_PREDETERMINADAS } from "@/lib/comunas";
 import { comunaDeZona, zonasProvidencia, zonasUBI } from "@/lib/zonas";
 import { analizarZonas, zonasEnRadio, type PerfilConUbicacion } from "@/lib/motor";
 import { atenderAnalizar } from "@/lib/agentes/endpoint";
@@ -70,6 +71,11 @@ async function leer(res: Response) {
   return ResultadoAnalisisSchema.parse(completarVectores(await res.json()));
 }
 
+/** Zonas que analiza el motor sin ubicación: las comunas predeterminadas más la que nombre el usuario. */
+function zonasSinUbicacion(comuna?: string) {
+  return zonasUBI().filter((z) => COMUNAS_PREDETERMINADAS.includes(comunaDeZona(z.id)) || comunaDeZona(z.id) === comuna);
+}
+
 describe("atenderAnalizar", () => {
   it("con LLM devuelve un ResultadoAnalisis armado por el pipeline", async () => {
     const res = await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps({ llm: llmFalso(respuestaFalsa) }));
@@ -103,7 +109,7 @@ describe("atenderAnalizar", () => {
   it.each([
     ["con LLM", () => llmFalso(respuestaFalsa)],
     ["en el fallback", () => null],
-  ])("%s evalúa todas las comunas cargadas y devuelve con geometría las zonas de la comuna mostrada", async (_caso, crearLlm) => {
+  ])("%s evalúa las comunas predeterminadas y devuelve con geometría las zonas de la comuna mostrada", async (_caso, crearLlm) => {
     const evaluadas: string[][] = [];
     const base = dependenciasDemo();
     const analizarZonas: DependenciasAnalisis["analizarZonas"] = (perfil, zonas) => {
@@ -111,7 +117,7 @@ describe("atenderAnalizar", () => {
       return base.analizarZonas(perfil, zonas);
     };
     const r = await leer(await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps({ llm: crearLlm(), analizarZonas })));
-    expect(evaluadas).toEqual([zonasUBI().map((z) => z.id)]);
+    expect(evaluadas).toEqual([zonasSinUbicacion().map((z) => z.id)]);
     // Sin preferencia se muestra la comuna de la #1, con todas sus zonas y su geometría.
     const comuna = comunaDeZona(r.top[0].zona);
     const deLaComuna = zonasUBI().filter((z) => comunaDeZona(z.id) === comuna);
@@ -231,7 +237,7 @@ describe("Plan B: data/demo-cache", () => {
     for (const caso of CASOS_DEMO) {
       const r = ResultadoAnalisisSchema.parse(caso.resultado);
       const todas = zonasUBI();
-      const base = "ubicacion" in r.perfil ? zonasEnRadio(r.perfil, todas) : todas;
+      const base = "ubicacion" in r.perfil ? zonasEnRadio(r.perfil, todas) : zonasSinUbicacion(r.perfil.comuna);
       const esperadas = conPreferencia(r.perfil, base, analizarZonas(r.perfil, base)).zonasVisibles;
       expect(r.zonas.map((z) => z.id)).toEqual(esperadas.map((z) => z.id));
       expect(r.top.length).toBeGreaterThan(0);
@@ -246,7 +252,7 @@ describe("Plan B: data/demo-cache", () => {
       expect(r.zonas.every((z) => ids.has(z.id))).toBe(true);
       // Sin ubicación el motor evalúa todas las comunas y solo viajan las visibles: se recalcula igual.
       const perfil = r.perfil as PerfilConUbicacion;
-      const base = perfil.ubicacion ? zonasEnRadio(perfil, zonasUBI()) : zonasUBI();
+      const base = perfil.ubicacion ? zonasEnRadio(perfil, zonasUBI()) : zonasSinUbicacion(perfil.comuna);
       const actual = conPreferencia(perfil, base, analizarZonas(perfil, base)).ranking;
       expect(resumen(r.top)).toEqual(resumen(actual.top));
       expect(resumen(r.todas)).toEqual(resumen(actual.todas));

@@ -119,7 +119,7 @@ TarjetaDescartada · Marketplace ──► GET /api/avisos → locales con Sello
 - **En vivo:** la pantalla principal consume `/api/analizar/stream` (`components/vivo/`): barra de etapas con cuenta regresiva (el resultado aparece apenas termina el Explicador; la Deliberación llega después en su propio evento y la pestaña Debate dice «deliberando»), revelado del top en el mapa (ondas, destello del veto, alza 3D) y, al final, la tarjeta de comparación. Contrato de eventos en `docs/CONTRATOS.md`.
 - **Refinar:** cada mensaje después de un resultado se manda con `historial` (máx. 5). El Intérprete combina todo y manda lo más reciente. «Nueva búsqueda» borra el historial.
 - **Comparar:** si el usuario nombra una comuna, su preferencia manda en el top; si la mejor zona del motor está en otra comuna, llega `comparacion` y el mapa dibuja un arco hacia ella.
-- **Sin comuna ni ubicación:** se analizan **todas** las comunas cargadas y se muestra la de la #1 (antes era solo Providencia).
+- **Sin comuna ni ubicación:** se analizan las comunas predeterminadas (`COMUNAS_PREDETERMINADAS` en `lib/comunas.ts`: Providencia, Ñuñoa, Las Condes y La Florida) y se muestra la de la #1. Con 34 comunas hay ~70.000 zonas y analizarlas juntas tardaría ~1 minuto: las demás se analizan cuando el usuario las nombra o pide un lugar en ellas.
 - **UI sin backend:** abrir `/?planB=1`.
 
 ### Dónde actúan los agentes (LLM)
@@ -297,7 +297,7 @@ export interface ParametrosFactores {
 - **Costo** usa el valor unitario del terreno del SII como aproximación al arriendo.
 - **La capa del PRC es de 2019 y la ordenanza es de 2025.** Unas 160 manzanas traen el código `UpR`, que ya no existe, y las áreas patrimoniales (ZUSP) no se distinguen. Quedan como «ambiguo» → DOM.
 - El total del censo de la réplica (142.742) difiere en 0,9% del de la BCN (143.974). No afecta, porque Demanda normaliza dentro de la comuna.
-- **Solo Providencia.** Cada comuna nueva requiere digitalizar su PRC a mano.
+- **Gran Santiago (34 comunas):** Providencia, Ñuñoa, Las Condes, La Florida, Santiago, Maipú y San Bernardo tienen normativa leída de su ordenanza. Las otras 27 usan normativa **inferida** de los campos de usos permitidos y prohibidos de la capa del MINVU (`scripts/datos/prc-inferido.ts`, reglas de código, `datoDeEjemplo: true`): nunca marca «permitido» donde el texto deja dudas (queda «ambiguo» → DOM), pero no es la ordenanza. Su suelo (SII) está muestreado cada 250 m y sus locales de OSM pueden faltar (competencia neutra). Se registran con `scripts/datos/registrar-comunas.ts` (archivos `*.generado.ts`).
 
 ---
 

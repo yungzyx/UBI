@@ -48,3 +48,13 @@ La suma de `n_per` de las 881 manzanas de la réplica da **142.742 personas**. E
 ## Tramos de edad del Censo 2024
 
 El censo publica 0-5, 6-13, 14-17, 18-24, 25-44, 45-59 y 60+. Esos son los tramos que se cargan (`personas_6_13`, `personas_14_17`, etc.), más `personas_total`, `personas_0_5`, `hogares_total` y `hogares_con_menores`. No hay datos para 6-14, 15-29, 30-64 ni 65+, así que el mapeo de públicos del evaluador de Demanda tiene que usar estos tramos.
+
+## Comunas del Gran Santiago (las 30 sumadas después de Providencia y Ñuñoa)
+Cada comuna se registra en `scripts/datos/comunas.ts` y pasa por los mismos scripts con `--comuna <slug>`:
+`censo-providencia.ts`, `transporte-providencia.ts` (GTFS), `osm-providencia.ts`, `suelo-providencia.ts` (SII), `zonas-comuna.ts`
+y la normativa. Cambios para hacerlo rápido:
+- `suelo-providencia.ts --grilla 250 --paralelo 3`: una consulta al SII por celda de 250 m en vez de una por manzana.
+- `prc-inferido.ts --comuna <slug>`: normativa **inferida** de la capa del MINVU (campos `UPERM`/`UPROH`); `datoDeEjemplo: true`. Las comunas con ordenanza leída (`prc-<slug>.ts`) no la usan.
+- `zonas-comuna.ts` con `SIN_CALLES=1` omite Overpass (las zonas quedan sin nombre de calle). `OVERPASS_URL` cambia de servidor en los scripts de OSM.
+- `lugares-gtfs.ts`: gazetteer mínimo (estaciones de Metro del GTFS) sin Overpass.
+- `registrar-comunas.ts`: escribe los `*.generado.ts` que conectan al motor las comunas con todos sus archivos.

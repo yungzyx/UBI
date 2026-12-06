@@ -18,6 +18,7 @@ import sueloProvidencia from "../../../data/costo/providencia-suelo.json";
 import sueloNunoa from "../../../data/costo/nunoa-suelo.json";
 import sueloLasCondes from "../../../data/costo/las-condes-suelo.json";
 import sueloLaFlorida from "../../../data/costo/la-florida-suelo.json";
+import { DATOS_GENERADOS } from "./datos-comunas.generado";
 import type { Fuente } from "@/lib/types";
 
 type Json = Record<string, unknown>;
@@ -36,6 +37,7 @@ const DATOS: DatosComuna[] = [
   { nombre: "Ñuñoa", cut: 13120, censo: censoNunoa, osm: osmNunoa, transporte: transporteNunoa, suelo: sueloNunoa },
   { nombre: "Las Condes", cut: 13114, censo: censoLasCondes, osm: osmLasCondes, transporte: transporteLasCondes, suelo: sueloLasCondes },
   { nombre: "La Florida", cut: 13110, censo: censoLaFlorida, osm: osmLaFlorida, transporte: transporteLaFlorida, suelo: sueloLaFlorida },
+  ...DATOS_GENERADOS,
 ];
 
 const lista = (xs: (string | number)[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}`);

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { comunaDeZona, type ComunaUBI } from "@/lib/comunas";
+import { COMUNAS_PREDETERMINADAS, comunaDeZona, type ComunaUBI } from "@/lib/comunas";
 import type { PerfilConUbicacion } from "@/lib/motor";
 import type { Deliberacion, ResultadoAnalisis } from "@/lib/types";
 import { analizar, type DependenciasAnalisis } from "./analizar";
@@ -105,7 +105,7 @@ export async function atenderAnalizarStream(
         const conLLM = deps.llm !== null;
         const interprete = conLLM ? ESTIMACION.interpreteLLM : ESTIMACION.sinLLM;
         const textos = conLLM ? ESTIMACION.textosLLM : ESTIMACION.sinLLM;
-        const zonasTotal = (await deps.obtenerZonas()).length;
+        const zonasTotal = (await deps.obtenerZonas()).filter((z) => COMUNAS_PREDETERMINADAS.includes(comunaDeZona(z.id))).length;
         // Un texto de los casos del demo puede terminar en el plan B si cae el LLM: ese espera el resultado completo.
         const puedeAdelantar = !casoExacto(texto, casos);
         let adelantado = false;

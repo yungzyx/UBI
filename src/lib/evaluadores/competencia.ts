@@ -1,5 +1,5 @@
-import { distance } from "@turf/turf";
 import type { Evaluador, Evidencia, FactorId, Fuente, Perfil, ResultadoEvaluador, Zona } from "../types";
+import { crearIndice, distanciaM } from "./indice-espacial";
 import { datosNegocios, type DatosNegocios } from "./osm-datos";
 
 /** Puntaje cuando no hay base de comparación (el análisis no eligió etiquetas, o hay una sola zona). */
@@ -14,7 +14,7 @@ export function contarEnRadio(puntos: [number, number][], centro: [number, numbe
   let n = 0;
   for (const p of puntos) {
     if (Math.abs(p[0] - centro[0]) > dLng || Math.abs(p[1] - centro[1]) > dLat) continue;
-    if (distance(centro, p, { units: "meters" }) <= radioMetros) n++;
+    if (distanciaM(centro, p) <= radioMetros) n++;
   }
   return n;
 }
@@ -89,7 +89,8 @@ export function crearEvaluadorConteo(datos: DatosNegocios, config: ConfigConteo)
     }
     const { etiquetas, radioM, sentido } = conteo;
     const puntos = etiquetas.flatMap((e) => porEtiqueta.get(e) ?? []);
-    const conteos = zonas.map((zona) => contarEnRadio(puntos, zona.centroide, radioM));
+    const indice = crearIndice(puntos, (p) => p);
+    const conteos = zonas.map((zona) => contarEnRadio(indice.cercanos(zona.centroide, radioM), zona.centroide, radioM));
     const med = mediana(conteos);
     const fuenteConteo: Fuente = {
       ...datos.fuente,

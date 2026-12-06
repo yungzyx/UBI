@@ -162,6 +162,12 @@ async function main() {
     else muestras.push({ manzana: m.id, coordenadas: m.punto, ...leido });
   });
 
+  // Santiago se reparte en tres códigos del SII y el mismo código de AH puede valer distinto en cada uno:
+  // si un código trae más de un valor, el valor pasa a formar parte de la clave para que cada AH tenga uno solo.
+  const valoresPorAh = new Map<string, Set<number>>();
+  for (const m of muestras) valoresPorAh.set(m.ah, (valoresPorAh.get(m.ah) ?? new Set()).add(m.valorM2));
+  for (const m of muestras) if ((valoresPorAh.get(m.ah)?.size ?? 0) > 1) m.ah = `${m.ah}/${m.valorM2}`;
+
   const ahs: Record<string, { valorM2: number; rangoSuperficie: string | null; manzanas: number }> = {};
   for (const s of muestras) {
     ahs[s.ah] ??= { valorM2: s.valorM2, rangoSuperficie: s.rangoSuperficie, manzanas: 0 };

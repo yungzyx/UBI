@@ -2,6 +2,7 @@ import * as turf from "@turf/turf";
 import { sueloUBI as sueloJson } from "./datos-comunas";
 import { zonasProvidencia } from "@/lib/normativa/grilla";
 import { aligerarEvidencia } from "./evidencia-ligera";
+import { crearIndice } from "./indice-espacial";
 import { percentil } from "./percentil";
 import type { Evaluador, Evidencia, Fuente, Perfil, ResultadoEvaluador, Zona } from "@/lib/types";
 
@@ -33,15 +34,17 @@ const mediana = (xs: number[]) => {
 };
 
 /** Muestras (una por manzana) dentro de la zona; si no hay, la más cercana al centro dentro del umbral. */
+const indiceMuestras = crearIndice(suelo.muestras, (m) => m.coordenadas);
+
 export function muestrasDeZona(zona: Pick<Zona, "geometria" | "centroide">): { muestras: MuestraSuelo[]; cercana?: number } {
   const f = turf.feature(zona.geometria);
   const [minX, minY, maxX, maxY] = turf.bbox(f);
-  const dentro = suelo.muestras.filter(({ coordenadas: [x, y] }) =>
+  const dentro = indiceMuestras.enCaja(minX, minY, maxX, maxY).filter(({ coordenadas: [x, y] }) =>
     x >= minX && x <= maxX && y >= minY && y <= maxY && turf.booleanPointInPolygon([x, y], f),
   );
   if (dentro.length) return { muestras: dentro };
   let mejor: { m: MuestraSuelo; d: number } | undefined;
-  for (const m of suelo.muestras) {
+  for (const m of indiceMuestras.cercanos(zona.centroide, DISTANCIA_MAXIMA_MUESTRA_M)) {
     const d = turf.distance(zona.centroide, m.coordenadas, { units: "kilometers" }) * 1000;
     if (!mejor || d < mejor.d) mejor = { m, d };
   }

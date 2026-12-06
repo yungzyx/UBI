@@ -1,4 +1,5 @@
 import * as turf from "@turf/turf";
+import { crearIndice, distanciaM } from "./indice-espacial";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
 import { transporteUBI as transporteJson } from "./datos-comunas";
 import { zonasProvidencia } from "@/lib/normativa/grilla";
@@ -30,15 +31,26 @@ export const RADIO_BUS_M = 300;
 const estaciones = transporte.paradas.filter((p) => p.modo === "metro" || p.modo === "tren");
 const paraderos = transporte.paradas.filter((p) => p.modo === "bus");
 
-const metros = (a: [number, number], b: [number, number]) => turf.distance(a, b, { units: "kilometers" }) * 1000;
+const metros = (a: [number, number], b: [number, number]) => distanciaM(a, b);
+
+const indiceParaderos = crearIndice(paraderos, (p) => p.coordenadas);
 
 export function estacionMasCercana(punto: [number, number]): { estacion: Parada; distanciaM: number } {
-  let mejor = { estacion: estaciones[0], distanciaM: Infinity };
+  // Con las 34 comunas hay cientos de estaciones: se elige la más cercana con una distancia plana barata
+  // y solo a esa se le calcula la distancia exacta.
+  const k = Math.cos((punto[1] * Math.PI) / 180);
+  let elegida = estaciones[0];
+  let min = Infinity;
   for (const e of estaciones) {
-    const d = metros(punto, e.coordenadas);
-    if (d < mejor.distanciaM) mejor = { estacion: e, distanciaM: d };
+    const dx = (e.coordenadas[0] - punto[0]) * k;
+    const dy = e.coordenadas[1] - punto[1];
+    const d2 = dx * dx + dy * dy;
+    if (d2 < min) {
+      min = d2;
+      elegida = e;
+    }
   }
-  return mejor;
+  return { estacion: elegida, distanciaM: metros(punto, elegida.coordenadas) };
 }
 
 const entornos = new Map<string, Feature<Polygon | MultiPolygon>>();
@@ -62,7 +74,7 @@ export function busesCercanos(zona: Pick<Zona, "id" | "geometria">): {
 } {
   const area = entorno(zona);
   const [minX, minY, maxX, maxY] = turf.bbox(area);
-  const cerca = paraderos.filter(({ coordenadas: [x, y] }) =>
+  const cerca = indiceParaderos.enCaja(minX, minY, maxX, maxY).filter(({ coordenadas: [x, y] }) =>
     x >= minX && x <= maxX && y >= minY && y <= maxY && turf.booleanPointInPolygon([x, y], area),
   );
   const mejor = cerca.reduce<Parada | undefined>((m, p) => (!m || p.salidasPorHoraPunta > m.salidasPorHoraPunta ? p : m), undefined);

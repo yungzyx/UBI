@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import * as turf from "@turf/turf";
+import type { Feature, Polygon } from "geojson";
 import { COMUNAS } from "./comunas.ts";
 
 const RAIZ = join(import.meta.dirname, "..", "..");
@@ -19,7 +20,7 @@ for (const slug of MANUALES) for (const l of leer(`data/demo-cache/lugares-${slu
 const nuevas = Object.values(COMUNAS).filter((c) => !MANUALES.includes(c.slug) && existsSync(join(RAIZ, `data/accesibilidad/${c.slug}-transporte.json`)) && existsSync(join(RAIZ, `data/demanda/${c.slug}-manzanas.json`)));
 const centros = nuevas.map((c) => ({
   c,
-  pts: (leer(`data/demanda/${c.slug}-manzanas.json`).features as turf.Feature<turf.Polygon>[]).map((f) => {
+  pts: (leer(`data/demanda/${c.slug}-manzanas.json`).features as Feature<Polygon>[]).map((f) => {
     const [o, s, e, n] = turf.bbox(f);
     return [(o + e) / 2, (s + n) / 2] as [number, number];
   }),

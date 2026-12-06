@@ -2,11 +2,13 @@ import providencia from "@data/demo-cache/lugares-providencia.json";
 import nunoa from "@data/demo-cache/lugares-nunoa.json";
 import lasCondes from "@data/demo-cache/lugares-las-condes.json";
 import laFlorida from "@data/demo-cache/lugares-la-florida.json";
+import { LUGARES_GENERADOS, NOMBRES_COMUNA_GENERADOS } from "./lugares.generado";
+import type { ComunaUBI } from "@/lib/comunas";
 import { RADIO_UBICACION_M, type Ubicacion } from "@/lib/motor";
 import type { Fuente } from "@/lib/types";
 import { normalizarTexto } from "./config";
 
-export type ComunaLugar = "providencia" | "nunoa" | "las-condes" | "la-florida";
+export type ComunaLugar = ComunaUBI;
 
 export interface Lugar {
   id: string;
@@ -21,7 +23,7 @@ export interface Lugar {
 }
 
 /** Gazetteer de todas las comunas (data/demo-cache/lugares-*.json, generados por generar-lugares.ts). */
-export const LUGARES = [...providencia.lugares, ...nunoa.lugares, ...lasCondes.lugares, ...laFlorida.lugares] as Lugar[];
+export const LUGARES = [...providencia.lugares, ...nunoa.lugares, ...lasCondes.lugares, ...laFlorida.lugares, ...LUGARES_GENERADOS] as Lugar[];
 
 const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -46,7 +48,8 @@ const NOMBRES_COMUNA: Record<ComunaLugar, string[]> = {
   nunoa: ["nunoa"],
   "las-condes": ["las condes"],
   "la-florida": ["la florida"],
-};
+  ...NOMBRES_COMUNA_GENERADOS,
+} as Record<ComunaLugar, string[]>;
 
 /**
  * Comuna nombrada en el texto («Ñuñoa», «Nunoa», «ñuñoa», «Providencia»), como palabra completa.

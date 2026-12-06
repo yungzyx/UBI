@@ -1,7 +1,7 @@
 import * as turf from "@turf/turf";
 import { elegirFinalistas, zonasEnRadio, type PerfilConUbicacion, type RankingMotor } from "@/lib/motor";
 import { aplicarPreferencia } from "@/lib/motor/preferencia";
-import { comunaDeZona, type ComunaUBI } from "@/lib/comunas";
+import { COMUNAS_PREDETERMINADAS, comunaDeZona, type ComunaUBI } from "@/lib/comunas";
 import { FACTORES } from "@/lib/factores";
 import type { ComparacionPreferencia, Perfil, ResultadoAnalisis, Zona, ZonaDescartada, ZonaRankeada } from "@/lib/types";
 import type { ConfigDemo } from "./config";
@@ -204,8 +204,8 @@ function simplificar(geometria: Zona["geometria"]): Zona["geometria"] {
 
 /**
  * Zonas a analizar. Con ubicación: las del radio, de cualquier comuna cargada (un radio puede cruzar el
- * límite comunal). Sin ubicación, o si ninguna zona cae en el radio: todas las comunas cargadas; la
- * comuna que nombre el usuario (`perfil.comuna`) es su preferencia (ver `conPreferencia`).
+ * límite comunal). Sin ubicación, o si ninguna zona cae en el radio: las comunas predeterminadas
+ * (`COMUNAS_PREDETERMINADAS`) más la que nombre el usuario (`perfil.comuna`), que es su preferencia (ver `conPreferencia`).
  */
 function acotarAlRadio(perfil: PerfilConUbicacion, zonas: Zona[]): { perfil: PerfilConUbicacion; zonas: Zona[] } {
   if (perfil.ubicacion) {
@@ -215,5 +215,7 @@ function acotarAlRadio(perfil: PerfilConUbicacion, zonas: Zona[]): { perfil: Per
   }
   const sinUbicacion = { ...perfil };
   delete sinUbicacion.ubicacion;
-  return { perfil: sinUbicacion, zonas };
+  // Sin lugar: las comunas predeterminadas más la que nombre el usuario (analizar las 34 tardaría ~1 minuto).
+  const comunas = new Set<ComunaUBI>([...COMUNAS_PREDETERMINADAS, ...(perfil.comuna ? [perfil.comuna] : [])]);
+  return { perfil: sinUbicacion, zonas: zonas.filter((z) => comunas.has(comunaDeZona(z.id))) };
 }
