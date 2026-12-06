@@ -8,6 +8,7 @@ import type {
   ZonaRankeada,
 } from "@/lib/types";
 import { evaluadores, evaluarZonas, type RegistroEvaluadores } from "./registro";
+import { zonasEnRadio, type PerfilConUbicacion } from "./ubicacion";
 
 export const DIMENSIONES_PONDERADAS: readonly DimensionPonderada[] = [
   "demanda",
@@ -152,13 +153,17 @@ export function calcularRanking(
   return { top, todas, descartadas };
 }
 
-/** Evalúa las zonas con el registro de evaluadores y entrega el ranking del motor. */
+/**
+ * Evalúa las zonas con el registro de evaluadores y entrega el ranking del motor. Si el perfil
+ * trae ubicación, solo se evalúan las zonas cuyo centroide cae dentro de su radio.
+ */
 export function analizarZonas(
-  perfil: Perfil,
+  perfil: PerfilConUbicacion,
   zonas: Zona[],
   registro: RegistroEvaluadores = evaluadores,
 ): RankingMotor {
-  return calcularRanking(perfil, zonas, evaluarZonas(perfil, zonas, registro));
+  const enRadio = zonasEnRadio(perfil, zonas);
+  return calcularRanking(perfil, enRadio, evaluarZonas(perfil, enRadio, registro));
 }
 
 function normativaFaltante(zona: string): ResultadoNormativa {
@@ -188,6 +193,14 @@ function acotar(puntaje: number): number {
 function redondear(valor: number): number {
   return Math.round(Number((valor * 10).toFixed(6))) / 10;
 }
+
+export {
+  distanciaM,
+  RADIO_UBICACION_M,
+  zonasEnRadio,
+  type PerfilConUbicacion,
+  type Ubicacion,
+} from "./ubicacion";
 
 export {
   DIMENSIONES,

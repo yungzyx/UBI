@@ -1,7 +1,9 @@
 import { z } from "zod";
-import type { DimensionPonderada, Perfil } from "@/lib/types";
+import type { PerfilConUbicacion } from "@/lib/motor";
+import type { DimensionPonderada } from "@/lib/types";
 import { CONFIG_DEMO, normalizarTexto, type ConfigDemo, type GiroDemo } from "./config";
 import { ErrorLLM, extraerJSON, type LLM } from "./llm";
+import { resolverUbicacion } from "./lugares";
 
 const DIMENSIONES: readonly DimensionPonderada[] = ["demanda", "competencia", "costo", "accesibilidad"];
 
@@ -22,8 +24,16 @@ export const PerfilSchema = z.strictObject({
     (p) => Math.abs(DIMENSIONES.reduce((s, d) => s + p[d], 0) - 1) < 1e-6,
     "Los pesos deben sumar 1",
   ),
+  ubicacion: z
+    .strictObject({
+      referencia: z.string().min(1),
+      lat: z.number().min(-90).max(90),
+      lng: z.number().min(-180).max(180),
+      radioM: z.number().positive(),
+    })
+    .optional(),
   textoOriginal: z.string(),
-}) satisfies z.ZodType<Perfil>;
+}) satisfies z.ZodType<PerfilConUbicacion>;
 
 const SalidaLLMSchema = z.object({
   giro: z.string(),
@@ -35,12 +45,13 @@ const SalidaLLMSchema = z.object({
     costo: z.number().min(0),
     accesibilidad: z.number().min(0),
   }),
+  referenciaUbicacion: z.string().trim().max(120).nullish(),
 });
 
 export type MotivoFallback = "sin-llm" | "error-llm" | "salida-invalida";
 
 export interface ResultadoInterprete {
-  perfil: Perfil;
+  perfil: PerfilConUbicacion;
   origen: "llm" | "fallback";
   motivoFallback?: MotivoFallback;
   detalle?: string;
@@ -77,7 +88,11 @@ export async function interpretar(texto: string, opciones: OpcionesInterprete): 
   }
 }
 
-export function perfilDesdeLLM(salida: unknown, texto: string, config: ConfigDemo = CONFIG_DEMO): Perfil {
+export function perfilDesdeLLM(
+  salida: unknown,
+  texto: string,
+  config: ConfigDemo = CONFIG_DEMO,
+): PerfilConUbicacion {
   const s = SalidaLLMSchema.parse(salida);
   const giro = config.giros[s.giro];
   if (!giro) throw new Error(`Giro fuera del catálogo: ${s.giro}`);
@@ -92,12 +107,13 @@ export function perfilDesdeLLM(salida: unknown, texto: string, config: ConfigDem
       presupuestoArriendoMensualCLP: cifras.presupuesto,
       superficieMinM2: cifras.superficie,
       pesos: normalizarPesos(s.pesos),
+      ubicacion: s.referenciaUbicacion?.trim() ? resolverUbicacion(s.referenciaUbicacion) : resolverUbicacion(texto),
       textoOriginal: texto,
     }),
   );
 }
 
-export function interpretarSinLLM(texto: string, config: ConfigDemo = CONFIG_DEMO): Perfil {
+export function interpretarSinLLM(texto: string, config: ConfigDemo = CONFIG_DEMO): PerfilConUbicacion {
   const giro = detectarGiro(texto, config);
   const cifras = extraerCifras(texto);
   return PerfilSchema.parse(
@@ -108,13 +124,15 @@ export function interpretarSinLLM(texto: string, config: ConfigDemo = CONFIG_DEM
       presupuestoArriendoMensualCLP: cifras.presupuesto,
       superficieMinM2: cifras.superficie,
       pesos: pesosPorPrioridades(texto, giro),
+      ubicacion: resolverUbicacion(texto),
       textoOriginal: texto,
     }),
   );
 }
 
-function limpiar(perfil: Perfil): Perfil {
+function limpiar(perfil: PerfilConUbicacion): PerfilConUbicacion {
   const copia = { ...perfil };
+  if (copia.ubicacion === undefined) delete copia.ubicacion;
   if (copia.presupuestoArriendoMensualCLP === undefined) delete copia.presupuestoArriendoMensualCLP;
   if (copia.superficieMinM2 === undefined) delete copia.superficieMinM2;
   return copia;
@@ -253,7 +271,8 @@ Convierte lo que cuenta el usuario en un perfil estructurado. Responde SOLO con 
   "giro": string,                         // uno de los códigos de la lista de giros
   "descripcionGiro": string,              // descripción breve del negocio, en español, con las palabras del usuario
   "publicoObjetivo": string[],            // códigos de la lista de públicos
-  "pesos": { "demanda": number, "competencia": number, "costo": number, "accesibilidad": number } // entre 0 y 1, suman 1
+  "pesos": { "demanda": number, "competencia": number, "costo": number, "accesibilidad": number }, // entre 0 y 1, suman 1
+  "referenciaUbicacion": string | null    // lugar que el usuario nombra como referencia (estación de Metro, barrio, parque), con sus palabras; null si no nombra ninguno
 }
 Giros disponibles (si el negocio no calza exactamente, usa el más cercano):
 ${giros}
@@ -261,5 +280,6 @@ Públicos disponibles: ${publicos}
 Reglas:
 - Los pesos reflejan las prioridades del usuario: demanda = que viva o circule su público; competencia = pocos negocios similares cerca; costo = arriendo bajo; accesibilidad = transporte público y vías.
 - Si el usuario no menciona prioridades, usa pesos equilibrados con algo más de peso en demanda.
-- No incluyas cifras: el presupuesto y la superficie los extrae otro componente.`;
+- No incluyas cifras: el presupuesto y la superficie los extrae otro componente.
+- No inventes coordenadas: solo copia el nombre del lugar; otro componente lo ubica en el mapa.`;
 }
