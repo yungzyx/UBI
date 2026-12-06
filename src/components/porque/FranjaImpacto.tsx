@@ -1,6 +1,6 @@
 import type { PerfilConUbicacion } from "@/lib/motor";
 import type { ResultadoAnalisis } from "@/lib/types";
-import { COMUNA_POR_DEFECTO, COMUNAS_UBI } from "@/lib/comunas";
+import { COMUNA_POR_DEFECTO, COMUNAS_UBI, comunaDeZona, type ComunaUBI } from "@/lib/comunas";
 import { factoresElegidos, formatearNumero } from "./formato";
 import estilos from "./FranjaImpacto.module.css";
 
@@ -33,12 +33,18 @@ export function cifrasImpacto(resultado: ResultadoAnalisis): CifrasImpacto {
   };
 }
 
+/** Sin comuna nombrada se analizan todas y la UI muestra la de la #1 (la de las zonas que llegan con geometría). */
+function comunaMostrada(resultado: ResultadoAnalisis): ComunaUBI {
+  const primera = resultado.top[0]?.zona ?? resultado.zonas[0]?.id;
+  return primera ? comunaDeZona(primera) : COMUNA_POR_DEFECTO;
+}
+
 export function FranjaImpacto({ resultado }: { resultado: ResultadoAnalisis }) {
   const c = cifrasImpacto(resultado);
   const { ubicacion, comuna } = resultado.perfil as PerfilConUbicacion;
   const alcance = ubicacion
     ? `a ${formatearNumero(ubicacion.radioM)} m de ${ubicacion.referencia}`
-    : `en ${COMUNAS_UBI[comuna ?? COMUNA_POR_DEFECTO].nombre}`;
+    : `en ${COMUNAS_UBI[comuna ?? comunaMostrada(resultado)].nombre}`;
   const items = [
     { valor: c.analizadas, etiqueta: "zonas", detalle: `zonas analizadas ${alcance}` },
     { valor: c.descartadas, etiqueta: "descartadas", detalle: "descartadas por el Plan Regulador", tono: estilos.rojo },
