@@ -10,6 +10,7 @@ import { contarEnRadio } from "./competencia";
 import { censoUBI, sueloUBI } from "./datos-comunas";
 import { agregarVecindario } from "./demanda-censo";
 import { valorSueloZona } from "./costo-sii";
+import { crearIndice } from "./indice-espacial";
 import { datosNegocios, datosOsm, type DatosNegocios, type DatosOsm } from "./osm-datos";
 import { percentil } from "./percentil";
 
@@ -88,9 +89,13 @@ function porPercentil(
 /** Factores de la calle (movimiento, variedad, avenida), del local (avisos) y del barrio (vecinos, suelo). */
 export function crearEvaluadoresEntorno(datos: DatosEntorno): Record<FactorEntorno, Evaluador> {
   const negocios = datos.negocios.negocios.features.map((f) => ({ p: f.geometry.coordinates as [number, number], etiqueta: f.properties.etiqueta }));
-  const puntosNegocios = negocios.map((n) => n.p);
-  const paraderos = datos.osm.paraderos.features.map((f) => f.geometry.coordinates as [number, number]);
-  const accesos = datos.osm.metro.features.filter((f) => f.properties.tipo === "entrada").map((f) => f.geometry.coordinates as [number, number]);
+  // Índices por celda: con todas las comunas, recorrer cada lista entera por cada zona costaba ~0,5 s por búsqueda.
+  const aPunto = (p: [number, number]) => p;
+  const indiceNegocios = crearIndice(negocios, (n) => n.p);
+  const indicePuntosNegocios = crearIndice(negocios.map((n) => n.p), aPunto);
+  const indiceParaderos = crearIndice(datos.osm.paraderos.features.map((f) => f.geometry.coordinates as [number, number]), aPunto);
+  const indiceAccesos = crearIndice(datos.osm.metro.features.filter((f) => f.properties.tipo === "entrada").map((f) => f.geometry.coordinates as [number, number]), aPunto);
+  const contarCerca = (indice: typeof indiceParaderos, centro: [number, number]) => contarEnRadio(indice.cercanos(centro, RADIO_CALLE_M), centro, RADIO_CALLE_M);
   const vias = datos.osm.viasPrincipales.features.map((f) => ({ f, caja: bbox(f) as BBox }));
   const avisos = datos.avisos.avisos.filter((a): a is AvisoArriendo & { coordenadas: [number, number] } => Array.isArray(a.coordenadas));
   const conPrecio = avisos.filter((a) => (a.superficieM2 ?? 0) > 0 && (a.precioArriendoMensualCLP ?? 0) > 0);
@@ -100,7 +105,7 @@ export function crearEvaluadoresEntorno(datos: DatosEntorno): Record<FactorEntor
     const dLat = RADIO_CALLE_M / METROS_POR_GRADO_CONSERVADOR;
     const dLng = RADIO_CALLE_M / (METROS_POR_GRADO_CONSERVADOR * Math.cos((centro[1] * Math.PI) / 180));
     const tipos = new Set<string>();
-    for (const n of negocios) {
+    for (const n of indiceNegocios.cercanos(centro, RADIO_CALLE_M)) {
       if (Math.abs(n.p[0] - centro[0]) > dLng || Math.abs(n.p[1] - centro[1]) > dLat) continue;
       if (distance(centro, n.p, { units: "meters" }) <= RADIO_CALLE_M) tipos.add(n.etiqueta);
     }
@@ -132,9 +137,9 @@ export function crearEvaluadoresEntorno(datos: DatosEntorno): Record<FactorEntor
   const movimiento_calle: Evaluador = (_perfil, zonas) => {
     const fuente = conDetalle(datos.osm.fuente, `Negocios OSM, paraderos y accesos de Metro a ${RADIO_CALLE_M} m del centroide`);
     const partes = zonas.map((z) => ({
-      negocios: contarEnRadio(puntosNegocios, z.centroide, RADIO_CALLE_M),
-      paraderos: contarEnRadio(paraderos, z.centroide, RADIO_CALLE_M),
-      accesos: contarEnRadio(accesos, z.centroide, RADIO_CALLE_M),
+      negocios: contarCerca(indicePuntosNegocios, z.centroide),
+      paraderos: contarCerca(indiceParaderos, z.centroide),
+      accesos: contarCerca(indiceAccesos, z.centroide),
     }));
     return porPercentil("movimiento_calle", zonas, partes.map((p) => p.negocios + p.paraderos + p.accesos), false, (v, i) => [
       { dato: `Puntos que atraen gente a ${RADIO_CALLE_M} m (negocios + paraderos + accesos de Metro)`, valor: v ?? "sin dato", fuente },

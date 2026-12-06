@@ -199,7 +199,7 @@ export function evaluarCompetenciaZona(perfil: PerfilCompetencia, zona: Zona): R
       fuente: FUENTE_OSM,
     },
     { dato: "Densidad de competidores", valor: Number(d.toFixed(2)), unidad: "locales/ha", fuente: FUENTE_OSM },
-    { dato: `Locales de «${nombreGiro}» en toda Providencia según OSM`, valor: enComuna, unidad: "locales", fuente: FUENTE_OSM },
+    { dato: `Locales de «${nombreGiro}» en las comunas cargadas según OSM`, valor: enComuna, unidad: "locales", fuente: FUENTE_OSM },
   ];
 
   const cercanos = competidores
@@ -219,7 +219,7 @@ export function evaluarCompetenciaZona(perfil: PerfilCompetencia, zona: Zona): R
   if (enComuna < MINIMO_LOCALES_COMUNA) {
     evidencia.push({
       dato: "Advertencia",
-      valor: `OSM registra solo ${enComuna} locales de «${nombreGiro}» en Providencia: dato insuficiente para comparar zonas; puntaje neutro (50).`,
+      valor: `OSM registra solo ${enComuna} locales de «${nombreGiro}» en las comunas cargadas: dato insuficiente para comparar zonas; puntaje neutro (50).`,
       fuente: FUENTE_OSM,
     });
     return { ...base, puntaje: 50, sinDato: true, evidencia: aligerarEvidencia(evidencia, base.fuente) };

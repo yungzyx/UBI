@@ -117,27 +117,54 @@ const VARIABLES = manzanasCenso.variables;
 const valores = new Float64Array(puntosManzana.length * VARIABLES.length);
 puntosManzana.forEach(({ props }, i) => VARIABLES.forEach((v, j) => (valores[i * VARIABLES.length + j] = props[v] ?? 0)));
 
-/** Suma de las variables censales de las manzanas cuyo punto interior está a `radioM` o menos de `centro`. */
-export function agregarVecindario(centro: [number, number], radioM: number): { manzanas: number; totales: Record<string, number> } {
+/** Suma en `destino[base .. base + variables)` las variables de las manzanas a `radioM` o menos de `centro`; devuelve cuántas manzanas son. */
+function sumarVecindario(centro: [number, number], radioM: number, destino: Float64Array, base: number): number {
   const n = VARIABLES.length;
-  const suma = new Float64Array(n);
   let manzanas = 0;
   for (const i of candidatas(centro, radioM)) {
     if (metros(centro, puntosManzana[i].punto) > radioM) continue;
     manzanas++;
-    for (let j = 0, base = i * n; j < n; j++) suma[j] += valores[base + j];
+    for (let j = 0, origen = i * n; j < n; j++) destino[base + j] += valores[origen + j];
   }
+  return manzanas;
+}
+
+/** Suma de las variables censales de las manzanas cuyo punto interior está a `radioM` o menos de `centro`. */
+export function agregarVecindario(centro: [number, number], radioM: number): { manzanas: number; totales: Record<string, number> } {
+  const suma = new Float64Array(VARIABLES.length);
+  const manzanas = sumarVecindario(centro, radioM, suma, 0);
   return { manzanas, totales: Object.fromEntries(VARIABLES.map((v, j) => [v, suma[j]])) };
 }
 
-// Distribución de referencia del vecindario: el mismo radio centrado en cada manzana de Providencia.
-// No depende de la grilla de zonas ni de qué zonas vengan en la llamada.
+// Vecindario de cada manzana (todas las variables), por radio: lo comparten todos los públicos, así
+// que se calcula una vez por radio y no una vez por público. Son ~8 MB por radio y el radio lo elige
+// la IA (150-2000 m): se guardan solo los últimos radios usados.
+const MAX_RADIOS_REFERENCIA = 4;
+const totalesPorRadio = new Map<number, Float64Array>();
+function totalesReferencia(radioM: number): Float64Array {
+  let totales = totalesPorRadio.get(radioM);
+  if (!totales) {
+    const n = VARIABLES.length;
+    totales = new Float64Array(puntosManzana.length * n);
+    for (let i = 0; i < puntosManzana.length; i++) sumarVecindario(puntosManzana[i].punto, radioM, totales, i * n);
+    if (totalesPorRadio.size >= MAX_RADIOS_REFERENCIA) totalesPorRadio.delete(totalesPorRadio.keys().next().value!);
+    totalesPorRadio.set(radioM, totales);
+  }
+  return totales;
+}
+
+// Distribución de referencia del vecindario: el mismo radio centrado en cada manzana de las comunas
+// cargadas. No depende de la grilla de zonas ni de qué zonas vengan en la llamada.
 const referenciaVecindario = new Map<string, number[]>();
 function vecindarioReferencia(codigo: string, p: PublicoMedible, radioM: number): number[] {
   const clave = `${codigo}:${radioM}`;
   let lista = referenciaVecindario.get(clave);
   if (!lista) {
-    lista = puntosManzana.map((m) => cantidad(p, agregarVecindario(m.punto, radioM).totales)).sort((a, b) => a - b);
+    const totales = totalesReferencia(radioM);
+    const n = VARIABLES.length;
+    // Igual que `cantidad`: una variable que el censo no trae suma 0.
+    const columnas = p.variables.map((v) => VARIABLES.indexOf(v)).filter((j) => j >= 0);
+    lista = puntosManzana.map((_, i) => columnas.reduce((s, j) => s + totales[i * n + j], 0)).sort((a, b) => a - b);
     referenciaVecindario.set(clave, lista);
   }
   return lista;
@@ -182,7 +209,7 @@ export function evaluarDemandaZona(perfil: PerfilDemanda, zona: Zona): Resultado
     evidencia.push(
       { dato: `${def.nombre} que viven a ${radioM} m o menos`, valor: n, unidad: def.unidad, fuente: FUENTE_CENSO },
       {
-        dato: `Percentil entre los vecindarios de ${radioM} m de cada manzana de Providencia (${def.nombre.toLowerCase()})`,
+        dato: `Percentil entre los vecindarios de ${radioM} m de cada manzana de las comunas cargadas (${def.nombre.toLowerCase()})`,
         valor: p,
         fuente: { ...FUENTE_CENSO, detalle: `${FUENTE_CENSO.detalle} Variables: ${def.variables.join(" + ")}.` },
       },

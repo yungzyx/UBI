@@ -1,6 +1,8 @@
+import * as turf from "@turf/turf";
 import { describe, expect, it } from "vitest";
 import {
   agregarCenso,
+  agregarVecindario,
   esMedible,
   evaluarDemandaCenso,
   evaluarDemandaZona,
@@ -78,6 +80,22 @@ describe("evaluarDemandaCenso", () => {
     const sola = evaluarDemandaZona({ publicoObjetivo: ["adultos_mayores"] }, zonas[3]);
     const enGrupo = evaluarDemandaCenso({ publicoObjetivo: ["adultos_mayores"] } as never, zonas)[3];
     expect(sola.puntaje).toBe(enGrupo.puntaje);
+  });
+
+  it("el percentil compara con el vecindario de cada manzana cargada, sea cual sea el público y el radio", () => {
+    // Referencia recalculada aquí, público por público: el mismo radio alrededor de un punto interior de cada manzana.
+    const puntos = manzanasCenso.features.map((m) => turf.pointOnFeature(m).geometry.coordinates as [number, number]);
+    for (const [codigo, radioM] of [["adultos_mayores", 400], ["residentes", 400], ["adultos_mayores", 700]] as const) {
+      const def = publicos.publicos[codigo];
+      if (!esMedible(def)) throw new Error(`${codigo} debería ser medible`);
+      const cantidad = (totales: Record<string, number>) => def.variables.reduce((s, v) => s + (totales[v] ?? 0), 0);
+      const referencia = puntos.map((p) => cantidad(agregarVecindario(p, radioM).totales)).sort((a, b) => a - b);
+      const perfil = { publicoObjetivo: [], factores: { parametros: { demanda: { publicos: [codigo], radioM } } } } as never;
+      for (const zona of zonas.slice(0, 8)) {
+        const n = cantidad(agregarVecindario(zona.centroide, radioM).totales);
+        expect(evaluarDemandaZona(perfil, zona).puntaje, `${codigo} a ${radioM} m en ${zona.id}`).toBe(percentil(n, referencia));
+      }
+    }
   });
 
   it("el público cambia el ranking: no es un evaluador de un solo giro", () => {
