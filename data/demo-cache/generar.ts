@@ -5,9 +5,9 @@ import { CASOS_DEMO_TEXTOS } from "@/lib/agentes/casos-demo";
 import { crearLLM } from "@/lib/agentes/llm";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
 
-// Con los 7 factores un caso pesa ~1,7 MB con ubicación y ~2,1 MB sin ella (evidencia recortada);
-// el límite de Vercel es 4,5 MB.
-const MAX_BYTES_CASO = 3 * 1024 * 1024;
+// Con los 7 factores un caso pesa ~1,7-3,3 MB con ubicación y ~1,4-3,5 MB sin ella (evidencia recortada; las
+// comunas grandes, como La Florida, pesan más); el límite de Vercel es 4,5 MB.
+const MAX_BYTES_CASO = 3.8 * 1024 * 1024;
 
 // `bun data/demo-cache/generar.ts zapateria-abierta veterinaria-abierta` regenera solo esos casos.
 const soloIds = process.argv.slice(2);

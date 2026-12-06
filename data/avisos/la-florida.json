@@ -1,0 +1,1365 @@
+{
+ "fuente": {
+  "nombre": "Avisos publicados en Toctoc y Chilepropiedades (extraídos con Firecrawl)",
+  "detalle": "Oficinas y locales en arriendo en La Florida. Precios pedidos en el aviso, no de cierre; Ubicación del aviso o, si no la trae, estimada desde la dirección con Nominatim (OpenStreetMap). UF convertida a $41.481,24 (mindicador.cl). Contacto: solo lo visible en el aviso. Pueden estar desactualizados: confirmar en el aviso original.",
+  "url": "https://www.toctoc.com/",
+  "fecha": "2026-12-06"
+ },
+ "avisos": [
+  {
+   "id": "toctoc-11eb33fc6d31",
+   "portal": "toctoc",
+   "tipo": "oficina",
+   "url": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/b_d84aa0f3a5bfe374b9a6702271cf7210b890588d",
+   "titulo": "Oficina, AVDA. VICUÑA MACKENNA 7255",
+   "direccion": "Avda. Vicuña Mackenna 7255",
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.60154,
+    -33.520977
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 121,
+   "precioPublicado": {
+    "monto": 2200000,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 2200000,
+   "gastosComunesCLP": null,
+   "descripcion": "Arrienda 5 oficinas ubicadas en el corazón de la Florida, Edificio Bellavista, Vicuña Mackenna Poniente, cerca de bancos, centros comerciales, SII, Tesorería General de la República, y estación del Metro Bellavista de La Florida. El edificio cuenta con conserje, guardas 24/7, CCTV.\nIdeal para Clínica Dental, Clínica Dermatológica, Clínica de Estética, Centro de Salud, etc.\nConsta de 10 boxes en total. 7 boxes grandes y 3 pequeños. 3 baños, recepción, sala de espera, 1 estacionamiento.",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2024/11/21/d84aa0f3a5bfe374b9a6702271cf7210b890588d/m_wm_2024112155049536641.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2024/11/21/d84aa0f3a5bfe374b9a6702271cf7210b890588d/m_wm_2024112155252674397.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2024/11/21/d84aa0f3a5bfe374b9a6702271cf7210b890588d/m_wm_2024112155207880591.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2024/11/21/d84aa0f3a5bfe374b9a6702271cf7210b890588d/m_wm_2024112155317447052.webp"
+   ],
+   "contacto": {
+    "publicador": "CADEPAR PROPIEDADES",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://www.toctoc.com/empresas/corredoras/catalogo/propiedades/cadepar-propiedades/6a50d19060af0a6e5ef9305c",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/b_d84aa0f3a5bfe374b9a6702271cf7210b890588d"
+   },
+   "fechaPublicacion": null,
+   "codigoAviso": "FLP-fxDL97R85aQlf"
+  },
+  {
+   "id": "toctoc-e09c821de3da",
+   "portal": "toctoc",
+   "tipo": "oficina",
+   "url": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/b_fc2285f01579f0c05091bdfa2a85225b38a9249e",
+   "titulo": "METRO BELLAVISTA DE LA FLORIDA / 2 PRIVADOS!",
+   "direccion": null,
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.601743,
+    -33.517746
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": null,
+   "precioPublicado": {
+    "monto": 1200000,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 1200000,
+   "gastosComunesCLP": 150000,
+   "descripcion": "METRO BELLAVISTA DE LA FLORIDA - Esta oficina en arriendo, ubicada frente al Mall Plaza Vespucio y Metro Bellavista de La Florida, un espacio ideal para centro medico, variados tipos de consultas de especialidades de la salud u otros fines. La oficina cuenta con una orientación oriente, lo que asegura luz natural buena del día. Está equipada con 2 baños y 2 privados, proporcionando privacidad y funcionalidad para las actividades diarias.",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20261018/4374756/m_wm_58500b8f346aa2e7547aa6773160c8b300ee9729.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20261018/4374756/m_wm_099175c0cdd6be6870ae420dcadf9a198caec04a.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20261018/4374756/m_wm_54709be820ab99f3d67f3c36064437741746425d.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20261018/4374756/m_wm_a93a8a1de79840b8a4753523d5a472ab0609e3b5.webp"
+   ],
+   "contacto": {
+    "publicador": "Unne",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://www.toctoc.com/empresas/corredoras/catalogo/propiedades/unne/6a50d17a2982a0cd84f8b893",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/b_fc2285f01579f0c05091bdfa2a85225b38a9249e"
+   },
+   "fechaPublicacion": "2026-10-18",
+   "codigoAviso": "40500"
+  },
+  {
+   "id": "toctoc-01f6da82aa15",
+   "portal": "toctoc",
+   "tipo": "oficina",
+   "url": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/b_b63354100567d0e9449e0e59d254652d3d3ed1c2",
+   "titulo": "ARRIENDO OFICINA 3HAB 1BA LA FLORIDA",
+   "direccion": null,
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.608046,
+    -33.515457
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 48,
+   "precioPublicado": {
+    "monto": 995550,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 995550,
+   "gastosComunesCLP": null,
+   "descripcion": "ARRIENDO OFICINA O ESPACIO COMERCIAL DE 48 M EN LA FLORIDA\nHermosa Oficina\n¡Excelente ubicación a solo una cuadra del Metro Mirador y Mall Cenco! Si buscas un espacio bien ubicado, funcional y con excelente conectividad para desarrollar tu negocio o actividad profesional, esta propiedad puede ser una excelente alternativa. Se arrienda hermosa oficina o espacio comercial de 48 m, ubicada en un sector consolidado de La Florida, a solo una cuadra de la estación Metro Mirador y del Mall Cenco, rodeada de comercio, servicios y una amplia variedad de actividades profesionales. Su distribución permite adaptarla fácilmente a diferentes proyectos, especialmente aquellos que requieren recepción y atención directa de clientes.\n\nIDEAL PARA: Barbería para caballeros, Salón de belleza o peluquería, Oficina para abogados y estudios jurídicos, Contadores y auditores, Consultores y profesionales independientes, Oficinas administrativas o empresas de servicios, Centros de atención profesional, Consultas psicológicas y otras actividades compatibles.\n\nCARACTERÍSTICAS: 48 m aproximadamente, Amplia recepción o área de atención de clientes, 2 privados, ideales para oficinas, boxes o salas de atención, Sala de apoyo, adaptable como archivo, kitchenette o área administrativa, 1 baño privado, Aire acondicionado, Excelente iluminación natural, Distribución funcional y versátil, Espacios listos para comenzar a trabajar y adaptables a distintos rubros. UBICACIÓN ESTRATÉGICA: Uno de los principales atractivos de esta propiedad es su excelente ubicación, a solo una cuadra de la estación Metro Mirador y del Mall Cenco, facilitando el acceso tanto para clientes como para trabajadores. Además, se encuentra próxima a comercio, bancos, servicios, restaurantes y otros establecimientos, en un entorno consolidado y con permanente movimiento. UNA EXCELENTE ALTERNATIVA PARA TU NEGOCIO: Este espacio ofrece una atractiva combinación de ubicación, conectividad, distribución y versatilidad, convirtiéndose en una alternativa especialmente interesante para quienes buscan instalar un negocio de atención al público o una oficina profesional. Si estás pensando en instalar tu salón de belleza, barbería, oficina jurídica, oficina contable, consulta profesional o negocio de servicios, te invitamos a conocer esta propiedad y evaluar personalmente sus posibilidades. Coordina tu visita y descubre todo el potencial que este espacio puede ofrecer para tu proyecto.",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20261130/4405035/m_wm_a691fb10119e24d400cc5925b0185fd7a59185db.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20261130/4405035/m_wm_75eb351cba18f25f4f88f73e61da48e4211f07fb.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20261130/4405035/m_wm_12b7b396650a821e83073ae5bdd3496d8793ae48.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20261130/4405035/m_wm_9976112e20d9a06ac6634197671a25b78f6017a9.webp"
+   ],
+   "contacto": {
+    "publicador": "DATAPROP.CL",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://www.toctoc.com/empresas/corredoras/catalogo/propiedades/datapropcl/6a50d189d05880d31df90af5",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/b_b63354100567d0e9449e0e59d254652d3d3ed1c2"
+   },
+   "fechaPublicacion": "2026-11-30",
+   "codigoAviso": "51DD5CBA360245057BFA"
+  },
+  {
+   "id": "toctoc-273c58520727",
+   "portal": "toctoc",
+   "tipo": "oficina",
+   "url": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/o_ee4fb091440f474a18db7236bcd098ffedaf8691",
+   "titulo": "Oficina, Miraflores 250.",
+   "direccion": "Miraflores 250",
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.574234,
+    -33.54749
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 500,
+   "precioPublicado": null,
+   "precioArriendoMensualCLP": null,
+   "gastosComunesCLP": null,
+   "descripcion": "OFICINA en Santiago.\nESPACIOS INTELIGENTES, para organizar tu empresa a la medida de tus sueños y no tus sueños a la medida de tu bolsillo.\n• tenemos los mejores precios del mercado,\n• bajos gastos comunes,\n• En la mejor zona comercial,\n• Conserjeria y seguridad 24/7\n• Zonas privilegiadas con mucha naturaleza en el entorno,\n• vistas espectaculares con microclima para la concentración.\n• Y pasos del metro.\nque mas podrías pedir?? conversemos y lo conseguimos.\nconsulta por la tuya, el mejor precio por Mt2 y lleguemos a un acuerdo.\nMaria Emma. wsp +56987002233",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/09/16/ee4fb091440f474a18db7236bcd098ffedaf8691/m_wm_41009da7431078cae3cad3db520271533d66c235.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/09/16/ee4fb091440f474a18db7236bcd098ffedaf8691/m_wm_64e5b32862a523fcfc19e7d9a1aef24cfc092042.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/09/16/ee4fb091440f474a18db7236bcd098ffedaf8691/m_wm_226eaade21096b5a562d3fae2e7c23667231433e.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/09/16/ee4fb091440f474a18db7236bcd098ffedaf8691/m_wm_3218e6a6c352a9b7345d2842dbf9060f431247e2.webp"
+   ],
+   "contacto": {
+    "publicador": "Marianela Fernandez",
+    "tipoPublicador": "particular",
+    "urlPublicador": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/o_ee4fb091440f474a18db7236bcd098ffedaf8691#locationMap",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": "https://api.whatsapp.com/send?phone=56987002233",
+    "urlAviso": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/o_ee4fb091440f474a18db7236bcd098ffedaf8691"
+   },
+   "fechaPublicacion": null,
+   "codigoAviso": "FLP-xzOwloyq3LMUC"
+  },
+  {
+   "id": "toctoc-3cef40190438",
+   "portal": "toctoc",
+   "tipo": "oficina",
+   "url": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/b_0af5b4313fe27a2b933c6ca00e4697ff5f791d62",
+   "titulo": "Arriendo de Oficina en La Florida",
+   "direccion": null,
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.604006,
+    -33.509697
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 295.21,
+   "precioPublicado": {
+    "monto": 7964398,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 7964398,
+   "gastosComunesCLP": null,
+   "descripcion": "OFICINAS EN ARRIENDO LA FLORIDA | METRO MIRADOR. Excelente oportunidad para empresas y profesionales que buscan instalarse en un sector consolidado de La Florida, próximo a Av. Departamental y Exequiel Fernández, con muy buena conectividad y acceso a servicios. Oficinas disponibles con excelente exposición hacia la calle, ubicadas a aproximadamente 500 metros de Metro Mirador (Línea 5) y con locomoción colectiva en el entorno inmediato. Superficies disponibles: 295,21 m2. Características: Oficinas entregadas en planta bruta. Posibilidad de habilitar y distribuir según requerimientos. Excelente exposición y luz natural. Vista hacia la calle. Sector con comercio y servicios. Excelente conectividad por Av. Departamental. Aprox. 78 minutos caminando de Metro Mirador. Valor de arriendo: UF 0,65/m² IVA. Consulta disponibilidad y condiciones comerciales.",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/07/0af5b4313fe27a2b933c6ca00e4697ff5f791d62/m_wm_fa4a8c60528901070a64d4f34f6e6f468260ce9e.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/07/0af5b4313fe27a2b933c6ca00e4697ff5f791d62/m_wm_708c1715cbd272f66e76465b5e6803313ea242fc.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/07/0af5b4313fe27a2b933c6ca00e4697ff5f791d62/m_wm_ae5ff3befd07f8eebc9807139ac85ad0a1318c8b.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/07/0af5b4313fe27a2b933c6ca00e4697ff5f791d62/m_wm_f3084acc42e7eac12512be3419502e4a3de572ab.webp"
+   ],
+   "contacto": {
+    "publicador": "Res Chile",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://www.toctoc.com/empresas/corredoras/catalogo/propiedades/res-chile/6a50d160e6727b707ef836d4",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/b_0af5b4313fe27a2b933c6ca00e4697ff5f791d62"
+   },
+   "fechaPublicacion": "2026-10-08",
+   "codigoAviso": "10071022030013165"
+  },
+  {
+   "id": "toctoc-a877f16fb4e0",
+   "portal": "toctoc",
+   "tipo": "oficina",
+   "url": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/b_75a60b52cee2542494f07dae6b99fb85239cebcd",
+   "titulo": "Arriendo de Oficinas en La Florida",
+   "direccion": null,
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.604006,
+    -33.509697
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 142.5,
+   "precioPublicado": {
+    "monto": 11822153,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 11822153,
+   "gastosComunesCLP": null,
+   "descripcion": "Excelente oportunidad para empresas y profesionales que buscan instalarse en un sector consolidado de La Florida, próximo a Av. Departamental y Exequiel Fernández, con muy buena conectividad y acceso a servicios. Oficinas disponibles con excelente exposición hacia la calle, ubicadas a aproximadamente 500 metros de Metro Mirador (Línea 5) y con locomoción colectiva en el entorno inmediato. Superficies disponibles: 437,71 m2, 142,5 m2. Características: Oficinas entregadas en planta bruta. Posibilidad de habilitar y distribuir según requerimientos. Excelente exposición y luz natural. Vista hacia la calle. Sector con comercio y servicios. Excelente conectividad por Av. Departamental. Aprox. 78 minutos caminando de Metro Mirador. Valor de arriendo: UF 0,65/m² IVA. Consulta disponibilidad y condiciones comerciales.",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/07/75a60b52cee2542494f07dae6b99fb85239cebcd/m_wm_8c6e9ea553bd0c1c0cc20bbf3b1864fbe9a20dce.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/07/75a60b52cee2542494f07dae6b99fb85239cebcd/m_wm_cfc05e2ef9ff32bba5edd0f500600773479e84d9.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/07/75a60b52cee2542494f07dae6b99fb85239cebcd/m_wm_c2ef99aca30b6f48a79b6556f93bc2c2e6e7cfb6.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/07/75a60b52cee2542494f07dae6b99fb85239cebcd/m_wm_22f97b4cdb7f1887061f39808bca9c3f8e856fa1.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/07/75a60b52cee2542494f07dae6b99fb85239cebcd/n_wm_8c6e9ea553bd0c1c0cc20bbf3b1864fbe9a20dce.webp"
+   ],
+   "contacto": {
+    "publicador": null,
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://www.toctoc.com/empresas/corredoras/catalogo/propiedades/res-chile/6a50d160e6727b707ef836d4",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/b_75a60b52cee2542494f07dae6b99fb85239cebcd"
+   },
+   "fechaPublicacion": "2026-10-08",
+   "codigoAviso": "10071022030013167"
+  },
+  {
+   "id": "toctoc-f7709894d717",
+   "portal": "toctoc",
+   "tipo": "oficina",
+   "url": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/o_034fa2295b4d46adb82bd1aee939a206e7e90395",
+   "titulo": "Oficina, Vicuña Mackenna Poniente 7255",
+   "direccion": "Vicuña Mackenna Poniente 7255",
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.601543,
+    -33.520999
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 23,
+   "precioPublicado": {
+    "monto": 372000,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 372000,
+   "gastosComunesCLP": 58000,
+   "descripcion": "Se Vende ( UF 1550 )o Arrienda ($ 372.000.-). Oficina, 23m2. En Edificio Bellavista La Florida, Inmejorable ubicación, Metro, Locomoción, Autopista, Bancos, Servicios, Ideal Inversionista, Dental, Estética, Salud, Profesional, 1 Privado, Recepción, Baño, Estacionamiento de Visita, Gasto común aprox., Agua Potable incluida$ 58.000.-",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/08/034fa2295b4d46adb82bd1aee939a206e7e90395/m_wm_737b5355a46ce5e5fe0f1d67d2d8fc001b8f210e.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/08/034fa2295b4d46adb82bd1aee939a206e7e90395/m_wm_1dbd7607bd1424a19b39b88cf4b6ede71cd2fe43.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/08/034fa2295b4d46adb82bd1aee939a206e7e90395/m_wm_ae4d6933c22add23463e4b79a9aa37ff83d94f9b.webp"
+   ],
+   "contacto": {
+    "publicador": "Victor Soto",
+    "tipoPublicador": "particular",
+    "urlPublicador": null,
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/o_034fa2295b4d46adb82bd1aee939a206e7e90395"
+   },
+   "fechaPublicacion": null,
+   "codigoAviso": "FLP-UrODiWQZhpU5X"
+  },
+  {
+   "id": "toctoc-e05595d041de",
+   "portal": "toctoc",
+   "tipo": "oficina",
+   "url": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/o_ac0926a9cfe47c17b6d4d065b096baddaa52eeda",
+   "titulo": "Oficina, Av Vicuña Mackenna Poniente 6843",
+   "direccion": "Av Vicuña Mackenna Poniente 6843",
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.604662,
+    -33.51773
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 25,
+   "precioPublicado": {
+    "monto": 350000,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 350000,
+   "gastosComunesCLP": 60000,
+   "descripcion": "Excelente ubicación, cercano a bancos, notarias, mall plaza vespucio, mall florida center, a cuadras de autopista vespucio sur.",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/10/ac0926a9cfe47c17b6d4d065b096baddaa52eeda/m_wm_2b7a4b77018716e56865afd3a8edbb8b5aa2ac4f.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/10/ac0926a9cfe47c17b6d4d065b096baddaa52eeda/m_wm_2324ad38a1f94cf8d6dda81b4147a3178cd3c26b.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/10/ac0926a9cfe47c17b6d4d065b096baddaa52eeda/m_wm_d9ba99c429fe09bb61b8db603e5544a4fbbb481c.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/10/10/ac0926a9cfe47c17b6d4d065b096baddaa52eeda/m_wm_b8d21f21d4d2e07556248d2240d67dc00039b938.webp"
+   ],
+   "contacto": {
+    "publicador": "Hector Altamirano",
+    "tipoPublicador": "particular",
+    "urlPublicador": null,
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/oficina/metropolitana/la-florida/o_ac0926a9cfe47c17b6d4d065b096baddaa52eeda"
+   },
+   "fechaPublicacion": "2026-10-10",
+   "codigoAviso": "FLP-4w9sNUZ1tfqB8"
+  },
+  {
+   "id": "toctoc-c8f03b553994",
+   "portal": "toctoc",
+   "tipo": "local",
+   "url": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_070cc0eb7b1adef16cf1f2cbf6b0622ad790f3c6",
+   "titulo": "Comercial para Emprendedores Perfecta Ubicacion",
+   "direccion": null,
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.597774,
+    -33.521434
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 56,
+   "precioPublicado": {
+    "monto": 1410128,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 1410128,
+   "gastosComunesCLP": null,
+   "descripcion": "Ubicado en un punto clave de La Florida, este local comercial ofrece una conectividad privilegiada, con acceso inmediato a las líneas 5, 4 y 4A del metro, la Autopista Américo Vespucio y la Estación Intermodal. Además, está integrado al principal eje del Transantiago y al núcleo de servicios de colectivos, facilitando el tránsito y la afluencia de clientes. Su entorno dinámico y comercial garantiza proximidad a restaurantes, tiendas, cines, bancos y centros educativos, creando un ambiente ideal para negocios que buscan visibilidad y comodidad. La placa comercial incluye estacionamientos públicos con tarifa, asegurando accesibilidad y confort tanto para clientes como para colaboradores. Una excelente oportunidad para empresas que desean establecerse en una zona de alto flujo, con infraestructura moderna y servicios estratégicos. Maximiza el potencial de tu negocio en una ubicación clave para el crecimiento y la conexión comercial.",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250401/3778983/m_wm_b23b3b009f8aab845744ef134fab85d777724b24.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250401/3778983/m_wm_0f79ac139f992665d88eaced977aa8d8330b2154.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250401/3778983/m_wm_3142c8082f9889ce7f219b9f21ab374289130dc2.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250401/3778983/m_wm_7a63beab92231f6e7406ac25d7378018d0b82725.webp"
+   ],
+   "contacto": {
+    "publicador": "Coldwell Banker Chile",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://www.toctoc.com/empresas/corredoras/catalogo/propiedades/coldwell-banker-chile/6a50d1806d0b0a1543f8d7b0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_070cc0eb7b1adef16cf1f2cbf6b0622ad790f3c6"
+   },
+   "fechaPublicacion": null,
+   "codigoAviso": "31054A"
+  },
+  {
+   "id": "toctoc-43a601fb9e25",
+   "portal": "toctoc",
+   "tipo": "local",
+   "url": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_7c936d1237f6c4b49849ec54b7756d3afec8e822",
+   "titulo": "Local en Vicuña Mackenna de 70 m2 con flujo peatonal",
+   "direccion": "Vicuña Mackenna 70m²",
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.604473,
+    -33.517137
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 70,
+   "precioPublicado": {
+    "monto": 2032581,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 2032581,
+   "gastosComunesCLP": null,
+   "descripcion": "Local comercial de 70m2, en primera línea de Av. Vicuña Mackenna poniente. Habilitado, cortinas metálicas eléctricas, corriente trifásica. Ideal Farmacias, ópticas, Boutique y un amplio rubro de comercios. No apto para rubro de gastronomía con preparación de alimentos. Disponibilidad Inmediata!!",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20260414/4136407/m_wm_05caae3bf4bea1f8071204f7bd700b752f916d89.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20260414/4136407/m_wm_c9cd38f4d71fe2191ec19698400bc24d07bc2155.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20260414/4136407/m_wm_25c11c8fd4f396820a6367f6c87a88be57faa9d7.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20260414/4136407/m_wm_244d05b848b744e41955e3de590038b6e79c8549.webp"
+   ],
+   "contacto": {
+    "publicador": "Coldwell Banker Chile",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://www.toctoc.com/empresas/corredoras/catalogo/propiedades/coldwell-banker-chile/6a50d1806d0b0a1543f8d7b0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_7c936d1237f6c4b49849ec54b7756d3afec8e822"
+   },
+   "fechaPublicacion": "2026-04-14",
+   "codigoAviso": "40622A"
+  },
+  {
+   "id": "toctoc-29b21461db84",
+   "portal": "toctoc",
+   "tipo": "local",
+   "url": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_25081177bbd9f635a582741b70469f5328e155c9",
+   "titulo": "Local habilitado de 78,65 m2 en Strip center",
+   "direccion": null,
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.569802,
+    -33.5427
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 79,
+   "precioPublicado": {
+    "monto": 3277018,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 3277018,
+   "gastosComunesCLP": null,
+   "descripcion": "Características del local:\n• Frontis con excelente visibilidad hacia estacionamientos del centro comercial.\n• Actualmente habilitado como minimarket.\n• Piso de cerámica.\n• Reja metálica automática.\n• Iluminación instalada.\n• Aire acondicionado.\n• Dos baños uno con acceso universal.\nUbicado en la principal Avenida de la comuna de La Florida, en la intersección con Santa Amalia, barrio residencial cercano a bancos, colegios y supermercados.\nEl Strip Center está compuesto de locales comerciales emplazados en el primer piso en forma de L con dos accesos laterales. Cuenta con seguridad 24 hrs. Áreas comunes disponibles, rodeado de una gran plaza de estacionamientos.\nAlta afluencia de clientes.\nEstacionamiento clientes.\nVariedad de rubros.\nBarrio residencial.\nLocales primer piso.\nSeguridad 24 hrs.\n2 accesos laterales (Av. La Florida y Santa Amalia).\nÁreas comunes disponibles para operatividad del rubro.\nPublicidad con iluminación LED.\nAcceso para personas con movilidad reducida.\nEstacionamientos clientes y carga- descarga.",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20251216/4032474/m_wm_3a1b41158d1662c27b2d12ee14301d78cdb8a0cc.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20251216/4032474/m_wm_5a195ac6c222fd78e25b11bdd54bbde4500623dc.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20251216/4032474/m_wm_78fb579475311c7c7f69d8cfd5a3d0cb392d6557.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20251216/4032474/m_wm_92ba21860cb3c2becf006b823efb60211e4a9b35.webp"
+   ],
+   "contacto": {
+    "publicador": "Coldwell Banker Chile",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://www.toctoc.com/empresas/corredoras/catalogo/propiedades/coldwell-banker-chile/6a50d1806d0b0a1543f8d7b0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_25081177bbd9f635a582741b70469f5328e155c9"
+   },
+   "fechaPublicacion": "2026-11-14",
+   "codigoAviso": "37515A"
+  },
+  {
+   "id": "toctoc-4d537cac512e",
+   "portal": "toctoc",
+   "tipo": "local",
+   "url": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_8d089536f385be5899ed06fa0d9912a3c3b8e221",
+   "titulo": "Local Comercial En Strip Center La Florida",
+   "direccion": null,
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.569802,
+    -33.5427
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 63,
+   "precioPublicado": {
+    "monto": 1949294,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 1949294,
+   "gastosComunesCLP": null,
+   "descripcion": "Se arrienda local comercial de 62,75 m², ubicado en Strip Center consolidado en plena Avenida La Florida con Santa Amalia, sector de alto flujo vehicular y peatonal. Actualmente habilitado como clínica estética, con opción de adaptarse a planta libre. Piso de cerámica, reja metálica automática, iluminación instalada, aire acondicionado, zona de cocina, dos baños y muros decorativos. Seguridad 24/7 y áreas comunes disponibles. Excelente conectividad y visibilidad en una de las principales avenidas de La Florida, en un barrio residencial y comercial consolidado.",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250905/3938513/m_wm_7ec9e84b4a90859b398a2e9830d8ab360173b62c.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250905/3938513/m_wm_b9a6349f697954597ac5d3da958ca6e7fa97c6be.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250905/3938513/m_wm_a18bbaf11d944cc7a5f87410489c5c0a84895bcc.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250905/3938513/m_wm_d45cd4ff95ba64d0242d174e834a63d551225215.webp"
+   ],
+   "contacto": {
+    "publicador": "Coldwell Banker Chile",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://www.toctoc.com/empresas/corredoras/catalogo/propiedades/coldwell-banker-chile/6a50d1806d0b0a1543f8d7b0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_8d089536f385be5899ed06fa0d9912a3c3b8e221"
+   },
+   "fechaPublicacion": "2026-11-14",
+   "codigoAviso": "35005A"
+  },
+  {
+   "id": "toctoc-a447e445c89e",
+   "portal": "toctoc",
+   "tipo": "local",
+   "url": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_c1aff9d92c6c0b91b706e30621663a33ef94da4d",
+   "titulo": "Local Comercial Strip Center La Florida",
+   "direccion": null,
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.569802,
+    -33.5427
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 62,
+   "precioPublicado": {
+    "monto": 2322949,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 2322949,
+   "gastosComunesCLP": null,
+   "descripcion": "Se arrienda Local en Strip Center de La Florida, su precio es 47 UF + IVA. Se encuentra en un primer piso del centro comercial con una superficie de 62,75 metros. 2 baños. Se encuentra en un barrio residencial cercano a bancos, colegios y supermercados. Se compone de locales comerciales emplazados en el primer piso en forma de L con dos accesos laterales. Cuenta con seguridad 24 hrs. Áreas comunes disponibles, rodeado de una gran plaza de estacionamientos. Alta afluencia de clientes. Estacionamiento para clientes. Variedad de rubros. Barrio residencial. Locales primer piso. Seguridad 24hrs. 2 accesos laterales (Av. La Florida y Santa Amalia). Áreas comunes disponibles para operatividad del rubro. Publicidad con iluminación LED. Acceso para personas con movilidad reducida. Disponibilidad para parking público. Estacionamientos para carga y descarga.",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2025/10/27/c1aff9d92c6c0b91b706e30621663a33ef94da4d/m_wm_44b05f0858c304e7a2b78d6b3cba0310371bc885.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2025/10/27/c1aff9d92c6c0b91b706e30621663a33ef94da4d/m_wm_2bc6195e82795c9b9f748c3786c804a5af7ceeca.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2025/10/27/c1aff9d92c6c0b91b706e30621663a33ef94da4d/m_wm_cf0f434ed8564069e8bc7b7f75482363990276e2.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2025/10/27/c1aff9d92c6c0b91b706e30621663a33ef94da4d/m_wm_0c1fa3648e8660ba8fae6fa4aa75cfebdca8559b.webp"
+   ],
+   "contacto": {
+    "publicador": "Century21 Pro",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://www.toctoc.com/empresas/corredoras/catalogo/propiedades/century21-pro/6a50d17badce8d901ef8bc85",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_c1aff9d92c6c0b91b706e30621663a33ef94da4d"
+   },
+   "fechaPublicacion": null,
+   "codigoAviso": "58427"
+  },
+  {
+   "id": "toctoc-4ca5b0bc9fc0",
+   "portal": "toctoc",
+   "tipo": "local",
+   "url": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_48441ae53ca9e219bd995ebfc0c9e7b2a21d9b36",
+   "titulo": "Local Comercial Strip Center La Florida",
+   "direccion": null,
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.569802,
+    -33.5427
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 78,
+   "precioPublicado": {
+    "monto": 2902239,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 2902239,
+   "gastosComunesCLP": null,
+   "descripcion": "Local comercial en strip center La Florida, intersección santa Amalia. Local en 1 piso, seguridad 24 horas, Estacionamiento clientes.",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250721/3895465/m_wm_ca9d8f0f34cc34d508be9e57512ee391fe0d1681.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250721/3895465/m_wm_c24afdea210d539a40f45d4cda46be1a12ad329e.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250721/3895465/m_wm_cfcdf2d7e73e004b106f8afab91135ede626f58b.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/20250721/3895465/m_wm_4dc658df3b028b8bbf7322a3650226413dcf74c7.webp"
+   ],
+   "contacto": {
+    "publicador": "Century21 Pro",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://www.toctoc.com/empresas/corredoras/catalogo/propiedades/century21-pro/6a50d17badce8d901ef8bc85",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_48441ae53ca9e219bd995ebfc0c9e7b2a21d9b36"
+   },
+   "fechaPublicacion": "2026-06-03",
+   "codigoAviso": "58434"
+  },
+  {
+   "id": "toctoc-6f543243b4a7",
+   "portal": "toctoc",
+   "tipo": "local",
+   "url": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_653b59f5b0b07dd92d7faa09446687473f932568",
+   "titulo": "Arriendo local Metro Quillayes",
+   "direccion": null,
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.585855,
+    -33.559418
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": null,
+   "precioPublicado": {
+    "monto": 1546006,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 1546006,
+   "gastosComunesCLP": null,
+   "descripcion": "Importante stripcenter a pasos de Metro Los Quillayes. El centro comercial cuenta con un supermercado lo que asegura un flujo constante de personas a toda hora del día además de un amplio estacionamiento. Existe seguridad 24/7.",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/02/03/653b59f5b0b07dd92d7faa09446687473f932568/m_wm_ef6473a410306276277c0c6cced68de674a14bdd.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/02/03/653b59f5b0b07dd92d7faa09446687473f932568/m_wm_3420e2a9f6dd3252bc87cbcc260accf9298aa5a8.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/02/03/653b59f5b0b07dd92d7faa09446687473f932568/m_wm_84fc8859d81fd1a1ad1462df53377cbd62046e28.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/02/03/653b59f5b0b07dd92d7faa09446687473f932568/m_wm_a2c6a5a5fbf0b2d05f3583e1eda0b3209577d5d2.webp"
+   ],
+   "contacto": {
+    "publicador": "Res Chile",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://www.toctoc.com/empresas/corredoras/catalogo/propiedades/res-chile/6a50d160e6727b707ef836d4",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_653b59f5b0b07dd92d7faa09446687473f932568"
+   },
+   "fechaPublicacion": null,
+   "codigoAviso": "20500710012310"
+  },
+  {
+   "id": "toctoc-ee9a0b21f604",
+   "portal": "toctoc",
+   "tipo": "local",
+   "url": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_1aa931bc60f4bf636fd3b4ce855f08613855d99c",
+   "titulo": "Arriendo local Metro Quillayes",
+   "direccion": null,
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.585855,
+    -33.559418
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": null,
+   "precioPublicado": {
+    "monto": 1878685,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 1878685,
+   "gastosComunesCLP": null,
+   "descripcion": "Importante stripcenter a pasos de Metro Los Quillayes.\nEl centro comercial cuenta con un supermercado lo que asegura un flujo constante de personas a toda hora del día además de un amplio estacionamiento.\nExiste seguridad 24/7.",
+   "fotos": [
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/02/23/1aa931bc60f4bf636fd3b4ce855f08613855d99c/m_wm_24ede4566ccd54a9bd90551705906f58262bfe6a.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/02/23/1aa931bc60f4bf636fd3b4ce855f08613855d99c/m_wm_38b7923f63d463c069567934a767c5001eea77be.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/02/23/1aa931bc60f4bf636fd3b4ce855f08613855d99c/m_wm_bfc43db7f8df194a96f89e2a7c9d1d5cbdb565f7.webp",
+    "https://d1cfu8v5n1wsm.cloudfront.net/toctoc/fotos/new/2026/02/23/1aa931bc60f4bf636fd3b4ce855f08613855d99c/m_wm_9645ab05cf58a28b3214b5a624d6d284b0f04141.webp"
+   ],
+   "contacto": {
+    "publicador": "Res Chile",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://www.toctoc.com/empresas/corredoras/catalogo/propiedades/res-chile/6a50d160e6727b707ef836d4",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://www.toctoc.com/arriendo/local-comercial/metropolitana/la-florida/b_1aa931bc60f4bf636fd3b4ce855f08613855d99c"
+   },
+   "fechaPublicacion": "2026-07-30",
+   "codigoAviso": "10071022050012340"
+  },
+  {
+   "id": "chilepropiedades-981efbaf7149",
+   "portal": "chilepropiedades",
+   "tipo": "oficina",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/oficina/panama/128913250",
+   "titulo": "Arrienda Casa Apta Oficina, Patente, Bod, Estac. la Florida",
+   "direccion": "La Florida, Panamá",
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.580539,
+    -33.509793
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 493,
+   "precioPublicado": {
+    "monto": 4437755,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 4437755,
+   "gastosComunesCLP": null,
+   "descripcion": "OFICINAS, BODEGAS Y CASA CON DESTINO COMERCIAL\n\nExcelente propiedad de uso comercial, actualmente operativa y con patente vigente, que combina casa, oficinas, bodegas y amplios espacios exteriores. La propiedad se encuentra en perfecto estado de conservación y cuenta con 526 m² de construcciones recepcionadas (RF octubre de 2001). \n\nLa casa puede adaptarse completamente para funcionar como oficinas, ofreciendo amplios y cómodos espacios de trabajo. \n\nCASA – 526 m² RECEPCIONADOS\n\nPrimer piso: - 4 oficinas. - 2 baños. - Salón de recepción. - Cocina amoblada. - Comedor de diario.\n\nSegundo piso – 106 m²: - 1 oficina. - Bodegas. - Gran salón multiuso.\n\nEXTERIOR: - Piscina. - Terraza. - Jardín perfectamente mantenido. - 10 estacionamientos. - Posibilidad de habilitar 4 estacionamientos adicionales en el antejardín, si se requiere.\n\nOFICINAS EXTERNAS – 149,58 m²\n\nConstrucción independiente de la casa, con destino comercial: - Amplia oficina con 5 puestos de trabajo. - Oficina cerrada para 2 puestos adicionales (41 m²). - Amplia cocina con comedor para el personal (14 m²). - Baño completo para el personal (8 m²). - Bodega para fines comerciales de 52 m². - Cobertizo de 76 m² para almacenamiento.\n\nUna propiedad versátil, con amplios espacios, excelente infraestructura y múltiples posibilidades de uso comercial.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/55afce56-9ee0-4d5e-bb89-4db127a9e0b1.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/97c2648f-e99c-47f2-8231-2f7e12519f0a.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/f2921923-e0d1-4df4-9b9c-6ecdb010cfe3.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/c2c2428b-43f9-4e08-921c-2dcb8fbef769.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/3718d6bb-a409-4acd-9cd7-2e1787b97904.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/d1456345-5d8a-40cb-aa1d-e0c71993ac39.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/dfe4f9af-9604-4376-ab60-f42f423edb94.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/fcc8b969-5b00-4c62-8df7-129662bb300c.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/bbc13609-2db8-4de6-afcc-6a4b38f961d7.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/cee10623-8619-4e8d-b0a2-97429abf1f6a.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/eeca0baf-5928-4e5c-ba5a-082dd3994659.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/5c0c5163-169b-499c-a28d-344458884512.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/1c8c2e78-b6aa-49e5-8e9b-be4baf3f8462.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/730c7713-2f99-4b62-87dd-bf0b3cb450d1.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/e4585bd0-ecce-47c2-b466-dce31883f0c1.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/44c810aa-6347-455d-b76f-088ca1c9967f.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/1e88956a-13d0-41ca-9cf2-e2ca4f2fff21.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/ce84c5f3-4e15-4efb-a28d-3f8a7451fb15.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/6f830814-8102-4201-a8da-c0a603364e7f.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/e47f9e2c-48c1-44c2-82b5-fab715f6816e.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/b8da5df4-bf40-4c8b-9b50-69d76dae1906.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/ae5abbcb-30e0-427c-bbdc-8acd44983df7.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/7d013a8e-20d1-41e7-9d2a-f8c46ea8d232.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/e86bd9f9-4483-4ad6-8ffc-a5e20957d693.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/3cf03b64-9eb1-47bd-b481-efb25d856721.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/04288c44-324a-4b69-bc83-527f24a63a4d.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/0c9e68df-b112-4dee-9b39-8f11be137f5c.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/6b3d1797-6a83-4e24-b163-d13372b44ae4.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/c9d8a002-7df0-4a45-a153-408e126c15fa.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/918f4313-38cf-4fca-9590-654a46e99ee0.jpeg"
+   ],
+   "contacto": {
+    "publicador": "Andes Trust propiedades",
+    "tipoPublicador": "particular",
+    "urlPublicador": null,
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": "https://chilepropiedades.cl/publicacion/128913250/whatsapp",
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/oficina/panama/128913250"
+   },
+   "fechaPublicacion": "24/11/2026",
+   "codigoAviso": "128913250"
+  },
+  {
+   "id": "chilepropiedades-45121f2fcdeb",
+   "portal": "chilepropiedades",
+   "tipo": "oficina",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/oficina/avenida-vicuna-mackenna-poniente/139361970",
+   "titulo": "Arriendo Oficina Bellavista la Florida",
+   "direccion": "La Florida, Avenida Vicuña Mackenna Poniente",
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.6012,
+    -33.4677
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 21,
+   "precioPublicado": {
+    "monto": 456218,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 456218,
+   "gastosComunesCLP": 43000,
+   "descripcion": "📍 Arriendo Oficina en Edificio Bellavista – La Florida\n\n💼 Propiedades japs te presenta una excelente oportunidad de adquirir un espacio moderno, funcional y en una ubicación estratégica.\n\nPensado para quienes buscan un espacio cómodo y bien ubicado para atender a sus clientes, en uno de los sectores con gran enfoque comercial.\n\n🏙️ VENTAJAS DE UBICACIÓN\n\n📍 A pasos del metro Bellavista de La Florida\n\n📍Acceso directo a Vespucio Sur\n\n📍Trasporte público a orilla de calle\n\n📍 Cerca de colegios, bancos y Mall Plaza Vespucio\n\n📍 Zona altamente transitada y comercial\n\n💰 11 UF mensuales\n\n📎 Comisión por corretaje\n\n🏢 CARACTERÍSTICAS DE LA OFICINA\n\n✔️21 M2\n\n✔️ 1 sala de oficina\n\n✔️ 1 baño\n\n✔️ 1 recepción\n\n✔️ Oficina recientemente pintada y remodelada ¡Lista para instalarse!\n\n✔️ Aire acondicionado, ideal para mantener una temperatura confortable.\n\n✔️ Orientación sur\n\n✔️ Estacionamientos de visita con vigilancia 24/7\n\n✔️ Gastos comunes: $42.000 aprox",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/ded36c28-2690-4cc7-9d18-3afcd9c2973a.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/384f1a41-9358-499b-8a83-68a774a65045.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/90dc4109-ae3f-4777-a252-838ab536ac69.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/a397c47d-8829-454e-8f46-1bb4addfb40b.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/392c83db-c39b-4ec6-8f54-6df95d31da4c.jpeg"
+   ],
+   "contacto": {
+    "publicador": "Propiedades japs",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/109472404/propiedades-japs/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": "https://chilepropiedades.cl/publicacion/139361970/whatsapp",
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/oficina/avenida-vicuna-mackenna-poniente/139361970"
+   },
+   "fechaPublicacion": "10/11/2026",
+   "codigoAviso": "139361970"
+  },
+  {
+   "id": "chilepropiedades-b3b6fce04bb6",
+   "portal": "chilepropiedades",
+   "tipo": "oficina",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/oficina/liverpool-6500/148042597",
+   "titulo": "Arriendo Oficina 3hab 1ba la Florida",
+   "direccion": "La Florida, Liverpool, 6500",
+   "comuna": "La Florida",
+   "coordenadas": null,
+   "origenCoordenadas": null,
+   "superficieM2": 48,
+   "precioPublicado": {
+    "monto": 995384,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 995384,
+   "gastosComunesCLP": null,
+   "descripcion": "ARRIENDO OFICINA O ESPACIO COMERCIAL DE 48 M EN LA FLORIDA\n\nHermosa Oficina\n\nExcelente ubicación a solo una cuadra del Metro Mirador y Mall Cenco!\n\nSi buscas un espacio bien ubicado, funcional y con excelente conectividad para desarrollar tu negocio o actividad profesional, esta propiedad puede ser una excelente alternativa.\n\nSe arrienda hermosa oficina o espacio comercial de 48 m, ubicada en un sector consolidado de La Florida, a solo una cuadra de la estación Metro Mirador y del Mall Cenco, rodeada de comercio, servicios y una amplia variedad de actividades profesionales.\n\nSu distribución permite adaptarla fácilmente a diferentes proyectos, especialmente aquellos que requieren recepción y atención directa de clientes.\n\nIDEAL PARA:\n\nBarbería para caballeros\nSalón de belleza o peluquería\nOficina para.\nAbogados y estudios jurídicos\nContadores y auditores\nConsultores y profesionales independientes\nOficinas administrativas o empresas de servicios\nCentros de atención profesional\nConsultas psicológicas y otras actividades compatibles\n\nCARACTERÍSTICAS\n\n48 m aproximadamente\nAmplia recepción o área de atención de clientes\n2 privados, ideales para oficinas, boxes o salas de atención\nSala de apoyo, adaptable como archivo, kitchenette o área administrativa\n1 baño privado\nAire acondicionado\nExcelente iluminación natural\nDistribución funcional y versátil\nEspacios listos para comenzar a trabajar y adaptables a distintos rubros\n\nUBICACIÓN ESTRATÉGICA\n\nUno de los principales atractivos de esta propiedad es su excelente ubicación, a solo una cuadra de la estación Metro Mirador y del Mall Cenco, facilitando el acceso tanto para clientes como para trabajadores.\n\nAdemás, se encuentra próxima a comercio, bancos, servicios, restaurantes y otros establecimientos, en un entorno consolidado y con permanente movimiento.\n\nUNA EXCELENTE ALTERNATIVA PARA TU NEGOCIO\n\nEste espacio ofrece una atractiva combinación de ubicación, conectividad, distribución y versatilidad, convirtiéndose en una alternativa especialmente interesante para quienes buscan instalar un negocio de atención al público o una oficina profesional.\n\nSi estás pensando en instalar tu salón de belleza, barbería, oficina jurídica, oficina contable, consulta profesional o negocio de servicios, te invitamos a conocer esta propiedad y evaluar personalmente sus posibilidades.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/72d333d4-56af-4d83-adaa-1c482d95d96f-1794063548953.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/5141eace-0505-4ad6-8cda-0220bf8407e4-1794063512429.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/0aa99f33-959e-4c19-85ae-6fa3c8ff5974-1794063515117.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/d163001b-1ff0-4475-baa6-f4b1e7f7fdaa-1794063517105.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/cecd0d36-93f6-4209-ab3f-a9ab4d324345-1794063519568.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/4d892b93-8aae-497f-ac59-fa1460efc803-1794063521696.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/ebf274eb-dd4e-4de8-9924-c6dfc0568d50-1794063523732.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/5afa487d-00d5-49f5-9b9b-a54aeb2d35cd-1794063526438.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/a637b19e-6f01-42db-a6cf-3fc76b277714-1794063529334.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/06717437-b535-4a0f-9ad9-2a1720f1b16b-1794063509160.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/9896f2d9-9e7b-47d1-8e0d-ff7f5abb90ce-1794063532116.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/18e783f3-bab2-4904-aa26-bb4a306b78e6-1794063535724.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/ddf98470-ef22-4ece-a3b6-d50ef8588057-1794063539132.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/6da39013-cb1d-4d91-a2ff-07fad40dbcb2-1794063542475.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/f209fc78-a37c-4d8d-8881-cc7e98901ca3-1794063545761.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/0aec1565-1cc9-4588-9684-ae62aaab3b50-1794063552302.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/4d33e639-0085-4958-b591-8380a1917eba-1794063555659.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/0/42f5d1f7-4b2c-464d-b3b9-b2af4167eb39-1794063559051.jpg"
+   ],
+   "contacto": {
+    "publicador": "URBANIA GESTION INMOBILIARIA spa",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/143951895/urbania-gestion-inmobiliaria-spa/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": "https://chilepropiedades.cl/publicacion/148042597/whatsapp",
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/oficina/liverpool-6500/148042597"
+   },
+   "fechaPublicacion": "07/11/2026",
+   "codigoAviso": "148042597"
+  },
+  {
+   "id": "chilepropiedades-d35672a1ce9a",
+   "portal": "chilepropiedades",
+   "tipo": "oficina",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/oficina/mall-plaza-vespucio-bellavista-de-la-florida/144329575",
+   "titulo": "Oficina en arriendo en Mall plaza vespucio / bellavista de la florida, La Florida",
+   "direccion": "La Florida, Mall plaza vespucio / bellavista de la florida",
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70,
+    -33
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 55,
+   "precioPublicado": {
+    "monto": 1200000,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 1200000,
+   "gastosComunesCLP": 150000,
+   "descripcion": "METRO BELLAVISTA DE LA FLORIDA - Esta oficina en arriendo, ubicada frente al Mall Plaza Vespucio y Metro Bellavista de La Florida, un espacio ideal para centro medico, variados tipos de consultas de especialidades de la salud u otros fines. La oficina cuenta con una orientación oriente, lo que asegura luz natural buena del día. Está equipada con 2 baños y 2 privados, proporcionando privacidad y funcionalidad para las actividades diarias. Los gastos son aproximados a $150,000 pesos mensuales. 2 Privados (box) 2 baños Sala de espera 1 estacionamiento Cortinas roller Chapa electrónica Televisión Gasto comun 150.000 pesos. ARRIENDA INHAUS PROPIEDADES.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/e87dd66c-4805-4ed7-a9c8-e3c60889ad79-1792409888865.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/40cf41e7-98aa-4af1-9d29-1358f7d890e6-1792409890154.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/6691c60d-0cb5-4f71-a4dd-6fc62df089e0-1792409891410.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/c8b53ee9-076f-4610-8595-d505714493b1-1792409892752.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/c5732796-c790-41bc-b7a5-c9c7d937ce99-1792409894034.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/ceaca8e2-e900-414f-ab52-bc2c996f9e51-1792409895331.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/eeee50db-3772-42e2-820d-34270ff6e83b-1792409896745.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/b115877c-576d-45bb-b632-98eba9db61dd-1792409898071.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/1540504f-e907-4fe4-8a2e-823a00692e9b-1792409899352.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/7db5e0c9-a75f-4ab1-ae29-69e66254c7e9-1792409900602.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/5e53f095-3fa3-4b35-888e-ebf96b12d50f-1792409901895.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/d75ec345-a200-4cb0-ba92-a02659562cb5-1792409903507.jpg"
+   ],
+   "contacto": {
+    "publicador": "Inhaus Propiedades",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/6244677/unne/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/oficina/mall-plaza-vespucio-bellavista-de-la-florida/144329575"
+   },
+   "fechaPublicacion": "19/10/2026",
+   "codigoAviso": "144329575"
+  },
+  {
+   "id": "chilepropiedades-eb61622c8d64",
+   "portal": "chilepropiedades",
+   "tipo": "oficina",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/oficina/cerca-de-metro-mirador/113471895",
+   "titulo": "Oficina en Arriendo en Cerca de Metro Mirador",
+   "direccion": "La Florida, Cerca de Metro Mirador",
+   "comuna": "La Florida",
+   "coordenadas": null,
+   "origenCoordenadas": null,
+   "superficieM2": 53,
+   "precioPublicado": {
+    "monto": 950000,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 950000,
+   "gastosComunesCLP": 130000,
+   "descripcion": "Estupenda Oficina Amoblada ubicada en un piso 9, con orientación Nor-Poniente. Cercana a metro Mirador, Mall, centros médicos, excelente conectividad. Cuenta con un privado, 4 estaciones de trabajo, una estación de recepción. Una sala de reuniones. Dos baños. Superficie de 52 mts2. Piso Flotante. Se Arrienda con un estacionamiento y una bodega, en el subterráneo -1. El edificio cuenta con conserjería 24x7, 3 ascensores y estacionamiento de visitas. Gastos comunes: $130.000.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/fc38a14f-a38b-40b6-8079-430c92dcea83-1791297829356.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/eb47fa8e-7f38-4521-ba5c-0cee6e1c42ba-1791297825443.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/46098f1f-18c9-4185-9c64-8d4b0c258eea-1791297827441.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/c1b00912-8603-4685-97d9-e0cd41a999c6-1791297831318.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/a7acf274-6a98-4fbc-8a3d-ee75732a782c-1791297833268.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/b48412fb-0b4e-42fb-b58c-b04a92e33ab4-1791297835201.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/248dc2c8-120f-4b4d-b95c-03f84eada78f-1791297837367.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/12658c4d-3385-493f-b5c1-58b394d0f4d9-1791297839327.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/4a24e86e-ec8b-414d-8f4d-f60e7f05d7ea-1791297841222.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/77c4a1ae-df91-49b3-9158-518beccb02ba-1791297843200.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/f5d96ecd-c7ff-4c61-bef8-ea2320849d86-1791297845160.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/555e42f8-3bee-4018-b155-c2afeb136eff-1791297847056.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/64918792-a19f-4971-b987-df0710552666-1791297848998.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/ed8fff3b-3145-43b4-8398-a423d1a6ae72-1791297850843.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/d13c6c6f-e706-4d2a-b994-a7839f172af1-1791297852637.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/35e100d1-5e08-4a98-a59f-ad453a0ef649-1791297854522.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/7936aabd-537f-46de-9331-e8561a6b890b-1791297856723.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/20b2dbef-95a8-4347-aa14-e132d920fab2-1791297858670.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/6edcfcf5-fcaf-4ece-ba63-1ed211f4d2fe-1791297860685.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/d802bedc-cd51-4bbc-a1ea-48593a0bd2b0-1791297862817.jpg"
+   ],
+   "contacto": {
+    "publicador": "Faster Propiedades",
+    "tipoPublicador": "corredora",
+    "urlPublicador": null,
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/oficina/cerca-de-metro-mirador/113471895"
+   },
+   "fechaPublicacion": "05/10/2026",
+   "codigoAviso": "113471895"
+  },
+  {
+   "id": "chilepropiedades-8140ace29128",
+   "portal": "chilepropiedades",
+   "tipo": "oficina",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/oficina/casa-comercial-excelente-ubicacion-168792/120937049",
+   "titulo": "Casa comercial, excelente ubicación",
+   "direccion": "La Florida, Casa comercial, excelente ubicación (168792)",
+   "comuna": "La Florida",
+   "coordenadas": null,
+   "origenCoordenadas": null,
+   "superficieM2": 213,
+   "precioPublicado": {
+    "monto": 4313332,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 4313332,
+   "gastosComunesCLP": null,
+   "descripcion": "casa Comercial en Arriendo Excelente Ubicación y Alta Visibilidad\nUbicada en sector 100% consolidado, con alto flujo peatonal y vehicular\nEntorno con intensa actividad comercial y gran exposición\nPropiedad con excelente visibilidad desde la calle\nAccesos cómodos y expeditos\nPropiedad ideal para potenciar tu negocio en un punto estratégico, con gran presencia y proyección comercial.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/81b59d41-df3f-47da-85be-5f7e1eddc6c5-1795566621663.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/83b1979af41746878c1d0e1d83112444.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/b7b9049d57db49ff839fa75afef6183d.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/4240e1f6cc034a1fbf26f31ff519683b.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/adad902e22bb47b4ade77ad51cf35621.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/2309bca99b7943ad82476293d0766592.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/59ca5ffa42d34952a93963f9d651ccfb.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/9796a4dbdf1845048b0d62e67d938984.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/245163a4af35425e9981fb1303dd278c.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/59576ab12dff4f2a87863350467fb738.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/6933318afe1049b285cc9cf31f4e7697.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/021dd3ed-e6bb-4d98-963b-31d57a16b1d5-1792753205167.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/2e5c528f-b7c6-4b94-a701-c2eb135bc0ee-1792753207842.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/6b5cc0e1-e2ff-47b6-9ed7-e596cb046e5b-1792753210414.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/cbdae25b-3022-4868-8e9d-e121c1009f3c-1792753213037.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/edd1733f-c6da-4764-aa5a-a424295036d9-1792753215609.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/f7e7f8e9-efa3-40c4-944a-9f28fddae49a-1792753218128.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/f1604653-e74d-4985-8aa1-64d7d72cccaf-1792753220546.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/bfb9ddd1-1b37-4351-a590-9887446e9dac-1792753223053.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/b3d64152-397e-4c4f-b61a-adcdbe447a90-1792753225592.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/4903b523-911a-4a7a-80f6-947b0db89c51-1792753228260.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/9308d63c-ecf6-40f3-844e-b70d05fb8cd0-1792753230801.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/f6294f78-55eb-438c-8bc1-0690e79c4f0e-1792753233138.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/26b4449e-2939-4fbf-b51d-4aed3f168529-1792753235937.jpg"
+   ],
+   "contacto": {
+    "publicador": "Agustín Matte Ríos",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/61049679/matte-propiedades/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/oficina/casa-comercial-excelente-ubicacion-168792/120937049"
+   },
+   "fechaPublicacion": "06/06/2026",
+   "codigoAviso": "120937049"
+  },
+  {
+   "id": "chilepropiedades-217530c4a523",
+   "portal": "chilepropiedades",
+   "tipo": "oficina",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/oficina/edificio-bellavista-de-la-florida/65373753",
+   "titulo": "Oficina en arriendo en Edificio bellavista De La Florida, La Florida",
+   "direccion": "La Florida, Edificio bellavista De La Florida",
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.590699,
+    -33.499736
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 121,
+   "precioPublicado": {
+    "monto": 2200000,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 2200000,
+   "gastosComunesCLP": 30000,
+   "descripcion": "Arrienda 5 oficinas ubicadas en el corazón de la Florida, Edificio Bellavista, Vicuña Mackenna Poniente, cerca de bancos, centros comerciale, SII, Tesorería General de la República, y estación del Metro Bellavista de La Florida. El edificio cuenta con conserje, guardas 24/7, CCTV. Ideal para Clínica Dental, Clínica Dermatológica, Clínica de Estética, Centro de Salud, etc. Superficie total oficinas: 121 m2  y 12 m2 estacionamiento.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/e0d84cb8649b498e8b8e631ef1b6469a.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/b9370ad7646748eb985fbd734ca027e1.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/f6a2f820256d40f1bee4c334c20f23e4.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/48ebc46b003f4870a85f19ee9fa7c820.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/e6eb3c01e6c24529b09ff0f20e498dc4.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/464ade794a66469e992a6c8879eb995a.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/3bbf5fcb4472449aafa4973096f82d07.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/7570733ea6dd4c5bba51a359b705eac4.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/4e37d8801fe04ca5a7ab8d684557f46f.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/806f3a42fc344629b5e354ecc14a84bc.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/4332fc8d278d41aea5329454f3ae8b3f.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/d8eb9dc1ae6b419ab0447c46192fe22a.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/oficina/la-florida/2/e925cd6a3327431eb2e28bae7dc56179.jpeg"
+   ],
+   "contacto": {
+    "publicador": "Cadepar Propiedades SpA",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/12206809/cadepar-propiedades-spa/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": "https://chilepropiedades.cl/publicacion/65373753/whatsapp",
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/oficina/edificio-bellavista-de-la-florida/65373753"
+   },
+   "fechaPublicacion": "01/06/2026",
+   "codigoAviso": "65373753"
+  },
+  {
+   "id": "chilepropiedades-17ea53a7a6d4",
+   "portal": "chilepropiedades",
+   "tipo": "local",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/av-vicuna-mackenna-ote-10710/83316438",
+   "titulo": "Local Comercial en Avenida Vicuña Mackenna",
+   "direccion": "La Florida, Av. Vicuña Mackenna Ote. 10710",
+   "comuna": "La Florida",
+   "coordenadas": null,
+   "origenCoordenadas": null,
+   "superficieM2": 30,
+   "precioPublicado": {
+    "monto": 600000,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 600000,
+   "gastosComunesCLP": null,
+   "descripcion": "Se arrienda local comercial en Vicuña Mackenna Oriente, 30 mts2, 1 baño, bodega y campana, inmueble con destino comercial. Ubicado entre estaciones de metro Los Quillayes y San José de La Estrella, cercano a colegios, departamentos municipales, centros deportivos, etc, con acceso por Avenida Vicuña Mackenna. Disponibilidad inmediata.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/e538baac-3898-4c98-9147-bda3a3c09211.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/966a23d93aad416697dc26c3b07bd8ac.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/fcb99bd1711a4a5e9c99e3c24133f9f8.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/234576659c134c639061605610929468.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/df3d1d5f538d49be88b5f0e0f8fc6e41.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/865b080e-5263-4659-8354-2e39cfb49557.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/89b97919-50f5-43c3-8b00-a05afd72e643.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/7b0f0347-a933-49a1-93a3-c8f84668f8a5.jpeg"
+   ],
+   "contacto": {
+    "publicador": "Propiedades Anderson Ltda",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/2059475/propiedades-anderson-ltda/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": "https://chilepropiedades.cl/publicacion/83316438/whatsapp",
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/av-vicuna-mackenna-ote-10710/83316438"
+   },
+   "fechaPublicacion": "01/12/2026",
+   "codigoAviso": "83316438"
+  },
+  {
+   "id": "chilepropiedades-058d9d91be8d",
+   "portal": "chilepropiedades",
+   "tipo": "local",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/avenida-vicuna-mackenna-poniente-7431/151455453",
+   "titulo": "Local en Arriendo para Salud y Bienestar Portal Vicuña, La Florida",
+   "direccion": "La Florida, Avenida Vicuña Mackenna Poniente 7431",
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.599759,
+    -33.522315
+   ],
+   "origenCoordenadas": "geocodificada",
+   "superficieM2": 51.69,
+   "precioPublicado": {
+    "monto": 1041006,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 1041006,
+   "gastosComunesCLP": null,
+   "descripcion": "El Local 9 está en el segundo piso de Portal Vicuña y cuenta con 51,69 m según plano, un baño y energía monofásica. El centro comercial tiene accesibilidad universal al segundo piso, conserjería y cámaras de seguridad. Una alternativa para consultas de salud, kinesiología, rehabilitación, psicología, servicios de bienestar, centros de capacitación y oficinas de atención al público. La factibilidad se revisa según los requerimientos de cada actividad. Garantía: 32 UF. Comisión de corretaje: 16 UF + IVA.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/d76f8823-8016-48c2-b36e-c4c7e49cf727-1796297702031.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/f5436c70-9baa-478d-89ae-92d9d20dc1e5-1796297704853.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/83ee3ff0-633f-4367-98a1-bf960176430b-1796297708155.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/292b7862-0d78-4d9b-b2e2-f681f484b120-1796297709454.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/1e6dfb0d-b333-442a-880a-5eb8a6dec0c0-1796297710772.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/334b817e-ccb6-4f98-be71-2d1b078d6c93-1796297713286.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/406faf90-4af8-41a3-aee3-4ffc5ff3618b-1796297715806.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/10052478-8202-47c1-b56a-026c6f40c93f-1796297717024.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/c7fe9d5c-c7fb-41ef-be7c-e31f08222da8-1796297718433.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/aa4cb58b-0092-4e6f-8612-3627771467dd-1796297720984.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/f12ad1e3-ebfd-4fb4-835e-c8f883b3539b-1796297723610.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/b46de0ed-6563-498c-831d-177f00c03be3-1796297726759.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/dc3f301c-8295-49e4-86d2-67fc48642dd3-1796297729036.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/f758fda0-321a-4936-be9d-e99fbf8625e6-1796297732167.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/fcddfcd7-7964-4bf8-b910-37530f0a2d88-1796297733943.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/4991913d-4a2e-46d8-8728-0970264fb47a-1796297735904.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/59fe3742-018e-450a-b8e4-71fe31d1eb1c-1796297737792.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/0c3c7690-1f7a-407d-830c-f10c87ce35d1-1796297739815.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/777b9451-3edb-4bf3-918f-696d13813c34-1796297741798.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/08a25fb8-b8de-4d46-90c3-f8a0096324a6-1796297745390.jpg"
+   ],
+   "contacto": {
+    "publicador": "Giovannino Mariani",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/35548763/redalia-red-de-agentes-inmobiliarios/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": "https://chilepropiedades.cl/publicacion/151455453/whatsapp",
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/avenida-vicuna-mackenna-poniente-7431/151455453"
+   },
+   "fechaPublicacion": "03/12/2026",
+   "codigoAviso": "151455453"
+  },
+  {
+   "id": "chilepropiedades-4f5a3364974d",
+   "portal": "chilepropiedades",
+   "tipo": "local",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/avenida-vicuna-mackenna-poniente-7431/151250894",
+   "titulo": "Céntrico Local Comercial en la Florida",
+   "direccion": "La Florida, Avenida Vicuña Mackenna Poniente 7431",
+   "comuna": "La Florida",
+   "coordenadas": [
+    -70.599759,
+    -33.522315
+   ],
+   "origenCoordenadas": "geocodificada",
+   "superficieM2": 52,
+   "precioPublicado": {
+    "monto": 1036859,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 1036859,
+   "gastosComunesCLP": null,
+   "descripcion": "El Local 9 está en el segundo piso de Portal Vicuña y cuenta con 51,69 m según plano, un baño y energía monofásica. El centro comercial tiene accesibilidad universal al segundo piso, conserjería y cámaras de seguridad. Una alternativa para consultas de salud, kinesiología, rehabilitación, psicología, servicios de bienestar, centros de capacitación y oficinas de atención al público. La factibilidad se revisa según los requerimientos de cada actividad. Garantía: 32 UF. Comisión de corretaje: 16 UF + IVA.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/f5b771a7-7de6-4df3-b683-cdce6f1019f7-1796155697009.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/bd1152ad-88ba-4278-b39b-eef74b5f9d4f-1796155699793.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/e5636dae-42c8-442a-a0b6-3761ea466fe3-1796155701907.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/8cc3085b-2033-4bb0-a0da-35d8b65f15e7-1796155704625.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/2b8d8252-602c-40ee-a0aa-98d2a6f9e642-1796155707456.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/f61698ba-e1a5-41a1-8c44-e79c844bf0d9-1796155710332.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/f2e586b3-f2f0-42df-b037-a52e2ee130b2-1796155712431.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/0e9ecdde-a113-4203-adea-aad64ecd704a-1796155714539.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/d35618c0-dd43-469b-8bda-7de76d7c1b5c-1796155716565.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/09280b22-ea05-4d44-8564-e98217a04a49-1796155718727.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/9b04e9c6-f8bc-4783-a45d-5b5182c0e3e3-1796155722073.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/65285d99-7586-487e-a3f7-b8b6f3079421-1796155724329.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/8619f866-f008-4e6c-9555-a047089f9b83-1796155727470.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/826d4e3d-6eb6-45ae-9f07-ade6d1dd9194-1796155729515.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/1ba94263-0005-44e4-8164-c92b02c930ed-1796155731599.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/d0604f23-6cb0-4c1e-9f50-c984ed06bcaa-1796155733409.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/ba5cdd04-ff4f-4587-a69a-13bcc7db5034-1796155735484.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/a84b56da-501b-4bee-aa9b-f24a0120a8aa-1796155737705.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/04b32aa9-95c7-4504-bf86-6094a1faa0c0-1796155739836.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/0cdd4e49-9730-4d87-a2d4-79f6453a29f2-1796155743186.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/863c4347-5b69-477d-95d6-1444a21d5474-1796155746393.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/ced0a4b2-2d72-4d3d-9a60-47c731adb766-1796155748685.jpg"
+   ],
+   "contacto": {
+    "publicador": "REDALIA - Red de agentes inmobiliarios",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/35548763/redalia-red-de-agentes-inmobiliarios/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": "https://chilepropiedades.cl/publicacion/151250894/whatsapp",
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/avenida-vicuna-mackenna-poniente-7431/151250894"
+   },
+   "fechaPublicacion": "01/12/2026",
+   "codigoAviso": "151250894"
+  },
+  {
+   "id": "chilepropiedades-cd5b5084cf72",
+   "portal": "chilepropiedades",
+   "tipo": "local",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/av-vicuna-mackenna-con-av-trinidad/114241418",
+   "titulo": "Local Comercial en Arriendo en Av. Vicuña Mackenna con Av. Trinidad",
+   "direccion": "La Florida, Av. Vicuña Mackenna con Av. Trinidad",
+   "comuna": "La Florida",
+   "coordenadas": null,
+   "origenCoordenadas": null,
+   "superficieM2": 122,
+   "precioPublicado": {
+    "monto": 3000000,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 3000000,
+   "gastosComunesCLP": null,
+   "descripcion": "Se arrienda terreno de 845 m2 con una casa construida de 122 m2 con recepción final para uso comercial, con la mejor ubicación estratégica de la comuna, a solo 30 metros del Metro Trinidad y Vicuña Mackenna, frente a supermercado Santa Isabel, locales comerciales en Estación de servicio Aramco.\nAlto tráfico de vehículo y peatonal con gran potencial para cualquier tipo de negocio. DISPONIBLE A PARTIR DEL 16 DE DICIEMBRE DE 2026\nRequisitos:\n- Acreditar una renta 3 veces el valor del arriendo\n- Sin antecedentes en el sistema financiero\nNo pierdas la oportunidad de arrendar este sitio en una de las zonas con mayor proyección comercial de La Florida. Contáctanos para más información y agenda una visita. Haz crecer tu negocio en esta ubicación estratégica!",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/003492a7-a945-4700-8d67-2a395343a2d2-1794047059323.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/0bd47c19-e24d-44de-a46b-f3870d3b4753-1794047061131.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/919f2d80-f5b8-434d-93b8-cf2d321460b5-1794047063055.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/e3d54d3d-b89e-4324-9111-3d6ba2ccc3f5-1794047064892.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/8fd50212-62fb-4308-a045-73351ab58d7c-1794047066624.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/22677dad-2f03-4d68-827b-0fbb7a841ee8-1794047068358.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/177e47ff-e712-47f2-8e8b-f386d47394dc-1794047070084.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/13e55ec4-5b73-4929-a686-9641e51ef7da-1794047071842.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/6d96c427-1425-4c9d-a795-7a2bc8edd5e4-1794047073565.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/afa0c7af-0ad3-47cf-989a-8753c33390a7-1794047075338.jpg"
+   ],
+   "contacto": {
+    "publicador": "Arraño Propiedades",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/8025418/easyprop/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/av-vicuna-mackenna-con-av-trinidad/114241418"
+   },
+   "fechaPublicacion": "01/12/2026",
+   "codigoAviso": "114241418"
+  },
+  {
+   "id": "chilepropiedades-081d3deb417e",
+   "portal": "chilepropiedades",
+   "tipo": "local",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/local-en-av-vicuna-mackenna-pte-7244-la-florida-192113/151195527",
+   "titulo": "Arriendo Mensual de Local Comercial",
+   "direccion": "La Florida, Local en Av. Vicuña Mackenna Pte 7244 La Florida (192113)",
+   "comuna": "La Florida",
+   "coordenadas": null,
+   "origenCoordenadas": null,
+   "superficieM2": 98.4,
+   "precioPublicado": {
+    "monto": 2695833,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 2695833,
+   "gastosComunesCLP": null,
+   "descripcion": "Amplio local comercial en la Av. Vicuña Mackenna Pte. 7244 La Florida, ideal para potenciar tu negocio. Con 98.4 m de superficie, ofrece espacio suficiente para adaptarse a diversas actividades comerciales. Ubicado en la transitada Avenida Vicuña Mackenna Poniente, asegura una excelente visibilidad y conectividad, con acceso rápido a vías principales y transporte público, cerca del banco de Chile y diversos negocios importantes del sector. Este local es una oportunidad inmejorable para quienes buscan posicionarse en una de las áreas comerciales más dinámicas del sector. No dejes pasar la oportunidad de hacer crecer tu negocio en un entorno prometedor. Contáctanos para más información o coordinar una visita.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/13a035bd-13c5-4631-8810-abc868004cba-1796126245928.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/ca1c9bfe-146e-4d0b-a86b-2288089ebb28-1796126248684.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/8f7b8d09-fbeb-4b34-bc31-222fbffba3e6-1796126251668.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/f30b0e32-fea7-403f-b2e3-86e904d5b80f-1796126254767.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/018c2789-2686-48d9-b7fa-8d68f75242f0-1796126259837.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/61bcd47e-59e9-4102-bdc9-a8a14da07b04-1796126263581.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/b61e5b20-eab4-4581-a562-a93533ad6607-1796126268508.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/40545ddb-fa4c-4b93-b2c9-aaac6c0caf80-1796126273610.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/99bb53d3-8c77-4663-bff9-46189bf3c4b1-1796126278815.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/e2a8a25e-399c-4eca-a1fd-fafe997ee9f1-1796126283849.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/b6cec98a-75c8-40f5-b80a-6d9fa8423139-1796126288918.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/32e9233b-0ca3-43ff-b7ff-c2aa3bbe4334-1796126292929.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/86d86478-4392-4340-857a-f6e66ae5d246-1796126297281.jpg"
+   ],
+   "contacto": {
+    "publicador": "Nicolas Gonzalez",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/111638282/gpartners/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/local-en-av-vicuna-mackenna-pte-7244-la-florida-192113/151195527"
+   },
+   "fechaPublicacion": "01/12/2026",
+   "codigoAviso": "151195527"
+  },
+  {
+   "id": "chilepropiedades-8496cfb5a984",
+   "portal": "chilepropiedades",
+   "tipo": "local",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/local-en-plena-av-departamental-la-florida-192112/151195509",
+   "titulo": "Arriendo Mensual de Local Comercial",
+   "direccion": "La Florida, Local en plena Av Departamental, La Florida (192112)",
+   "comuna": "La Florida",
+   "coordenadas": null,
+   "origenCoordenadas": null,
+   "superficieM2": 38.9,
+   "precioPublicado": {
+    "monto": 1048886,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 1048886,
+   "gastosComunesCLP": null,
+   "descripcion": "Oportunidad imperdible para establecer su negocio en una ubicación ideal en la comuna de La Florida, en Exequiel Fernández 6100. Ofrece excelente conectividad y flujo en el sector.\n\nLa placa cuenta con 6 locales los cuales 5 se encuentran en obra gruesa:\n\nLocal 1, se encuentra en obre gruesa y cuenta con una superficie de 74,1 m - Valor renta primer año 48,17 UF.\nLocal 2, se encuentra en obre gruesa y cuenta con una superficie de 38,8 m - Valor renta primer año 25,22 UF.\nLocal 3, se encuentra en obre gruesa y cuenta con una superficie de 38,9 m - Valor renta primer año 25,29 UF.\nLocal 4, se encuentra en obre gruesa y cuenta con una superficie de 94,2 m - Valor renta primer año 61,23 UF.\nLocal 5, se encuentra en obre gruesa y cuenta con una superficie de 165,6 m - Valor renta primer año 107,64 UF.\nLocal 6, cuenta con una superficie de 63 m - Valor renta primer año 40,95 UF.\n\nLas fotos publicadas son del local 1 y 5.\n\nVisítelo y dé el primer paso hacia el éxito! Contáctanos para más información o coordinar una visita.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/308d6c12-3150-4809-bf42-fce72a6fbe43-1796126197179.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/2331b700-bd9a-45f6-a9e2-61248f00c22c-1796126201024.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/33e65475-b16d-4850-843c-f4bb42a49923-1796126202236.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/c4c89349-6d3f-4eb0-95c8-32e639b4ad14-1796126206188.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/ab5721ed-7afd-467a-aa87-7f183b1cd94c-1796126211201.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/edf0b071-9c04-41c6-8732-0c8549b2c8b2-1796126216193.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/18536456-a2eb-4a35-8015-65ea0d791400-1796126221296.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/87648cdb-b959-437d-b207-62172638d0e4-1796126226203.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/7d98a808-07d1-4ebc-a64a-5b43df0a6f19-1796126229209.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/1ff1f46a-9bd3-4014-a1e5-cd8a0bb313e7-1796126233205.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/39fbaa83-f00a-430c-b164-93e4a2867a69-1796126235978.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/70b08981-3d2f-4ab5-b4f3-e16a0cf2d61b-1796126237970.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/d2353ef5-9235-4835-b281-263351bcfa93-1796126240696.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/0/66e3798c-745a-4a55-bf8e-58f19600ab9b-1796126243256.jpg"
+   ],
+   "contacto": {
+    "publicador": "Nicolas Gonzalez",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/111638282/gpartners/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/local-en-plena-av-departamental-la-florida-192112/151195509"
+   },
+   "fechaPublicacion": "01/12/2026",
+   "codigoAviso": "151195509"
+  },
+  {
+   "id": "chilepropiedades-5bca632d2dfa",
+   "portal": "chilepropiedades",
+   "tipo": "local",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/local-en-arriendo-en-la-av-vicuna-la-florida-192110/151195490",
+   "titulo": "Local en arriendo en la Av. Vicuña, La Florida (192110)",
+   "direccion": "La Florida, Local en arriendo en la Av. Vicuña, La Florida (192110)",
+   "comuna": "La Florida",
+   "coordenadas": null,
+   "origenCoordenadas": null,
+   "superficieM2": 107,
+   "precioPublicado": {
+    "monto": 3110576,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 3110576,
+   "gastosComunesCLP": null,
+   "descripcion": "Instala tu negocio en una ubicación estratégica en la comuna de La Florida! Queda un local en la Av. Vicuña Mackenna Pte 6730, y otro en la esquina, en Paso El Roble 20, donde destaca su excelente conectividad y el alto flujo del sector.\n\nEl local posee un espacio de 106,11 m y está ubicado en el primer piso, ideal para comercio, servicios que busquen buena visibilidad y fácil acceso.\n\nLa placa comercial es de 7 locales en total, de los cuales existen dos disponibles:\n\nLocal 1 - Primer piso - Superficie 106,11 m - renta 0,8 UF/m + IVA - Habilitado. Av. Vicuña Mackenna Pte 6730. Promoción primer año de 75 UF!\n\nLocal 5 - Primer piso - Superficie 70,18 m - renta 0,7 UF/m + IVA - En obra gruesa. Paso El Roble 20\n\nCaracterísticas y condiciones generales:\nLos locales no pagan gastos comunes - Mes(es) de gracia para habilitación según local - Entrega inmediata.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/f199650c-8072-4e9e-95da-157956113dc4-1796126138474.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/8aadb4ab-7541-481d-bd8e-2494765c0281-1796126142646.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/4321f535-debf-4444-9f26-cea868a4c29e-1796126147763.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/ecbe92ae-58d5-4dfd-af89-a43d03881aa3-1796126150233.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/8d50cd86-7f73-4691-a6bb-914a404b7061-1796126155413.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/71be6c08-2013-44af-b912-34d7716a8341-1796126160316.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/18b39be0-4f45-418e-a99d-6778ea28d394-1796126162459.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/dba1f52d-1202-4020-a049-4118f8ea4736-1796126167549.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/2f991db2-d8f7-4ac2-8f4d-e18398b4498b-1796126172802.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/b6a4e8f4-23ba-4145-8653-b3d94b9228bd-1796126178039.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/4df7e16d-2f3e-4bfe-89c9-5601715da3c9-1796126183060.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/7a1160e2-49d5-4fc5-95b1-2c1908168e32-1796126187046.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/fbae8645-0726-4fb6-9a9a-b9f978011b48-1796126190468.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/134eed51-ed8d-405d-9b4c-904db8c7b303-1796126193143.jpg"
+   ],
+   "contacto": {
+    "publicador": "Nicolas Gonzalez",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/111638282/gpartners/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/local-en-arriendo-en-la-av-vicuna-la-florida-192110/151195490"
+   },
+   "fechaPublicacion": "01/12/2026",
+   "codigoAviso": "151195490"
+  },
+  {
+   "id": "chilepropiedades-3b7e0a99a40c",
+   "portal": "chilepropiedades",
+   "tipo": "local",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/nuevo-local-en-la-florida-con-av-departamental-192090/151195414",
+   "titulo": "Arriendo Mensual de Local Comercial",
+   "direccion": "La Florida, Nuevo local en La Florida con Av Departamental (192090)",
+   "comuna": "La Florida",
+   "coordenadas": null,
+   "origenCoordenadas": null,
+   "superficieM2": 63,
+   "precioPublicado": {
+    "monto": 1698375,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 1698375,
+   "gastosComunesCLP": null,
+   "descripcion": "Oportunidad imperdible para establecer su negocio en una ubicación ideal en la comuna de La Florida, en Exequiel Fernández 6100. Ofrece excelente conectividad y flujo en el sector.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/31076210-7ea3-48a6-a2b9-e9ec0e22a33f-1796125912546.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/61402d9e-3d3c-4471-bdb8-9385aee2d7ec-1796125913643.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/bd3d97c0-936d-49ef-8b68-89acc9cdb14b-1796125916323.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/12284e81-1cb7-4162-9a9a-2fea80562081-1796125918977.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/0de71615-71aa-43cc-ac44-3612c9f34394-1796125921541.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/0bd7d839-1ec9-4919-b1c1-0cce107a7aec-1796125923562.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/5002b523-6a5c-4f86-94e1-7209b29a0baf-1796125926184.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/bef1e492-fc64-4646-b52a-7642f07fad2f-1796125928808.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/4f38fee8-9245-4a44-8642-a22630c53c00-1796125931384.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/b200b35b-5c77-4cca-880d-2551bcdbd62b-1796125934067.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/5e072281-e554-4d34-8e64-b4f09b1d6c8e-1796125936151.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/9422ed0c-a08a-49d8-bf06-ef04343eb6d1-1796125939045.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/la-florida/2/0391ed79-e1db-47ad-bcf6-8cff7fa8d2d2-1796125941859.jpg"
+   ],
+   "contacto": {
+    "publicador": "Nicolas Gonzalez",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/111638282/gpartners/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/la-florida/local-comercial/nuevo-local-en-la-florida-con-av-departamental-192090/151195414"
+   },
+   "fechaPublicacion": "01/12/2026",
+   "codigoAviso": "151195414"
+  }
+ ]
+}

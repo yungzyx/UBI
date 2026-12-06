@@ -4,8 +4,8 @@ import { dependenciasDemo } from "@/lib/agentes/dependencias";
 import { COMUNAS_UBI, LISTA_COMUNAS } from "@/lib/comunas";
 import { zonasDeComuna } from "@/lib/zonas";
 
-const LIMITE_SIN_UBICACION = 2.5 * 1024 * 1024;
-const LIMITE_COMUNA_GRANDE = 4 * 1024 * 1024;
+// Vercel corta en ~4,5 MB: se deja un margen.
+const LIMITE_SIN_UBICACION = 4 * 1024 * 1024;
 const TEXTO_SIN_UBICACION = "Quiero abrir un restaurante para trabajadores de oficina con un arriendo de hasta 2 millones";
 
 // Sin comuna se analizan las 7 comunas: con la suite completa en paralelo pasa de los 30 s por defecto.
@@ -44,7 +44,7 @@ describe("recorte de evidencia sin ubicación", { timeout: 90_000 }, () => {
     const nombre = COMUNAS_UBI[grande].nombre;
     const { resultado } = await analizar(`${TEXTO_SIN_UBICACION} en ${nombre}`, { ...dependenciasDemo(), llm: null });
     expect(resultado.zonas.length).toBeGreaterThan(zonasDeComuna(grande).length / 2);
-    expect(Buffer.byteLength(JSON.stringify(resultado))).toBeLessThan(LIMITE_COMUNA_GRANDE);
+    expect(Buffer.byteLength(JSON.stringify(resultado))).toBeLessThan(LIMITE_SIN_UBICACION);
   });
 
   it("con ubicación no recorta", async () => {

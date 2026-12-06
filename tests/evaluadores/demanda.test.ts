@@ -22,8 +22,8 @@ describe("datos", () => {
         t.edades += p[v] ?? 0;
       }
     }
-    expect(manzanasCenso.features.length).toBe(881 + 1_323 + 2_285);
-    expect(t.n_per).toBe(142_742 + 239_730 + 292_863);
+    expect(manzanasCenso.features.length).toBe(881 + 1_323 + 2_285 + 3_584);
+    expect(t.n_per).toBe(142_742 + 239_730 + 292_863 + 371_110);
     expect(t.edades).toBe(t.n_per);
     expect(manzanasCenso.fuente.nombre).toContain("Censo");
   });

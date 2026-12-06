@@ -222,7 +222,7 @@ describe("Plan B: data/demo-cache", () => {
   });
 
   // Mientras el caché no se regenere con los textos actuales (bun data/demo-cache/generar.ts, con LLM_API_KEY),
-  // estos tests se saltan; el generador ya exige un top no vacío y menos de 3 MB por caso antes de escribir.
+  // estos tests se saltan; el generador ya exige un top no vacío y menos de 3,8 MB por caso antes de escribir.
   const cacheAlDia = CASOS_DEMO.every((c, i) => c.texto === CASOS_DEMO_TEXTOS[i]?.texto);
 
   it.runIf(cacheAlDia)("el caché usa los textos actuales: con ubicación, las zonas del radio; sin ella, las comunas visibles", () => {
@@ -254,9 +254,9 @@ describe("Plan B: data/demo-cache", () => {
     }
   }, 120_000);
 
-  it.runIf(cacheAlDia)("cada archivo de caso pesa menos de 3 MB", () => {
+  it.runIf(cacheAlDia)("cada archivo de caso pesa menos de 3,8 MB", () => {
     for (const { id } of CASOS_DEMO_TEXTOS) {
-      expect(statSync(join(process.cwd(), "data", "demo-cache", `${id}.json`)).size).toBeLessThan(3 * 1024 * 1024);
+      expect(statSync(join(process.cwd(), "data", "demo-cache", `${id}.json`)).size).toBeLessThan(3.8 * 1024 * 1024);
     }
   });
 

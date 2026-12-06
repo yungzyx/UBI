@@ -1,0 +1,1545 @@
+{
+  "version": 1,
+  "comuna": "La Florida",
+  "datoDeEjemplo": false,
+  "fuente": {
+    "nombre": "PRC La Florida, Ordenanza Local, Texto Refundido septiembre 2016 (Res. GORE N° 47/2000 y Modificaciones N° 1 a 11)",
+    "detalle": "Texto refundido oficial de la Municipalidad de La Florida (Departamento de Asesoría Urbana, SECPLA), septiembre 2016; incorpora las Modificaciones N° 1 a 11 (la última, D.E. 3.514, D.O. 29-09-2016). Es un texto refundido por la propia municipalidad, no el decreto original. Posteriores a él y NO incorporadas aquí: la zona ZRM-DT (Departamental/Tobalaba) y la modificación del sector María Cristina (D.O. 27-05-2022, art. 50 LGUC, zona ZRM-MC); la capa MINVU trae ZRM-DT pero no ZRM-MC. Los usos de la ordenanza se expresan por clase de equipamiento de la OGUC art. 2.1.33 con una lista de actividades prohibidas por zona; el art. 19 dice que se entiende por prohibidas «las detalladas en cada tabla de Uso». La clasificación de cada giro en su clase OGUC la hizo el equipo y está citada en cada regla. Los cuadros del art. 31 y las zonas del art. 32 de la ordenanza dependen además de la escala de equipamiento (OGUC 2.1.36), de los estacionamientos (art. 15) y de la regla del 70% del predio (art. 28), que este archivo no modela. Se cargaron solo U-Vev1 a U-Vev4, U-EC1, U-EC3, U-EC4, las cinco zonas del Sector Centro, ESP-1 a ESP-4 y AV1.1, AV2 y AV4.",
+    "url": "https://appx.laflorida.cl/transparencia/documentacion/Ordenanza_Local_Vigente_PRCLF.pdf",
+    "fecha": "2016-09-29"
+  },
+  "giros": [
+    {
+      "codigo": "restaurante",
+      "nombre": "Restaurante (diurno o nocturno)"
+    },
+    {
+      "codigo": "cafeteria",
+      "nombre": "Cafetería o salón de té sin patente de alcohol"
+    },
+    {
+      "codigo": "jardin_infantil",
+      "nombre": "Jardín infantil o sala cuna"
+    },
+    {
+      "codigo": "bar",
+      "nombre": "Bar, pub o cantina"
+    },
+    {
+      "codigo": "botilleria",
+      "nombre": "Botillería (depósito de bebidas alcohólicas)"
+    },
+    {
+      "codigo": "panaderia",
+      "nombre": "Panadería o pastelería"
+    },
+    {
+      "codigo": "comercio_menor",
+      "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+    },
+    {
+      "codigo": "oficina",
+      "nombre": "Oficina o agencia (servicios profesionales)"
+    },
+    {
+      "codigo": "servicios_personales",
+      "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+    },
+    {
+      "codigo": "centro_medico",
+      "nombre": "Centro médico, dental o de estética"
+    },
+    {
+      "codigo": "veterinaria",
+      "nombre": "Consulta o clínica veterinaria"
+    },
+    {
+      "codigo": "gimnasio",
+      "nombre": "Gimnasio"
+    }
+  ],
+  "zonas": [
+    {
+      "codigo": "U-Vev1",
+      "nombre": "Uso preferente vivienda y equipamiento vecinal 1 (U-Vev1)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 31 n° 1, zona U-Vev1",
+          "razon": "La zona U-Vev1 (Art. 31 n° 1) admite Comercio «Sin restricciones» y en Comercio prohíbe «Plantas de revisión técnica y Centro de servicio automotor, Recinto de estacionamientos, Discoteca, cabaret, Pub y Centro de Eventos»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Si funciona con baile o espectáculo puede calificar como discoteca, que se prohíbe. Art. 15: 1 estacionamiento por cada 30 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 1, zona U-Vev1",
+          "razon": "La zona U-Vev1 (Art. 31 n° 1) admite Comercio «Sin restricciones» y en Comercio prohíbe «Plantas de revisión técnica y Centro de servicio automotor, Recinto de estacionamientos, Discoteca, cabaret, Pub y Centro de Eventos»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 31 n° 1, zona U-Vev1",
+          "razon": "La zona U-Vev1 (Art. 31 n° 1) admite Equipamiento Educación «Sin restricciones» y «Sin prohibiciones». Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»); además OGUC art. 2.1.24: los jardines infantiles «se entenderán siempre admitidos en las zonas con usos de suelo residencial y/o en las que se permita cualquiera clase de equipamiento». Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "bar",
+          "permitido": "ambiguo",
+          "articulo": "Art. 31 n° 1, zona U-Vev1",
+          "razon": "La zona U-Vev1 (Art. 31 n° 1) en Comercio prohíbe «Plantas de revisión técnica y Centro de servicio automotor, Recinto de estacionamientos, Discoteca, cabaret, Pub y Centro de Eventos»; no nombra «bares» pero sí «Pub», y la ordenanza no define la diferencia (el art. 32 n° 3.4, zona ESP-4, los lista por separado: «bares, pub»). Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 1, zona U-Vev1",
+          "razon": "La zona U-Vev1 (Art. 31 n° 1) admite Comercio «Sin restricciones» y en Comercio prohíbe «Plantas de revisión técnica y Centro de servicio automotor, Recinto de estacionamientos, Discoteca, cabaret, Pub y Centro de Eventos»; la ordenanza nombra los «locales de venta exclusiva de bebidas alcohólicas» como actividad prohibida solo en las zonas U-Vev2 y ESP-4, y aquí no. Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33). La patente de alcoholes (Ley 19.925) es un trámite aparte, con sus propias distancias. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 31 n° 1, zona U-Vev1",
+          "razon": "La zona U-Vev1 (Art. 31 n° 1) admite Comercio «Sin restricciones» y en Comercio prohíbe «Plantas de revisión técnica y Centro de servicio automotor, Recinto de estacionamientos, Discoteca, cabaret, Pub y Centro de Eventos»; no nombra esta actividad. Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33). Art. 19: son prohibidas las actividades detalladas en cada tabla. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 31 n° 1, zona U-Vev1",
+          "razon": "La zona U-Vev1 (Art. 31 n° 1) admite Comercio «Sin restricciones» y en Comercio prohíbe «Plantas de revisión técnica y Centro de servicio automotor, Recinto de estacionamientos, Discoteca, cabaret, Pub y Centro de Eventos»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 31 n° 1, zona U-Vev1",
+          "razon": "La zona U-Vev1 (Art. 31 n° 1) admite Servicios «Sin restricciones» y «Sin prohibiciones». Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 31 n° 1, zona U-Vev1",
+          "razon": "La zona U-Vev1 (Art. 31 n° 1) admite Servicios «Sin restricciones» y «Sin prohibiciones». Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio). Con cualquiera de estas clasificaciones queda permitido. Un lavaseco con proceso industrial se rige por el art. 24 (actividades productivas). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 31 n° 1, zona U-Vev1",
+          "razon": "La zona U-Vev1 (Art. 31 n° 1) admite Servicios «Sin prohibiciones» y Salud «Sin restricciones» con la sola prohibición de «Cementerio y Crematorio». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 1, zona U-Vev1",
+          "razon": "La zona U-Vev1 (Art. 31 n° 1) admite Servicios «Sin prohibiciones», Salud con la sola prohibición de «Cementerio y Crematorio» y Comercio sin prohibición que la nombre. Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20, equipamientos de salud). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 31 n° 1, zona U-Vev1",
+          "razon": "La zona U-Vev1 (Art. 31 n° 1) admite Equipamiento Deporte «Sin restricciones» y con la sola prohibición de «Estadio». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»); un gimnasio no es un estadio. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        }
+      ]
+    },
+    {
+      "codigo": "U-Vev2",
+      "nombre": "Uso preferente vivienda y equipamiento vecinal 2 (U-Vev2)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 31 n° 2, zona U-Vev2",
+          "razon": "La zona U-Vev2 (Art. 31 n° 2) admite Comercio «Sin restricciones» y en Comercio prohíbe «Grandes tiendas, supermercados, ferias libres, locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas licuado, carbón o leña, plantas de revisión técnica y centro de servicio automotor, locales de venta exclusiva de bebidas alcohólicas, recinto de estacionamiento, discotecas, cabaret, pub y Centros de Eventos»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Si funciona con baile o espectáculo puede calificar como discoteca, que se prohíbe. Art. 15: 1 estacionamiento por cada 30 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 2, zona U-Vev2",
+          "razon": "La zona U-Vev2 (Art. 31 n° 2) admite Comercio «Sin restricciones» y en Comercio prohíbe «Grandes tiendas, supermercados, ferias libres, locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas licuado, carbón o leña, plantas de revisión técnica y centro de servicio automotor, locales de venta exclusiva de bebidas alcohólicas, recinto de estacionamiento, discotecas, cabaret, pub y Centros de Eventos»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 31 n° 2, zona U-Vev2",
+          "razon": "La zona U-Vev2 (Art. 31 n° 2) admite Equipamiento Educación «Sin restricciones» y «Sin prohibiciones». Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»); además OGUC art. 2.1.24: los jardines infantiles «se entenderán siempre admitidos en las zonas con usos de suelo residencial y/o en las que se permita cualquiera clase de equipamiento». Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "bar",
+          "permitido": "ambiguo",
+          "articulo": "Art. 31 n° 2, zona U-Vev2",
+          "razon": "La zona U-Vev2 (Art. 31 n° 2) en Comercio prohíbe «Grandes tiendas, supermercados, ferias libres, locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas licuado, carbón o leña, plantas de revisión técnica y centro de servicio automotor, locales de venta exclusiva de bebidas alcohólicas, recinto de estacionamiento, discotecas, cabaret, pub y Centros de Eventos»; no nombra «bares» pero sí «Pub», y la ordenanza no define la diferencia (el art. 32 n° 3.4, zona ESP-4, los lista por separado: «bares, pub»). Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": false,
+          "articulo": "Art. 31 n° 2, zona U-Vev2",
+          "razon": "La zona U-Vev2 (Art. 31 n° 2) en Comercio prohíbe «Grandes tiendas, supermercados, ferias libres, locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas licuado, carbón o leña, plantas de revisión técnica y centro de servicio automotor, locales de venta exclusiva de bebidas alcohólicas, recinto de estacionamiento, discotecas, cabaret, pub y Centros de Eventos», incluidos los «locales de venta exclusiva de bebidas alcohólicas»."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 31 n° 2, zona U-Vev2",
+          "razon": "La zona U-Vev2 (Art. 31 n° 2) admite Comercio «Sin restricciones» y en Comercio prohíbe «Grandes tiendas, supermercados, ferias libres, locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas licuado, carbón o leña, plantas de revisión técnica y centro de servicio automotor, locales de venta exclusiva de bebidas alcohólicas, recinto de estacionamiento, discotecas, cabaret, pub y Centros de Eventos»; no nombra esta actividad. Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33). Art. 19: son prohibidas las actividades detalladas en cada tabla. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 31 n° 2, zona U-Vev2",
+          "razon": "La zona U-Vev2 (Art. 31 n° 2) admite Comercio «Sin restricciones» y en Comercio prohíbe «Grandes tiendas, supermercados, ferias libres, locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas licuado, carbón o leña, plantas de revisión técnica y centro de servicio automotor, locales de venta exclusiva de bebidas alcohólicas, recinto de estacionamiento, discotecas, cabaret, pub y Centros de Eventos»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 31 n° 2, zona U-Vev2",
+          "razon": "La zona U-Vev2 (Art. 31 n° 2) admite Servicios «Sin restricciones» y «Sin prohibiciones». Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 31 n° 2, zona U-Vev2",
+          "razon": "La zona U-Vev2 (Art. 31 n° 2) admite Servicios «Sin restricciones» y «Sin prohibiciones». Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio). Con cualquiera de estas clasificaciones queda permitido. Un lavaseco con proceso industrial se rige por el art. 24 (actividades productivas). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 31 n° 2, zona U-Vev2",
+          "razon": "La zona U-Vev2 (Art. 31 n° 2) admite Servicios «Sin prohibiciones» y Salud «Sin restricciones» con la sola prohibición de «Cementerio y Crematorio». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 2, zona U-Vev2",
+          "razon": "La zona U-Vev2 (Art. 31 n° 2) admite Servicios «Sin prohibiciones», Salud con la sola prohibición de «Cementerio y Crematorio» y Comercio sin prohibición que la nombre. Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20, equipamientos de salud). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 31 n° 2, zona U-Vev2",
+          "razon": "La zona U-Vev2 (Art. 31 n° 2) admite Equipamiento Deporte «Sin restricciones» y «Sin prohibiciones». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»); un gimnasio no es un estadio. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        }
+      ]
+    },
+    {
+      "codigo": "U-Vev3",
+      "nombre": "Uso preferente vivienda y equipamiento vecinal 3 (U-Vev3)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 31 n° 3, zona U-Vev3",
+          "razon": "La zona U-Vev3 (Art. 31 n° 3) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Discoteca, cabaret y Pub»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Si funciona con baile o espectáculo puede calificar como discoteca, que se prohíbe. Art. 15: 1 estacionamiento por cada 30 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 3, zona U-Vev3",
+          "razon": "La zona U-Vev3 (Art. 31 n° 3) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Discoteca, cabaret y Pub»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 31 n° 3, zona U-Vev3",
+          "razon": "La zona U-Vev3 (Art. 31 n° 3) admite Equipamiento Educación «Sin restricciones» y «Sin prohibiciones». Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»); además OGUC art. 2.1.24: los jardines infantiles «se entenderán siempre admitidos en las zonas con usos de suelo residencial y/o en las que se permita cualquiera clase de equipamiento». Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "bar",
+          "permitido": "ambiguo",
+          "articulo": "Art. 31 n° 3, zona U-Vev3",
+          "razon": "La zona U-Vev3 (Art. 31 n° 3) en Comercio prohíbe «Discoteca, cabaret y Pub»; no nombra «bares» pero sí «Pub», y la ordenanza no define la diferencia (el art. 32 n° 3.4, zona ESP-4, los lista por separado: «bares, pub»). Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 3, zona U-Vev3",
+          "razon": "La zona U-Vev3 (Art. 31 n° 3) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Discoteca, cabaret y Pub»; la ordenanza nombra los «locales de venta exclusiva de bebidas alcohólicas» como actividad prohibida solo en las zonas U-Vev2 y ESP-4, y aquí no. Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33). La patente de alcoholes (Ley 19.925) es un trámite aparte, con sus propias distancias. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 31 n° 3, zona U-Vev3",
+          "razon": "La zona U-Vev3 (Art. 31 n° 3) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Discoteca, cabaret y Pub»; no nombra esta actividad. Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33). Art. 19: son prohibidas las actividades detalladas en cada tabla. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 31 n° 3, zona U-Vev3",
+          "razon": "La zona U-Vev3 (Art. 31 n° 3) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Discoteca, cabaret y Pub»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 31 n° 3, zona U-Vev3",
+          "razon": "La zona U-Vev3 (Art. 31 n° 3) admite Servicios «Sin restricciones» y «Sin prohibiciones». Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 31 n° 3, zona U-Vev3",
+          "razon": "La zona U-Vev3 (Art. 31 n° 3) admite Servicios «Sin restricciones» y «Sin prohibiciones». Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio). Con cualquiera de estas clasificaciones queda permitido. Un lavaseco con proceso industrial se rige por el art. 24 (actividades productivas). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 31 n° 3, zona U-Vev3",
+          "razon": "La zona U-Vev3 (Art. 31 n° 3) admite Servicios «Sin prohibiciones» y Salud «Sin restricciones» con la sola prohibición de «Cementerio y Crematorio». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 3, zona U-Vev3",
+          "razon": "La zona U-Vev3 (Art. 31 n° 3) admite Servicios «Sin prohibiciones», Salud con la sola prohibición de «Cementerio y Crematorio» y Comercio sin prohibición que la nombre. Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20, equipamientos de salud). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 31 n° 3, zona U-Vev3",
+          "razon": "La zona U-Vev3 (Art. 31 n° 3) admite Equipamiento Deporte «Sin restricciones» y con la sola prohibición de «Estadio». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»); un gimnasio no es un estadio. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        }
+      ]
+    },
+    {
+      "codigo": "U-Vev4",
+      "nombre": "Uso preferente vivienda y equipamiento vecinal 4 (U-Vev4)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 31 n° 4, zona U-Vev4",
+          "razon": "La zona U-Vev4 (Art. 31 n° 4) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas, carbón o leña, planta de revisión técnica, recinto de estacionamiento, discoteca, cabaret y Pub»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Si funciona con baile o espectáculo puede calificar como discoteca, que se prohíbe. Art. 15: 1 estacionamiento por cada 30 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 4, zona U-Vev4",
+          "razon": "La zona U-Vev4 (Art. 31 n° 4) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas, carbón o leña, planta de revisión técnica, recinto de estacionamiento, discoteca, cabaret y Pub»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 31 n° 4, zona U-Vev4",
+          "razon": "La zona U-Vev4 (Art. 31 n° 4) admite Equipamiento Educación «Sin restricciones» y «Sin prohibiciones». Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»); además OGUC art. 2.1.24: los jardines infantiles «se entenderán siempre admitidos en las zonas con usos de suelo residencial y/o en las que se permita cualquiera clase de equipamiento». Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "bar",
+          "permitido": "ambiguo",
+          "articulo": "Art. 31 n° 4, zona U-Vev4",
+          "razon": "La zona U-Vev4 (Art. 31 n° 4) en Comercio prohíbe «Locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas, carbón o leña, planta de revisión técnica, recinto de estacionamiento, discoteca, cabaret y Pub»; no nombra «bares» pero sí «Pub», y la ordenanza no define la diferencia (el art. 32 n° 3.4, zona ESP-4, los lista por separado: «bares, pub»). Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 4, zona U-Vev4",
+          "razon": "La zona U-Vev4 (Art. 31 n° 4) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas, carbón o leña, planta de revisión técnica, recinto de estacionamiento, discoteca, cabaret y Pub»; la ordenanza nombra los «locales de venta exclusiva de bebidas alcohólicas» como actividad prohibida solo en las zonas U-Vev2 y ESP-4, y aquí no. Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33). La patente de alcoholes (Ley 19.925) es un trámite aparte, con sus propias distancias. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 31 n° 4, zona U-Vev4",
+          "razon": "La zona U-Vev4 (Art. 31 n° 4) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas, carbón o leña, planta de revisión técnica, recinto de estacionamiento, discoteca, cabaret y Pub»; no nombra esta actividad. Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33). Art. 19: son prohibidas las actividades detalladas en cada tabla. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 31 n° 4, zona U-Vev4",
+          "razon": "La zona U-Vev4 (Art. 31 n° 4) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas, carbón o leña, planta de revisión técnica, recinto de estacionamiento, discoteca, cabaret y Pub»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 31 n° 4, zona U-Vev4",
+          "razon": "La zona U-Vev4 (Art. 31 n° 4) admite Servicios «Sin restricciones» y «Sin prohibiciones». Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 31 n° 4, zona U-Vev4",
+          "razon": "La zona U-Vev4 (Art. 31 n° 4) admite Servicios «Sin restricciones» y «Sin prohibiciones». Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio). Con cualquiera de estas clasificaciones queda permitido. Un lavaseco con proceso industrial se rige por el art. 24 (actividades productivas). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 31 n° 4, zona U-Vev4",
+          "razon": "La zona U-Vev4 (Art. 31 n° 4) admite Servicios «Sin prohibiciones» y Salud «Sin restricciones» con la sola prohibición de «Cementerio y Crematorio». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 4, zona U-Vev4",
+          "razon": "La zona U-Vev4 (Art. 31 n° 4) admite Servicios «Sin prohibiciones», Salud con la sola prohibición de «Cementerio y Crematorio» y Comercio sin prohibición que la nombre. Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20, equipamientos de salud). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 31 n° 4, zona U-Vev4",
+          "razon": "La zona U-Vev4 (Art. 31 n° 4) admite Equipamiento Deporte «Sin restricciones» y con la sola prohibición de «Estadio». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»); un gimnasio no es un estadio. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        }
+      ]
+    },
+    {
+      "codigo": "U-EC1",
+      "nombre": "Uso preferente equipamiento 1 (U-EC1)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 31 n° 5, zona U-EC1",
+          "razon": "La zona U-EC1 (Art. 31 n° 5) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio no tiene actividades prohibidas («Sin prohibiciones»); no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Si funciona con baile o espectáculo puede calificar como discoteca, que se prohíbe. Art. 15: 1 estacionamiento por cada 30 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 5, zona U-EC1",
+          "razon": "La zona U-EC1 (Art. 31 n° 5) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio no tiene actividades prohibidas («Sin prohibiciones»); no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 31 n° 5, zona U-EC1",
+          "razon": "La zona U-EC1 (Art. 31 n° 5) admite Equipamiento Educación «Sin restricciones» y «Sin prohibiciones». Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»); además OGUC art. 2.1.24: los jardines infantiles «se entenderán siempre admitidos en las zonas con usos de suelo residencial y/o en las que se permita cualquiera clase de equipamiento». Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "bar",
+          "permitido": true,
+          "articulo": "Art. 31 n° 5, zona U-EC1",
+          "razon": "La zona U-EC1 (Art. 31 n° 5) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio no tiene actividades prohibidas («Sin prohibiciones»). Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»). Art. 19: son prohibidas las actividades detalladas en cada tabla. La patente de alcoholes (Ley 19.925) es un trámite aparte. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 5, zona U-EC1",
+          "razon": "La zona U-EC1 (Art. 31 n° 5) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio no tiene actividades prohibidas («Sin prohibiciones»); la ordenanza nombra los «locales de venta exclusiva de bebidas alcohólicas» como actividad prohibida solo en las zonas U-Vev2 y ESP-4, y aquí no. Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33). La patente de alcoholes (Ley 19.925) es un trámite aparte, con sus propias distancias. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 31 n° 5, zona U-EC1",
+          "razon": "La zona U-EC1 (Art. 31 n° 5) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio no tiene actividades prohibidas («Sin prohibiciones»); no nombra esta actividad. Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33). Art. 19: son prohibidas las actividades detalladas en cada tabla. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 31 n° 5, zona U-EC1",
+          "razon": "La zona U-EC1 (Art. 31 n° 5) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio no tiene actividades prohibidas («Sin prohibiciones»); no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 31 n° 5, zona U-EC1",
+          "razon": "La zona U-EC1 (Art. 31 n° 5) admite Servicios «Sin restricciones» y «Sin prohibiciones». Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 31 n° 5, zona U-EC1",
+          "razon": "La zona U-EC1 (Art. 31 n° 5) admite Servicios «Sin restricciones» y «Sin prohibiciones». Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio). Con cualquiera de estas clasificaciones queda permitido. Un lavaseco con proceso industrial se rige por el art. 24 (actividades productivas). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 31 n° 5, zona U-EC1",
+          "razon": "La zona U-EC1 (Art. 31 n° 5) admite Servicios «Sin prohibiciones» y Salud «Sin restricciones» con la sola prohibición de «Cementerio y Crematorio». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 5, zona U-EC1",
+          "razon": "La zona U-EC1 (Art. 31 n° 5) admite Servicios «Sin prohibiciones», Salud con la sola prohibición de «Cementerio y Crematorio» y Comercio sin prohibición que la nombre. Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20, equipamientos de salud). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 31 n° 5, zona U-EC1",
+          "razon": "La zona U-EC1 (Art. 31 n° 5) admite Equipamiento Deporte «Sin restricciones» y con la sola prohibición de «Estadio». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»); un gimnasio no es un estadio. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        }
+      ]
+    },
+    {
+      "codigo": "U-EC3",
+      "nombre": "Uso preferente equipamiento 3 (U-EC3)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 31 n° 6, zona U-EC3",
+          "razon": "La zona U-EC3 (Art. 31 n° 6) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio no tiene actividades prohibidas («Sin prohibiciones»); no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Si funciona con baile o espectáculo puede calificar como discoteca, que se prohíbe. Art. 15: 1 estacionamiento por cada 30 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 6, zona U-EC3",
+          "razon": "La zona U-EC3 (Art. 31 n° 6) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio no tiene actividades prohibidas («Sin prohibiciones»); no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 31 n° 6, zona U-EC3",
+          "razon": "La zona U-EC3 (Art. 31 n° 6) admite Equipamiento Educación «Sin restricciones» y «Sin prohibiciones». Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»); además OGUC art. 2.1.24: los jardines infantiles «se entenderán siempre admitidos en las zonas con usos de suelo residencial y/o en las que se permita cualquiera clase de equipamiento». Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "bar",
+          "permitido": true,
+          "articulo": "Art. 31 n° 6, zona U-EC3",
+          "razon": "La zona U-EC3 (Art. 31 n° 6) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio no tiene actividades prohibidas («Sin prohibiciones»). Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»). Art. 19: son prohibidas las actividades detalladas en cada tabla. La patente de alcoholes (Ley 19.925) es un trámite aparte. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 6, zona U-EC3",
+          "razon": "La zona U-EC3 (Art. 31 n° 6) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio no tiene actividades prohibidas («Sin prohibiciones»); la ordenanza nombra los «locales de venta exclusiva de bebidas alcohólicas» como actividad prohibida solo en las zonas U-Vev2 y ESP-4, y aquí no. Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33). La patente de alcoholes (Ley 19.925) es un trámite aparte, con sus propias distancias. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 31 n° 6, zona U-EC3",
+          "razon": "La zona U-EC3 (Art. 31 n° 6) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio no tiene actividades prohibidas («Sin prohibiciones»); no nombra esta actividad. Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33). Art. 19: son prohibidas las actividades detalladas en cada tabla. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 31 n° 6, zona U-EC3",
+          "razon": "La zona U-EC3 (Art. 31 n° 6) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio no tiene actividades prohibidas («Sin prohibiciones»); no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 31 n° 6, zona U-EC3",
+          "razon": "La zona U-EC3 (Art. 31 n° 6) admite Servicios «Sin restricciones» y «Sin prohibiciones». Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 31 n° 6, zona U-EC3",
+          "razon": "La zona U-EC3 (Art. 31 n° 6) admite Servicios «Sin restricciones» y «Sin prohibiciones». Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio). Con cualquiera de estas clasificaciones queda permitido. Un lavaseco con proceso industrial se rige por el art. 24 (actividades productivas). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 31 n° 6, zona U-EC3",
+          "razon": "La zona U-EC3 (Art. 31 n° 6) admite Servicios «Sin prohibiciones» y Salud «Sin restricciones» con la sola prohibición de «Cementerio y Crematorio». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 6, zona U-EC3",
+          "razon": "La zona U-EC3 (Art. 31 n° 6) admite Servicios «Sin prohibiciones», Salud con la sola prohibición de «Cementerio y Crematorio» y Comercio sin prohibición que la nombre. Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20, equipamientos de salud). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 31 n° 6, zona U-EC3",
+          "razon": "La zona U-EC3 (Art. 31 n° 6) admite Equipamiento Deporte «Sin restricciones» y con la sola prohibición de «Estadio». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»); un gimnasio no es un estadio. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        }
+      ]
+    },
+    {
+      "codigo": "U-EC4",
+      "nombre": "Uso preferente equipamiento 4 (U-EC4)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 31 n° 7, zona U-EC4",
+          "razon": "La zona U-EC4 (Art. 31 n° 7) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Centro de servicio automotor, venta y distribución de gas licuado, leña y carbón, locales de compra y venta de maquinaria y vehículos, discotecas y cabaret y Pub»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Si funciona con baile o espectáculo puede calificar como discoteca, que se prohíbe. Art. 15: 1 estacionamiento por cada 30 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 7, zona U-EC4",
+          "razon": "La zona U-EC4 (Art. 31 n° 7) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Centro de servicio automotor, venta y distribución de gas licuado, leña y carbón, locales de compra y venta de maquinaria y vehículos, discotecas y cabaret y Pub»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 31 n° 7, zona U-EC4",
+          "razon": "La zona U-EC4 (Art. 31 n° 7) admite Equipamiento Educación «Sin restricciones» y «Sin prohibiciones». Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»); además OGUC art. 2.1.24: los jardines infantiles «se entenderán siempre admitidos en las zonas con usos de suelo residencial y/o en las que se permita cualquiera clase de equipamiento». Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "bar",
+          "permitido": "ambiguo",
+          "articulo": "Art. 31 n° 7, zona U-EC4",
+          "razon": "La zona U-EC4 (Art. 31 n° 7) en Comercio prohíbe «Centro de servicio automotor, venta y distribución de gas licuado, leña y carbón, locales de compra y venta de maquinaria y vehículos, discotecas y cabaret y Pub»; no nombra «bares» pero sí «Pub», y la ordenanza no define la diferencia (el art. 32 n° 3.4, zona ESP-4, los lista por separado: «bares, pub»). Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»). Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 7, zona U-EC4",
+          "razon": "La zona U-EC4 (Art. 31 n° 7) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Centro de servicio automotor, venta y distribución de gas licuado, leña y carbón, locales de compra y venta de maquinaria y vehículos, discotecas y cabaret y Pub»; la ordenanza nombra los «locales de venta exclusiva de bebidas alcohólicas» como actividad prohibida solo en las zonas U-Vev2 y ESP-4, y aquí no. Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33). La patente de alcoholes (Ley 19.925) es un trámite aparte, con sus propias distancias. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 31 n° 7, zona U-EC4",
+          "razon": "La zona U-EC4 (Art. 31 n° 7) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Centro de servicio automotor, venta y distribución de gas licuado, leña y carbón, locales de compra y venta de maquinaria y vehículos, discotecas y cabaret y Pub»; no nombra esta actividad. Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33). Art. 19: son prohibidas las actividades detalladas en cada tabla. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 31 n° 7, zona U-EC4",
+          "razon": "La zona U-EC4 (Art. 31 n° 7) admite Comercio con la sola restricción del «Artículo 23» (centros de servicio automotor y estaciones de servicio, que no aplica a este giro) y en Comercio prohíbe «Centro de servicio automotor, venta y distribución de gas licuado, leña y carbón, locales de compra y venta de maquinaria y vehículos, discotecas y cabaret y Pub»; no nombra esta actividad. Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 31 n° 7, zona U-EC4",
+          "razon": "La zona U-EC4 (Art. 31 n° 7) admite Servicios «Sin restricciones» y «Sin prohibiciones». Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 31 n° 7, zona U-EC4",
+          "razon": "La zona U-EC4 (Art. 31 n° 7) admite Servicios «Sin restricciones» y «Sin prohibiciones». Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio). Con cualquiera de estas clasificaciones queda permitido. Un lavaseco con proceso industrial se rige por el art. 24 (actividades productivas). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 31 n° 7, zona U-EC4",
+          "razon": "La zona U-EC4 (Art. 31 n° 7) admite Servicios «Sin prohibiciones» y Salud «Sin restricciones» con la sola prohibición de «Cementerio y Crematorio». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 31 n° 7, zona U-EC4",
+          "razon": "La zona U-EC4 (Art. 31 n° 7) admite Servicios «Sin prohibiciones», Salud con la sola prohibición de «Cementerio y Crematorio» y Comercio sin prohibición que la nombre. Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud). Con cualquiera de estas clasificaciones queda permitido. En cambio de destino, la edificación debe ser aislada o pareada (art. 20, equipamientos de salud). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 31 n° 7, zona U-EC4",
+          "razon": "La zona U-EC4 (Art. 31 n° 7) admite Equipamiento Deporte «Sin restricciones» y con la sola prohibición de «Estadio». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»); un gimnasio no es un estadio. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        }
+      ]
+    },
+    {
+      "codigo": "Z-AA1",
+      "nombre": "Zona de edificación aislada alta (Z-AA1)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.1, zona Z-AA1",
+          "razon": "La zona Z-AA1 (Art. 32 n° 9.1) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Locales de compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares que se desarrollen al aire libre o en recintos abiertos». Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»); no figura entre las actividades prohibidas. Si funciona con baile o espectáculo puede calificar como discoteca, que se prohíbe. Art. 15: 1 estacionamiento por cada 30 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.1, zona Z-AA1",
+          "razon": "La zona Z-AA1 (Art. 32 n° 9.1) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Locales de compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares que se desarrollen al aire libre o en recintos abiertos». Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»); no figura entre las actividades prohibidas. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.1, zona Z-AA1",
+          "razon": "La zona Z-AA1 (Art. 32 n° 9.1) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Locales de compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares que se desarrollen al aire libre o en recintos abiertos». Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "bar",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.1, zona Z-AA1",
+          "razon": "La zona Z-AA1 (Art. 32 n° 9.1) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Locales de compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares que se desarrollen al aire libre o en recintos abiertos». Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»); no figura entre las actividades prohibidas. En esta zona el «Pub» no está prohibido. La patente de alcoholes (Ley 19.925) es un trámite aparte. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.1, zona Z-AA1",
+          "razon": "La zona Z-AA1 (Art. 32 n° 9.1) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Locales de compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares que se desarrollen al aire libre o en recintos abiertos». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33); no figura entre las actividades prohibidas. La patente de alcoholes (Ley 19.925) es un trámite aparte, con sus propias distancias. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.1, zona Z-AA1",
+          "razon": "La zona Z-AA1 (Art. 32 n° 9.1) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Locales de compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares que se desarrollen al aire libre o en recintos abiertos». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.1, zona Z-AA1",
+          "razon": "La zona Z-AA1 (Art. 32 n° 9.1) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Locales de compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares que se desarrollen al aire libre o en recintos abiertos». Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.1, zona Z-AA1",
+          "razon": "La zona Z-AA1 (Art. 32 n° 9.1) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Locales de compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares que se desarrollen al aire libre o en recintos abiertos». Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.1, zona Z-AA1",
+          "razon": "La zona Z-AA1 (Art. 32 n° 9.1) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Locales de compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares que se desarrollen al aire libre o en recintos abiertos». Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio); no figura entre las actividades prohibidas. Un lavaseco con proceso industrial se rige por el art. 24 (actividades productivas). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.1, zona Z-AA1",
+          "razon": "La zona Z-AA1 (Art. 32 n° 9.1) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Locales de compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares que se desarrollen al aire libre o en recintos abiertos». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.1, zona Z-AA1",
+          "razon": "La zona Z-AA1 (Art. 32 n° 9.1) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Locales de compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares que se desarrollen al aire libre o en recintos abiertos». Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20, equipamientos de salud). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.1, zona Z-AA1",
+          "razon": "La zona Z-AA1 (Art. 32 n° 9.1) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Locales de compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares que se desarrollen al aire libre o en recintos abiertos». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        }
+      ]
+    },
+    {
+      "codigo": "Z-AA2",
+      "nombre": "Zona de transición a edificación aislada alta (Z-AA2)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.2, zona Z-AA2",
+          "razon": "La zona Z-AA2 (Art. 32 n° 9.2) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»); no figura entre las actividades prohibidas. Si funciona con baile o espectáculo puede calificar como discoteca, que se prohíbe. Art. 15: 1 estacionamiento por cada 30 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.2, zona Z-AA2",
+          "razon": "La zona Z-AA2 (Art. 32 n° 9.2) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»); no figura entre las actividades prohibidas. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.2, zona Z-AA2",
+          "razon": "La zona Z-AA2 (Art. 32 n° 9.2) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "bar",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.2, zona Z-AA2",
+          "razon": "La zona Z-AA2 (Art. 32 n° 9.2) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»); no figura entre las actividades prohibidas. En esta zona el «Pub» no está prohibido. La patente de alcoholes (Ley 19.925) es un trámite aparte. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.2, zona Z-AA2",
+          "razon": "La zona Z-AA2 (Art. 32 n° 9.2) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33); no figura entre las actividades prohibidas. La patente de alcoholes (Ley 19.925) es un trámite aparte, con sus propias distancias. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.2, zona Z-AA2",
+          "razon": "La zona Z-AA2 (Art. 32 n° 9.2) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.2, zona Z-AA2",
+          "razon": "La zona Z-AA2 (Art. 32 n° 9.2) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.2, zona Z-AA2",
+          "razon": "La zona Z-AA2 (Art. 32 n° 9.2) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.2, zona Z-AA2",
+          "razon": "La zona Z-AA2 (Art. 32 n° 9.2) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio); no figura entre las actividades prohibidas. Un lavaseco con proceso industrial se rige por el art. 24 (actividades productivas). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.2, zona Z-AA2",
+          "razon": "La zona Z-AA2 (Art. 32 n° 9.2) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.2, zona Z-AA2",
+          "razon": "La zona Z-AA2 (Art. 32 n° 9.2) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20, equipamientos de salud). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.2, zona Z-AA2",
+          "razon": "La zona Z-AA2 (Art. 32 n° 9.2) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        }
+      ]
+    },
+    {
+      "codigo": "Z-AA+CB/CM",
+      "nombre": "Zona de edificación aislada alta con continuidad baja y media (Z-AA+CB/CM)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.3, zona Z-AA+CB/CM",
+          "razon": "La zona Z-AA+CB/CM (Art. 32 n° 9.3) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»); no figura entre las actividades prohibidas. Si funciona con baile o espectáculo puede calificar como discoteca, que se prohíbe. Art. 15: 1 estacionamiento por cada 30 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.3, zona Z-AA+CB/CM",
+          "razon": "La zona Z-AA+CB/CM (Art. 32 n° 9.3) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»); no figura entre las actividades prohibidas. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.3, zona Z-AA+CB/CM",
+          "razon": "La zona Z-AA+CB/CM (Art. 32 n° 9.3) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "bar",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.3, zona Z-AA+CB/CM",
+          "razon": "La zona Z-AA+CB/CM (Art. 32 n° 9.3) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»); no figura entre las actividades prohibidas. En esta zona el «Pub» no está prohibido. La patente de alcoholes (Ley 19.925) es un trámite aparte. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.3, zona Z-AA+CB/CM",
+          "razon": "La zona Z-AA+CB/CM (Art. 32 n° 9.3) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33); no figura entre las actividades prohibidas. La patente de alcoholes (Ley 19.925) es un trámite aparte, con sus propias distancias. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.3, zona Z-AA+CB/CM",
+          "razon": "La zona Z-AA+CB/CM (Art. 32 n° 9.3) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.3, zona Z-AA+CB/CM",
+          "razon": "La zona Z-AA+CB/CM (Art. 32 n° 9.3) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.3, zona Z-AA+CB/CM",
+          "razon": "La zona Z-AA+CB/CM (Art. 32 n° 9.3) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.3, zona Z-AA+CB/CM",
+          "razon": "La zona Z-AA+CB/CM (Art. 32 n° 9.3) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio); no figura entre las actividades prohibidas. Un lavaseco con proceso industrial se rige por el art. 24 (actividades productivas). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.3, zona Z-AA+CB/CM",
+          "razon": "La zona Z-AA+CB/CM (Art. 32 n° 9.3) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.3, zona Z-AA+CB/CM",
+          "razon": "La zona Z-AA+CB/CM (Art. 32 n° 9.3) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20, equipamientos de salud). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.3, zona Z-AA+CB/CM",
+          "razon": "La zona Z-AA+CB/CM (Art. 32 n° 9.3) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        }
+      ]
+    },
+    {
+      "codigo": "Z-AA+CM",
+      "nombre": "Zona de edificación aislada alta con continuidad media (Z-AA+CM)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.4, zona Z-AA+CM",
+          "razon": "La zona Z-AA+CM (Art. 32 n° 9.4) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile». Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»); no figura entre las actividades prohibidas. Si funciona con baile o espectáculo puede calificar como discoteca, que se prohíbe. Art. 15: 1 estacionamiento por cada 30 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.4, zona Z-AA+CM",
+          "razon": "La zona Z-AA+CM (Art. 32 n° 9.4) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile». Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»); no figura entre las actividades prohibidas. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.4, zona Z-AA+CM",
+          "razon": "La zona Z-AA+CM (Art. 32 n° 9.4) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile». Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "bar",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.4, zona Z-AA+CM",
+          "razon": "La zona Z-AA+CM (Art. 32 n° 9.4) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile». Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»); no figura entre las actividades prohibidas. En esta zona el «Pub» no está prohibido. La patente de alcoholes (Ley 19.925) es un trámite aparte. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.4, zona Z-AA+CM",
+          "razon": "La zona Z-AA+CM (Art. 32 n° 9.4) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33); no figura entre las actividades prohibidas. La patente de alcoholes (Ley 19.925) es un trámite aparte, con sus propias distancias. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.4, zona Z-AA+CM",
+          "razon": "La zona Z-AA+CM (Art. 32 n° 9.4) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.4, zona Z-AA+CM",
+          "razon": "La zona Z-AA+CM (Art. 32 n° 9.4) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile». Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.4, zona Z-AA+CM",
+          "razon": "La zona Z-AA+CM (Art. 32 n° 9.4) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile». Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.4, zona Z-AA+CM",
+          "razon": "La zona Z-AA+CM (Art. 32 n° 9.4) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile». Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio); no figura entre las actividades prohibidas. Un lavaseco con proceso industrial se rige por el art. 24 (actividades productivas). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.4, zona Z-AA+CM",
+          "razon": "La zona Z-AA+CM (Art. 32 n° 9.4) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.4, zona Z-AA+CM",
+          "razon": "La zona Z-AA+CM (Art. 32 n° 9.4) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile». Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20, equipamientos de salud). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.4, zona Z-AA+CM",
+          "razon": "La zona Z-AA+CM (Art. 32 n° 9.4) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        }
+      ]
+    },
+    {
+      "codigo": "Z-AM",
+      "nombre": "Zona de edificación aislada de altura media (Z-AM)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.5, zona Z-AM",
+          "razon": "La zona Z-AM (Art. 32 n° 9.5) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Edificios de estacionamientos». Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»); no figura entre las actividades prohibidas. Si funciona con baile o espectáculo puede calificar como discoteca, que se prohíbe. Art. 15: 1 estacionamiento por cada 30 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.5, zona Z-AM",
+          "razon": "La zona Z-AM (Art. 32 n° 9.5) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Edificios de estacionamientos». Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»); no figura entre las actividades prohibidas. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.5, zona Z-AM",
+          "razon": "La zona Z-AM (Art. 32 n° 9.5) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Edificios de estacionamientos». Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "bar",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.5, zona Z-AM",
+          "razon": "La zona Z-AM (Art. 32 n° 9.5) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Edificios de estacionamientos». Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»); no figura entre las actividades prohibidas. En esta zona el «Pub» no está prohibido. La patente de alcoholes (Ley 19.925) es un trámite aparte. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.5, zona Z-AM",
+          "razon": "La zona Z-AM (Art. 32 n° 9.5) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Edificios de estacionamientos». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33); no figura entre las actividades prohibidas. La patente de alcoholes (Ley 19.925) es un trámite aparte, con sus propias distancias. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.5, zona Z-AM",
+          "razon": "La zona Z-AM (Art. 32 n° 9.5) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Edificios de estacionamientos». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.5, zona Z-AM",
+          "razon": "La zona Z-AM (Art. 32 n° 9.5) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Edificios de estacionamientos». Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.5, zona Z-AM",
+          "razon": "La zona Z-AM (Art. 32 n° 9.5) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Edificios de estacionamientos». Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.5, zona Z-AM",
+          "razon": "La zona Z-AM (Art. 32 n° 9.5) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Edificios de estacionamientos». Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio); no figura entre las actividades prohibidas. Un lavaseco con proceso industrial se rige por el art. 24 (actividades productivas). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.5, zona Z-AM",
+          "razon": "La zona Z-AM (Art. 32 n° 9.5) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Edificios de estacionamientos». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.5, zona Z-AM",
+          "razon": "La zona Z-AM (Art. 32 n° 9.5) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Edificios de estacionamientos». Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20, equipamientos de salud). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 32 n° 9.5, zona Z-AM",
+          "razon": "La zona Z-AM (Art. 32 n° 9.5) declara permitidos «Todos los no señalados como prohibidos en el artículo 32, numeral 9, letra B)»; esa letra B prohíbe en Comercio «Compra-venta y exhibición de automóviles, buses, camiones, maquinarias y similares, plantas de revisión técnica, recintos para estacionamientos en superficie, Cementerios y crematorios, discotecas y salas de baile»; en esta zona se prohíben además «Terminales de transporte terrestre» y «Edificios de estacionamientos». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-1",
+      "nombre": "Zona especial manzana cívica (ESP-1)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.1, zona ESP-1",
+          "razon": "La zona ESP-1 (Art. 32 n° 3.1, manzana cívica) admite Comercio, Educación, Salud, Servicios y Deporte «Sin restricciones»; prohíbe en Comercio «Compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo), Discotecas y salas de baile», en Salud «Cementerio y crematorio» y en Deporte y Servicios «Sin prohibiciones». Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»); no figura entre las actividades prohibidas. Si funciona con baile o espectáculo puede calificar como discoteca, que se prohíbe. Art. 15: 1 estacionamiento por cada 30 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.1, zona ESP-1",
+          "razon": "La zona ESP-1 (Art. 32 n° 3.1, manzana cívica) admite Comercio, Educación, Salud, Servicios y Deporte «Sin restricciones»; prohíbe en Comercio «Compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo), Discotecas y salas de baile», en Salud «Cementerio y crematorio» y en Deporte y Servicios «Sin prohibiciones». Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»); no figura entre las actividades prohibidas. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.1, zona ESP-1",
+          "razon": "La zona ESP-1 (Art. 32 n° 3.1, manzana cívica) admite Comercio, Educación, Salud, Servicios y Deporte «Sin restricciones»; prohíbe en Comercio «Compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo), Discotecas y salas de baile», en Salud «Cementerio y crematorio» y en Deporte y Servicios «Sin prohibiciones». Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "bar",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.1, zona ESP-1",
+          "razon": "La zona ESP-1 (Art. 32 n° 3.1, manzana cívica) admite Comercio, Educación, Salud, Servicios y Deporte «Sin restricciones»; prohíbe en Comercio «Compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo), Discotecas y salas de baile», en Salud «Cementerio y crematorio» y en Deporte y Servicios «Sin prohibiciones». Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»); no figura entre las actividades prohibidas. La patente de alcoholes (Ley 19.925) es un trámite aparte. Art. 15: «fuentes de soda y bares» exigen 1 estacionamiento por cada 15 m² útiles. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.1, zona ESP-1",
+          "razon": "La zona ESP-1 (Art. 32 n° 3.1, manzana cívica) admite Comercio, Educación, Salud, Servicios y Deporte «Sin restricciones»; prohíbe en Comercio «Compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo), Discotecas y salas de baile», en Salud «Cementerio y crematorio» y en Deporte y Servicios «Sin prohibiciones». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33); no figura entre las actividades prohibidas. La patente de alcoholes (Ley 19.925) es un trámite aparte, con sus propias distancias. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.1, zona ESP-1",
+          "razon": "La zona ESP-1 (Art. 32 n° 3.1, manzana cívica) admite Comercio, Educación, Salud, Servicios y Deporte «Sin restricciones»; prohíbe en Comercio «Compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo), Discotecas y salas de baile», en Salud «Cementerio y crematorio» y en Deporte y Servicios «Sin prohibiciones». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.1, zona ESP-1",
+          "razon": "La zona ESP-1 (Art. 32 n° 3.1, manzana cívica) admite Comercio, Educación, Salud, Servicios y Deporte «Sin restricciones»; prohíbe en Comercio «Compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo), Discotecas y salas de baile», en Salud «Cementerio y crematorio» y en Deporte y Servicios «Sin prohibiciones». Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.1, zona ESP-1",
+          "razon": "La zona ESP-1 (Art. 32 n° 3.1, manzana cívica) admite Comercio, Educación, Salud, Servicios y Deporte «Sin restricciones»; prohíbe en Comercio «Compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo), Discotecas y salas de baile», en Salud «Cementerio y crematorio» y en Deporte y Servicios «Sin prohibiciones». Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.1, zona ESP-1",
+          "razon": "La zona ESP-1 (Art. 32 n° 3.1, manzana cívica) admite Comercio, Educación, Salud, Servicios y Deporte «Sin restricciones»; prohíbe en Comercio «Compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo), Discotecas y salas de baile», en Salud «Cementerio y crematorio» y en Deporte y Servicios «Sin prohibiciones». Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio); no figura entre las actividades prohibidas. Un lavaseco con proceso industrial se rige por el art. 24 (actividades productivas). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.1, zona ESP-1",
+          "razon": "La zona ESP-1 (Art. 32 n° 3.1, manzana cívica) admite Comercio, Educación, Salud, Servicios y Deporte «Sin restricciones»; prohíbe en Comercio «Compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo), Discotecas y salas de baile», en Salud «Cementerio y crematorio» y en Deporte y Servicios «Sin prohibiciones». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.1, zona ESP-1",
+          "razon": "La zona ESP-1 (Art. 32 n° 3.1, manzana cívica) admite Comercio, Educación, Salud, Servicios y Deporte «Sin restricciones»; prohíbe en Comercio «Compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo), Discotecas y salas de baile», en Salud «Cementerio y crematorio» y en Deporte y Servicios «Sin prohibiciones». Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud); no figura entre las actividades prohibidas. En cambio de destino, la edificación debe ser aislada o pareada (art. 20, equipamientos de salud). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.1, zona ESP-1",
+          "razon": "La zona ESP-1 (Art. 32 n° 3.1, manzana cívica) admite Comercio, Educación, Salud, Servicios y Deporte «Sin restricciones»; prohíbe en Comercio «Compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo), Discotecas y salas de baile», en Salud «Cementerio y crematorio» y en Deporte y Servicios «Sin prohibiciones». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»); no figura entre las actividades prohibidas. Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-2",
+      "nombre": "Zona especial terrenos consultorio y hospital (ESP-2)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.2, zona ESP-2",
+          "razon": "La zona ESP-2 (Art. 32 n° 3.2, terrenos del consultorio y hospital) solo lista «Equipamiento Salud Sin restricciones» como uso permitido, sin decir que se prohíban los demás usos; esta actividad (Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.2, zona ESP-2",
+          "razon": "La zona ESP-2 (Art. 32 n° 3.2, terrenos del consultorio y hospital) solo lista «Equipamiento Salud Sin restricciones» como uso permitido, sin decir que se prohíban los demás usos; esta actividad (Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.2, zona ESP-2",
+          "razon": "La zona ESP-2 (Art. 32 n° 3.2, terrenos del consultorio y hospital) solo lista «Equipamiento Salud Sin restricciones» como uso permitido, sin decir que se prohíban los demás usos; esta actividad (Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "bar",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.2, zona ESP-2",
+          "razon": "La zona ESP-2 (Art. 32 n° 3.2, terrenos del consultorio y hospital) solo lista «Equipamiento Salud Sin restricciones» como uso permitido, sin decir que se prohíban los demás usos; esta actividad (Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.2, zona ESP-2",
+          "razon": "La zona ESP-2 (Art. 32 n° 3.2, terrenos del consultorio y hospital) solo lista «Equipamiento Salud Sin restricciones» como uso permitido, sin decir que se prohíban los demás usos; esta actividad (Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.2, zona ESP-2",
+          "razon": "La zona ESP-2 (Art. 32 n° 3.2, terrenos del consultorio y hospital) solo lista «Equipamiento Salud Sin restricciones» como uso permitido, sin decir que se prohíban los demás usos; esta actividad (Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.2, zona ESP-2",
+          "razon": "La zona ESP-2 (Art. 32 n° 3.2, terrenos del consultorio y hospital) solo lista «Equipamiento Salud Sin restricciones» como uso permitido, sin decir que se prohíban los demás usos; esta actividad (Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.2, zona ESP-2",
+          "razon": "La zona ESP-2 (Art. 32 n° 3.2, terrenos del consultorio y hospital) solo lista «Equipamiento Salud Sin restricciones» como uso permitido, sin decir que se prohíban los demás usos; esta actividad (Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.2, zona ESP-2",
+          "razon": "La zona ESP-2 (Art. 32 n° 3.2, terrenos del consultorio y hospital) solo lista «Equipamiento Salud Sin restricciones» como uso permitido, sin decir que se prohíban los demás usos; esta actividad (Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.2, zona ESP-2",
+          "razon": "La zona ESP-2 (Art. 32 n° 3.2, terrenos del consultorio y hospital) solo lista «Equipamiento Salud Sin restricciones» como uso permitido, sin decir que se prohíban los demás usos; esta actividad (Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": false,
+          "articulo": "Art. 32 n° 3.2, zona ESP-2",
+          "razon": "La zona ESP-2 (Art. 32 n° 3.2, terrenos del consultorio y hospital) admite Equipamiento Salud «Sin restricciones» y prohíbe «Clínica Veterinaria, cementerios y crematorio»."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.2, zona ESP-2",
+          "razon": "La zona ESP-2 (Art. 32 n° 3.2, terrenos del consultorio y hospital) solo lista «Equipamiento Salud Sin restricciones» como uso permitido, sin decir que se prohíban los demás usos; esta actividad (Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-3",
+      "nombre": "Zona especial terrenos Congregación Salesiana - Lo Cañas (ESP-3)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": false,
+          "articulo": "Art. 32 n° 3.3, zona ESP-3",
+          "razon": "La zona ESP-3 (Art. 32 n° 3.3, terrenos Congregación Salesiana) solo permite Culto y Cultura, Educación y Áreas verdes y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»): no está indicado."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": false,
+          "articulo": "Art. 32 n° 3.3, zona ESP-3",
+          "razon": "La zona ESP-3 (Art. 32 n° 3.3, terrenos Congregación Salesiana) solo permite Culto y Cultura, Educación y Áreas verdes y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»): no está indicado."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.3, zona ESP-3",
+          "razon": "La zona ESP-3 (Art. 32 n° 3.3, terrenos Congregación Salesiana) admite Equipamiento Educación «Sin restricciones» y «Sin prohibiciones». Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»). Predio: estacionamientos (art. 15), escala de equipamiento según la vía (OGUC 2.1.36) y regla del 70% del predio (art. 28)."
+        },
+        {
+          "giro": "bar",
+          "permitido": false,
+          "articulo": "Art. 32 n° 3.3, zona ESP-3",
+          "razon": "La zona ESP-3 (Art. 32 n° 3.3, terrenos Congregación Salesiana) solo permite Culto y Cultura, Educación y Áreas verdes y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»): no está indicado."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": false,
+          "articulo": "Art. 32 n° 3.3, zona ESP-3",
+          "razon": "La zona ESP-3 (Art. 32 n° 3.3, terrenos Congregación Salesiana) solo permite Culto y Cultura, Educación y Áreas verdes y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33): no está indicado."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": false,
+          "articulo": "Art. 32 n° 3.3, zona ESP-3",
+          "razon": "La zona ESP-3 (Art. 32 n° 3.3, terrenos Congregación Salesiana) solo permite Culto y Cultura, Educación y Áreas verdes y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33): no está indicado."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": false,
+          "articulo": "Art. 32 n° 3.3, zona ESP-3",
+          "razon": "La zona ESP-3 (Art. 32 n° 3.3, terrenos Congregación Salesiana) solo permite Culto y Cultura, Educación y Áreas verdes y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»): no está indicado."
+        },
+        {
+          "giro": "oficina",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.3, zona ESP-3",
+          "razon": "La zona ESP-3 (Art. 32 n° 3.3, terrenos Congregación Salesiana) solo permite Culto y Cultura, Educación y Áreas verdes y dice «Se prohíben todos los usos no indicados como permitidos»; pero la OGUC art. 2.1.33 dice que los servicios artesanales y profesionales «se entenderán siempre incluidos en cualquier uso de suelo destinado a equipamiento». Las dos reglas chocan. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.3, zona ESP-3",
+          "razon": "La zona ESP-3 (Art. 32 n° 3.3, terrenos Congregación Salesiana) solo permite Culto y Cultura, Educación y Áreas verdes y dice «Se prohíben todos los usos no indicados como permitidos»; pero la OGUC art. 2.1.33 dice que los servicios artesanales y profesionales «se entenderán siempre incluidos en cualquier uso de suelo destinado a equipamiento». Las dos reglas chocan. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": false,
+          "articulo": "Art. 32 n° 3.3, zona ESP-3",
+          "razon": "La zona ESP-3 (Art. 32 n° 3.3, terrenos Congregación Salesiana) solo permite Culto y Cultura, Educación y Áreas verdes y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»): no está indicado."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": false,
+          "articulo": "Art. 32 n° 3.3, zona ESP-3",
+          "razon": "La zona ESP-3 (Art. 32 n° 3.3, terrenos Congregación Salesiana) solo permite Culto y Cultura, Educación y Áreas verdes y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud): no está indicado."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": false,
+          "articulo": "Art. 32 n° 3.3, zona ESP-3",
+          "razon": "La zona ESP-3 (Art. 32 n° 3.3, terrenos Congregación Salesiana) solo permite Culto y Cultura, Educación y Áreas verdes y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»): no está indicado."
+        }
+      ]
+    },
+    {
+      "codigo": "ESP-4",
+      "nombre": "Zona especial Precordillera (ESP-4)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": false,
+          "articulo": "Art. 32 n° 3.4, zona ESP-4",
+          "razon": "La zona ESP-4 (Art. 32 n° 3.4, Precordillera) prohíbe en Comercio «restaurant» (lista: «Grandes tiendas, centros comerciales, strip center, supermercados, ferias libres, locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas licuado, carbón o leña, plantas de revisión técnica y centro de servicio automotor, compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo) locales de venta exclusiva de bebidas alcohólicas, recinto de estacionamiento, restaurant, discotecas, cabaret, bares, pub y centros de eventos»). Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.4, zona ESP-4",
+          "razon": "La zona ESP-4 (Art. 32 n° 3.4, Precordillera) prohíbe «restaurant» y «bares» pero no nombra cafeterías ni fuentes de soda, que la OGUC lista junto a ellos. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.4, zona ESP-4",
+          "razon": "La zona ESP-4 (Art. 32 n° 3.4, Precordillera) lista como usos permitidos solo «Comercio», «Culto y Cultura», «Deporte», «Esparcimiento» y «Áreas verdes», sin decir que se prohíban los demás; esta actividad (Equipamiento de Educación (OGUC art. 2.1.33: educación «prebásica»)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "bar",
+          "permitido": false,
+          "articulo": "Art. 32 n° 3.4, zona ESP-4",
+          "razon": "La zona ESP-4 (Art. 32 n° 3.4, Precordillera) prohíbe en Comercio «bares» (lista: «Grandes tiendas, centros comerciales, strip center, supermercados, ferias libres, locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas licuado, carbón o leña, plantas de revisión técnica y centro de servicio automotor, compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo) locales de venta exclusiva de bebidas alcohólicas, recinto de estacionamiento, restaurant, discotecas, cabaret, bares, pub y centros de eventos»). Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": false,
+          "articulo": "Art. 32 n° 3.4, zona ESP-4",
+          "razon": "La zona ESP-4 (Art. 32 n° 3.4, Precordillera) prohíbe en Comercio los «locales de venta exclusiva de bebidas alcohólicas»."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.4, zona ESP-4",
+          "razon": "La zona ESP-4 (Art. 32 n° 3.4, Precordillera) admite Comercio «Sin restricciones»; entre las actividades prohibidas («Grandes tiendas, centros comerciales, strip center, supermercados, ferias libres, locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas licuado, carbón o leña, plantas de revisión técnica y centro de servicio automotor, compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo) locales de venta exclusiva de bebidas alcohólicas, recinto de estacionamiento, restaurant, discotecas, cabaret, bares, pub y centros de eventos») no figura esta. Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33). Art. 19: son prohibidas las actividades detalladas en cada tabla. Subdivisión predial mínima de 1 há (art. 32 n° 3.4); estacionamientos (art. 15)."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "articulo": "Art. 32 n° 3.4, zona ESP-4",
+          "razon": "La zona ESP-4 (Art. 32 n° 3.4, Precordillera) admite Comercio «Sin restricciones»; entre las actividades prohibidas («Grandes tiendas, centros comerciales, strip center, supermercados, ferias libres, locales de compra y venta de maquinaria y vehículos, de venta y distribución de gas licuado, carbón o leña, plantas de revisión técnica y centro de servicio automotor, compraventa de vehículos motorizados y afines (repuestos y servicios al vehículo) locales de venta exclusiva de bebidas alcohólicas, recinto de estacionamiento, restaurant, discotecas, cabaret, bares, pub y centros de eventos») no figura esta. Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»). Art. 19: son prohibidas las actividades detalladas en cada tabla. Subdivisión predial mínima de 1 há (art. 32 n° 3.4); estacionamientos (art. 15)."
+        },
+        {
+          "giro": "oficina",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.4, zona ESP-4",
+          "razon": "La zona ESP-4 (Art. 32 n° 3.4, Precordillera) lista como usos permitidos solo «Comercio», «Culto y Cultura», «Deporte», «Esparcimiento» y «Áreas verdes», sin decir que se prohíban los demás; esta actividad (Equipamiento de Servicios (OGUC art. 2.1.33: «oficinas»)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.4, zona ESP-4",
+          "razon": "La zona ESP-4 (Art. 32 n° 3.4, Precordillera) lista como usos permitidos solo «Comercio», «Culto y Cultura», «Deporte», «Esparcimiento» y «Áreas verdes», sin decir que se prohíban los demás; esta actividad (Equipamiento de Servicios o de Comercio (peluquerías y lavasecos no se nombran en la OGUC; entran como servicio artesanal o comercio de servicio)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.4, zona ESP-4",
+          "razon": "La zona ESP-4 (Art. 32 n° 3.4, Precordillera) lista como usos permitidos solo «Comercio», «Culto y Cultura», «Deporte», «Esparcimiento» y «Áreas verdes», sin decir que se prohíban los demás; esta actividad (Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.4, zona ESP-4",
+          "razon": "La zona ESP-4 (Art. 32 n° 3.4, Precordillera) lista como usos permitidos solo «Comercio», «Culto y Cultura», «Deporte», «Esparcimiento» y «Áreas verdes», sin decir que se prohíban los demás; esta actividad (Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud)) no figura. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 3.4, zona ESP-4",
+          "razon": "La zona ESP-4 (Art. 32 n° 3.4, Precordillera) admite Deporte pero prohíbe «Estadio, centros y clubes deportivos, sauna, baños turcos»; un gimnasio no se nombra y la OGUC art. 2.1.33 lo lista junto a los «centros y clubes deportivos». Se deriva a la DOM (Dirección de Obras Municipales)."
+        }
+      ]
+    },
+    {
+      "codigo": "AV1.1",
+      "nombre": "Parque intercomunal Isabel Riquelme (AV1.1)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.1, zona AV1.1",
+          "razon": "La zona AV1.1 (Art. 32 n° 1.1) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»): no está indicado."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.1, zona AV1.1",
+          "razon": "La zona AV1.1 (Art. 32 n° 1.1) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»): no está indicado."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 1.1, zona AV1.1",
+          "razon": "La zona AV1.1 (Art. 32 n° 1.1) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos»; la OGUC (art. 2.1.24 y 2.1.33) admite siempre jardines infantiles y servicios artesanales o profesionales donde haya equipamiento, y las dos reglas chocan. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "bar",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.1, zona AV1.1",
+          "razon": "La zona AV1.1 (Art. 32 n° 1.1) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»): no está indicado."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.1, zona AV1.1",
+          "razon": "La zona AV1.1 (Art. 32 n° 1.1) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33): no está indicado."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.1, zona AV1.1",
+          "razon": "La zona AV1.1 (Art. 32 n° 1.1) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33): no está indicado."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.1, zona AV1.1",
+          "razon": "La zona AV1.1 (Art. 32 n° 1.1) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»): no está indicado."
+        },
+        {
+          "giro": "oficina",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 1.1, zona AV1.1",
+          "razon": "La zona AV1.1 (Art. 32 n° 1.1) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos»; la OGUC (art. 2.1.24 y 2.1.33) admite siempre jardines infantiles y servicios artesanales o profesionales donde haya equipamiento, y las dos reglas chocan. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 1.1, zona AV1.1",
+          "razon": "La zona AV1.1 (Art. 32 n° 1.1) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos»; la OGUC (art. 2.1.24 y 2.1.33) admite siempre jardines infantiles y servicios artesanales o profesionales donde haya equipamiento, y las dos reglas chocan. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.1, zona AV1.1",
+          "razon": "La zona AV1.1 (Art. 32 n° 1.1) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»): no está indicado."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.1, zona AV1.1",
+          "razon": "La zona AV1.1 (Art. 32 n° 1.1) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud): no está indicado."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.1, zona AV1.1",
+          "razon": "La zona AV1.1 (Art. 32 n° 1.1) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»): no está indicado."
+        }
+      ]
+    },
+    {
+      "codigo": "AV2",
+      "nombre": "Cerros isla (AV2)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.2, zona AV2",
+          "razon": "La zona AV2 (Art. 32 n° 1.2) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»): no está indicado."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.2, zona AV2",
+          "razon": "La zona AV2 (Art. 32 n° 1.2) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»): no está indicado."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 1.2, zona AV2",
+          "razon": "La zona AV2 (Art. 32 n° 1.2) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos»; la OGUC (art. 2.1.24 y 2.1.33) admite siempre jardines infantiles y servicios artesanales o profesionales donde haya equipamiento, y las dos reglas chocan. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "bar",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.2, zona AV2",
+          "razon": "La zona AV2 (Art. 32 n° 1.2) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»): no está indicado."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.2, zona AV2",
+          "razon": "La zona AV2 (Art. 32 n° 1.2) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33): no está indicado."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.2, zona AV2",
+          "razon": "La zona AV2 (Art. 32 n° 1.2) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33): no está indicado."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.2, zona AV2",
+          "razon": "La zona AV2 (Art. 32 n° 1.2) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»): no está indicado."
+        },
+        {
+          "giro": "oficina",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 1.2, zona AV2",
+          "razon": "La zona AV2 (Art. 32 n° 1.2) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos»; la OGUC (art. 2.1.24 y 2.1.33) admite siempre jardines infantiles y servicios artesanales o profesionales donde haya equipamiento, y las dos reglas chocan. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 1.2, zona AV2",
+          "razon": "La zona AV2 (Art. 32 n° 1.2) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos»; la OGUC (art. 2.1.24 y 2.1.33) admite siempre jardines infantiles y servicios artesanales o profesionales donde haya equipamiento, y las dos reglas chocan. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.2, zona AV2",
+          "razon": "La zona AV2 (Art. 32 n° 1.2) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»): no está indicado."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.2, zona AV2",
+          "razon": "La zona AV2 (Art. 32 n° 1.2) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud): no está indicado."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.2, zona AV2",
+          "razon": "La zona AV2 (Art. 32 n° 1.2) solo permite áreas verdes, deporte y recreación, culto, cultura, científico, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»): no está indicado."
+        }
+      ]
+    },
+    {
+      "codigo": "AV4",
+      "nombre": "Avenidas parque (AV4)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.4, zona AV4",
+          "razon": "La zona AV4 (Art. 32 n° 1.4) solo permite áreas verdes, deporte y recreación vecinal al aire libre, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «restaurantes, fuentes de soda, bares, discotecas, y similares»; el art. 15 de la ordenanza también la ubica en Comercio como «Restaurante»): no está indicado."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.4, zona AV4",
+          "razon": "La zona AV4 (Art. 32 n° 1.4) solo permite áreas verdes, deporte y recreación vecinal al aire libre, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «fuentes de soda»; art. 15 de la ordenanza: «fuentes de soda y bares»): no está indicado."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 1.4, zona AV4",
+          "razon": "La zona AV4 (Art. 32 n° 1.4) solo permite áreas verdes, deporte y recreación vecinal al aire libre, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos»; la OGUC (art. 2.1.24 y 2.1.33) admite siempre jardines infantiles y servicios artesanales o profesionales donde haya equipamiento, y las dos reglas chocan. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "bar",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.4, zona AV4",
+          "razon": "La zona AV4 (Art. 32 n° 1.4) solo permite áreas verdes, deporte y recreación vecinal al aire libre, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «bares»; art. 15 de la ordenanza: «fuentes de soda y bares»): no está indicado."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.4, zona AV4",
+          "razon": "La zona AV4 (Art. 32 n° 1.4) solo permite áreas verdes, deporte y recreación vecinal al aire libre, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33): no está indicado."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.4, zona AV4",
+          "razon": "La zona AV4 (Art. 32 n° 1.4) solo permite áreas verdes, deporte y recreación vecinal al aire libre, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (compraventa de mercaderías, OGUC art. 2.1.33): no está indicado."
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.4, zona AV4",
+          "razon": "La zona AV4 (Art. 32 n° 1.4) solo permite áreas verdes, deporte y recreación vecinal al aire libre, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Comercio (OGUC art. 2.1.33: «centros y locales comerciales»): no está indicado."
+        },
+        {
+          "giro": "oficina",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 1.4, zona AV4",
+          "razon": "La zona AV4 (Art. 32 n° 1.4) solo permite áreas verdes, deporte y recreación vecinal al aire libre, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos»; la OGUC (art. 2.1.24 y 2.1.33) admite siempre jardines infantiles y servicios artesanales o profesionales donde haya equipamiento, y las dos reglas chocan. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": "ambiguo",
+          "articulo": "Art. 32 n° 1.4, zona AV4",
+          "razon": "La zona AV4 (Art. 32 n° 1.4) solo permite áreas verdes, deporte y recreación vecinal al aire libre, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos»; la OGUC (art. 2.1.24 y 2.1.33) admite siempre jardines infantiles y servicios artesanales o profesionales donde haya equipamiento, y las dos reglas chocan. Se deriva a la DOM (Dirección de Obras Municipales)."
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.4, zona AV4",
+          "razon": "La zona AV4 (Art. 32 n° 1.4) solo permite áreas verdes, deporte y recreación vecinal al aire libre, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Servicios (OGUC art. 2.1.33: «centros médicos o dentales») o de Salud («policlínicos, consultorios»): no está indicado."
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.4, zona AV4",
+          "razon": "La zona AV4 (Art. 32 n° 1.4) solo permite áreas verdes, deporte y recreación vecinal al aire libre, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Salud (la propia ordenanza la trata así: la zona ESP-2, art. 32 n° 3.2, prohíbe «Clínica Veterinaria» dentro de Salud): no está indicado."
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": false,
+          "articulo": "Art. 32 n° 1.4, zona AV4",
+          "razon": "La zona AV4 (Art. 32 n° 1.4) solo permite áreas verdes, deporte y recreación vecinal al aire libre, esparcimiento y turismo al aire libre y dice «Se prohíben todos los usos no indicados como permitidos». Equipamiento de Deporte (OGUC art. 2.1.33: «gimnasios»): no está indicado."
+        }
+      ]
+    }
+  ]
+}

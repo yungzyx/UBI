@@ -1,0 +1,859 @@
+{
+  "comuna": "La Florida",
+  "consultaOverpass": "[out:json][timeout:60];\nrel[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"name\"=\"La Florida\"][\"dpachile:id\"=\"13110\"]->.r;\n.r map_to_area->.a;\n(\n  nwr[\"name\"~\"^(Mall Plaza Vespucio|Mall Florida Center|Parque Mahuida|Parque Brasil|Estadio Municipal de La Florida|Plaza de La Florida)$\"](area.a);\n  nwr[\"place\"~\"^(neighbourhood|quarter)$\"](area.a);\n);\nout center tags;",
+  "lugares": [
+    {
+      "id": "node/253295159",
+      "nombre": "Metro Mirador",
+      "tipo": "metro",
+      "lng": -70.605915,
+      "lat": -33.513303,
+      "alias": [
+        "metro mirador",
+        "estacion mirador",
+        "estacion de metro mirador",
+        "estacion del metro mirador"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:56:50Z"
+      }
+    },
+    {
+      "id": "node/253295163",
+      "nombre": "Metro Pedrero",
+      "tipo": "metro",
+      "lng": -70.612447,
+      "lat": -33.50795,
+      "alias": [
+        "metro pedrero",
+        "estacion pedrero",
+        "estacion de metro pedrero",
+        "estacion del metro pedrero"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:56:50Z"
+      }
+    },
+    {
+      "id": "node/256374127",
+      "nombre": "Metro Macul",
+      "tipo": "metro",
+      "lng": -70.590047,
+      "lat": -33.509238,
+      "alias": [
+        "metro macul",
+        "estacion macul",
+        "estacion de metro macul",
+        "estacion del metro macul"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:56:50Z"
+      }
+    },
+    {
+      "id": "node/256377241",
+      "nombre": "Metro Rojas Magallanes",
+      "tipo": "metro",
+      "lng": -70.592697,
+      "lat": -33.536107,
+      "alias": [
+        "metro rojas magallanes",
+        "estacion rojas magallanes",
+        "estacion de metro rojas magallanes",
+        "estacion del metro rojas magallanes"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:56:50Z"
+      }
+    },
+    {
+      "id": "node/256377430",
+      "nombre": "Metro Trinidad",
+      "tipo": "metro",
+      "lng": -70.588103,
+      "lat": -33.546294,
+      "alias": [
+        "metro trinidad",
+        "estacion trinidad",
+        "estacion de metro trinidad",
+        "estacion del metro trinidad"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:56:50Z"
+      }
+    },
+    {
+      "id": "node/256377970",
+      "nombre": "Metro Los Quillayes",
+      "tipo": "metro",
+      "lng": -70.58527,
+      "lat": -33.561225,
+      "alias": [
+        "metro los quillayes",
+        "estacion los quillayes",
+        "estacion de metro los quillayes",
+        "estacion del metro los quillayes"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:56:50Z"
+      }
+    },
+    {
+      "id": "node/256378408",
+      "nombre": "Metro Elisa Correa",
+      "tipo": "metro",
+      "lng": -70.583808,
+      "lat": -33.569294,
+      "alias": [
+        "metro elisa correa",
+        "estacion elisa correa",
+        "estacion de metro elisa correa",
+        "estacion del metro elisa correa"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:56:50Z"
+      }
+    },
+    {
+      "id": "node/256999811",
+      "nombre": "Metro Bellavista de La Florida",
+      "tipo": "metro",
+      "lng": -70.600025,
+      "lat": -33.519522,
+      "alias": [
+        "metro bellavista de la florida",
+        "estacion bellavista de la florida",
+        "estacion de metro bellavista de la florida",
+        "estacion del metro bellavista de la florida"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:56:50Z"
+      }
+    },
+    {
+      "id": "node/301703081",
+      "nombre": "Metro Santa Julia",
+      "tipo": "metro",
+      "lng": -70.605536,
+      "lat": -33.531102,
+      "alias": [
+        "metro santa julia",
+        "estacion santa julia",
+        "estacion de metro santa julia",
+        "estacion del metro santa julia"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:56:50Z"
+      }
+    },
+    {
+      "id": "node/470378182",
+      "nombre": "Metro San José de la Estrella",
+      "tipo": "metro",
+      "lng": -70.586557,
+      "lat": -33.553821,
+      "alias": [
+        "metro san jose de la estrella",
+        "estacion san jose de la estrella",
+        "estacion de metro san jose de la estrella",
+        "estacion del metro san jose de la estrella"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:56:50Z"
+      }
+    },
+    {
+      "id": "node/6514737770",
+      "nombre": "Metro Vicente Valdés",
+      "tipo": "metro",
+      "lng": -70.596792,
+      "lat": -33.526419,
+      "alias": [
+        "metro vicente valdes",
+        "estacion vicente valdes",
+        "estacion de metro vicente valdes",
+        "estacion del metro vicente valdes"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:56:50Z"
+      }
+    },
+    {
+      "id": "node/6514765510",
+      "nombre": "Metro Vicuña Mackenna",
+      "tipo": "metro",
+      "lng": -70.596209,
+      "lat": -33.519764,
+      "alias": [
+        "metro vicuna mackenna",
+        "estacion vicuna mackenna",
+        "estacion de metro vicuna mackenna",
+        "estacion del metro vicuna mackenna"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:56:50Z"
+      }
+    },
+    {
+      "id": "node/2023311916",
+      "nombre": "Alto Macul",
+      "tipo": "barrio",
+      "lat": -33.513123,
+      "lng": -70.534128,
+      "alias": [
+        "alto macul"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/5719312119",
+      "nombre": "Antigua Florida",
+      "tipo": "barrio",
+      "lat": -33.536154,
+      "lng": -70.582674,
+      "alias": [
+        "antigua florida"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12181063579",
+      "nombre": "Arturo Prat",
+      "tipo": "barrio",
+      "lat": -33.529581,
+      "lng": -70.600859,
+      "alias": [
+        "arturo prat"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/1235434131",
+      "nombre": "Bellavista de La Florida",
+      "tipo": "barrio",
+      "lat": -33.517164,
+      "lng": -70.603606,
+      "alias": [
+        "bellavista de la florida"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/2490019335",
+      "nombre": "Comunidad Ecológica Santa Sofía de Lo Cañas",
+      "tipo": "barrio",
+      "lat": -33.525161,
+      "lng": -70.526914,
+      "alias": [
+        "comunidad ecologica santa sofia de lo canas"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12201790988",
+      "nombre": "Condominio Sol de México",
+      "tipo": "barrio",
+      "lat": -33.533543,
+      "lng": -70.56937,
+      "alias": [
+        "condominio sol de mexico"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12218928287",
+      "nombre": "El Esfuerzo",
+      "tipo": "barrio",
+      "lat": -33.515143,
+      "lng": -70.549126,
+      "alias": [
+        "el esfuerzo"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12150690702",
+      "nombre": "El Rodeo",
+      "tipo": "barrio",
+      "lat": -33.561146,
+      "lng": -70.605665,
+      "alias": [
+        "el rodeo"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12201852325",
+      "nombre": "Jardín de la Viña",
+      "tipo": "barrio",
+      "lat": -33.535041,
+      "lng": -70.551544,
+      "alias": [
+        "jardin de la vina"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/11993439645",
+      "nombre": "Lago Lanalhue",
+      "tipo": "barrio",
+      "lat": -33.511533,
+      "lng": -70.593287,
+      "alias": [
+        "lago lanalhue"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12158566154",
+      "nombre": "Lo Cañas",
+      "tipo": "barrio",
+      "lat": -33.519819,
+      "lng": -70.546842,
+      "alias": [
+        "lo canas"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/1234761122",
+      "nombre": "Los Quillayes",
+      "tipo": "barrio",
+      "lat": -33.565626,
+      "lng": -70.589159,
+      "alias": [
+        "los quillayes"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12150641373",
+      "nombre": "Los Sauces",
+      "tipo": "barrio",
+      "lat": -33.560846,
+      "lng": -70.592042,
+      "alias": [
+        "los sauces"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "way/25448975",
+      "nombre": "Mall Plaza Vespucio",
+      "tipo": "hito",
+      "lat": -33.517557,
+      "lng": -70.597727,
+      "alias": [
+        "mall plaza vespucio",
+        "mall vespucio"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/11582997984",
+      "nombre": "Población Guillermo El Conquistador",
+      "tipo": "barrio",
+      "lat": -33.548354,
+      "lng": -70.609672,
+      "alias": [
+        "poblacion guillermo el conquistador"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/8567108465",
+      "nombre": "Población Los Navíos",
+      "tipo": "barrio",
+      "lat": -33.56605,
+      "lng": -70.609522,
+      "alias": [
+        "poblacion los navios"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12144572588",
+      "nombre": "San Emilio",
+      "tipo": "barrio",
+      "lat": -33.558357,
+      "lng": -70.583168,
+      "alias": [
+        "san emilio"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12144572587",
+      "nombre": "San Jorge",
+      "tipo": "barrio",
+      "lat": -33.557205,
+      "lng": -70.583473,
+      "alias": [
+        "san jorge"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/13805360527",
+      "nombre": "Santa Irene de Lo Cañas",
+      "tipo": "barrio",
+      "lat": -33.520783,
+      "lng": -70.563146,
+      "alias": [
+        "santa irene de lo canas"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12214322857",
+      "nombre": "Santa María",
+      "tipo": "barrio",
+      "lat": -33.519532,
+      "lng": -70.574305,
+      "alias": [
+        "santa maria"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12216551309",
+      "nombre": "Santa María de la Flor",
+      "tipo": "barrio",
+      "lat": -33.517723,
+      "lng": -70.570982,
+      "alias": [
+        "santa maria de la flor"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12222567516",
+      "nombre": "Santa Sofía de Macul",
+      "tipo": "barrio",
+      "lat": -33.511146,
+      "lng": -70.522512,
+      "alias": [
+        "santa sofia de macul"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/5719312118",
+      "nombre": "Vicente Valdés",
+      "tipo": "barrio",
+      "lat": -33.527121,
+      "lng": -70.587652,
+      "alias": [
+        "vicente valdes"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/11251792119",
+      "nombre": "Villa Celeste",
+      "tipo": "barrio",
+      "lat": -33.560329,
+      "lng": -70.573007,
+      "alias": [
+        "villa celeste"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12182279014",
+      "nombre": "Villa Crisol",
+      "tipo": "barrio",
+      "lat": -33.527741,
+      "lng": -70.589768,
+      "alias": [
+        "villa crisol"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/11251792121",
+      "nombre": "Villa El Carmén",
+      "tipo": "barrio",
+      "lat": -33.562905,
+      "lng": -70.574073,
+      "alias": [
+        "villa el carmen"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12150641390",
+      "nombre": "Villa Georgia",
+      "tipo": "barrio",
+      "lat": -33.559155,
+      "lng": -70.600186,
+      "alias": [
+        "villa georgia"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12142449319",
+      "nombre": "Villa Las Asturias",
+      "tipo": "barrio",
+      "lat": -33.560735,
+      "lng": -70.574844,
+      "alias": [
+        "villa las asturias"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12214383097",
+      "nombre": "Villa Los Copihues",
+      "tipo": "barrio",
+      "lat": -33.516518,
+      "lng": -70.582266,
+      "alias": [
+        "villa los copihues"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12178337701",
+      "nombre": "Villa Los Peumos",
+      "tipo": "barrio",
+      "lat": -33.543438,
+      "lng": -70.599413,
+      "alias": [
+        "villa los peumos"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/12150641378",
+      "nombre": "Villa María Elena",
+      "tipo": "barrio",
+      "lat": -33.561995,
+      "lng": -70.591863,
+      "alias": [
+        "villa maria elena"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/1234767967",
+      "nombre": "Villa O'Higgins",
+      "tipo": "barrio",
+      "lat": -33.534191,
+      "lng": -70.603804,
+      "alias": [
+        "villa o'higgins"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/11993439644",
+      "nombre": "Villa Perú",
+      "tipo": "barrio",
+      "lat": -33.512895,
+      "lng": -70.596884,
+      "alias": [
+        "villa peru"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "way/308239200",
+      "nombre": "Villa San Jorge",
+      "tipo": "barrio",
+      "lat": -33.55855,
+      "lng": -70.569536,
+      "alias": [
+        "villa san jorge"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/2010006996",
+      "nombre": "Villa Santa Teresa",
+      "tipo": "barrio",
+      "lat": -33.518361,
+      "lng": -70.552492,
+      "alias": [
+        "villa santa teresa"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    },
+    {
+      "id": "node/1274329745",
+      "nombre": "Villa Tauro",
+      "tipo": "barrio",
+      "lat": -33.559548,
+      "lng": -70.595835,
+      "alias": [
+        "villa tauro"
+      ],
+      "comuna": "la-florida",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de La Florida; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T06:58:51Z"
+      }
+    }
+  ]
+}

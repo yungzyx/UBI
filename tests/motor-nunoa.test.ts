@@ -42,12 +42,17 @@ describe("Ñuñoa conectada al motor", () => {
     }
   });
 
-  it("«en Ñuñoa» acota el análisis a Ñuñoa y recomienda zonas permitidas de esa comuna", async () => {
+  it("«en Ñuñoa» manda en el top: solo zonas permitidas de Ñuñoa", async () => {
     const { resultado } = await analizar("Quiero abrir una cafetería en Ñuñoa", sinLLM());
     expect((resultado.perfil as { comuna?: string }).comuna).toBe("nunoa");
-    expect(resultado.zonas.every((z) => comunaDeZona(z.id) === "nunoa")).toBe(true);
     expect(resultado.top.length).toBeGreaterThan(0);
-    for (const z of resultado.top) expect(z.normativa.permitido).toBe(true);
+    for (const z of resultado.top) {
+      expect(comunaDeZona(z.zona)).toBe("nunoa");
+      expect(z.normativa.permitido).toBe(true);
+    }
+    // De otra comuna solo viaja la mejor zona del motor, para la comparación.
+    const ajenas = resultado.zonas.filter((z) => comunaDeZona(z.id) !== "nunoa").map((z) => z.id);
+    expect(ajenas).toEqual(resultado.comparacion ? [resultado.comparacion.motor.mejor.zona] : []);
   });
 
   // Diseño 2026-12-06 (refinar, comparar y analizar en vivo): sin comuna ni ubicación se analizan todas

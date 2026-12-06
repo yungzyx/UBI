@@ -1,4 +1,4 @@
-// Genera data/demo-cache/lugares-<comuna>.json (hoy providencia, nunoa y las-condes): el gazetteer con el que el
+// Genera data/demo-cache/lugares-<comuna>.json (hoy providencia, nunoa, las-condes y la-florida): el gazetteer con el que el
 // Intérprete resuelve «cerca del Metro Manuel Montt» o «cerca de Plaza Ñuñoa» a coordenadas.
 // Estaciones de Metro desde data/osm/metro.json (cada estación una sola vez, asignada a la comuna que la
 // contiene según data/osm/limite.json, o a la más cercana si cae en el buffer); barrios, parques e hitos con
@@ -11,7 +11,7 @@ import type { Feature, FeatureCollection, MultiPolygon, Point } from "geojson";
 import { normalizarTexto } from "@/lib/agentes/config";
 import type { Fuente } from "@/lib/types";
 
-type SlugComuna = "providencia" | "nunoa" | "las-condes";
+type SlugComuna = "providencia" | "nunoa" | "las-condes" | "la-florida";
 
 interface Lugar {
   id: string;
@@ -91,6 +91,23 @@ const COMUNAS: Record<SlugComuna, ConfigComuna> = {
       "Cenco Alto Las Condes": ["alto las condes", "mall alto las condes"],
       "Centro Comercial Apumanque": ["apumanque", "mall apumanque"],
       "Mall Plaza Los Dominicos": ["plaza los dominicos", "mall los dominicos"],
+    },
+    aliasSinPrefijo: false,
+  },
+  "la-florida": {
+    nombre: "La Florida",
+    cut: 13110,
+    hitos: [
+      "Mall Plaza Vespucio",
+      "Mall Florida Center",
+      "Parque Mahuida",
+      "Parque Brasil",
+      "Estadio Municipal de La Florida",
+      "Plaza de La Florida",
+    ],
+    aliasExtra: {
+      "Mall Plaza Vespucio": ["mall vespucio"],
+      "Mall Florida Center": ["florida center"],
     },
     aliasSinPrefijo: false,
   },

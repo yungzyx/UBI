@@ -5,15 +5,19 @@
 import censoProvidencia from "../../../data/demanda/providencia-manzanas.json";
 import censoNunoa from "../../../data/demanda/nunoa-manzanas.json";
 import censoLasCondes from "../../../data/demanda/las-condes-manzanas.json";
+import censoLaFlorida from "../../../data/demanda/la-florida-manzanas.json";
 import osmProvidencia from "../../../data/competencia/providencia-osm.json";
 import osmNunoa from "../../../data/competencia/nunoa-osm.json";
 import osmLasCondes from "../../../data/competencia/las-condes-osm.json";
+import osmLaFlorida from "../../../data/competencia/la-florida-osm.json";
 import transporteProvidencia from "../../../data/accesibilidad/providencia-transporte.json";
 import transporteNunoa from "../../../data/accesibilidad/nunoa-transporte.json";
 import transporteLasCondes from "../../../data/accesibilidad/las-condes-transporte.json";
+import transporteLaFlorida from "../../../data/accesibilidad/la-florida-transporte.json";
 import sueloProvidencia from "../../../data/costo/providencia-suelo.json";
 import sueloNunoa from "../../../data/costo/nunoa-suelo.json";
 import sueloLasCondes from "../../../data/costo/las-condes-suelo.json";
+import sueloLaFlorida from "../../../data/costo/la-florida-suelo.json";
 import type { Fuente } from "@/lib/types";
 
 type Json = Record<string, unknown>;
@@ -31,6 +35,7 @@ const DATOS: DatosComuna[] = [
   { nombre: "Providencia", cut: 13123, censo: censoProvidencia, osm: osmProvidencia, transporte: transporteProvidencia, suelo: sueloProvidencia },
   { nombre: "Ñuñoa", cut: 13120, censo: censoNunoa, osm: osmNunoa, transporte: transporteNunoa, suelo: sueloNunoa },
   { nombre: "Las Condes", cut: 13114, censo: censoLasCondes, osm: osmLasCondes, transporte: transporteLasCondes, suelo: sueloLasCondes },
+  { nombre: "La Florida", cut: 13110, censo: censoLaFlorida, osm: osmLaFlorida, transporte: transporteLaFlorida, suelo: sueloLaFlorida },
 ];
 
 const lista = (xs: (string | number)[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}`);

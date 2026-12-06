@@ -262,7 +262,7 @@ export interface ParametrosFactores {
 - Se sirve un caso en dos situaciones:
   - si se fuerza (`UBI_PLAN_B=1`, `?planB=1`, header `x-ubi-plan-b`, o `planB: true` en el body);
   - si cae el LLM o falla el pipeline y el texto coincide **exacto** con un caso.
-- Se regeneran con `data/demo-cache/generar.ts` (todos) o `generar.ts <id> <id>` (solo esos). Cada caso pesa menos de 3 MB (sin ubicación ~2,1 MB).
+- Se regeneran con `data/demo-cache/generar.ts` (todos) o `generar.ts <id> <id>` (solo esos). Cada caso pesa menos de 3,8 MB (1,4 a 3,5 MB según la comuna que gane; el límite de Vercel es 4,5 MB).
 
 ---
 

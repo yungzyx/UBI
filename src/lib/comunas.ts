@@ -4,6 +4,7 @@ export const COMUNAS_UBI = {
   providencia: { nombre: "Providencia", cut: "13123", archivoZonas: "zonas.geojson" },
   nunoa: { nombre: "Ñuñoa", cut: "13120", archivoZonas: "zonas-nunoa.geojson" },
   "las-condes": { nombre: "Las Condes", cut: "13114", archivoZonas: "zonas-las-condes.geojson" },
+  "la-florida": { nombre: "La Florida", cut: "13110", archivoZonas: "zonas-la-florida.geojson" },
 } as const;
 export type ComunaUBI = keyof typeof COMUNAS_UBI;
 export const COMUNA_POR_DEFECTO: ComunaUBI = "providencia";
