@@ -185,3 +185,29 @@
     display: none;
   }
 }
+
+.enviar,
+.ejemplo {
+  transition:
+    transform 0.35s var(--curva),
+    border-color 0.2s var(--curva),
+    color 0.2s var(--curva),
+    background-color 0.2s var(--curva);
+}
+
+.enviar:active:not(:disabled),
+.ejemplo:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enviar,
+  .ejemplo {
+    transition: none;
+  }
+
+  .enviar:active:not(:disabled),
+  .ejemplo:active:not(:disabled) {
+    transform: none;
+  }
+}

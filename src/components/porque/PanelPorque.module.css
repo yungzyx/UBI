@@ -658,3 +658,41 @@
 .plegable[open] > summary {
   margin-bottom: 0.2rem;
 }
+
+/* Respuesta táctil: al presionar, el botón cede un poco (solo transform, con la curva única). */
+.rankingItem,
+.rankingDescartada,
+.botonLocales,
+.verMasDescartadas {
+  transition:
+    transform 0.35s var(--curva),
+    border-color 0.2s var(--curva),
+    box-shadow 0.35s var(--curva),
+    background-color 0.2s var(--curva);
+}
+
+.rankingItem:hover {
+  transform: translateY(-1px);
+}
+
+.rankingItem:active,
+.rankingDescartada:active,
+.botonLocales:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rankingItem,
+  .rankingDescartada,
+  .botonLocales,
+  .verMasDescartadas {
+    transition: none;
+  }
+
+  .rankingItem:hover,
+  .rankingItem:active,
+  .rankingDescartada:active,
+  .botonLocales:active {
+    transform: none;
+  }
+}

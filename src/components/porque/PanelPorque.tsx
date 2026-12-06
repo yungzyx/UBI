@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useState } from "react";
 import type { ResultadoAnalisis } from "@/lib/types";
 import { EvidenciaPlegada, FilaFactor, fuenteCorta } from "./EvidenciaEvaluador";
@@ -19,7 +20,9 @@ import {
 } from "./formato";
 import { buscarZona, puestoSinFiltro, type InfoZona } from "./modelo";
 import estilos from "./PanelPorque.module.css";
+import { CifraAnimada } from "@/components/ui/CifraAnimada";
 import { Icono } from "@/components/ui/Icono";
+import { useCascada } from "@/components/ui/useCascada";
 
 export interface PanelPorqueProps {
   resultado: ResultadoAnalisis | null;
@@ -82,12 +85,17 @@ function ResumenRanking({
         ))}
       </ol>
       {visibles.length > 0 ? <h3 className={estilos.rankingSubtitulo}>Descartadas por el Plan Regulador</h3> : null}
-      {visibles.map((zona) => {
+      {visibles.map((zona, i) => {
         const ambigua = zona.normativa.permitido === "ambiguo";
         const nombre = nombreDe(infoZonas, zona.zona);
+        const nueva = i >= DESCARTADAS_VISIBLES;
         return (
-          <button
+          <motion.button
             key={zona.zona}
+            // Las que aparecen con «Ver N más» se despliegan en cascada; las 3 primeras ya estaban.
+            initial={nueva ? { opacity: 0, y: -6 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1], delay: nueva ? Math.min((i - DESCARTADAS_VISIBLES) * 0.025, 0.35) : 0 }}
             type="button"
             className={estilos.rankingDescartada}
             aria-pressed={seleccion === zona.zona}
@@ -101,7 +109,7 @@ function ResumenRanking({
             <span className={estilos.rankingHabria}>
               habría sacado <strong>{formatearNumero(zona.puntajeSinFiltro)}</strong>
             </span>
-          </button>
+          </motion.button>
         );
       })}
       {ocultas > 0 ? (
@@ -126,6 +134,7 @@ function DetalleRankeada({
   onVerLocales: (zonaIds: string[]) => void;
   onSeleccionar: (zona: string) => void;
 }) {
+  const cascada = useCascada<HTMLElement>(zonaId);
   const encontrada = buscarZona(resultado, zonaId);
   if (!encontrada || encontrada.tipo !== "rankeada") return null;
   const { datos, puesto, total, enTop } = encontrada;
@@ -135,7 +144,7 @@ function DetalleRankeada({
   const pesos = resultado.perfil.pesos;
 
   return (
-    <section className={estilos.detalle} aria-labelledby="titulo-detalle">
+    <section ref={cascada} className={estilos.detalle} aria-labelledby="titulo-detalle">
       <header className={estilos.detalleCabecera}>
         <div>
           <p className={estilos.detallePuesto}>
@@ -147,7 +156,7 @@ function DetalleRankeada({
           </h2>
         </div>
         <div className={estilos.detallePuntaje} title="Suma ponderada según tus prioridades">
-          <span className={estilos.detalleCifra}>{formatearNumero(datos.puntajeFinal)}</span>
+          <CifraAnimada valor={datos.puntajeFinal} formatear={formatearNumero} className={estilos.detalleCifra} />
           <span className={estilos.detalleSobre}>/100</span>
         </div>
       </header>

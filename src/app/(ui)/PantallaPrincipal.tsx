@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig } from "motion/react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EntradaChat, type SlotMicrofono } from "@/components/chat/EntradaChat";
@@ -167,70 +168,72 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
   );
 
   return (
-    <div className={estilos.pantalla}>
-      <header className={estilos.cabecera}>
-        <span className={estilos.marca}>UBI</span>
-        <span className={estilos.lema}>Dónde instalar tu negocio, con el Plan Regulador primero</span>
-      </header>
-      <main className={estilos.cuerpo}>
-        <aside className={estilos.columnaEntrada}>
-          <EntradaChat
-            texto={texto}
-            onTextoChange={setTexto}
-            onEnviar={alEnviar}
-            cargando={cargando}
-            error={error}
-            onReintentar={reintentar}
-            slotMicrofono={slotMicrofono}
-          />
-          <PerfilInterpretado perfil={resultado?.perfil ?? null} cargando={cargando} />
-        </aside>
-        <section className={estilos.columnaMapa}>
-          <div className={estilos.mapa}>
-            <MapaZonas
-              contornoComuna={contornoComuna}
-              resultado={resultado}
-              seleccion={seleccion}
-              onSeleccionar={setSeleccion}
+    <MotionConfig reducedMotion="user">
+      <div className={estilos.pantalla}>
+        <header className={estilos.cabecera}>
+          <span className={estilos.marca}>UBI</span>
+          <span className={estilos.lema}>Dónde instalar tu negocio, con el Plan Regulador primero</span>
+        </header>
+        <main className={estilos.cuerpo}>
+          <aside className={estilos.columnaEntrada}>
+            <EntradaChat
+              texto={texto}
+              onTextoChange={setTexto}
+              onEnviar={alEnviar}
               cargando={cargando}
-              veto={estadoVeto}
-              pintura={pintura.paso}
-              onSaltarPintura={pintura.saltar}
+              error={error}
+              onReintentar={reintentar}
+              slotMicrofono={slotMicrofono}
             />
-            {resultado && secuenciaVeto.descartada && estadoVeto && !secuenciaVeto.cerrada ? (
-              <TarjetaVeto
+            <PerfilInterpretado perfil={resultado?.perfil ?? null} cargando={cargando} />
+          </aside>
+          <section className={estilos.columnaMapa}>
+            <div className={estilos.mapa}>
+              <MapaZonas
+                contornoComuna={contornoComuna}
                 resultado={resultado}
-                descartada={secuenciaVeto.descartada}
-                fase={estadoVeto.fase}
-                tarjetaRef={secuenciaVeto.tarjetaRef}
-                onRepetir={secuenciaVeto.repetir}
-                onCerrar={secuenciaVeto.cerrar}
-                onVerDetalle={setSeleccion}
+                seleccion={seleccion}
+                onSeleccionar={setSeleccion}
+                cargando={cargando}
+                veto={estadoVeto}
+                pintura={pintura.paso}
+                onSaltarPintura={pintura.saltar}
+              />
+              {resultado && secuenciaVeto.descartada && estadoVeto && !secuenciaVeto.cerrada ? (
+                <TarjetaVeto
+                  resultado={resultado}
+                  descartada={secuenciaVeto.descartada}
+                  fase={estadoVeto.fase}
+                  tarjetaRef={secuenciaVeto.tarjetaRef}
+                  onRepetir={secuenciaVeto.repetir}
+                  onCerrar={secuenciaVeto.cerrar}
+                  onVerDetalle={setSeleccion}
+                />
+              ) : null}
+            </div>
+            {zonasLocales && resultado ? (
+              <SlotMarketplace
+                zonaIds={zonasLocales}
+                giro={resultado.perfil.factores.giroNormativa ?? resultado.perfil.giro}
+                perfil={resultado.perfil}
+                infoZonas={infoZonas}
+                alternativas={resultado.top.map((z) => ({ id: z.zona, nombre: infoZonas[z.zona]?.nombre }))}
+                onCerrar={() => setZonasLocales(null)}
               />
             ) : null}
-          </div>
-          {zonasLocales && resultado ? (
-            <SlotMarketplace
-              zonaIds={zonasLocales}
-              giro={resultado.perfil.factores.giroNormativa ?? resultado.perfil.giro}
-              perfil={resultado.perfil}
+          </section>
+          <aside className={estilos.columnaPanel}>
+            <PanelPorque
+              resultado={resultado}
               infoZonas={infoZonas}
-              alternativas={resultado.top.map((z) => ({ id: z.zona, nombre: infoZonas[z.zona]?.nombre }))}
-              onCerrar={() => setZonasLocales(null)}
+              seleccion={seleccion}
+              onSeleccionar={setSeleccion}
+              onVerLocales={setZonasLocales}
+              cargando={cargando}
             />
-          ) : null}
-        </section>
-        <aside className={estilos.columnaPanel}>
-          <PanelPorque
-            resultado={resultado}
-            infoZonas={infoZonas}
-            seleccion={seleccion}
-            onSeleccionar={setSeleccion}
-            onVerLocales={setZonasLocales}
-            cargando={cargando}
-          />
-        </aside>
-      </main>
-    </div>
+          </aside>
+        </main>
+      </div>
+    </MotionConfig>
   );
 }

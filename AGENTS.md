@@ -304,7 +304,7 @@ export interface ParametrosFactores {
   - **GSAP** (`gsap`) para secuencias coreografiadas: el veto del PRC que apaga en rojo la zona ganadora.
   - Anime.js solo si hace falta algo SVG puntual.
   - Respetar `prefers-reduced-motion`; **el demo debe funcionar sin animaciones**.
-  - `gsap` ya está instalado. *Pendiente:* `pnpm add motion`.
+  - `gsap`, `@gsap/react` y `motion` ya están instalados. Anime.js no se agrega: GSAP cubre lo de SVG.
 - **LLM:** Inkling 2 Mini (compatible con OpenAI) para el Intérprete, el Explicador y la Deliberación.
   - Es un modelo de razonamiento: con el esfuerzo por defecto gastaba hasta 8.000 tokens pensando y la respuesta salía cortada o vacía. El Explicador y la Deliberación piden `esfuerzo: "low"` (`reasoning_effort`, solo se envía a modelos Inkling) y `completarJSON` reintenta una vez si el JSON viene malo. Resultado medido: análisis completo en 5-11 s, con explicación y deliberación del LLM.
 - **Voz:** ElevenLabs Scribe para transcribir; el chat escrito es el respaldo.
