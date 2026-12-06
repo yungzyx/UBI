@@ -7,6 +7,7 @@ import { evaluarAccesoBusesGtfs, evaluarAccesoMetroGtfs, evaluarAccesoVehicular,
 import { interpretarSinLLM } from "@/lib/agentes/interprete";
 import { claveVariante, codificar, VARIANTES_PRECALCULADAS } from "@/lib/motor/precalculado";
 import type { Evaluador, FactorId } from "@/lib/types";
+import { COMUNAS_PREDETERMINADAS, comunaDeZona } from "@/lib/comunas";
 import { zonasUBI } from "@/lib/zonas";
 
 const EVALUADOR: Partial<Record<FactorId, Evaluador>> = {
@@ -16,7 +17,8 @@ const EVALUADOR: Partial<Record<FactorId, Evaluador>> = {
   acceso_vehicular: evaluarAccesoVehicular,
 };
 
-const zonas = zonasUBI();
+// Solo las comunas que se analizan por defecto: las demás se calculan en vivo al nombrarlas (una matriz de las 34 pesaba 30 MB).
+const zonas = zonasUBI().filter((z) => COMUNAS_PREDETERMINADAS.includes(comunaDeZona(z.id)));
 const base = interpretarSinLLM("negocio");
 const perfiles: Record<string, typeof base> = {
   "": { ...base, presupuestoArriendoMensualCLP: undefined },

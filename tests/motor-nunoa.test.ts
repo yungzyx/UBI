@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { analizar } from "@/lib/agentes/analizar";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
-import { comunaDeZona, LISTA_COMUNAS } from "@/lib/comunas";
+import { COMUNAS_PREDETERMINADAS, comunaDeZona, LISTA_COMUNAS } from "@/lib/comunas";
 import { evaluadores } from "@/lib/motor/registro";
 import { evaluarNormativa } from "@/lib/normativa";
 import { zonasDeComuna, zonasUBI } from "@/lib/zonas";
@@ -57,14 +57,14 @@ describe("Ñuñoa conectada al motor", () => {
 
   // Diseño 2026-12-06 (refinar, comparar y analizar en vivo): sin comuna ni ubicación se analizan todas
   // las comunas cargadas y se muestra la comuna de la #1, sin comparación.
-  it("sin comuna ni ubicación analiza todas las comunas y muestra la de la #1", async () => {
+  it("sin comuna ni ubicación analiza las comunas predeterminadas y muestra la de la #1", async () => {
     const etapas: string[][] = [];
     const { resultado } = await analizar("Quiero abrir una cafetería", sinLLM(), {
       alEtapa: (e) => {
         if (e.tipo === "perfil") etapas.push(e.comunas);
       },
     });
-    expect(etapas[0].sort()).toEqual([...LISTA_COMUNAS].sort());
+    expect(etapas[0].sort()).toEqual([...COMUNAS_PREDETERMINADAS].sort());
     const comuna = comunaDeZona(resultado.top[0].zona);
     expect(resultado.zonas.every((z) => comunaDeZona(z.id) === comuna)).toBe(true);
     expect(resultado.comparacion).toBeUndefined();

@@ -166,12 +166,14 @@ export function recortarEvidencia(resultado: ResultadoAnalisis): ResultadoAnalis
     ...resultado.finalistas,
     ...(resultado.explicacion.descartadaDestacada ? [resultado.explicacion.descartadaDestacada.zona] : []),
   ]);
+  // Una comuna de más de ~4.000 zonas (Maipú) pasaría de los 4,5 MB de Vercel: su geometría se simplifica más (~15 m, 4 decimales).
+  const gruesa = resultado.zonas.length > ZONAS_GEOMETRIA_GRUESA;
   const sinEvidencia = <T extends { evidencia: unknown[] }>(r: T): T => ({ ...r, evidencia: [] });
-  const compacta = (n: ZonaRankeada["normativa"]): ZonaRankeada["normativa"] => ({
-    ...sinEvidencia(n),
-    razon: n.articulo ?? n.razon.slice(0, 140),
-    fuente: [],
-  });
+  const compacta = (n: ZonaRankeada["normativa"]): ZonaRankeada["normativa"] => {
+    const { articulo, ...resto } = sinEvidencia(n);
+    // `razon` ya lleva el artículo: en una comuna enorme no se repite en `articulo`.
+    return { ...(gruesa ? resto : { ...resto, articulo }), razon: articulo ?? n.razon.slice(0, 140), fuente: [] };
+  };
   // Con 36 factores, los que no aplican (0) eran la mitad de la respuesta. Viajan solo los con peso; el
   // cliente los completa con `completarVectores` y todo lector usa `?? 0`.
   const conPeso = FACTORES.filter((f) => (resultado.perfil.pesos[f] ?? 0) > 0);
@@ -179,7 +181,7 @@ export function recortarEvidencia(resultado: ResultadoAnalisis): ResultadoAnalis
     Object.fromEntries(conPeso.map((f) => [f, p[f] ?? 0])) as ZonaRankeada["puntajes"];
   return {
     ...resultado,
-    zonas: resultado.zonas.map((z) => (conservar.has(z.id) ? z : { ...z, geometria: simplificar(z.geometria) })),
+    zonas: resultado.zonas.map((z) => (conservar.has(z.id) ? z : { ...z, geometria: simplificar(z.geometria, gruesa) })),
     todas: resultado.todas.map((z) =>
       conservar.has(z.zona) ? z : { ...z, puntajes: soloConPeso(z.puntajes), normativa: compacta(z.normativa), resultados: [] },
     ),
@@ -189,13 +191,16 @@ export function recortarEvidencia(resultado: ResultadoAnalisis): ResultadoAnalis
   };
 }
 
-/** Geometría con ~2 m de tolerancia y 5 decimales (~1 m): basta para pintar el mapa y pesa la mitad. */
-function simplificar(geometria: Zona["geometria"]): Zona["geometria"] {
+const ZONAS_GEOMETRIA_GRUESA = 4000;
+
+/** Geometría con ~2 m de tolerancia y 5 decimales (~1 m): basta para pintar el mapa y pesa la mitad. `gruesa`: ~15 m y 4 decimales. */
+function simplificar(geometria: Zona["geometria"], gruesa = false): Zona["geometria"] {
+  const factor = gruesa ? 1e4 : 1e5;
   const redondear = (c: unknown): unknown =>
-    Array.isArray(c) ? (typeof c[0] === "number" ? c.map((x: number) => Math.round(x * 1e5) / 1e5) : c.map(redondear)) : c;
+    Array.isArray(c) ? (typeof c[0] === "number" ? c.map((x: number) => Math.round(x * factor) / factor) : c.map(redondear)) : c;
   let base: Zona["geometria"] = geometria;
   try {
-    base = turf.simplify(turf.feature(geometria), { tolerance: 0.00002, highQuality: false }).geometry;
+    base = turf.simplify(turf.feature(geometria), { tolerance: gruesa ? 0.00015 : 0.00002, highQuality: false }).geometry;
   } catch {
     // un trozo muy chico puede quedar con menos de 4 puntos: se deja sin simplificar
   }
