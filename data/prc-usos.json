@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "comuna": "Providencia",
+  "datoDeEjemplo": false,
+  "fuente": {
+    "nombre": "PRC Providencia, Ordenanza Local",
+    "detalle": "Ordenanza Local Refundida PRCP 2007, versión mayo 2025",
+    "url": "https://providencia.cl/provi/site/docs/20260105/20260105103237/ordenanza_refundida.pdf",
+    "fecha": "2025-05-01"
+  },
+  "giros": [
+    {
+      "codigo": "restaurante",
+      "nombre": "Restaurante (diurno o nocturno)"
+    },
+    {
+      "codigo": "cafeteria",
+      "nombre": "Cafetería o salón de té sin patente de alcohol"
+    },
+    {
+      "codigo": "jardin_infantil",
+      "nombre": "Jardín infantil o sala cuna"
+    },
+    {
+      "codigo": "bar",
+      "nombre": "Bar, pub o cantina"
+    },
+    {
+      "codigo": "botilleria",
+      "nombre": "Botillería (depósito de bebidas alcohólicas)"
+    },
+    {
+      "codigo": "panaderia",
+      "nombre": "Panadería o pastelería"
+    }
+  ],
+  "zonas": [
+    {
+      "codigo": "UR",
+      "nombre": "Zona de uso residencial",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": false,
+          "articulo": "Art. 6.2.12, cuadro 32",
+          "razon": "La zona UR (Art. 6.2.12, cuadro 32) prohíbe los «restaurantes diurnos y nocturnos» (uso Comercio)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 6.2.12, cuadro 32",
+          "razon": "La zona UR (Art. 6.2.12, cuadro 32) permite los «salones de té y cafeterías» sin patente de alcohol (uso Comercio). Con patente de alcohol, la cafetería está prohibida."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 6.2.12, cuadro 32",
+          "razon": "La zona UR (Art. 6.2.12, cuadro 32) permite las «salas cuna, jardines infantiles» (uso Educación)."
+        },
+        {
+          "giro": "bar",
+          "permitido": false,
+          "articulo": "Art. 6.2.12, cuadro 32",
+          "razon": "La zona UR (Art. 6.2.12, cuadro 32) prohíbe las «cantinas, bares, pubs y tabernas» (uso Comercio)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": false,
+          "articulo": "Art. 6.2.12, cuadro 32",
+          "razon": "La zona UR (Art. 6.2.12, cuadro 32) prohíbe el «depósito de bebidas alcohólicas (botillerías)» (uso Comercio)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": false,
+          "articulo": "Art. 6.2.12, cuadro 32",
+          "razon": "La zona UR (Art. 6.2.12, cuadro 32) prohíbe los «talleres artesanales de producción, panaderías, pastelerías» (uso Actividades productivas)."
+        }
+      ]
+    },
+    {
+      "codigo": "UpR y Er",
+      "nombre": "Zona de uso preferentemente residencial y de equipamiento restringido",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": false,
+          "articulo": "Art. 6.2.14, cuadro 34",
+          "razon": "La zona UpR y Er (Art. 6.2.14, cuadro 34) prohíbe los «restaurantes diurnos y nocturnos, excepto cuando sean complemento de hoteles»."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 6.2.14, cuadro 34",
+          "razon": "La zona UpR y Er (Art. 6.2.14, cuadro 34) permite los «salones de té y cafeterías» sin patente de alcohol (uso Comercio). Con patente de alcohol, la cafetería está prohibida salvo como complemento de hoteles."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 6.2.14, cuadro 34",
+          "razon": "La zona UpR y Er (Art. 6.2.14, cuadro 34) permite las «salas cuna, jardines infantiles» (uso Educación)."
+        },
+        {
+          "giro": "bar",
+          "permitido": false,
+          "articulo": "Art. 6.2.14, cuadro 34",
+          "razon": "La zona UpR y Er (Art. 6.2.14, cuadro 34) prohíbe las «cantinas, bares, pubs y tabernas» (uso Comercio)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": false,
+          "articulo": "Art. 6.2.14, cuadro 34",
+          "razon": "La zona UpR y Er (Art. 6.2.14, cuadro 34) prohíbe el «depósito de bebidas alcohólicas (botillerías)» (uso Comercio)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 6.2.14, cuadro 34",
+          "razon": "La zona UpR y Er (Art. 6.2.14, cuadro 34) permite los «talleres artesanales de producción, panaderías, pastelerías» (uso Actividades productivas)."
+        }
+      ]
+    },
+    {
+      "codigo": "UpR y E",
+      "nombre": "Zona de uso preferentemente residencial y de equipamiento",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 6.2.15, cuadro 35",
+          "razon": "La zona UpR y E (Art. 6.2.15, cuadro 35) permite los «restaurantes diurnos y nocturnos» (uso Comercio)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 6.2.15, cuadro 35",
+          "razon": "La zona UpR y E (Art. 6.2.15, cuadro 35) permite los «salones de té y cafeterías» sin patente de alcohol (uso Comercio)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 6.2.15, cuadro 35",
+          "razon": "La zona UpR y E (Art. 6.2.15, cuadro 35) permite las «salas cuna, jardines infantiles» (uso Educación)."
+        },
+        {
+          "giro": "bar",
+          "permitido": false,
+          "articulo": "Art. 6.2.15, cuadro 35",
+          "razon": "La zona UpR y E (Art. 6.2.15, cuadro 35) prohíbe las «cantinas, bares, pubs y tabernas» (uso Comercio)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": false,
+          "articulo": "Art. 6.2.15, cuadro 35",
+          "razon": "La zona UpR y E (Art. 6.2.15, cuadro 35) prohíbe el «depósito de bebidas alcohólicas (botillerías)» (uso Comercio)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 6.2.15, cuadro 35",
+          "razon": "La zona UpR y E (Art. 6.2.15, cuadro 35) permite los «talleres artesanales de producción, panaderías, pastelerías» (uso Actividades productivas)."
+        }
+      ]
+    },
+    {
+      "codigo": "UpR y ECr",
+      "nombre": "Zona de uso preferentemente residencial y de equipamiento comercial restringido",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 6.2.16, cuadro 36",
+          "razon": "La zona UpR y ECr (Art. 6.2.16, cuadro 36) permite los «restaurantes diurnos y nocturnos» (uso Comercio)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 6.2.16, cuadro 36",
+          "razon": "La zona UpR y ECr (Art. 6.2.16, cuadro 36) permite los «salones de té y cafeterías» sin patente de alcohol (uso Comercio)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 6.2.16, cuadro 36",
+          "razon": "La zona UpR y ECr (Art. 6.2.16, cuadro 36) permite las «salas cuna, jardines infantiles» (uso Educación)."
+        },
+        {
+          "giro": "bar",
+          "permitido": true,
+          "articulo": "Art. 6.2.16, cuadro 36",
+          "razon": "La zona UpR y ECr (Art. 6.2.16, cuadro 36) permite las «cantinas, bares, pubs y tabernas» (uso Comercio)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 6.2.16, cuadro 36",
+          "razon": "La zona UpR y ECr (Art. 6.2.16, cuadro 36) permite el «depósito de bebidas alcohólicas (botillerías)» (uso Comercio)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 6.2.16, cuadro 36",
+          "razon": "La zona UpR y ECr (Art. 6.2.16, cuadro 36) permite los «talleres artesanales de producción, panaderías, pastelerías» (uso Actividades productivas)."
+        }
+      ]
+    },
+    {
+      "codigo": "UpEC",
+      "nombre": "Zona de uso preferentemente de equipamiento comercial",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 6.2.17, cuadro 37",
+          "razon": "La zona UpEC (Art. 6.2.17, cuadro 37) permite los «restaurantes diurnos y nocturnos» (uso Comercio)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 6.2.17, cuadro 37",
+          "razon": "La zona UpEC (Art. 6.2.17, cuadro 37) permite los «salones de té y cafeterías» sin patente de alcohol (uso Comercio)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 6.2.17, cuadro 37",
+          "razon": "La zona UpEC (Art. 6.2.17, cuadro 37) permite las «salas cuna, jardines infantiles» (uso Educación)."
+        },
+        {
+          "giro": "bar",
+          "permitido": true,
+          "articulo": "Art. 6.2.17, cuadro 37",
+          "razon": "La zona UpEC (Art. 6.2.17, cuadro 37) permite las «cantinas, bares, pubs y tabernas» (uso Comercio)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 6.2.17, cuadro 37",
+          "razon": "La zona UpEC (Art. 6.2.17, cuadro 37) permite el «depósito de bebidas alcohólicas (botillerías)» (uso Comercio)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 6.2.17, cuadro 37",
+          "razon": "La zona UpEC (Art. 6.2.17, cuadro 37) permite los «talleres artesanales de producción, panaderías, pastelerías» (uso Actividades productivas)."
+        }
+      ]
+    },
+    {
+      "codigo": "UpAP e Ir",
+      "nombre": "Zona de uso preferentemente de actividades productivas e industria restringida",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "articulo": "Art. 6.2.18, cuadro 38",
+          "razon": "La zona UpAP e Ir (Art. 6.2.18, cuadro 38) permite los «restaurantes diurnos y nocturnos» (uso Comercio)."
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "articulo": "Art. 6.2.18, cuadro 38",
+          "razon": "La zona UpAP e Ir (Art. 6.2.18, cuadro 38) permite los «salones de té y cafeterías» sin patente de alcohol (uso Comercio)."
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "articulo": "Art. 6.2.18, cuadro 38",
+          "razon": "La zona UpAP e Ir (Art. 6.2.18, cuadro 38) permite las «salas cuna, jardines infantiles» (uso Educación)."
+        },
+        {
+          "giro": "bar",
+          "permitido": true,
+          "articulo": "Art. 6.2.18, cuadro 38",
+          "razon": "La zona UpAP e Ir (Art. 6.2.18, cuadro 38) permite las «cantinas, bares, pubs y tabernas» (uso Comercio)."
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "articulo": "Art. 6.2.18, cuadro 38",
+          "razon": "La zona UpAP e Ir (Art. 6.2.18, cuadro 38) permite el «depósito de bebidas alcohólicas (botillerías)» (uso Comercio)."
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "articulo": "Art. 6.2.18, cuadro 38",
+          "razon": "La zona UpAP e Ir (Art. 6.2.18, cuadro 38) permite los «talleres artesanales de producción, panaderías, pastelerías» (uso Actividades productivas)."
+        }
+      ]
+    }
+  ]
+}
