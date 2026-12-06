@@ -210,7 +210,7 @@ export interface ParametrosFactores {
 
 **Ya está en `main`:** `data/osm/negocios.json`, con **4.386 negocios y servicios** de Providencia (+500 m) y su etiqueta principal `clave=valor` (`shop`, `amenity`, `healthcare`, `craft`, `office`, `leisure`, `tourism`), más `data/osm/negocios-meta.json` (fuente y conteo por etiqueta). Se regeneran con `node scripts/datos/osm-negocios.ts [--refrescar]`. Ejemplos: `shop=shoes` 18, `amenity=veterinary` 17, `shop=supermarket` 43, `amenity=pharmacy` 157, `office=company` 108.
 
-### 🆕 Capa de seguridad contra prompt injection (decidido sáb 23:55; capas 1, 3, 4 y 5 en `main` dom 00:50; Guardián opcional)
+### 🆕 Capa de seguridad contra prompt injection (decidido sáb 23:55; capas 1, 3, 4 y 5 en `main` dom 00:15; Guardián opcional)
 
 **Por qué:** el demo es en vivo y el jurado puede escribir cualquier cosa. Una inyección que haga al LLM inventar normas o cifras rompe las reglas 2 y 3, y además es la pregunta técnica obvia del jurado. Suma a Funcionalidad (el demo no se rompe) y a Complejidad técnica.
 
