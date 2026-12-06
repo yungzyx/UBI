@@ -7,7 +7,7 @@ import type {
   ResultadoNormativa,
   Zona,
 } from "@/lib/types";
-import { FACTORES } from "@/lib/factores";
+import { ETIQUETA_FACTOR, FACTORES } from "@/lib/factores";
 import type { EvaluadorNormativa } from "./registro";
 
 /**
@@ -23,6 +23,7 @@ export const FUENTE_MOCK: Fuente = {
 };
 
 const DATO_POR_DIMENSION: Record<FactorId, string> = {
+  ...(Object.fromEntries(FACTORES.map((f) => [f, `Índice de «${ETIQUETA_FACTOR[f]}» (dato de ejemplo)`])) as Record<FactorId, string>),
   demanda: "Índice de demanda del público objetivo (dato de ejemplo)",
   competencia: "Índice de competencia cercana (dato de ejemplo)",
   atractores: "Índice de atractores cercanos (dato de ejemplo)",

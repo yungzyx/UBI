@@ -15,7 +15,38 @@ export type FactorId =
   | "costo"
   | "acceso_metro"
   | "acceso_buses"
-  | "acceso_vehicular";
+  | "acceso_vehicular"
+  // Diseño 2026-12-06 (29 factores nuevos): lugares cercanos (conteo OSM con etiquetas fijas)…
+  | "oficinas"
+  | "colegios"
+  | "universidades"
+  | "salud"
+  | "vida_nocturna"
+  | "cultura"
+  | "turismo"
+  | "grandes_tiendas"
+  | "tramites_diarios"
+  | "deporte"
+  | "mascotas"
+  | "belleza"
+  | "servicios_auto"
+  | "comercio_barrio"
+  | "gastronomia"
+  | "comunidad"
+  | "talleres_oficios"
+  | "servicios_publicos"
+  // …la calle, el local y el barrio
+  | "movimiento_calle"
+  | "variedad_comercio"
+  | "frente_avenida"
+  | "pocos_vecinos"
+  | "locales_disponibles"
+  | "arriendo_m2"
+  | "carga"
+  | "estacionamientos"
+  | "parques"
+  | "bicicleta"
+  | "nivel_barrio";
 export type Dimension = FactorId | "normativa";
 /** Nombre anterior de `FactorId`. */
 export type DimensionPonderada = FactorId;

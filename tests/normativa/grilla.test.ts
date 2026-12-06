@@ -4,12 +4,13 @@ import { evaluarNormativa } from "@/lib/normativa/evaluador";
 import { zonasAnalisisProvidencia, zonasProvidencia } from "@/lib/normativa/grilla";
 import { usosProvidencia } from "@/lib/normativa/prc-providencia";
 import type { Perfil } from "@/lib/types";
+import { pesosCon } from "../helpers/perfil";
 
 const perfil = (giro: string): Perfil => ({
   giro,
   descripcionGiro: giro,
   publicoObjetivo: [],
-  pesos: { demanda: 0.25, atractores: 0, competencia: 0.25, costo: 0.25, acceso_metro: 0.25, acceso_buses: 0, acceso_vehicular: 0 },
+  pesos: pesosCon({ demanda: 0.25, competencia: 0.25, costo: 0.25, acceso_metro: 0.25 }),
     factores: { parametros: {}, justificacion: {}, origen: "generico" },
   textoOriginal: giro,
 });

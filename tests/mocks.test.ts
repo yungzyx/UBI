@@ -16,7 +16,8 @@ import type {
   ZonaDescartada,
   ZonaRankeada,
 } from "@/lib/types";
-import resultadoMock from "../data/mock/resultado-analisis.json";
+// Se valida lo que carga la app (src/lib/mock.ts), que completa con 0 los factores nuevos.
+import { resultadoAnalisisMock as resultadoMock } from "@/lib/mock";
 import avisosMock from "../data/mock/avisos.json";
 import zonasMock from "../data/mock/zonas.json";
 import planTramitesMock from "../data/mock/plan-tramites.json";

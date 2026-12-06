@@ -5,6 +5,7 @@ import { calcularRanking, crearEvaluadorMock } from "@/lib/motor";
 import { calcularSello, evaluarNormativa, evaluarZona } from "@/lib/normativa/evaluador";
 import { zonaPrcEnPunto } from "@/lib/normativa/prc-providencia";
 import type { Perfil, Zona } from "@/lib/types";
+import { pesosCon } from "../helpers/perfil";
 
 // Puntos de Providencia y su zona PRC según la capa del MINVU (verificados en el test de abajo).
 const PUNTOS = {
@@ -24,7 +25,7 @@ function perfil(giro: string): Perfil {
     giro,
     descripcionGiro: giro,
     publicoObjetivo: [],
-    pesos: { demanda: 0.25, atractores: 0, competencia: 0.25, costo: 0.25, acceso_metro: 0.25, acceso_buses: 0, acceso_vehicular: 0 },
+    pesos: pesosCon({ demanda: 0.25, competencia: 0.25, costo: 0.25, acceso_metro: 0.25 }),
     factores: { parametros: {}, justificacion: {}, origen: "generico" },
     textoOriginal: giro,
   };

@@ -8,7 +8,7 @@ import {
   PerfilSchema,
 } from "@/lib/agentes/interprete";
 import { ErrorLLM } from "@/lib/agentes/llm";
-import { factoresElegidos } from "@/lib/factores";
+import { FACTORES, FACTORES_BASE, factoresElegidos } from "@/lib/factores";
 import { pesosCon } from "../helpers/perfil";
 import { llmFalso, llmQueFalla } from "./llm-falso";
 
@@ -176,7 +176,10 @@ describe("perfil genérico sin IA", () => {
     expect(r.perfil.factores.giroNormativa).toBeUndefined();
     expect(r.perfil.factores.parametros.competencia).toBeUndefined();
     expect(r.perfil.factores.parametros.atractores).toBeUndefined();
-    expect(new Set(Object.values(r.perfil.pesos)).size).toBeLessThanOrEqual(2);
+    // Diseño 2026-12-06: sin IA, pesos iguales entre los 7 factores de siempre; los nuevos en 0.
+    const base = FACTORES_BASE.map((f) => r.perfil.pesos[f]);
+    expect(Math.max(...base) - Math.min(...base)).toBeLessThanOrEqual(0.01);
+    expect(FACTORES.filter((f) => !FACTORES_BASE.includes(f)).every((f) => r.perfil.pesos[f] === 0)).toBe(true);
     expect(sumaPesos(r.perfil.pesos)).toBeCloseTo(1, 10);
   });
 
@@ -277,6 +280,8 @@ describe("normalizarPesos", () => {
   it("reparte igual si todo es 0", () => {
     const p = normalizarPesos(pesosCon({}));
     expect(sumaPesos(p)).toBeCloseTo(1, 10);
-    expect(Math.max(...Object.values(p)) - Math.min(...Object.values(p))).toBeLessThanOrEqual(0.01);
+    const base = FACTORES_BASE.map((f) => p[f]);
+    expect(Math.max(...base) - Math.min(...base)).toBeLessThanOrEqual(0.01);
+    expect(p.oficinas).toBe(0);
   });
 });

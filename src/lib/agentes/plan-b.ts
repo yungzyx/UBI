@@ -5,6 +5,7 @@ import restauranteOficinas from "@data/demo-cache/restaurante-oficinas.json";
 import veterinariaAbierta from "@data/demo-cache/veterinaria-abierta.json";
 import zapateriaAbierta from "@data/demo-cache/zapateria-abierta.json";
 import { normalizarTexto } from "./config";
+import { completarVectores } from "@/lib/compat-factores";
 
 export interface CasoDemo {
   id: string;
@@ -14,13 +15,14 @@ export interface CasoDemo {
   resultado: ResultadoAnalisis;
 }
 
-export const CASOS_DEMO = [
+// Los casos guardados antes de los 29 factores nuevos traen vectores de 7: se completan con 0.
+export const CASOS_DEMO = ([
   restauranteOficinas,
   restauranteMetro,
   restauranteBarato,
   zapateriaAbierta,
   veterinariaAbierta,
-] as unknown as CasoDemo[];
+] as unknown as CasoDemo[]).map((caso) => ({ ...caso, resultado: completarVectores(caso.resultado) }));
 
 const SIMILITUD_MINIMA = 0.5;
 
