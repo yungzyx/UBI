@@ -62,6 +62,31 @@ describe("revisarCoherencia: comuna y lugar", () => {
   });
 });
 
+describe("revisarCoherencia: comunas sin normativa verificada", () => {
+  it("nombrar una comuna sin verificar en el mensaje actual → pregunta con las comunas verificadas", () => {
+    const texto = "Quiero abrir una panadería en Puente Alto";
+    const perfil = perfilDe(texto);
+    expect(perfil.comuna).toBe("puente-alto");
+    const r = revisarCoherencia(perfil, texto);
+    expect(r.pregunta?.mensaje).toContain("Puente Alto");
+    expect(r.pregunta?.mensaje).toContain("Plan Regulador verificado");
+    expect(r.pregunta?.sugerencias).toEqual(NOMBRES_COMUNAS_UBI.map((n) => `En ${n}`));
+  });
+
+  it("si la comuna sin verificar viene de un mensaje anterior, se descarta y sigue", () => {
+    const r = revisarCoherencia(perfilDe("Quiero abrir una panadería en Puente Alto"), "Para familias jóvenes");
+    expect(r.pregunta).toBeUndefined();
+    expect(r.perfil.comuna).toBeUndefined();
+  });
+
+  it("una comuna verificada que no es predeterminada (Maipú) pasa", () => {
+    const texto = "Quiero abrir una ferretería en Maipú";
+    const r = revisarCoherencia(perfilDe(texto), texto);
+    expect(r.pregunta).toBeUndefined();
+    expect(r.perfil.comuna).toBe("maipu");
+  });
+});
+
 describe("resolverUbicacion: la estación sin la palabra «metro»", () => {
   it.each([
     ["Gimnasio cerca de Tobalaba", "Metro Tobalaba"],

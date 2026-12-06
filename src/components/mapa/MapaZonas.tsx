@@ -14,7 +14,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatearNumero } from "@/components/porque/formato";
 import { ETIQUETA_FACTOR, FACTORES } from "@/lib/factores";
-import { COMUNAS_PREDETERMINADAS, comunaDeZona } from "@/lib/comunas";
+import { COMUNAS_PREDETERMINADAS, comunaDeZona, esComunaVerificada } from "@/lib/comunas";
 import type { FactorId, ResultadoAnalisis } from "@/lib/types";
 import type { EstadoVeto, FaseVeto } from "@/components/veto/SecuenciaVeto";
 import { animarRevelado, dibujarComparacion } from "@/components/vivo/revelado";
@@ -257,6 +257,10 @@ export default function MapaZonas({
   const limitesResultadoRef = useRef<LngLatBoundsLike | null>(null);
   const faseVetoAnteriorRef = useRef<FaseVeto | null>(null);
   const [listo, setListo] = useState(false);
+  // Entrada: primero se enciende todo Santiago y después quedan marcadas las comunas verificadas.
+  const [entradaLista, setEntradaLista] = useState(false);
+  const entradaListaRef = useRef(false);
+  const comunaActivaRef = useRef<string | null>(null);
   const [sobre, setSobre] = useState<string | null>(null);
 
   useEffect(() => {
@@ -268,6 +272,11 @@ export default function MapaZonas({
   }, [onSaltarPintura]);
 
   const { coleccion, escala, marcas, hayAmbiguas } = useMemo(() => construirCapa(resultado), [resultado]);
+  const cobertura = useMemo(() => {
+    const ids = (contornos?.features ?? []).map((f) => f.properties.comuna);
+    const verificadas = ids.filter(esComunaVerificada).length;
+    return { verificadas, pendientes: ids.length - verificadas };
+  }, [contornos]);
 
   useEffect(() => {
     const contenedor = contenedorRef.current;
@@ -276,6 +285,7 @@ export default function MapaZonas({
     const limites = comunas.length > 0 ? limitesDe(comunas.map((f) => f.geometry)) : null;
     limitesRegionRef.current = limites;
     const reducido = movimientoReducido();
+    let temporizadorEntrada: ReturnType<typeof setTimeout> | undefined;
     const mapa = new MapaMapLibre({
       container: contenedor,
       style: {
@@ -313,19 +323,25 @@ export default function MapaZonas({
       mapa.addImage(RAYADO, crearRayado());
       if (comunas.length > 0) {
         mapa.addSource("comunas", { type: "geojson", data: { type: "FeatureCollection", features: comunas } });
-        // Una capa por comuna, para que aparezcan una tras otra (cada una con su retardo de transición).
-        // La cascada completa dura ~1,6 s aunque haya muchas comunas.
+        // Una capa por comuna, para que se enciendan en ola desde el centro de la región (cada una con su
+        // retardo de transición). La ola completa dura ~1,6 s aunque haya muchas comunas.
         const paso = Math.min(220, 1600 / comunas.length);
+        const rango = rangoDesdeElCentro(comunas);
         comunas.forEach((f, i) => {
           const filtro: ExpressionSpecification = ["==", ["get", "comuna"], f.properties.comuna];
-          const principal = esPrincipal(f.properties.comuna);
-          const transicion = { duration: reducido ? 0 : 700, delay: reducido ? 0 : 250 + i * paso };
+          const id = f.properties.comuna;
+          const transicion = { duration: reducido ? 0 : 700, delay: reducido ? 0 : 250 + rango[i] * paso };
           mapa.addLayer({
             id: `comuna-relleno-${f.properties.comuna}`,
             type: "fill",
             source: "comunas",
             filter: filtro,
-            paint: { "fill-color": "#1e3a8a", "fill-opacity": 0, "fill-opacity-transition": transicion },
+            paint: {
+              "fill-color": AZUL_COMUNA,
+              "fill-opacity": 0,
+              "fill-opacity-transition": transicion,
+              "fill-color-transition": transicion,
+            },
           });
           mapa.addLayer({
             id: `comuna-borde-${f.properties.comuna}`,
@@ -333,10 +349,11 @@ export default function MapaZonas({
             source: "comunas",
             filter: filtro,
             paint: {
-              "line-color": "#1e3a8a",
-              "line-width": principal ? 2.5 : 1.2,
+              "line-color": AZUL_COMUNA,
+              "line-width": esPrincipal(id) ? 2.5 : esComunaVerificada(id) ? 2 : 1.2,
               "line-opacity": 0,
               "line-opacity-transition": transicion,
+              "line-color-transition": transicion,
               "line-dasharray": [3, 2],
             },
           });
@@ -347,7 +364,8 @@ export default function MapaZonas({
             ? estilos.etiquetaComuna
             : `${estilos.etiquetaComuna} ${estilos.etiquetaMenor}`;
           etiqueta.textContent = f.properties.nombre;
-          etiqueta.style.animationDelay = `${reducido ? 0 : 450 + i * paso}ms`;
+          etiqueta.dataset.comuna = f.properties.comuna;
+          etiqueta.style.animationDelay = `${reducido ? 0 : 450 + rango[i] * paso}ms`;
           new Marker({ element: etiqueta }).setLngLat(centroDe(f.geometry)).addTo(mapa);
           return etiqueta;
         });
@@ -355,6 +373,33 @@ export default function MapaZonas({
         const ordenarEtiquetas = () => evitarChoques(etiquetasComunaRef.current);
         requestAnimationFrame(ordenarEtiquetas);
         mapa.on("moveend", ordenarEtiquetas);
+
+        // Al final de la ola, las comunas sin normativa verificada se apagan a gris: se ven, pero UBI no busca ahí.
+        const terminarEntrada = () => {
+          for (const f of comunas) {
+            const id = f.properties.comuna;
+            const suave = { duration: reducido ? 0 : 900, delay: 0 };
+            mapa.setPaintProperty(`comuna-borde-${id}`, "line-opacity-transition", suave);
+            mapa.setPaintProperty(`comuna-borde-${id}`, "line-color-transition", suave);
+            mapa.setPaintProperty(`comuna-relleno-${id}`, "fill-opacity-transition", suave);
+            mapa.setPaintProperty(`comuna-relleno-${id}`, "fill-color-transition", suave);
+          }
+          for (const etiqueta of etiquetasComunaRef.current) {
+            etiqueta.classList.toggle(estilos.etiquetaPendiente, !esComunaVerificada(etiqueta.dataset.comuna ?? ""));
+          }
+          entradaListaRef.current = true;
+          setEntradaLista(true);
+          resaltarComuna(mapa, comunas, comunaActivaRef.current);
+        };
+        if (reducido) {
+          terminarEntrada();
+        } else {
+          for (const f of comunas) {
+            mapa.setPaintProperty(`comuna-borde-${f.properties.comuna}`, "line-opacity", 0.8);
+            mapa.setPaintProperty(`comuna-relleno-${f.properties.comuna}`, "fill-opacity", 0.1);
+          }
+          temporizadorEntrada = setTimeout(terminarEntrada, 250 + comunas.length * paso + 1100);
+        }
       }
       mapa.addSource("zonas", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       mapa.addLayer({
@@ -491,6 +536,7 @@ export default function MapaZonas({
     mapaRef.current = mapa;
     return () => {
       clearTimeout(espera);
+      clearTimeout(temporizadorEntrada);
       observador.disconnect();
       mapa.remove();
       mapaRef.current = null;
@@ -531,7 +577,8 @@ export default function MapaZonas({
       if (camara) mapa.easeTo({ ...camara, pitch: 0, bearing: 0, duration: reducido ? 0 : 1500, easing: suave });
     }
     const comunas = contornosRef.current?.features ?? [];
-    resaltarComuna(mapa, comunas, resultado ? comunaMostrada(resultado) : null);
+    comunaActivaRef.current = resultado ? comunaMostrada(resultado) : null;
+    if (entradaListaRef.current) resaltarComuna(mapa, comunas, comunaActivaRef.current);
     for (const etiqueta of etiquetasComunaRef.current) etiqueta.classList.toggle(estilos.etiquetaOculta, resultado !== null);
 
     const elementos = elementosMarcaRef.current;
@@ -673,6 +720,16 @@ export default function MapaZonas({
         {!resultado && !cargando && !enVivo ? (
           <div className={estilos.aviso}>Describe tu negocio y aquí verás las mejores zonas para instalarte.</div>
         ) : null}
+        {!resultado && !cargando && !enVivo && entradaLista && cobertura.pendientes > 0 ? (
+          <div className={estilos.leyendaRegion} role="note">
+            <span>
+              <i className={estilos.puntoVerificada} aria-hidden /> {cobertura.verificadas} comunas con Plan Regulador verificado
+            </span>
+            <span>
+              <i className={estilos.puntoPendiente} aria-hidden /> {cobertura.pendientes} más, próximamente
+            </span>
+          </div>
+        ) : null}
         {cargando ? (
           <div className={estilos.cargando} role="status">
             <span className={estilos.spinner} aria-hidden />
@@ -728,14 +785,38 @@ function evitarChoques(etiquetas: HTMLElement[]) {
   }
 }
 
+const AZUL_COMUNA = "#1e3a8a";
+const GRIS_COMUNA = "#94a3b8";
+
+/** Puesto de cada comuna según la distancia de su centro al centro de la región (0 = la más central). */
+function rangoDesdeElCentro(comunas: Feature<Polygon | MultiPolygon, ContornoComuna>[]): number[] {
+  const centros = comunas.map((f) => centroDe(f.geometry));
+  const cx = centros.reduce((a, c) => a + c[0], 0) / Math.max(1, centros.length);
+  const cy = centros.reduce((a, c) => a + c[1], 0) / Math.max(1, centros.length);
+  const distancia = centros.map(([x, y]) => Math.hypot(x - cx, y - cy));
+  const orden = distancia.map((_, i) => i).sort((a, b) => distancia[a] - distancia[b]);
+  const rango = new Array<number>(comunas.length);
+  orden.forEach((i, puesto) => (rango[i] = puesto));
+  return rango;
+}
+
+/**
+ * Sin resultado: las comunas verificadas en azul (las predeterminadas, más marcadas) y el resto en gris.
+ * Con resultado: resalta la comuna activa y atenúa las demás.
+ */
 function resaltarComuna(mapa: MapaMapLibre, comunas: Feature<Polygon | MultiPolygon, ContornoComuna>[], activa: string | null) {
   for (const f of comunas) {
     const id = f.properties.comuna;
     if (!mapa.getLayer(`comuna-borde-${id}`)) continue;
+    const verificada = esComunaVerificada(id);
     const principal = esPrincipal(id);
-    const opacidad = activa === null ? (principal ? 0.85 : 0.5) : activa === id ? 0.85 : 0.25;
+    const opacidad =
+      activa === null ? (principal ? 0.85 : verificada ? 0.7 : 0.45) : activa === id ? 0.85 : verificada ? 0.3 : 0.2;
+    const relleno = activa === null ? (principal ? 0.07 : verificada ? 0.05 : 0.03) : 0;
+    mapa.setPaintProperty(`comuna-borde-${id}`, "line-color", verificada ? AZUL_COMUNA : GRIS_COMUNA);
     mapa.setPaintProperty(`comuna-borde-${id}`, "line-opacity", opacidad);
-    mapa.setPaintProperty(`comuna-relleno-${id}`, "fill-opacity", activa === null ? (principal ? 0.06 : 0.02) : 0);
+    mapa.setPaintProperty(`comuna-relleno-${id}`, "fill-color", verificada ? AZUL_COMUNA : GRIS_COMUNA);
+    mapa.setPaintProperty(`comuna-relleno-${id}`, "fill-opacity", relleno);
   }
 }
 

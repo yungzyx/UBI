@@ -1,4 +1,4 @@
-import { COMUNAS_UBI, LISTA_COMUNAS } from "@/lib/comunas";
+import { COMUNAS_UBI, COMUNAS_VERIFICADAS } from "@/lib/comunas";
 
 /**
  * Capa de seguridad contra prompt injection (AGENTS.md §4, S1). Filtro de código que corre antes de
@@ -48,8 +48,8 @@ export interface PreguntaUBI {
   sugerencias: string[];
 }
 
-/** Nombres de las comunas cargadas, para el prompt del Guardián y la pregunta de cobertura. */
-export const NOMBRES_COMUNAS_UBI = LISTA_COMUNAS.map((c) => COMUNAS_UBI[c].nombre);
+/** Nombres de las comunas donde UBI busca (normativa verificada), para el prompt del Guardián y la pregunta de cobertura. */
+export const NOMBRES_COMUNAS_UBI = COMUNAS_VERIFICADAS.map((c) => COMUNAS_UBI[c].nombre);
 
 function enumerar(nombres: string[]): string {
   return nombres.length > 1 ? `${nombres.slice(0, -1).join(", ")} y ${nombres.at(-1)}` : (nombres[0] ?? "");

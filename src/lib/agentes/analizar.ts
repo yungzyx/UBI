@@ -1,7 +1,7 @@
 import * as turf from "@turf/turf";
 import { elegirFinalistas, zonasEnRadio, type PerfilConUbicacion, type RankingMotor } from "@/lib/motor";
 import { aplicarPreferencia } from "@/lib/motor/preferencia";
-import { COMUNAS_PREDETERMINADAS, comunaDeZona, type ComunaUBI } from "@/lib/comunas";
+import { COMUNAS_PREDETERMINADAS, comunaDeZona, esComunaVerificada, type ComunaUBI } from "@/lib/comunas";
 import { FACTORES } from "@/lib/factores";
 import type { ComparacionPreferencia, Perfil, ResultadoAnalisis, Zona, ZonaDescartada, ZonaRankeada } from "@/lib/types";
 import type { ConfigDemo } from "./config";
@@ -208,11 +208,13 @@ function simplificar(geometria: Zona["geometria"], gruesa = false): Zona["geomet
 }
 
 /**
- * Zonas a analizar. Con ubicación: las del radio, de cualquier comuna cargada (un radio puede cruzar el
+ * Zonas a analizar. Con ubicación: las del radio, de cualquier comuna verificada (un radio puede cruzar el
  * límite comunal). Sin ubicación, o si ninguna zona cae en el radio: las comunas predeterminadas
  * (`COMUNAS_PREDETERMINADAS`) más la que nombre el usuario (`perfil.comuna`), que es su preferencia (ver `conPreferencia`).
  */
-function acotarAlRadio(perfil: PerfilConUbicacion, zonas: Zona[]): { perfil: PerfilConUbicacion; zonas: Zona[] } {
+function acotarAlRadio(perfil: PerfilConUbicacion, todas: Zona[]): { perfil: PerfilConUbicacion; zonas: Zona[] } {
+  // Solo se busca en comunas con normativa verificada (aunque el radio cruce a una que no lo está).
+  const zonas = todas.filter((z) => esComunaVerificada(comunaDeZona(z.id)));
   if (perfil.ubicacion) {
     const enRadio = zonasEnRadio(perfil, zonas);
     if (enRadio.length > 0) return { perfil, zonas: enRadio };

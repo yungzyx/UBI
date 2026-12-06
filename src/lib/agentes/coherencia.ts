@@ -5,11 +5,11 @@
  * que viene de un mensaje anterior se descarta y manda lo más reciente, así una respuesta del
  * usuario siempre destraba la búsqueda y nunca se repite la misma pregunta.
  */
-import { COMUNAS_UBI, type ComunaUBI } from "@/lib/comunas";
+import { COMUNAS_UBI, esComunaVerificada, type ComunaUBI } from "@/lib/comunas";
 import type { PerfilConUbicacion } from "@/lib/motor";
 import { extraerCifras } from "./interprete";
 import { LUGARES, resolverComuna, resolverUbicacion } from "./lugares";
-import type { PreguntaUBI, VeredictoSeguridad } from "./seguridad";
+import { preguntaDe, type PreguntaUBI, type VeredictoSeguridad } from "./seguridad";
 
 /** Arriendo mensual creíble para un local comercial (CLP). Fuera de esto, el número no entra al motor. */
 export const RANGO_PRESUPUESTO_CLP = { min: 100_000, max: 100_000_000 } as const;
@@ -90,7 +90,33 @@ export function revisarCoherencia(perfil: PerfilConUbicacion, textoActual: strin
     }
   }
 
+  // Comunas sin normativa verificada: el mapa las muestra, pero UBI no busca ahí.
+  const lugarFinal = copia.ubicacion ? LUGARES.find((l) => l.nombre === copia.ubicacion?.referencia) : undefined;
+  if (lugarFinal?.comuna && !esComunaVerificada(lugarFinal.comuna)) {
+    if (resolverUbicacion(textoActual)?.referencia === lugarFinal.nombre) {
+      return { perfil, ajustes, pregunta: preguntaSinVerificar(`${lugarFinal.nombre} está en ${nombreComuna(lugarFinal.comuna)}`) };
+    }
+    delete copia.ubicacion;
+    ajustes.push(`ubicación ${lugarFinal.nombre} descartada: ${lugarFinal.comuna} no tiene normativa verificada`);
+  }
+  if (copia.comuna && !esComunaVerificada(copia.comuna)) {
+    if (resolverComuna(textoActual) === copia.comuna) {
+      return { perfil, ajustes, pregunta: preguntaSinVerificar(nombreComuna(copia.comuna)) };
+    }
+    ajustes.push(`comuna ${copia.comuna} descartada: no tiene normativa verificada`);
+    delete copia.comuna;
+  }
+
   return { perfil: copia, ajustes };
+}
+
+/** «Puente Alto todavía no…» + la pregunta de cobertura con las comunas donde UBI sí busca. */
+function preguntaSinVerificar(sujeto: string): PreguntaUBI {
+  const cobertura = preguntaDe("fuera_de_cobertura")!;
+  return {
+    mensaje: `${sujeto}, y esa comuna todavía no tiene su Plan Regulador verificado en UBI. ${cobertura.mensaje}`,
+    sugerencias: cobertura.sugerencias,
+  };
 }
 
 /**

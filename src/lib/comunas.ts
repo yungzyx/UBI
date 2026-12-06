@@ -21,6 +21,24 @@ export const LISTA_COMUNAS = Object.keys(COMUNAS_UBI) as ComunaUBI[];
 export const COMUNAS_PREDETERMINADAS: ComunaUBI[] = ["providencia", "nunoa", "las-condes", "la-florida"];
 
 /**
+ * Comunas donde UBI busca: su normativa sale de la Ordenanza Local, leída y verificada a mano
+ * (`datoDeEjemplo: false` en data/normativa/<comuna>/prc-usos.json; Providencia, en data/prc-usos.json).
+ * Las demás están cargadas con normativa inferida de la capa del MINVU: el mapa las muestra (todo
+ * Santiago), pero UBI no recomienda zonas ahí. tests/comunas-verificadas.test.ts las mantiene al día.
+ */
+export const COMUNAS_VERIFICADAS: ComunaUBI[] = [
+  "providencia",
+  "nunoa",
+  "las-condes",
+  "la-florida",
+  "santiago",
+  "maipu",
+  "san-bernardo",
+];
+export const esComunaVerificada = (comuna: string): comuna is ComunaUBI =>
+  (COMUNAS_VERIFICADAS as string[]).includes(comuna);
+
+/**
  * Comuna de una zona según su id ("mz-<código de manzana del INE>", que empieza con el CUT de la
  * comuna). Las zonas de prueba o de otro origen caen en la comuna por defecto.
  */
