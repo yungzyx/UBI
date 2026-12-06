@@ -42,6 +42,9 @@ const perfil: z.ZodType<Perfil> = z.strictObject({
   presupuestoArriendoMensualCLP: z.number().optional(),
   superficieMinM2: z.number().optional(),
   pesos: pesosPonderados,
+  ubicacion: z
+    .strictObject({ referencia: z.string(), lat: z.number(), lng: z.number(), radioM: z.number() })
+    .optional(),
   textoOriginal: z.string(),
 });
 

@@ -41,6 +41,12 @@ export interface Perfil {                       // salida del Intérprete, valid
   presupuestoArriendoMensualCLP?: number;
   superficieMinM2?: number;
   pesos: Record<DimensionPonderada, number>;    // suman 1
+  ubicacion?: {                                 // opcional: acota las zonas evaluadas al radio
+    referencia: string;                         // texto extraído por el Intérprete, ej. "Metro Manuel Montt"
+    lat: number;                                // resuelto por código (gazetteer OSM), no por el LLM
+    lng: number;
+    radioM: number;                             // por defecto 800
+  };
   textoOriginal: string;
 }
 
