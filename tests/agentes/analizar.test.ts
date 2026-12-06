@@ -2,11 +2,11 @@ import { statSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/analizar/route";
-import type { DependenciasAnalisis } from "@/lib/agentes/analizar";
+import { conPreferencia, type DependenciasAnalisis } from "@/lib/agentes/analizar";
 import { CASOS_DEMO_TEXTOS } from "@/lib/agentes/casos-demo";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
 import { comunaDeZona, zonasProvidencia, zonasUBI } from "@/lib/zonas";
-import { analizarZonas, zonasEnRadio } from "@/lib/motor";
+import { analizarZonas, zonasEnRadio, type PerfilConUbicacion } from "@/lib/motor";
 import { atenderAnalizar } from "@/lib/agentes/endpoint";
 import { ErrorLLM, type PeticionLLM } from "@/lib/agentes/llm";
 import { buscarCaso, CASOS_DEMO } from "@/lib/agentes/plan-b";
@@ -217,10 +217,12 @@ describe("Plan B: data/demo-cache", () => {
   // estos tests se saltan; el generador ya exige un top no vacío y menos de 3 MB por caso antes de escribir.
   const cacheAlDia = CASOS_DEMO.every((c, i) => c.texto === CASOS_DEMO_TEXTOS[i]?.texto);
 
-  it.runIf(cacheAlDia)("el caché usa los textos actuales: con ubicación, las zonas del radio; sin ella, toda la comuna", () => {
+  it.runIf(cacheAlDia)("el caché usa los textos actuales: con ubicación, las zonas del radio; sin ella, las comunas visibles", () => {
     for (const caso of CASOS_DEMO) {
       const r = ResultadoAnalisisSchema.parse(caso.resultado);
-      const esperadas = "ubicacion" in r.perfil ? zonasEnRadio(r.perfil, zonasUBI()) : zonasProvidencia();
+      const todas = zonasUBI();
+      const base = "ubicacion" in r.perfil ? zonasEnRadio(r.perfil, todas) : todas;
+      const esperadas = conPreferencia(r.perfil, base, analizarZonas(r.perfil, base)).zonasVisibles;
       expect(r.zonas.map((z) => z.id)).toEqual(esperadas.map((z) => z.id));
       expect(r.top.length).toBeGreaterThan(0);
     }
@@ -231,7 +233,10 @@ describe("Plan B: data/demo-cache", () => {
     const resumen = (zs: { zona: string; puntajeFinal: number }[]) => zs.map((z) => [z.zona, z.puntajeFinal]);
     for (const { resultado: r } of CASOS_DEMO) {
       expect(r.zonas.every((z) => ids.has(z.id))).toBe(true);
-      const actual = analizarZonas(r.perfil, r.zonas);
+      // Sin ubicación el motor evalúa todas las comunas y solo viajan las visibles: se recalcula igual.
+      const perfil = r.perfil as PerfilConUbicacion;
+      const base = perfil.ubicacion ? zonasEnRadio(perfil, zonasUBI()) : zonasUBI();
+      const actual = conPreferencia(perfil, base, analizarZonas(perfil, base)).ranking;
       expect(resumen(r.top)).toEqual(resumen(actual.top));
       expect(resumen(r.todas)).toEqual(resumen(actual.todas));
       expect(r.descartadas.map((d) => [d.zona, d.puntajeSinFiltro])).toEqual(

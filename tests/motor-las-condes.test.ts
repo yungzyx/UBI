@@ -38,11 +38,16 @@ describe("Las Condes conectada al motor", () => {
     }
   });
 
-  it("«en Las Condes» acota el análisis a Las Condes y recomienda solo zonas permitidas", async () => {
+  it("«en Las Condes» manda en el top: solo zonas permitidas de Las Condes", async () => {
     const { resultado } = await analizar("Quiero abrir una cafetería en Las Condes", sinLLM());
     expect((resultado.perfil as { comuna?: string }).comuna).toBe("las-condes");
-    expect(resultado.zonas.every((z) => comunaDeZona(z.id) === "las-condes")).toBe(true);
     expect(resultado.top.length).toBeGreaterThan(0);
-    for (const z of resultado.top) expect(z.normativa.permitido).toBe(true);
+    for (const z of resultado.top) {
+      expect(comunaDeZona(z.zona)).toBe("las-condes");
+      expect(z.normativa.permitido).toBe(true);
+    }
+    // De otra comuna solo viaja la mejor zona del motor, para la comparación.
+    const ajenas = resultado.zonas.filter((z) => comunaDeZona(z.id) !== "las-condes").map((z) => z.id);
+    expect(ajenas).toEqual(resultado.comparacion ? [resultado.comparacion.motor.mejor.zona] : []);
   }, 60_000);
 });

@@ -59,7 +59,7 @@ describe("Ñuñoa conectada al motor", () => {
         if (e.tipo === "perfil") etapas.push(e.comunas);
       },
     });
-    expect(etapas[0].sort()).toEqual(["nunoa", "providencia"]);
+    expect(etapas[0].sort()).toEqual([...LISTA_COMUNAS].sort());
     const comuna = comunaDeZona(resultado.top[0].zona);
     expect(resultado.zonas.every((z) => comunaDeZona(z.id) === comuna)).toBe(true);
     expect(resultado.comparacion).toBeUndefined();
