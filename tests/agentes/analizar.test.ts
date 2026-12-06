@@ -205,13 +205,15 @@ describe("POST /api/analizar", () => {
     expect(res.headers.get("x-ubi-origen-perfil")).toBe("fallback");
   });
 
-  it("con LLM_API_KEY llama al proveedor por defecto (Anthropic)", async () => {
+  it("con LLM_API_KEY llama al proveedor compatible con OpenAI de LLM_BASE_URL", async () => {
     vi.stubEnv("LLM_API_KEY", "clave-de-prueba");
-    vi.stubEnv("LLM_PROVIDER", "");
+    vi.stubEnv("LLM_PROVIDER", "openai");
+    vi.stubEnv("LLM_BASE_URL", "https://llm.example/v1");
+    vi.stubEnv("LLM_MODEL", "modelo-x");
     const fetchFalso = vi.fn(async (_url: string, init: RequestInit) => {
       const body = JSON.parse(String(init.body));
-      const texto = respuestaFalsa({ sistema: body.system, usuario: body.messages[0].content });
-      return Response.json({ content: [{ type: "text", text: texto }] });
+      const texto = respuestaFalsa({ sistema: body.messages[0].content, usuario: body.messages[1].content });
+      return Response.json({ choices: [{ message: { content: texto } }] });
     });
     vi.stubGlobal("fetch", fetchFalso);
     const res = await POST(pedir({ texto: TEXTO_LIBRE }));
@@ -219,6 +221,7 @@ describe("POST /api/analizar", () => {
     expect(res.headers.get("x-ubi-origen-perfil")).toBe("llm");
     expect(res.headers.get("x-ubi-origen-explicacion")).toBe("llm");
     expect(fetchFalso).toHaveBeenCalledTimes(2);
-    expect(fetchFalso.mock.calls[0][0]).toBe("https://api.anthropic.com/v1/messages");
+    expect(fetchFalso.mock.calls[0][0]).toBe("https://llm.example/v1/chat/completions");
+    expect(JSON.parse(String(fetchFalso.mock.calls[0][1].body)).model).toBe("modelo-x");
   });
 });
