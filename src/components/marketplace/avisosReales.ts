@@ -30,7 +30,7 @@ interface ArchivoAvisos {
   avisos: AvisoPortal[];
 }
 
-export const ARCHIVOS_AVISOS: Record<ComunaUBI, ArchivoAvisos> = {
+export const ARCHIVOS_AVISOS: Partial<Record<ComunaUBI, ArchivoAvisos>> = {
   providencia: avisosProvidencia as unknown as ArchivoAvisos,
   nunoa: avisosNunoa as unknown as ArchivoAvisos,
   "las-condes": avisosLasCondes as unknown as ArchivoAvisos,
