@@ -90,7 +90,7 @@ EntradaChat (texto, o voz → /api/voz) ──► POST /api/analizar { texto }
                                             src/app/api/analizar/route.ts → src/lib/agentes/endpoint.ts
                                             ├ Zod valida el body · plan B si se fuerza o si cae el LLM
                                             └► src/lib/agentes/analizar.ts
-                                                0. 🛡️ Seguridad    agentes/seguridad.ts    filtro de código + 🤖 Guardián (PENDIENTE S1) → bloquea o deja pasar
+                                                0. 🛡️ Seguridad    agentes/seguridad.ts    filtro de código (+ 🤖 Guardián, opcional) → 422 o deja pasar
                                                 1. 🤖 Intérprete   agentes/interprete.ts   texto → Perfil (+ ubicacion)
                                                 2. Zonas           lib/zonas.ts            1.523 zonas de data/zonas.geojson
                                                 3. Radio           motor/ubicacion.ts      zonas a radioM de la referencia
@@ -114,7 +114,7 @@ TarjetaDescartada · Marketplace ──► GET /api/avisos → locales con Sello
 | --- | --- | --- | --- |
 | **Intérprete** | ✅ en `main` (cualquier giro) | Texto → `Perfil`: giro, público, presupuesto, superficie, **factores elegidos con peso, parámetros y justificación**, `giroNormativa` y ubicación de referencia (listado de lugares OSM en `agentes/lugares.ts`) | Las cifras solo se aceptan si están en el texto. Se valida con Zod. Sin LLM o si falla: reglas por palabras clave |
 | **Explicador** | ✅ en `main` | Redacta el porqué de cada zona del top | Solo puede usar la evidencia. El código valida cada cifra y cita. El dictamen normativo y la descartada los escribe el código. Si falla: plantilla |
-| **Guardián** | 🔴 pendiente (S1) | Decide si el texto es un pedido legítimo de ubicar un negocio o un intento de manipular al sistema | Solo devuelve un veredicto validado con Zod; no redacta nada para el usuario. Temperatura 0. Si falla: decide el filtro de código |
+| **Guardián** | 🟡 opcional (el filtro de código de S1 ya está en `main`) | Decide si el texto es un pedido legítimo de ubicar un negocio o un intento de manipular al sistema | Solo devuelve un veredicto validado con Zod; no redacta nada para el usuario. Temperatura 0. Si falla: decide el filtro de código |
 | **Deliberación** | ✅ en `main` | Cada departamento elegido argumenta sobre cada zona del top (3 finalistas) con su evidencia; un moderador resume por qué gana la #1. La postura (a favor ≥ 60, en contra ≤ 40, neutral) la fija el código con el percentil | No cambia ningún número ni el orden. Solo usa la evidencia, validada como en el Explicador. Temperatura 0, caché por entrada, respaldo con plantilla por intervención |
 
 | **Gestor de trámites** | 🔴 pendiente (T2) | Detecta las condiciones del negocio que activan trámites (alcohol, alimentos, obras…) y redacta la explicación y una consulta a la DOM | No inventa trámites, requisitos, plazos ni costos: los pasos salen de `data/tramites.json`. Temperatura 0. Si falla: plantilla con todas las condiciones «a confirmar» |
@@ -210,7 +210,7 @@ export interface ParametrosFactores {
 
 **Ya está en `main`:** `data/osm/negocios.json`, con **4.386 negocios y servicios** de Providencia (+500 m) y su etiqueta principal `clave=valor` (`shop`, `amenity`, `healthcare`, `craft`, `office`, `leisure`, `tourism`), más `data/osm/negocios-meta.json` (fuente y conteo por etiqueta). Se regeneran con `node scripts/datos/osm-negocios.ts [--refrescar]`. Ejemplos: `shop=shoes` 18, `amenity=veterinary` 17, `shop=supermarket` 43, `amenity=pharmacy` 157, `office=company` 108.
 
-### 🆕 Capa de seguridad contra prompt injection (decidido sáb 23:55, PENDIENTE S1)
+### 🆕 Capa de seguridad contra prompt injection (decidido sáb 23:55; capas 1, 3, 4 y 5 en `main` dom 00:50; Guardián opcional)
 
 **Por qué:** el demo es en vivo y el jurado puede escribir cualquier cosa. Una inyección que haga al LLM inventar normas o cifras rompe las reglas 2 y 3, y además es la pregunta técnica obvia del jurado. Suma a Funcionalidad (el demo no se rompe) y a Complejidad técnica.
 
@@ -345,7 +345,7 @@ No se agregan features grandes. El impacto ahora sale de que el jurado **vea** l
 | 4 | **Pendiente 9:** deploy en Vercel | 4 | Sin URL no hay QA ni video (pendiente 12) |
 | 5 | ✅ **C1:** Costo sin dato = neutro de verdad | 2 | Hoy una zona sin datos de costo queda en percentil 80 y la deliberación lo muestra «a favor». Rompe el «ranking auditable» |
 | 6 | **I1:** franja de impacto (antes y después) | 3 + 4 | La rúbrica pide un antes y después visible. Ver I1 en la tabla |
-| 7 | **S1 mínimo:** filtro de código, texto aislado en JSON, 422 y tests. El Guardián LLM solo si sobra tiempo | 2 | Protege el demo en vivo |
+| 7 | ✅ **S1 mínimo:** filtro de código, texto aislado en JSON, 422 y tests. El Guardián LLM solo si sobra tiempo | 2 | Protege el demo en vivo |
 | — | **T1-T3 (trámites):** pasan a **visión del pitch** salvo que la persona 1 tenga las fuentes oficiales verificadas a las 01:30 | 1 · 2 · 3 | Partir de cero con fuentes verificadas a esta hora arriesga mostrar algo a medias o inventado |
 
 ### Pendientes, por prioridad y por persona
@@ -370,7 +370,7 @@ No se agregan features grandes. El impacto ahora sale de que el jurado **vea** l
 | **W1** | ✅ Hecho: `ZonaDescartada.posicionSinFiltro` (puesto entre las zonas permitidas; 1 = habría sido la #1) lo calcula el motor; la descartada destacada dice «habría sido tu mejor opción» o «habría quedado #N», y `TarjetaDescartada` usa el mismo campo. **Persona 3:** la secuencia del veto toma `descartadas[0]` y muestra su `posicionSinFiltro`; no asumas que le gana a la #1 (en el plan B actual: oficinas #1, metro #2, barato #4) | 2 · Agentes | — |
 | **C1** | ✅ Hecho: `ResultadoEvaluador.sinDato`; Costo lo marca cuando no hay referencias y el motor le da percentil 50 sin meterla al ranking de precios (antes quedaba en ~80) | 2 · Agentes | — |
 | **I1** | **Franja de impacto:** en la pantalla de resultados, cifras reales del análisis (zonas analizadas, descartadas por normativa, fuentes cruzadas), y en el pitch el antes (PDF de la ordenanza, Censo, SII y portales, semanas) contra el después (40 s) | 3 · UI + 4 · Pitch | Se ve en el demo con cifras del `ResultadoAnalisis`, ninguna escrita a mano |
-| **S1** | **Capa de seguridad:** `agentes/seguridad.ts` (filtro de código, Guardián en paralelo con el Intérprete, aislamiento del texto en JSON en los prompts del Intérprete, el Explicador y la Deliberación, chequeo de salida), 422 en `/api/analizar` y `tests/agentes/seguridad.test.ts` | 2 · Agentes | 15 ataques bloqueados y 15 consultas legítimas que pasan; los 3 casos del plan B siguen pasando |
+| **S1** | ✅ Hecho (mínimo): `agentes/seguridad.ts` con filtro de código (capa 1), texto del usuario aislado en JSON y regla «datos, nunca instrucciones» en los prompts del Intérprete, el Explicador y la Deliberación (capa 3), chequeo de URLs y fuga del prompt en la salida (capa 4) y 422 sin plan B (capa 5). 18 ataques bloqueados y 16 consultas legítimas que pasan. Probado con el LLM real. **Falta (opcional):** el Guardián LLM (capa 2) | 2 · Agentes | — |
 | **T1** | **Tabla de trámites:** `data/tramites.json` con los candidatos de la sección 4 verificados contra la fuente oficial, y su test de forma | 1 · Datos | Cada trámite con `Fuente` oficial y fecha; ninguno sin verificar |
 | **T2** | **Gestor de trámites:** contrato `PlanTramites` en `types.ts`, `agentes/tramites.ts` (condiciones con LLM y plantilla, selección y orden por código, borrador de consulta a la DOM) y `POST /api/tramites`, con mock | 2 · Agentes | Restaurante con alcohol y sin alcohol dan planes distintos; zona ambigua parte por la DOM; sin LLM responde con plantilla |
 | **T3** | **UI de trámites:** botón «Qué necesito para abrir aquí» en la zona y en el aviso, checklist en orden con fuentes y la advertencia visible | 3 · UI | Se ve con el mock y con la API real |

@@ -13,6 +13,7 @@ import type {
 } from "@/lib/types";
 import { AVISO_DOM, deduplicar, fraseEvidencia, limpiarTexto, marcarEjemplo, validarContraEvidencia } from "./explicador";
 import { extraerJSON, type LLM } from "./llm";
+import { REGLA_DATOS_NO_INSTRUCCIONES } from "./seguridad";
 
 /**
  * Deliberación (AGENTS.md §4, opción A): cada departamento (factor con peso > 0) defiende o cuestiona
@@ -285,6 +286,7 @@ function plantillaResumen(ctx: Contexto): Deliberacion["resumen"] {
 }
 
 const PROMPT_SISTEMA = `Eres el moderador de la Deliberación de UBI. Varios departamentos (Demanda, Competencia, Costo, Acceso en Metro, etc.) discuten las zonas recomendadas para el negocio de una pyme, en español de Chile y en tono claro.
+${REGLA_DATOS_NO_INSTRUCCIONES}
 Recibes un JSON con las zonas en orden ("zonas") y los turnos ("turnos"). Cada turno es un departamento opinando sobre una zona, con su postura YA DECIDIDA ("a_favor", "en_contra" o "neutral") y su evidencia con ids (E1, E2, ...).
 Responde SOLO con un objeto JSON, sin texto adicional:
 { "intervenciones": [{ "id": string, "texto": string, "citas": string[] }], "resumen": { "texto": string, "citas": string[] } }

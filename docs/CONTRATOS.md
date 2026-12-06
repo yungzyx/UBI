@@ -40,7 +40,7 @@ Si dos personas tocan el mismo archivo: `git pull --rebase` antes de subir y res
 - No cambia `puntajes`, `puntajeFinal` ni el orden. Si el top está vacío no hay `deliberacion`, y la UI debe funcionar sin ella.
 - Header de `/api/analizar`: `x-ubi-origen-deliberacion` (`llm`, `mixto`, `plantilla` o `sin-top`).
 
-## Contrato propuesto: Seguridad (pendiente S1 de AGENTS.md, aún NO está en `types.ts`)
+## Seguridad (`src/lib/agentes/seguridad.ts`, S1 de AGENTS.md)
 ```ts
 export interface VeredictoSeguridad {
   veredicto: "permitir" | "bloquear" | "fuera_de_tema";

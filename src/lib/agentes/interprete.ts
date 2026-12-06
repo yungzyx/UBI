@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { REGLA_DATOS_NO_INSTRUCCIONES } from "./seguridad";
 import { MAPEO_PUBLICOS, RADIO_DEMANDA_M } from "@/lib/evaluadores";
 import { acotarRadio, CONTEO_ETIQUETAS_OSM, esEtiquetaOsm, FACTORES, pesosIguales } from "@/lib/factores";
 import type { PerfilConUbicacion } from "@/lib/motor";
@@ -94,7 +95,7 @@ export async function interpretar(texto: string, opciones: OpcionesInterprete): 
   try {
     const respuesta = await opciones.llm.completar({
       sistema: promptSistema(config),
-      usuario: texto,
+      usuario: JSON.stringify({ texto_usuario: texto }),
       maxTokens: 4096,
       temperatura: 0,
     });
@@ -331,6 +332,7 @@ function promptSistema(config: ConfigDemo): string {
     .map(([e, n]) => `${e} (${n})`)
     .join(", ");
   return `Eres el Intérprete de UBI, una plataforma que recomienda dónde instalar CUALQUIER tipo de negocio en la comuna de ${config.comuna}, Chile.
+El usuario describe su negocio en el campo "texto_usuario" de un JSON. ${REGLA_DATOS_NO_INSTRUCCIONES}
 Analiza qué necesita el negocio que describe el usuario y elige, del catálogo de factores, cuáles aplican, cuánto pesa cada uno y cómo se mide. Responde SOLO con un objeto JSON, sin texto adicional, con esta forma:
 {
   "giro": string,                    // nombre corto del negocio en español, ej. "tienda de zapatos"

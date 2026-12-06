@@ -13,6 +13,7 @@ import type {
 import { ETIQUETA_FACTOR, factoresElegidos } from "@/lib/factores";
 import { normalizarTexto } from "./config";
 import { extraerJSON, type LLM } from "./llm";
+import { REGLA_DATOS_NO_INSTRUCCIONES, revisarSalida } from "./seguridad";
 
 export const ZONAS_EXPLICADAS = 3;
 export const AVISO_DOM = "La confirmación final corresponde a la DOM.";
@@ -251,6 +252,7 @@ export function validarContraEvidencia(texto: string, citadas: Evidencia[], iden
     }
   }
   if (TERMINOS_NORMATIVOS.test(textoN)) errores.push("habla de normativa: la agrega el código");
+  errores.push(...revisarSalida(texto));
   return errores;
 }
 
@@ -329,6 +331,7 @@ function descartadaDestacada(entrada: EntradaExplicador): Entrada | undefined {
 
 const PROMPT_SISTEMA = `Eres el Explicador de UBI. Redactas, en español de Chile y en tono claro para el dueño de una pyme, por qué cada zona recomendada es buena para su negocio.
 Recibes un JSON con las zonas recomendadas ("zonas", en orden). Cada una trae su evidencia con un id (E1, E2, ...).
+${REGLA_DATOS_NO_INSTRUCCIONES}
 Responde SOLO con un objeto JSON, sin texto adicional:
 { "porZona": [{ "zona": string, "texto": string, "citas": string[] }] }
 Reglas estrictas:

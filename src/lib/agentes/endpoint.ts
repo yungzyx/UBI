@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { analizar, type DependenciasAnalisis } from "./analizar";
 import { buscarCaso, CASOS_DEMO, casoExacto, type CasoDemo } from "./plan-b";
+import { MENSAJE_BLOQUEO, normalizarEntrada, revisarEntrada } from "./seguridad";
 
 const CuerpoSchema = z.object({
   texto: z.string().trim().min(1).max(2000),
@@ -29,7 +30,16 @@ export async function atenderAnalizar(
       { status: 400, headers: SIN_CACHE },
     );
   }
-  const { texto } = cuerpo.data;
+  const texto = normalizarEntrada(cuerpo.data.texto);
+  const veredicto = revisarEntrada(texto);
+  if (veredicto.veredicto !== "permitir") {
+    // Nunca se sirve el plan B para un texto bloqueado. Se registra el motivo, no el texto.
+    console.warn("[analizar] bloqueado por seguridad:", veredicto.motivo);
+    return Response.json(
+      { error: MENSAJE_BLOQUEO, bloqueado: true, veredicto },
+      { status: 422, headers: { ...SIN_CACHE, "x-ubi-seguridad": veredicto.veredicto } },
+    );
+  }
   const url = new URL(req.url);
   const flag =
     opciones.planBForzado ||
@@ -55,6 +65,7 @@ export async function atenderAnalizar(
     return Response.json(resultado, {
       headers: {
         ...SIN_CACHE,
+        "x-ubi-seguridad": "permitir",
         "x-ubi-origen-perfil": interprete.origen,
         "x-ubi-origen-explicacion": explicador.origen,
         "x-ubi-origen-deliberacion": deliberacion.origen,
