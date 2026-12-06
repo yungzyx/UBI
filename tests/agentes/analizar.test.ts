@@ -226,7 +226,8 @@ describe("Plan B: data/demo-cache", () => {
       expect(r.zonas.map((z) => z.id)).toEqual(esperadas.map((z) => z.id));
       expect(r.top.length).toBeGreaterThan(0);
     }
-  });
+    // Corre el motor sobre todas las comunas por cada caso: en el runner de CI pasa de 30 s.
+  }, 120_000);
 
   it("usa las zonas reales de las comunas cargadas y coincide con el motor actual (si falla: bun data/demo-cache/generar.ts)", () => {
     const ids = new Set(zonasUBI().map((z) => z.id));
@@ -243,7 +244,7 @@ describe("Plan B: data/demo-cache", () => {
         actual.descartadas.map((d) => [d.zona, d.puntajeSinFiltro]),
       );
     }
-  });
+  }, 120_000);
 
   it.runIf(cacheAlDia)("cada archivo de caso pesa menos de 3 MB", () => {
     for (const { id } of CASOS_DEMO_TEXTOS) {
