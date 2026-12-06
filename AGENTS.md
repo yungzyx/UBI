@@ -93,6 +93,18 @@ Usuario (chat o voz)
     cada uno con su «Sello UBI» (compatibilidad normativa con el giro). Botón «Reservar visita» → pago de reserva.
 ```
 
+### Departamentos de agentes, vector por zona y consenso (flujo clave)
+
+Detalle y justificación en [docs/decisiones/agentes-departamentos-vector.md](docs/decisiones/agentes-departamentos-vector.md).
+
+- **Cada evaluador es el «departamento» de su factor** (Demanda, Competencia, Costo, Accesibilidad): calcula con código un valor de 0 a 100 por zona, con `evidencia` y `Fuente`.
+- **Vector por zona:** `ZonaRankeada.puntajes` (`src/lib/types.ts`) guarda el valor de cada departamento. No hace falta un tipo nuevo.
+- **Normativa no entra al vector: es un veto.** Si el PRC prohíbe el giro, la zona se descarta (`ZonaDescartada`, con `puntajeSinFiltro` para el momento whoa).
+- **El consenso es el motor:** `puntajeFinal` = pesos del Perfil · vector. Ranking determinista y testeado → top-fit.
+- **Deliberación (LLM) solo sobre la shortlist (top 5 a 8):** cada departamento habla en su voz, con su evidencia, a favor y en contra de cada candidata, y un moderador resume por qué gana la #1. **Opción A, vigente: la deliberación no cambia ningún número.** La opción B (ajuste acotado de ±15% con fuente) está pendiente de aprobación de Big Boss porque rompe la regla 4; no la implementes sin esa aprobación.
+- **Nunca** un debate libre entre LLMs decide el ranking ni el valor de un departamento: no es reproducible, no es comparable entre zonas y no escala a todas las zonas.
+- Frase del pitch: «Los números los calcula el código; los agentes los defienden, los cuestionan y te los explican.»
+
 **Unidad de análisis:** manzanas del INE o una grilla de hexágonos sobre la comuna. Elegir lo que permita cruzar los datos más rápido.
 
 **Dimensiones a futuro (pitch, no demo):** entorno social, seguridad, institucional (plazos de patente y permisos municipales), riesgo (zonas de riesgo del PRC).
@@ -155,6 +167,7 @@ Herramientas de sponsors:
 
 - **TypeScript full-stack con Next.js, deploy en Vercel** (salvo que el equipo elija otro).
 - Mapa: **MapLibre GL** con tiles de OpenStreetMap. Geodatos en **GeoJSON**; cálculos espaciales con **Turf.js**.
+- Animación (UI/UX): **Motion** para microinteracciones (tarjetas de deliberación, radar del vector, transiciones) y **GSAP** para secuencias coreografiadas (el veto del PRC que apaga en rojo la zona ganadora). Anime.js solo para algo SVG puntual. Respetar `prefers-reduced-motion`; el demo debe funcionar sin animaciones.
 - Datos: **SQLite** o archivos GeoJSON precargados.
 - LLM: solo para [1] Intérprete y [4] Explicador. Salida del Intérprete validada contra un esquema JSON.
 - Voz: ElevenLabs para transcribir la entrada; el chat escrito es el plan B.
