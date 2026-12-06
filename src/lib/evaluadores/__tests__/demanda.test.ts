@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import datosReales from "../../../../data/demanda-ine.json";
-import { MAPEO_PUBLICOS, PUNTAJE_NEUTRO, VARIABLES_CENSO, crearEvaluadorDemanda, evaluarDemanda, parsearDemandaIne } from "..";
+import { MAPEO_PUBLICOS, PUNTAJE_NEUTRO_DEMANDA, VARIABLES_CENSO, crearEvaluadorDemanda, evaluarDemanda, parsearDemandaIne } from "..";
 import { DEMANDA_INVENTADA, perfil, zona } from "./fixture-demanda";
 
 const tabla = parsearDemandaIne(DEMANDA_INVENTADA);
@@ -36,7 +36,7 @@ describe("evaluarDemanda (fixture inventado)", () => {
 
   it("público sin mapeo: neutro y queda en la evidencia", () => {
     const [r] = evaluar(perfil(["trabajadores_oficina"]), [zona("z-alta")]);
-    expect(r.puntaje).toBe(PUNTAJE_NEUTRO);
+    expect(r.puntaje).toBe(PUNTAJE_NEUTRO_DEMANDA);
     expect(r.evidencia[0]).toMatchObject({ valor: "sin dato", dato: expect.stringContaining("trabajadores_oficina") });
     expect(r.evidencia[0].fuente.detalle).toContain("Sin mapeo");
   });
@@ -44,7 +44,7 @@ describe("evaluarDemanda (fixture inventado)", () => {
   it("públicos con nombre de propiedad heredada: neutros, sin lanzar", () => {
     for (const p of ["constructor", "toString", "__proto__"]) {
       const [r] = evaluar(perfil([p]), [zona("z-alta")]);
-      expect(r.puntaje).toBe(PUNTAJE_NEUTRO);
+      expect(r.puntaje).toBe(PUNTAJE_NEUTRO_DEMANDA);
       expect(r.evidencia[0].fuente.detalle).toContain("Sin mapeo");
     }
   });
@@ -56,7 +56,7 @@ describe("evaluarDemanda (fixture inventado)", () => {
 
   it("variable mapeada pero no cargada: neutro", () => {
     const [r] = evaluar(perfil(["jovenes"]), [zona("z-alta")]);
-    expect(r.puntaje).toBe(PUNTAJE_NEUTRO);
+    expect(r.puntaje).toBe(PUNTAJE_NEUTRO_DEMANDA);
     expect(r.evidencia[0].dato).toContain("no está en los datos");
   });
 
@@ -89,7 +89,7 @@ describe("evaluarDemanda (fixture inventado)", () => {
 describe("esquema de data/demanda-ine.json", () => {
   it("el archivo del repo cumple el esquema y da neutro", () => {
     expect(() => parsearDemandaIne(datosReales)).not.toThrow();
-    expect(evaluarDemanda(perfil(["familias_jovenes"]), [zona("x")])[0].puntaje).toBe(PUNTAJE_NEUTRO);
+    expect(evaluarDemanda(perfil(["familias_jovenes"]), [zona("x")])[0].puntaje).toBe(PUNTAJE_NEUTRO_DEMANDA);
   });
 
   it("todo código de MAPEO_PUBLICOS es una variable declarada en el esquema", () => {

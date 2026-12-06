@@ -28,7 +28,7 @@ export const MAPEO_PUBLICOS: Record<string, readonly VariableCenso[]> = {
  *   variable no tienen datos: 50 (neutro), anotado en la evidencia.
  * - Puntaje de la zona: promedio simple de los públicos del perfil (50 si no hay públicos).
  */
-export const PUNTAJE_NEUTRO = 50;
+export const PUNTAJE_NEUTRO_DEMANDA = 50;
 
 function fuenteDe(tabla: DemandaIne, detalle: string): Fuente {
   return { ...tabla.fuente, detalle };
@@ -45,8 +45,8 @@ interface EvaluacionPublico {
 
 function evaluarPublico(tabla: DemandaIne, publico: string, zonaId: string): EvaluacionPublico {
   const neutro = (dato: string, detalle: string): EvaluacionPublico => ({
-    puntaje: PUNTAJE_NEUTRO,
-    evidencia: { dato: dato + sufijo(tabla), valor: "sin dato", fuente: fuenteDe(tabla, `${detalle}; puntaje neutro ${PUNTAJE_NEUTRO}`) },
+    puntaje: PUNTAJE_NEUTRO_DEMANDA,
+    evidencia: { dato: dato + sufijo(tabla), valor: "sin dato", fuente: fuenteDe(tabla, `${detalle}; puntaje neutro ${PUNTAJE_NEUTRO_DEMANDA}`) },
   });
   const codigos = Object.hasOwn(MAPEO_PUBLICOS, publico) ? MAPEO_PUBLICOS[publico] : undefined;
   if (!codigos) return neutro(`Público "${publico}" sin variable del censo asociada`, "Sin mapeo a variables del censo");
@@ -65,7 +65,7 @@ function evaluarPublico(tabla: DemandaIne, publico: string, zonaId: string): Eva
   if (valor === undefined) return neutro(`${nombre}: sin datos para la zona`, detalle);
   const min = Math.min(...sumas);
   const max = Math.max(...sumas);
-  const puntaje = max === min ? PUNTAJE_NEUTRO : Math.round(((valor - min) / (max - min)) * 100);
+  const puntaje = max === min ? PUNTAJE_NEUTRO_DEMANDA : Math.round(((valor - min) / (max - min)) * 100);
   return {
     puntaje,
     evidencia: {
@@ -84,11 +84,11 @@ export function crearEvaluadorDemanda(tabla: DemandaIne) {
       const evaluaciones = publicos.length
         ? publicos.map((p) => evaluarPublico(tabla, p, zona.id))
         : [{
-            puntaje: PUNTAJE_NEUTRO,
+            puntaje: PUNTAJE_NEUTRO_DEMANDA,
             evidencia: {
               dato: "El perfil no indica público objetivo" + sufijo(tabla),
               valor: "sin dato",
-              fuente: fuenteDe(tabla, `Sin público objetivo; puntaje neutro ${PUNTAJE_NEUTRO}`),
+              fuente: fuenteDe(tabla, `Sin público objetivo; puntaje neutro ${PUNTAJE_NEUTRO_DEMANDA}`),
             },
           }];
       const puntaje = Math.round(evaluaciones.reduce((s, e) => s + e.puntaje, 0) / evaluaciones.length);
