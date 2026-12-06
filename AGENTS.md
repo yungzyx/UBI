@@ -301,6 +301,7 @@ export interface ParametrosFactores {
 - **Costo** usa el valor unitario del terreno del SII como aproximación al arriendo.
 - **La capa del PRC es de 2019 y la ordenanza es de 2025.** Unas 160 manzanas traen el código `UpR`, que ya no existe, y las áreas patrimoniales (ZUSP) no se distinguen. Quedan como «ambiguo» → DOM.
 - El total del censo de la réplica (142.742) difiere en 0,9% del de la BCN (143.974). No afecta, porque Demanda compara por percentil, no por totales.
+- **Datos sintetizados:** qué carpeta es real y cuál no está en [data/README.md](data/README.md) (normativa inferida de 27 comunas, competencia OSM vacía en 26, avisos y mocks de ejemplo).
 - **Gran Santiago (33 comunas):** Providencia, Ñuñoa, Las Condes, La Florida, Santiago, Maipú y San Bernardo tienen normativa leída de su ordenanza. Las otras 26 usan normativa **inferida** de los campos de usos permitidos y prohibidos de la capa del MINVU (`scripts/datos/prc-inferido.ts`, reglas de código, `datoDeEjemplo: true`): nunca marca «permitido» donde el texto deja dudas (queda «ambiguo» → DOM), pero no es la ordenanza. Su suelo (SII) está muestreado cada 250 m y sus locales de OSM pueden faltar (competencia neutra). Se registran con `scripts/datos/registrar-comunas.ts` (archivos `*.generado.ts`).
 
 ---
