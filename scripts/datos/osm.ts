@@ -54,12 +54,30 @@ interface ElementoOsm {
 const redondear = (n: number) => Math.round(n * 1e6) / 1e6;
 const pos = (p: { lat: number; lon: number }): Position => [redondear(p.lon), redondear(p.lat)];
 
-async function descargar(): Promise<{ elements: ElementoOsm[]; osm3s?: { timestamp_osm_base?: string } }> {
+interface RespuestaOverpass {
+  elements: ElementoOsm[];
+  osm3s?: { timestamp_osm_base?: string };
+  remark?: string;
+}
+
+/** Devuelve la respuesta si es una descarga completa; Overpass responde 200 con `remark` cuando corta por tiempo o memoria. */
+function validar(texto: string): RespuestaOverpass | undefined {
+  let datos: RespuestaOverpass;
+  try {
+    datos = JSON.parse(texto);
+  } catch {
+    return undefined;
+  }
+  if (datos.remark || !Array.isArray(datos.elements)) return undefined;
+  if (!datos.elements.some((e) => e.type === "relation" && e.tags?.boundary === "administrative")) return undefined;
+  return datos;
+}
+
+async function descargar(): Promise<RespuestaOverpass> {
   const refrescar = process.argv.includes("--refrescar");
   if (!refrescar) {
-    try {
-      return JSON.parse(await readFile(CRUDO, "utf8"));
-    } catch {}
+    const cache = await readFile(CRUDO, "utf8").then(validar, () => undefined);
+    if (cache) return cache;
   }
   await mkdir(CACHE, { recursive: true });
   await writeFile(join(CACHE, ".gitignore"), "*\n");
@@ -70,12 +88,13 @@ async function descargar(): Promise<{ elements: ElementoOsm[]; osm3s?: { timesta
       body: new URLSearchParams({ data: CONSULTA }),
     });
     const texto = await res.text();
-    if (res.ok && texto.trimStart().startsWith("{")) {
+    const datos = res.ok ? validar(texto) : undefined;
+    if (datos) {
       await writeFile(CRUDO, texto);
       console.log(`descargado Overpass (${texto.length} bytes)`);
-      return JSON.parse(texto);
+      return datos;
     }
-    console.log(`fallo Overpass (HTTP ${res.status}), reintento ${intento}`);
+    console.log(`fallo Overpass (HTTP ${res.status}${res.ok ? `, respuesta incompleta: ${texto.slice(0, 200)}` : ""}), reintento ${intento}`);
     await new Promise((r) => setTimeout(r, 10000 * intento));
   }
   throw new Error("no se pudo descargar Overpass");
