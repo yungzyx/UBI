@@ -334,6 +334,20 @@ export interface ParametrosFactores {
 - **API:** `POST /api/analizar` completo con datos reales, plan B con 3 casos regenerados con LLM, CI.
 - **UI integrada (#11, #4, #16):** `/` con chat, perfil, mapa y panel del porqué contra `/api/analizar`; «Ver locales» abre el marketplace (`/api/avisos` con `data/avisos.geojson`, Sello real del PRC, avisos dentro de la zona o a 800 m o menos con `radio`) y la reserva simulada; micrófono ElevenLabs en el chat.
 
+### 🎯 Plan hasta el freeze (dom 00:10 → 03:00): hacer visible y robusto lo que ya existe
+No se agregan features grandes. El impacto ahora sale de que el jurado **vea** la deliberación y el veto, de que el demo no falle en vivo y de que «cualquier negocio» no dé un top vacío.
+
+| Orden | Qué | Persona | Por qué |
+| --- | --- | --- | --- |
+| 1 | **Pendientes 5 y 8:** UI de la deliberación y secuencia del veto | 3 | Son el diferenciador (Creatividad) y el momento whoa (Impacto). El backend y el mock están listos. Hoy el jurado no ve ninguno |
+| 2 | **W1:** whoa robusto con `posicionSinFiltro` | 2 | Hoy la descartada gana por 66,4 contra 66,2 y depende de los pesos del LLM. Con el puesto que habría tenido, el veto funciona siempre |
+| 3 | **F3 mínimo:** filas «comercio minorista» y «servicios» en `prc-usos.json`, con su artículo | 1 | Si el jurado escribe «tienda de zapatos», hoy el top sale vacío y se cae la promesa central |
+| 4 | **Pendiente 9:** deploy en Vercel | 4 | Sin URL no hay QA ni video (pendiente 12) |
+| 5 | **C1:** Costo sin dato = neutro de verdad | 2 | Hoy una zona sin datos de costo queda en percentil 80 y la deliberación lo muestra «a favor». Rompe el «ranking auditable» |
+| 6 | **I1:** franja de impacto (antes y después) | 3 + 4 | La rúbrica pide un antes y después visible. Ver I1 en la tabla |
+| 7 | **S1 mínimo:** filtro de código, texto aislado en JSON, 422 y tests. El Guardián LLM solo si sobra tiempo | 2 | Protege el demo en vivo |
+| — | **T1-T3 (trámites):** pasan a **visión del pitch** salvo que la persona 1 tenga las fuentes oficiales verificadas a las 01:30 | 1 · 2 · 3 | Partir de cero con fuentes verificadas a esta hora arriesga mostrar algo a medias o inventado |
+
 ### Pendientes, por prioridad y por persona
 | # | Pendiente | Persona | Hecho cuando |
 | --- | --- | --- | --- |
@@ -353,6 +367,9 @@ export interface ParametrosFactores {
 | **F2** | ✅ Hecho: el Intérprete elige factores, pesos, parámetros, `giroNormativa` y justificación; el código valida. Sin LLM: perfil genérico con `AVISO_SIN_IA`. Probado con LLM: zapatos, veterinaria y bar dan factores distintos | 2 · Agentes | — |
 | **F3** | ✅ Hecho (lo hizo la persona 2 para cerrar F1): atractores, competencia con etiquetas/radio/sentido, demanda con radio, acceso_metro/buses/vehicular, normativa con `giroNormativa`. **Falta de datos:** filas genéricas en `data/prc-usos.json` (ver ⚠️ en la sección 4) | 1 · Datos | Zapatería y veterinaria con top no vacío |
 | **F4** | En parte: el perfil muestra los factores elegidos con peso y justificación (y el aviso sin IA); el panel del porqué solo muestra factores con peso > 0. Falta el radar | 3 · UI | Radar con los factores de peso > 0 |
+| **W1** | **Whoa robusto:** `ZonaDescartada.posicionSinFiltro` (puesto que habría tenido entre las zonas permitidas) calculado por el motor; la descartada destacada dice «habría quedado #N». La secuencia del veto usa la descartada con mejor puesto aunque no le gane a la #1 | 2 · Agentes (+ 3 en la secuencia) | El caso `restaurante-metro` muestra el veto con su puesto en cualquier regeneración |
+| **C1** | **Costo sin dato:** el evaluador marca `sinDato` y el motor le da percentil 50 (neutro) en vez de meterla al ranking de precios | 2 · Agentes | Una zona sin referencias de costo queda en 50 y su postura es neutral |
+| **I1** | **Franja de impacto:** en la pantalla de resultados, cifras reales del análisis (zonas analizadas, descartadas por normativa, fuentes cruzadas), y en el pitch el antes (PDF de la ordenanza, Censo, SII y portales, semanas) contra el después (40 s) | 3 · UI + 4 · Pitch | Se ve en el demo con cifras del `ResultadoAnalisis`, ninguna escrita a mano |
 | **S1** | **Capa de seguridad:** `agentes/seguridad.ts` (filtro de código, Guardián en paralelo con el Intérprete, aislamiento del texto en JSON en los prompts del Intérprete, el Explicador y la Deliberación, chequeo de salida), 422 en `/api/analizar` y `tests/agentes/seguridad.test.ts` | 2 · Agentes | 15 ataques bloqueados y 15 consultas legítimas que pasan; los 3 casos del plan B siguen pasando |
 | **T1** | **Tabla de trámites:** `data/tramites.json` con los candidatos de la sección 4 verificados contra la fuente oficial, y su test de forma | 1 · Datos | Cada trámite con `Fuente` oficial y fecha; ninguno sin verificar |
 | **T2** | **Gestor de trámites:** contrato `PlanTramites` en `types.ts`, `agentes/tramites.ts` (condiciones con LLM y plantilla, selección y orden por código, borrador de consulta a la DOM) y `POST /api/tramites`, con mock | 2 · Agentes | Restaurante con alcohol y sin alcohol dan planes distintos; zona ambigua parte por la DOM; sin LLM responde con plantilla |
