@@ -1,22 +1,35 @@
-// Baja de OpenStreetMap (Overpass API) los locales de Providencia que corresponden a algún giro del
-// catálogo (data/giros/catalogo.json, campo `osm`) y los guarda en data/competencia/providencia-osm.json.
+// Baja de OpenStreetMap (Overpass API) los locales de una comuna que corresponden a algún giro del
+// catálogo (data/giros/catalogo.json, campo `osm`) y los guarda en data/competencia/<comuna>-osm.json.
 // No hay lista de giros fija aquí: las etiquetas salen del catálogo, así que un giro nuevo solo requiere
 // agregar sus etiquetas OSM allí y volver a correr este script.
 // Uso:
 //   node scripts/datos/osm-providencia.ts              usa la copia en caché si existe
 //   node scripts/datos/osm-providencia.ts --refrescar  vuelve a consultar Overpass
+//   node scripts/datos/osm-providencia.ts --comuna nunoa   otra comuna de scripts/datos/comunas.ts
 // La respuesta cruda queda en scripts/datos/.cache-osm/ (no se commitea).
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { type Comuna, cajaComuna, comunaDeArgs } from "./comunas.ts";
 
 const OVERPASS = "https://overpass-api.de/api/interpreter";
 /** Caja de la comuna (sur, oeste, norte, este): hay otras "Providencia" en OSM (por ejemplo, en Perú). */
 export const CAJA_PROVIDENCIA = "-33.46,-70.65,-33.40,-70.57";
+const COMUNA = comunaDeArgs();
 const RAIZ = join(import.meta.dirname, "..", "..");
 const CATALOGO = join(RAIZ, "data", "giros", "catalogo.json");
-const CACHE = join(import.meta.dirname, ".cache-osm", "providencia.json");
-const SALIDA = join(RAIZ, "data", "competencia", "providencia-osm.json");
+const CACHE = join(import.meta.dirname, ".cache-osm", `${COMUNA.slug}.json`);
+const SALIDA = join(RAIZ, "data", "competencia", `${COMUNA.slug}-osm.json`);
+
+/**
+ * Caja Overpass (sur, oeste, norte, este) de la comuna. Providencia conserva su caja histórica; las demás
+ * usan la de sus manzanas del Censo más 300 m (el área administrativa ya recorta al límite real).
+ */
+export function cajaOverpass(c: Comuna): string {
+  if (c.slug === "providencia") return CAJA_PROVIDENCIA;
+  const [o, s, e, n] = cajaComuna(c, 300);
+  return `${s},${o},${n},${e}`;
+}
 
 interface ElementoOsm {
   type: "node" | "way" | "relation";
@@ -38,15 +51,16 @@ export function indiceEtiquetas(catalogo: Catalogo): Map<string, string[]> {
   return indice;
 }
 
-export function consulta(etiquetas: string[]): string {
+export function consulta(etiquetas: string[], comuna: Comuna = COMUNA): string {
+  const caja = cajaOverpass(comuna);
   const filtros = etiquetas
     .map((t) => {
       const [k, v] = t.split("=");
-      return `  nwr["${k}"="${v}"](area.p)(${CAJA_PROVIDENCIA});`;
+      return `  nwr["${k}"="${v}"](area.p)(${caja});`;
     })
     .join("\n");
   return `[out:json][timeout:180];
-area["name"="Providencia"]["admin_level"="8"]["boundary"="administrative"]->.p;
+area["name"="${comuna.nombre}"]["admin_level"="8"]["boundary"="administrative"]->.p;
 (
 ${filtros}
 );
@@ -105,7 +119,7 @@ async function main() {
       fuente: {
         nombre: "OpenStreetMap (colaboradores de OSM), vía Overpass API",
         detalle:
-          "Locales en la comuna de Providencia con las etiquetas OSM del catálogo de giros. OSM es colaborativo: puede faltar locales o haber cerrados. Licencia ODbL.",
+          `Locales en la comuna de ${COMUNA.nombre} con las etiquetas OSM del catálogo de giros. OSM es colaborativo: puede faltar locales o haber cerrados. Licencia ODbL.`,
         url: "https://www.openstreetmap.org/copyright",
         fecha: (crudo.osm3s?.timestamp_osm_base ?? new Date().toISOString()).slice(0, 10),
       },

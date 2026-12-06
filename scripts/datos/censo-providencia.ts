@@ -1,20 +1,22 @@
-// Baja las manzanas del Censo de Población y Vivienda 2024 (INE) de Providencia desde el geoportal del
-// MINVU (ArcGIS REST, INE_CPV2024, capa 8) y las guarda en data/demanda/providencia-manzanas.json.
+// Baja las manzanas del Censo de Población y Vivienda 2024 (INE) de una comuna desde el geoportal del
+// MINVU (ArcGIS REST, INE_CPV2024, capa 8) y las guarda en data/demanda/<comuna>-manzanas.json.
 // Solo conserva las variables que usan los públicos de data/demanda/publicos.json.
 // Uso:
 //   node scripts/datos/censo-providencia.ts              usa la copia en caché si existe
 //   node scripts/datos/censo-providencia.ts --refrescar  vuelve a consultar el geoportal
+//   node scripts/datos/censo-providencia.ts --comuna nunoa   otra comuna de scripts/datos/comunas.ts
 // La respuesta cruda queda en scripts/datos/.cache-censo/ (no se commitea).
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import * as turf from "@turf/turf";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
+import { comunaDeArgs } from "./comunas.ts";
 
 const CAPA = "https://geoide.minvu.cl/server2/rest/services/INE_CPV2024/MapServer/8";
-const CUT_PROVIDENCIA = 13123;
-const CACHE = join(import.meta.dirname, ".cache-censo", "manzanas-providencia.geojson");
-const SALIDA = join(import.meta.dirname, "..", "..", "data", "demanda", "providencia-manzanas.json");
+const COMUNA = comunaDeArgs();
+const CACHE = join(import.meta.dirname, ".cache-censo", `manzanas-${COMUNA.slug}.geojson`);
+const SALIDA = join(import.meta.dirname, "..", "..", "data", "demanda", `${COMUNA.slug}-manzanas.json`);
 
 /** Variables censales que se guardan. Agregar aquí si un público nuevo necesita otra. */
 export const VARIABLES = [
@@ -45,7 +47,7 @@ async function bajar(): Promise<Crudo> {
   for (let offset = 0; ; offset += 1000) {
     const url = new URL(`${CAPA}/query`);
     url.search = new URLSearchParams({
-      where: `CUT=${CUT_PROVIDENCIA}`,
+      where: `CUT=${COMUNA.cut}`,
       outFields: ["MANZENT", ...VARIABLES].join(","),
       outSR: "4326",
       orderByFields: "OBJECTID",
@@ -101,7 +103,7 @@ async function main() {
       type: "FeatureCollection",
       fuente: {
         nombre: "Censo de Población y Vivienda 2024, INE",
-        detalle: `Base manzana-entidad, comuna de Providencia (CUT ${CUT_PROVIDENCIA}), vía geoportal IDE MINVU (INE_CPV2024, capa 8). Valores suprimidos por el INE (control de divulgación) quedan como null.`,
+        detalle: `Base manzana-entidad, comuna de ${COMUNA.nombre} (CUT ${COMUNA.cut}), vía geoportal IDE MINVU (INE_CPV2024, capa 8). Valores suprimidos por el INE (control de divulgación) quedan como null.`,
         url: CAPA,
         fecha: new Date().toISOString().slice(0, 10),
       },

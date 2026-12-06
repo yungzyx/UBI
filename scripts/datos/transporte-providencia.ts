@@ -1,22 +1,32 @@
 // Baja el GTFS vigente del DTPM (Directorio de Transporte Público Metropolitano: Metro, Red y trenes) y
-// guarda las paradas y estaciones de Providencia y su entorno, con los servicios que pasan por cada una,
-// en data/accesibilidad/providencia-transporte.json.
+// guarda las paradas y estaciones de una comuna y su entorno, con los servicios que pasan por cada una,
+// en data/accesibilidad/<comuna>-transporte.json.
 // Uso:
 //   node scripts/datos/transporte-providencia.ts              usa el zip en caché si existe
 //   node scripts/datos/transporte-providencia.ts --refrescar  vuelve a bajar el GTFS
+//   node scripts/datos/transporte-providencia.ts --comuna nunoa   otra comuna de scripts/datos/comunas.ts
 // Requiere el comando `unzip`. El zip queda en scripts/datos/.cache-gtfs/ (no se commitea).
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
+import { type Comuna, cajaComuna, comunaDeArgs } from "./comunas.ts";
 
 const PAGINA = "https://dtpm.cl/index.php/gtfs-vigente";
 const CACHE = join(import.meta.dirname, ".cache-gtfs", "gtfs.zip");
-const SALIDA = join(import.meta.dirname, "..", "..", "data", "accesibilidad", "providencia-transporte.json");
+const COMUNA = comunaDeArgs();
+const SALIDA = join(import.meta.dirname, "..", "..", "data", "accesibilidad", `${COMUNA.slug}-transporte.json`);
 
 /** Caja de Providencia más ~1 km alrededor (sur, oeste, norte, este): una parada vecina también sirve. */
 export const CAJA = { sur: -33.47, oeste: -70.66, norte: -33.39, este: -70.56 };
+
+/** Caja de búsqueda de paradas: Providencia conserva la suya; las demás, sus manzanas del Censo más 1 km. */
+export function cajaTransporte(c: Comuna): typeof CAJA {
+  if (c.slug === "providencia") return CAJA;
+  const [oeste, sur, este, norte] = cajaComuna(c, 1000);
+  return { sur, oeste, norte, este };
+}
 
 /** Punta mañana de día hábil, en segundos desde medianoche: 07:00 a 09:00. */
 export const PUNTA_MANANA = { desde: 7 * 3600, hasta: 9 * 3600 };
@@ -110,9 +120,10 @@ async function main() {
     });
   }
   const raiz = (id: string) => paradas.get(id)?.padre ?? id;
+  const caja = cajaTransporte(COMUNA);
   const enCaja = (id: string) => {
     const p = paradas.get(raiz(id));
-    return !!p && p.lat >= CAJA.sur && p.lat <= CAJA.norte && p.lon >= CAJA.oeste && p.lon <= CAJA.este;
+    return !!p && p.lat >= caja.sur && p.lat <= caja.norte && p.lon >= caja.oeste && p.lon <= caja.este;
   };
 
   const rutas = new Map<string, { nombre: string; modo: Modo }>();
@@ -188,7 +199,7 @@ async function main() {
     JSON.stringify({
       fuente: {
         nombre: "DTPM, GTFS estático del transporte público de Santiago (Metro, Red y trenes)",
-        detalle: `Versión ${feed.feed_version}, vigente ${feed.feed_start_date}–${feed.feed_end_date}. Paradas y estaciones de Providencia y ~1 km alrededor, con los servicios que se detienen en cada una y sus salidas programadas en un día hábil (martes) y por hora en la punta mañana (07:00-09:00), contando ambos sentidos.`,
+        detalle: `Versión ${feed.feed_version}, vigente ${feed.feed_start_date}–${feed.feed_end_date}. Paradas y estaciones de ${COMUNA.nombre} y ~1 km alrededor, con los servicios que se detienen en cada una y sus salidas programadas en un día hábil (martes) y por hora en la punta mañana (07:00-09:00), contando ambos sentidos.`,
         url: PAGINA,
         fecha: `${feed.feed_start_date.slice(0, 4)}-${feed.feed_start_date.slice(4, 6)}-${feed.feed_start_date.slice(6, 8)}`,
       },

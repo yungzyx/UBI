@@ -1,12 +1,13 @@
-// Avisos reales de oficinas y locales en arriendo en Providencia, extraídos con Firecrawl de portales
-// inmobiliarios (Toctoc y Chilepropiedades), para el demo del marketplace. Guarda el resultado en
-// data/avisos/providencia.json.
+// Avisos reales de oficinas y locales en arriendo en una comuna (Providencia por defecto), extraídos con
+// Firecrawl de portales inmobiliarios (Toctoc y Chilepropiedades), para el demo del marketplace. Guarda el
+// resultado en data/avisos/<comuna>.json.
 //
 // Requiere FIRECRAWL_API_KEY en .env.local. Cuesta ~1 crédito por página de listado y ~5 por aviso.
 // Uso:
 //   node --env-file=.env.local scripts/datos/avisos-providencia.ts                 usa la caché
 //   node --env-file=.env.local scripts/datos/avisos-providencia.ts --por-fuente 25 cuántos avisos por portal y tipo
 //   node --env-file=.env.local scripts/datos/avisos-providencia.ts --refrescar     vuelve a extraer todo
+//   node --env-file=.env.local scripts/datos/avisos-providencia.ts --comuna nunoa  otra comuna de scripts/datos/comunas.ts
 //
 // Contacto: se guarda lo que el aviso muestra a la vista (publicador, su ficha, enlace de WhatsApp del
 // portal, enlace al aviso). No se fuerzan los botones «ver teléfono» ni se envían formularios.
@@ -15,11 +16,13 @@ import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { type Comuna, cajaComuna, comunaDeArgs } from "./comunas.ts";
 
 const API = "https://api.firecrawl.dev/v2/scrape";
 const RAIZ = join(import.meta.dirname, "..", "..");
 const CACHE = join(import.meta.dirname, ".cache-avisos");
-const SALIDA = join(RAIZ, "data", "avisos", "providencia.json");
+const COMUNA = comunaDeArgs();
+const SALIDA = join(RAIZ, "data", "avisos", `${COMUNA.slug}.json`);
 
 export type TipoInmueble = "oficina" | "local";
 
@@ -30,32 +33,41 @@ interface Fuente {
   esAviso: (url: string) => boolean;
 }
 
-export const FUENTES: Fuente[] = [
-  {
-    portal: "toctoc",
-    tipo: "oficina",
-    listado: (p) => `https://www.toctoc.com/arriendo/oficina/metropolitana/providencia${p > 1 ? `?pagina=${p}` : ""}`,
-    esAviso: (u) => /toctoc\.com\/arriendo\/oficina\/metropolitana\/providencia\/[bo]_[0-9a-f]{20,}/.test(u),
-  },
-  {
-    portal: "toctoc",
-    tipo: "local",
-    listado: (p) => `https://www.toctoc.com/arriendo/local-comercial/metropolitana/providencia${p > 1 ? `?pagina=${p}` : ""}`,
-    esAviso: (u) => /toctoc\.com\/arriendo\/local-comercial\/metropolitana\/providencia\/[bo]_[0-9a-f]{20,}/.test(u),
-  },
-  {
-    portal: "chilepropiedades",
-    tipo: "oficina",
-    listado: (p) => `https://chilepropiedades.cl/propiedades/arriendo-mensual/oficina/providencia/${p - 1}`,
-    esAviso: (u) => /chilepropiedades\.cl\/ver-publicacion\/arriendo-mensual\/providencia\/oficina\/[^/]+\/\d+$/.test(u),
-  },
-  {
-    portal: "chilepropiedades",
-    tipo: "local",
-    listado: (p) => `https://chilepropiedades.cl/propiedades/arriendo-mensual/local-comercial/providencia/${p - 1}`,
-    esAviso: (u) => /chilepropiedades\.cl\/ver-publicacion\/arriendo-mensual\/providencia\/local-comercial\/[^/]+\/\d+$/.test(u),
-  },
-];
+/**
+ * Listados de una comuna. Ambos portales usan en la URL el nombre sin tildes ni eñes, igual que el slug
+ * de comunas.ts (providencia, nunoa).
+ */
+export function fuentesDe(c: Comuna): Fuente[] {
+  const s = c.slug;
+  return [
+    {
+      portal: "toctoc",
+      tipo: "oficina",
+      listado: (p) => `https://www.toctoc.com/arriendo/oficina/metropolitana/${s}${p > 1 ? `?pagina=${p}` : ""}`,
+      esAviso: (u) => new RegExp(`toctoc\\.com/arriendo/oficina/metropolitana/${s}/[bo]_[0-9a-f]{20,}`).test(u),
+    },
+    {
+      portal: "toctoc",
+      tipo: "local",
+      listado: (p) => `https://www.toctoc.com/arriendo/local-comercial/metropolitana/${s}${p > 1 ? `?pagina=${p}` : ""}`,
+      esAviso: (u) => new RegExp(`toctoc\\.com/arriendo/local-comercial/metropolitana/${s}/[bo]_[0-9a-f]{20,}`).test(u),
+    },
+    {
+      portal: "chilepropiedades",
+      tipo: "oficina",
+      listado: (p) => `https://chilepropiedades.cl/propiedades/arriendo-mensual/oficina/${s}/${p - 1}`,
+      esAviso: (u) => new RegExp(`chilepropiedades\\.cl/ver-publicacion/arriendo-mensual/${s}/oficina/[^/]+/\\d+$`).test(u),
+    },
+    {
+      portal: "chilepropiedades",
+      tipo: "local",
+      listado: (p) => `https://chilepropiedades.cl/propiedades/arriendo-mensual/local-comercial/${s}/${p - 1}`,
+      esAviso: (u) => new RegExp(`chilepropiedades\\.cl/ver-publicacion/arriendo-mensual/${s}/local-comercial/[^/]+/\\d+$`).test(u),
+    },
+  ];
+}
+
+export const FUENTES: Fuente[] = fuentesDe(COMUNA);
 
 const ESQUEMA = {
   type: "object",
@@ -236,6 +248,14 @@ export function dentroDeProvidencia([x, y]: [number, number]): boolean {
   return x > -70.65 && x < -70.57 && y > -33.46 && y < -33.40;
 }
 
+/** Igual que dentroDeProvidencia para cualquier comuna: caja de sus manzanas del Censo más 200 m. */
+export function dentroDeComuna(punto: [number, number], c: Comuna = COMUNA): boolean {
+  if (c.slug === "providencia") return dentroDeProvidencia(punto);
+  const [o, s, e, n] = cajaComuna(c, 200);
+  const [x, y] = punto;
+  return x > o && x < e && y > s && y < n;
+}
+
 async function valorUf(): Promise<{ valor: number; fecha: string }> {
   const j = (await (await fetch("https://mindicador.cl/api/uf")).json()) as { serie: { fecha: string; valor: number }[] };
   return { valor: j.serie[0].valor, fecha: j.serie[0].fecha.slice(0, 10) };
@@ -281,10 +301,10 @@ async function main() {
   // 3. Avisos sin coordenadas: se estiman desde la dirección con Nominatim (1 consulta/s, política de OSM).
   for (const a of avisos) {
     if (a.coordenadas || !a.direccion) continue;
-    const consulta = `${a.direccion}, Providencia, Región Metropolitana, Chile`;
+    const consulta = `${a.direccion}, ${COMUNA.nombre}, Región Metropolitana, Chile`;
     const { valor, nuevo } = await enCache(`geo:${consulta}`, refrescar, () => geocodificar(consulta));
     if (nuevo) await new Promise((ok) => setTimeout(ok, 1100));
-    if (valor && dentroDeProvidencia(valor)) {
+    if (valor && dentroDeComuna(valor)) {
       a.coordenadas = valor;
       a.origenCoordenadas = "geocodificada";
     }
@@ -297,7 +317,7 @@ async function main() {
       {
         fuente: {
           nombre: "Avisos publicados en Toctoc y Chilepropiedades (extraídos con Firecrawl)",
-          detalle: `Oficinas y locales en arriendo en Providencia. Precios pedidos en el aviso, no de cierre; Ubicación del aviso o, si no la trae, estimada desde la dirección con Nominatim (OpenStreetMap). UF convertida a $${uf.toLocaleString("es-CL")} (mindicador.cl). Contacto: solo lo visible en el aviso. Pueden estar desactualizados: confirmar en el aviso original.`,
+          detalle: `Oficinas y locales en arriendo en ${COMUNA.nombre}. Precios pedidos en el aviso, no de cierre; Ubicación del aviso o, si no la trae, estimada desde la dirección con Nominatim (OpenStreetMap). UF convertida a $${uf.toLocaleString("es-CL")} (mindicador.cl). Contacto: solo lo visible en el aviso. Pueden estar desactualizados: confirmar en el aviso original.`,
           url: "https://www.toctoc.com/",
           fecha: new Date().toISOString().slice(0, 10),
         },
