@@ -48,7 +48,11 @@ export interface VeredictoSeguridad {
   origen: "codigo" | "llm";           // filtro de código o Guardián
 }
 // POST /api/analizar bloqueado → 422 { error: string; bloqueado: true; veredicto: VeredictoSeguridad }
+// error: MENSAJE_BLOQUEO, o MENSAJE_FUERA_DE_TEMA si veredicto = "fuera_de_tema" (mensajeSeguridad()).
 // Header: x-ubi-seguridad = veredicto. Nunca se sirve el plan B para un texto bloqueado.
+// Guardián (src/lib/agentes/guardian.ts, capa 2): corre en paralelo con el Intérprete; su motivo público
+// lo fija el código. Header x-ubi-guardian = "permitir" | "bloquear" | "fuera_de_tema" | "sin-llm" | "error"
+// (no viene si bloqueó el filtro de código o si se sirvió el plan B forzado).
 ```
 
 ## Contrato propuesto: Trámites (pendientes T1-T3 de AGENTS.md, aún NO está en `types.ts`)

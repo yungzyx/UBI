@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { analizar, type DependenciasAnalisis } from "./analizar";
 import { buscarCaso, CASOS_DEMO, casoExacto, type CasoDemo } from "./plan-b";
-import { MENSAJE_BLOQUEO, normalizarEntrada, revisarEntrada } from "./seguridad";
+import { BloqueoGuardian } from "./guardian";
+import { mensajeSeguridad, normalizarEntrada, revisarEntrada, type VeredictoSeguridad } from "./seguridad";
 
 const CuerpoSchema = z.object({
   texto: z.string().trim().min(1).max(2000),
@@ -35,10 +36,7 @@ export async function atenderAnalizar(
   if (veredicto.veredicto !== "permitir") {
     // Nunca se sirve el plan B para un texto bloqueado. Se registra el motivo, no el texto.
     console.warn("[analizar] bloqueado por seguridad:", veredicto.motivo);
-    return Response.json(
-      { error: MENSAJE_BLOQUEO, bloqueado: true, veredicto },
-      { status: 422, headers: { ...SIN_CACHE, "x-ubi-seguridad": veredicto.veredicto } },
-    );
+    return respuestaBloqueo(veredicto);
   }
   const url = new URL(req.url);
   const flag =
@@ -53,7 +51,7 @@ export async function atenderAnalizar(
   }
 
   try {
-    const { resultado, interprete, explicador, deliberacion } = await analizar(texto, deps);
+    const { resultado, interprete, explicador, deliberacion, guardian } = await analizar(texto, deps);
     const llmCaido = interprete.motivoFallback === "sin-llm" || interprete.motivoFallback === "error-llm";
     if (llmCaido) {
       const caso = casoExacto(texto, casos);
@@ -66,17 +64,37 @@ export async function atenderAnalizar(
       headers: {
         ...SIN_CACHE,
         "x-ubi-seguridad": "permitir",
+        "x-ubi-guardian": guardian,
         "x-ubi-origen-perfil": interprete.origen,
         "x-ubi-origen-explicacion": explicador.origen,
         "x-ubi-origen-deliberacion": deliberacion.origen,
       },
     });
   } catch (e) {
+    if (e instanceof BloqueoGuardian) {
+      // El Guardián bloqueó: se descarta el perfil y nunca se sirve el plan B. Se registra el motivo, no el texto.
+      console.warn("[analizar] bloqueado por el Guardián:", e.veredicto.veredicto);
+      return respuestaBloqueo(e.veredicto, e.veredicto.veredicto);
+    }
     console.error("[analizar] error en el pipeline", e);
     const caso = casoExacto(texto, casos);
     if (caso) return servirCaso(caso, "error");
     return Response.json({ error: "No se pudo completar el análisis." }, { status: 500, headers: SIN_CACHE });
   }
+}
+
+function respuestaBloqueo(veredicto: VeredictoSeguridad, origenGuardian?: string): Response {
+  return Response.json(
+    { error: mensajeSeguridad(veredicto), bloqueado: true, veredicto },
+    {
+      status: 422,
+      headers: {
+        ...SIN_CACHE,
+        "x-ubi-seguridad": veredicto.veredicto,
+        ...(origenGuardian ? { "x-ubi-guardian": origenGuardian } : {}),
+      },
+    },
+  );
 }
 
 function servirCaso(caso: CasoDemo, motivo: MotivoPlanB): Response {

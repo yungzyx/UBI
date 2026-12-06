@@ -17,6 +17,7 @@ const TEXTO_LIBRE = "Quiero poner un restaurante vegano para vecinos del barrio,
 const [CASO] = CASOS_DEMO;
 
 function respuestaFalsa(p: PeticionLLM): string {
+  if (p.sistema.includes("Guardián")) return JSON.stringify({ veredicto: "permitir", motivo: "criterio 5" });
   if (p.sistema.includes("Intérprete")) {
     return JSON.stringify({
       giro: "restaurante",
@@ -275,7 +276,8 @@ describe("POST /api/analizar", () => {
     await leer(res);
     expect(res.headers.get("x-ubi-origen-perfil")).toBe("llm");
     expect(res.headers.get("x-ubi-origen-explicacion")).toBe("llm");
-    expect(fetchFalso).toHaveBeenCalledTimes(2);
+    expect(res.headers.get("x-ubi-guardian")).toBe("permitir");
+    expect(fetchFalso).toHaveBeenCalledTimes(3); // ahora incluye al Guardián
     expect(fetchFalso.mock.calls[0][0]).toBe("https://llm.example/v1/chat/completions");
     expect(JSON.parse(String(fetchFalso.mock.calls[0][1].body)).model).toBe("modelo-x");
   });

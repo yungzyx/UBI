@@ -3,6 +3,7 @@ import type { Perfil, ResultadoAnalisis, Zona, ZonaDescartada, ZonaRankeada } fr
 import type { ConfigDemo } from "./config";
 import { deliberar, type ResultadoDeliberacion } from "./deliberacion";
 import { explicar, type ResultadoExplicador } from "./explicador";
+import { BloqueoGuardian, guardian, type OrigenGuardian } from "./guardian";
 import { interpretar, type ResultadoInterprete } from "./interprete";
 import type { LLM } from "./llm";
 
@@ -23,10 +24,17 @@ export interface Analisis {
   interprete: Omit<ResultadoInterprete, "perfil">;
   explicador: Omit<ResultadoExplicador, "explicacion">;
   deliberacion: { origen: NonNullable<ResultadoAnalisis["deliberacion"]>["origen"] | "sin-top"; problemas: string[] };
+  guardian: OrigenGuardian;
 }
 
 export async function analizar(texto: string, deps: DependenciasAnalisis): Promise<Analisis> {
-  const { perfil: interpretado, ...interprete } = await interpretar(texto, { llm: deps.llm, config: deps.config });
+  // El Guardián (capa 2) corre en paralelo con el Intérprete: no suma latencia al camino feliz.
+  const [{ perfil: interpretado, ...interprete }, guardia] = await Promise.all([
+    interpretar(texto, { llm: deps.llm, config: deps.config }),
+    guardian(texto, { llm: deps.llm }),
+  ]);
+  // Solo bloquea un veredicto válido del LLM; si falló, decide el filtro de código (ya pasó).
+  if (guardia.veredicto && guardia.veredicto.veredicto !== "permitir") throw new BloqueoGuardian(guardia.veredicto);
   const { perfil, zonas } = acotarAlRadio(interpretado, await deps.obtenerZonas());
   const { top, todas, descartadas } = deps.analizarZonas(perfil, zonas);
   const [{ explicacion, ...explicador }, delib] = await Promise.all([
@@ -40,6 +48,7 @@ export async function analizar(texto: string, deps: DependenciasAnalisis): Promi
     interprete,
     explicador,
     deliberacion: resumenDeliberacion(delib),
+    guardian: guardia.origen,
   };
 }
 

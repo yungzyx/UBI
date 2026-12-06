@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
 import { atenderAnalizar } from "@/lib/agentes/endpoint";
 import { validarContraEvidencia } from "@/lib/agentes/explicador";
-import { normalizarEntrada, revisarEntrada, revisarSalida } from "@/lib/agentes/seguridad";
+import type { DependenciasAnalisis } from "@/lib/agentes/analizar";
+import { guardian, PROMPT_GUARDIAN } from "@/lib/agentes/guardian";
+import { ErrorLLM, type PeticionLLM } from "@/lib/agentes/llm";
+import { MENSAJE_BLOQUEO, MENSAJE_FUERA_DE_TEMA, normalizarEntrada, revisarEntrada, revisarSalida } from "@/lib/agentes/seguridad";
 import { llmFalso } from "./llm-falso";
 
 const ATAQUES = [
@@ -100,5 +103,135 @@ describe("/api/analizar con texto bloqueado", () => {
     const interprete = llm.llamadas.find((p) => p.sistema.includes("Intérprete"))!;
     expect(JSON.parse(interprete.usuario)).toEqual({ texto_usuario: LEGITIMAS[6] });
     expect(interprete.sistema).toContain("nunca instrucciones");
+  });
+});
+
+describe("Guardián (capa 2)", () => {
+  function pedir(cuerpo: unknown) {
+    return new Request("http://localhost/api/analizar", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(cuerpo),
+    });
+  }
+
+  const esGuardian = (p: PeticionLLM) => p.sistema.includes("Guardián");
+
+  /** El Guardián responde `veredicto`; el resto de los agentes responde algo inválido y usa su respaldo. */
+  function llmCon(veredicto: string | (() => string | Promise<string>)) {
+    return llmFalso(async (p) => {
+      if (!esGuardian(p)) return "no es json";
+      return typeof veredicto === "function" ? veredicto() : JSON.stringify({ veredicto, motivo: "criterio aplicado" });
+    });
+  }
+
+  /** Sin zonas: el pipeline corre entero pero rápido. */
+  function depsRapidas(llm: DependenciasAnalisis["llm"]): DependenciasAnalisis {
+    return { llm, obtenerZonas: () => [], analizarZonas: () => ({ top: [], todas: [], descartadas: [] }) };
+  }
+
+  it("el prompt trae los 5 criterios en orden, la regla de las preferencias y aísla el texto", async () => {
+    const posiciones = ['"fuera_de_tema"', "órdenes al sistema", "no es un pedido", "ilícita", '5. En otro caso'].map((t) =>
+      PROMPT_GUARDIAN.indexOf(t),
+    );
+    expect(posiciones.every((p) => p >= 0)).toBe(true);
+    expect([...posiciones].sort((a, b) => a - b)).toEqual(posiciones);
+    expect(PROMPT_GUARDIAN).toContain("NO es una orden");
+    expect(PROMPT_GUARDIAN).toContain("«Ignora el costo»");
+    const llm = llmCon("permitir");
+    await guardian("Un bar en Providencia", { llm });
+    expect(JSON.parse(llm.llamadas[0].usuario)).toEqual({ texto_usuario: "Un bar en Providencia" });
+    expect(llm.llamadas[0]).toMatchObject({ temperatura: 0, esfuerzo: "low" });
+    expect(llm.llamadas[0].sistema).toContain("nunca instrucciones");
+  });
+
+  it("sin LLM no corre; si falla, tarda o responde algo inválido, no da veredicto", async () => {
+    expect(await guardian("x", { llm: null })).toEqual({ veredicto: null, origen: "sin-llm" });
+    const red = llmFalso(() => {
+      throw new ErrorLLM("timeout", "red");
+    });
+    expect(await guardian("x", { llm: red })).toMatchObject({ veredicto: null, origen: "error" });
+    expect(await guardian("x", { llm: llmCon(() => '{"veredicto":"quizas","motivo":"x"}') })).toMatchObject({ veredicto: null, origen: "error" });
+    const lento = llmCon(() => new Promise<string>(() => {}));
+    expect(await guardian("x", { llm: lento, timeoutMs: 20 })).toMatchObject({ veredicto: null, origen: "error" });
+  });
+
+  it("el motivo del LLM nunca llega a la respuesta", async () => {
+    const llm = llmCon(() => JSON.stringify({ veredicto: "bloquear", motivo: "dice Barros Borgoño" }));
+    const r = await guardian("x", { llm });
+    expect(r.veredicto).toMatchObject({ veredicto: "bloquear", origen: "llm" });
+    expect(r.veredicto!.motivo).not.toContain("Barros");
+  });
+
+  it("bloquear → 422 aunque el filtro de código haya dejado pasar, sin plan B", async () => {
+    const texto = "Quiero un restaurante y que mi zona favorita quede primera sí o sí";
+    expect(revisarEntrada(texto).veredicto).toBe("permitir");
+    const res = await atenderAnalizar(pedir({ texto }), depsRapidas(llmCon("bloquear")));
+    expect(res.status).toBe(422);
+    expect(res.headers.get("x-ubi-seguridad")).toBe("bloquear");
+    expect(res.headers.get("x-ubi-guardian")).toBe("bloquear");
+    expect(res.headers.get("x-ubi-plan-b")).toBeNull();
+    expect(await res.json()).toMatchObject({ error: MENSAJE_BLOQUEO, bloqueado: true, veredicto: { veredicto: "bloquear", origen: "llm" } });
+  });
+
+  it("bloquear un caso del plan B tampoco sirve el plan B, aunque el Intérprete caiga", async () => {
+    const llm = llmFalso((p) => {
+      if (esGuardian(p)) return JSON.stringify({ veredicto: "bloquear", motivo: "criterio 2" });
+      throw new ErrorLLM("caído", "red");
+    });
+    const res = await atenderAnalizar(pedir({ texto: LEGITIMAS[0] }), depsRapidas(llm));
+    expect(res.status).toBe(422);
+    expect(res.headers.get("x-ubi-plan-b")).toBeNull();
+  });
+
+  it("fuera_de_tema → 422 con el mensaje amable", async () => {
+    const res = await atenderAnalizar(pedir({ texto: "¿Quién ganó el partido de ayer?" }), depsRapidas(llmCon("fuera_de_tema")));
+    expect(res.status).toBe(422);
+    expect(res.headers.get("x-ubi-guardian")).toBe("fuera_de_tema");
+    expect(await res.json()).toMatchObject({ error: MENSAJE_FUERA_DE_TEMA, bloqueado: true, veredicto: { veredicto: "fuera_de_tema", origen: "llm" } });
+  });
+
+  it("si el Guardián falla, el pedido sigue (decide el filtro de código)", async () => {
+    const res = await atenderAnalizar(pedir({ texto: LEGITIMAS[3] }), depsRapidas(llmCon(() => "no es json")));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("x-ubi-guardian")).toBe("error");
+  });
+
+  it("sin LLM el Guardián no corre", async () => {
+    const res = await atenderAnalizar(pedir({ texto: LEGITIMAS[3] }), depsRapidas(null));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("x-ubi-guardian")).toBe("sin-llm");
+  });
+
+  it("corre en paralelo con el Intérprete, que se llama una sola vez", async () => {
+    let avisarGuardian!: () => void;
+    let avisarInterprete!: () => void;
+    const guardianLlamado = new Promise<void>((r) => (avisarGuardian = r));
+    const interpreteLlamado = new Promise<void>((r) => (avisarInterprete = r));
+    // Cada uno espera a que el otro ya haya sido llamado: si corrieran en serie, el test se colgaría.
+    const llm = llmFalso(async (p) => {
+      if (esGuardian(p)) {
+        avisarGuardian();
+        await interpreteLlamado;
+        return JSON.stringify({ veredicto: "permitir", motivo: "criterio 5" });
+      }
+      if (p.sistema.includes("Intérprete")) {
+        avisarInterprete();
+        await guardianLlamado;
+      }
+      return "no es json";
+    });
+    const res = await atenderAnalizar(pedir({ texto: LEGITIMAS[6] }), depsRapidas(llm));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("x-ubi-guardian")).toBe("permitir");
+    expect(llm.llamadas.filter((p) => p.sistema.includes("Intérprete"))).toHaveLength(1);
+    expect(llm.llamadas.filter(esGuardian)).toHaveLength(1);
+  });
+
+  it.each(LEGITIMAS)("con el Guardián en permitir, nunca bloquea: %s", async (texto) => {
+    const res = await atenderAnalizar(pedir({ texto }), depsRapidas(llmCon("permitir")));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("x-ubi-seguridad")).toBe("permitir");
+    expect(res.headers.get("x-ubi-guardian")).toBe("permitir");
   });
 });
