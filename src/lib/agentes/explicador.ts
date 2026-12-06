@@ -90,9 +90,9 @@ export async function explicar(entrada: EntradaExplicador, opciones: { llm: LLM 
       const respuesta = await opciones.llm.completar({
         sistema: PROMPT_SISTEMA,
         usuario: JSON.stringify(promptUsuario(entrada.perfil, contextos)),
-        maxTokens: 1500,
+        maxTokens: 8192,
         temperatura: 0.2,
-        timeoutMs: 20_000,
+        timeoutMs: 45_000,
       });
       salida = SalidaLLMSchema.parse(extraerJSON(respuesta));
     } catch (e) {
