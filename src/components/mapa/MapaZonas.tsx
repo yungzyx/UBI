@@ -16,6 +16,8 @@ import { formatearNumero } from "@/components/porque/formato";
 import { ETIQUETA_FACTOR, FACTORES } from "@/lib/factores";
 import type { FactorId, ResultadoAnalisis } from "@/lib/types";
 import type { EstadoVeto, FaseVeto } from "@/components/veto/SecuenciaVeto";
+import { animarRevelado, dibujarComparacion } from "@/components/vivo/revelado";
+import type { ResultadoParcial } from "@/components/vivo/useAnalisisEnVivo";
 import { colorPara, crearEscala, PALETA_PUNTAJE } from "./escala";
 import { LeyendaMapa } from "./LeyendaMapa";
 import estilos from "./MapaZonas.module.css";
@@ -31,6 +33,10 @@ export interface MapaZonasProps {
   /** Departamento que se está pintando (null = color final por puntajeFinal). */
   pintura?: PasoPintura | null;
   onSaltarPintura?: () => void;
+  /** Ranking que llegó en vivo (antes de los textos): el mapa arma el top con ondas y el alza 3D. */
+  revelado?: ResultadoParcial | null;
+  /** Análisis en vivo en curso: la barra de etapas reemplaza al aviso y al spinner del mapa. */
+  enVivo?: boolean;
 }
 
 type PercentilesZona = { [K in `p_${FactorId}`]: number };
@@ -229,6 +235,8 @@ export default function MapaZonas({
   veto = null,
   pintura = null,
   onSaltarPintura,
+  revelado = null,
+  enVivo = false,
 }: MapaZonasProps) {
   const contenedorRef = useRef<HTMLDivElement>(null);
   const mapaRef = useRef<MapaMapLibre | null>(null);
@@ -435,6 +443,20 @@ export default function MapaZonas({
     };
   }, []);
 
+  // Análisis en vivo: ondas desde el centro, veto y alza 3D del top (src/components/vivo/revelado.ts).
+  useEffect(() => {
+    const mapa = mapaRef.current;
+    if (!mapa || !listo || !revelado) return;
+    return animarRevelado(mapa, revelado, { reducido: movimientoReducido() });
+  }, [listo, revelado]);
+
+  // Arco entre la mejor zona de tu preferencia y la mejor del análisis.
+  useEffect(() => {
+    const mapa = mapaRef.current;
+    if (!mapa || !listo || !resultado?.comparacion) return;
+    return dibujarComparacion(mapa, resultado, { reducido: movimientoReducido() });
+  }, [listo, resultado]);
+
   useEffect(() => {
     const mapa = mapaRef.current;
     if (!mapa || !listo) return;
@@ -580,7 +602,7 @@ export default function MapaZonas({
             </span>
           </div>
         ) : null}
-        {!resultado && !cargando ? (
+        {!resultado && !cargando && !enVivo ? (
           <div className={estilos.aviso}>Describe tu negocio y aquí verás las mejores zonas para instalarte.</div>
         ) : null}
         {cargando ? (
@@ -596,4 +618,8 @@ export default function MapaZonas({
       ) : null}
     </div>
   );
+}
+
+function movimientoReducido(): boolean {
+  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }

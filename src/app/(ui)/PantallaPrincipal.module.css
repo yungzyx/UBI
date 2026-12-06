@@ -182,3 +182,35 @@
     right: var(--margen);
   }
 }
+
+/* Refinar la búsqueda: cuántos mensajes lleva y cómo empezar de cero. */
+.refinar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.45rem 0.5rem 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--vidrio);
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
+  box-shadow: var(--vidrio-sombra);
+  color: var(--tinta-suave);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.refinar button {
+  flex: none;
+  padding: 0.35rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.07);
+  color: var(--tinta);
+  font: inherit;
+  cursor: pointer;
+}
+
+.refinar button:hover {
+  background: rgba(15, 23, 42, 0.13);
+}

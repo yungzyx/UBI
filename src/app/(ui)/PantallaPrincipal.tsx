@@ -1,6 +1,6 @@
 "use client";
 
-import { MotionConfig } from "motion/react";
+import { AnimatePresence, MotionConfig } from "motion/react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EntradaChat, type SlotMicrofono } from "@/components/chat/EntradaChat";
@@ -10,6 +10,9 @@ import type { InfoZona } from "@/components/porque/modelo";
 import { PanelPorque } from "@/components/porque/PanelPorque";
 import { TarjetaVeto, useSecuenciaVeto } from "@/components/veto/SecuenciaVeto";
 import { BotonMicrofono } from "@/components/voz";
+import { BarraEtapas } from "@/components/vivo/BarraEtapas";
+import { TarjetaComparacion } from "@/components/vivo/TarjetaComparacion";
+import { useAnalisisEnVivo } from "@/components/vivo/useAnalisisEnVivo";
 import type { MultiPolygon, Polygon } from "geojson";
 import type { ResultadoAnalisis } from "@/lib/types";
 import { SlotMarketplace } from "./SlotMarketplace";
@@ -40,18 +43,6 @@ function esResultadoAnalisis(valor: unknown): valor is ResultadoAnalisis {
     explicacion !== null &&
     Array.isArray(explicacion.porZona)
   );
-}
-
-async function describirError(respuesta: Response): Promise<string> {
-  try {
-    const cuerpo: unknown = await respuesta.json();
-    if (cuerpo && typeof cuerpo === "object") {
-      const { error, mensaje } = cuerpo as { error?: unknown; mensaje?: unknown };
-      if (typeof mensaje === "string") return mensaje;
-      if (typeof error === "string") return error;
-    }
-  } catch {}
-  return `El servidor respondió con el código ${respuesta.status}.`;
 }
 
 // El último análisis sobrevive a la ida y vuelta a la reserva. Si el navegador no deja guardar, no pasa nada.
@@ -91,12 +82,27 @@ const microfonoPorDefecto: SlotMicrofono = ({ setTexto, enviar, deshabilitado })
 export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPorDefecto }: PantallaPrincipalProps) {
   const [texto, setTexto] = useState("");
   const [resultado, setResultado] = useState<ResultadoAnalisis | null>(null);
-  const [cargando, setCargando] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [seleccion, setSeleccion] = useState<string | null>(null);
   const [zonasLocales, setZonasLocales] = useState<string[] | null>(null);
+  const [verComparacion, setVerComparacion] = useState(true);
   const ultimoIntentoRef = useRef("");
-  const controladorRef = useRef<AbortController | null>(null);
+
+  // Análisis en vivo (POST /api/analizar/stream): etapas, tiempo estimado y refinar con historial.
+  // Se limpia desde el evento (no con un efecto sobre vivo.parcial): si ranking y resultado llegan en
+  // el mismo trozo del stream, React los agrupa y un efecto borraría el resultado recién llegado.
+  const limpiarResultado = useCallback(() => setResultado(null), []);
+  const alResultado = useCallback((datos: ResultadoAnalisis, enviado: string) => {
+    setResultado(datos);
+    setSeleccion(datos.top[0]?.zona ?? datos.todas[0]?.zona ?? null);
+    setZonasLocales(null);
+    setVerComparacion(true);
+    guardarSesion(enviado, datos);
+  }, []);
+  const { vivo, historial, cargando, error, enviar: enviarEnVivo, nuevaBusqueda } = useAnalisisEnVivo({
+    onResultado: alResultado,
+    onParcial: limpiarResultado,
+  });
+
   // El mapa se pinta departamento por departamento y recién después parte la secuencia del veto.
   const pintura = usePinturaFactores(resultado);
   const secuenciaVeto = useSecuenciaVeto(resultado, pintura.terminada);
@@ -110,42 +116,23 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
     return info;
   }, [resultado]);
 
-  const enviar = useCallback(async (entrada: string) => {
-    const limpio = entrada.trim();
-    if (!limpio) return;
-    ultimoIntentoRef.current = limpio;
-    controladorRef.current?.abort();
-    const controlador = new AbortController();
-    controladorRef.current = controlador;
-    setCargando(true);
-    setError(null);
-    try {
-      const respuesta = await fetch("/api/analizar", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ texto: limpio }),
-        signal: controlador.signal,
-      });
-      if (!respuesta.ok) throw new Error(await describirError(respuesta));
-      const datos: unknown = await respuesta.json();
-      if (!esResultadoAnalisis(datos)) throw new Error("La respuesta del análisis no tiene el formato esperado.");
-      setResultado(datos);
-      setSeleccion(datos.top[0]?.zona ?? datos.todas[0]?.zona ?? null);
-      setZonasLocales(null);
-      guardarSesion(limpio, datos);
-    } catch (e) {
-      if (controlador.signal.aborted) return;
-      const mensaje =
-        e instanceof TypeError
-          ? "No hay conexión con el servidor. Revisa tu red e inténtalo otra vez."
-          : e instanceof Error
-            ? e.message
-            : "Ocurrió un error inesperado.";
-      setError(mensaje);
-    } finally {
-      if (controladorRef.current === controlador) setCargando(false);
-    }
-  }, []);
+  const enviar = useCallback(
+    async (entrada: string) => {
+      const limpio = entrada.trim();
+      if (!limpio) return;
+      ultimoIntentoRef.current = limpio;
+      await enviarEnVivo(limpio);
+    },
+    [enviarEnVivo],
+  );
+
+  const empezarDeNuevo = useCallback(() => {
+    nuevaBusqueda();
+    setResultado(null);
+    setSeleccion(null);
+    setZonasLocales(null);
+    setTexto("");
+  }, [nuevaBusqueda]);
 
   useEffect(() => {
     const guardado = leerSesion();
@@ -185,7 +172,17 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
             onReintentar={reintentar}
             slotMicrofono={slotMicrofono}
           />
-          <PerfilInterpretado perfil={resultado?.perfil ?? null} cargando={cargando} />
+          {historial.length > 0 ? (
+            <div className={estilos.refinar}>
+              <span>
+                Refinando tu búsqueda · {historial.length} {historial.length === 1 ? "mensaje" : "mensajes"}
+              </span>
+              <button type="button" onClick={empezarDeNuevo}>
+                Nueva búsqueda
+              </button>
+            </div>
+          ) : null}
+          <PerfilInterpretado perfil={resultado?.perfil ?? vivo.perfil ?? null} cargando={cargando && !vivo.perfil} />
         </aside>
         {/* El mapa es la capa base y ocupa toda la pantalla. */}
         <section className={estilos.capaMapa}>
@@ -194,11 +191,25 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
             resultado={resultado}
             seleccion={seleccion}
             onSeleccionar={setSeleccion}
-            cargando={cargando}
+            cargando={cargando && !vivo.etapa}
             veto={estadoVeto}
             pintura={pintura.paso}
             onSaltarPintura={pintura.saltar}
+            revelado={cargando ? vivo.parcial : null}
+            enVivo={cargando && vivo.etapa !== null}
           />
+          <BarraEtapas vivo={vivo} visible={cargando} />
+          <AnimatePresence>
+            {resultado?.comparacion && verComparacion && !cargando ? (
+              <TarjetaComparacion
+                key="comparacion"
+                comparacion={resultado.comparacion}
+                nombreZona={(id) => infoZonas[id]?.nombre ?? id}
+                onVer={setSeleccion}
+                onCerrar={() => setVerComparacion(false)}
+              />
+            ) : null}
+          </AnimatePresence>
           {resultado && secuenciaVeto.descartada && estadoVeto && !secuenciaVeto.cerrada ? (
             <TarjetaVeto
               resultado={resultado}

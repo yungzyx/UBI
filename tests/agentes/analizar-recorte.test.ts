@@ -5,7 +5,8 @@ import { dependenciasDemo } from "@/lib/agentes/dependencias";
 const LIMITE_SIN_UBICACION = 2.5 * 1024 * 1024;
 const TEXTO_SIN_UBICACION = "Quiero abrir un restaurante para trabajadores de oficina con un arriendo de hasta 2 millones";
 
-describe("recorte de evidencia sin ubicación", () => {
+// Sin comuna se analizan las 7 comunas: con la suite completa en paralelo pasa de los 30 s por defecto.
+describe("recorte de evidencia sin ubicación", { timeout: 90_000 }, () => {
   it("toda la comuna cabe holgada bajo el límite de Vercel (4,5 MB): puntajes y normativa para todas, evidencia solo en shortlist, top y destacada", async () => {
     const { resultado } = await analizar(TEXTO_SIN_UBICACION, { ...dependenciasDemo(), llm: null });
     expect(resultado.perfil).not.toHaveProperty("ubicacion");

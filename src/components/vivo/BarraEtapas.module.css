@@ -1,0 +1,115 @@
+/* Barra flotante del análisis en vivo, centrada sobre el mapa entre los dos rieles. */
+.barra {
+  position: absolute;
+  top: 18px;
+  left: calc(var(--riel-izq, 0px) + (100% - var(--riel-izq, 0px) - var(--riel-der, 0px)) / 2);
+  translate: -50% 0;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  max-width: min(640px, calc(100% - var(--riel-izq, 0px) - var(--riel-der, 0px) - 32px));
+  padding: 0.65rem 1rem 0.75rem;
+  border-radius: 20px;
+  background: var(--vidrio, rgba(255, 255, 255, 0.72));
+  -webkit-backdrop-filter: var(--desenfoque, blur(18px) saturate(1.4));
+  backdrop-filter: var(--desenfoque, blur(18px) saturate(1.4));
+  box-shadow: var(--vidrio-sombra, 0 12px 32px rgba(15, 23, 42, 0.18));
+  pointer-events: none;
+}
+
+.etapas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.etapa {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  color: var(--tinta-suave, #475569);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.punto {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.etapa[data-estado="hecha"] .punto {
+  background: #0f766e;
+  color: #fff;
+}
+
+.etapa[data-estado="activa"] {
+  color: var(--tinta, #0f172a);
+}
+
+.etapa[data-estado="activa"] .punto {
+  background: #f97316;
+  color: #fff;
+  animation: latido 1.2s ease-in-out infinite;
+}
+
+.texto {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.restante {
+  justify-self: end;
+  color: var(--tinta, #0f172a);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pista {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.relleno {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0f766e, #f97316);
+  transform-origin: left center;
+}
+
+@keyframes latido {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(249, 115, 22, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etapa[data-estado="activa"] .punto {
+    animation: none;
+  }
+}

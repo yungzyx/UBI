@@ -76,6 +76,9 @@ function comparar(
   };
 }
 
+/** Número con coma decimal, como el resto de la interfaz (9,4). */
+const decimal = (n: number) => n.toLocaleString("es-CL", { maximumFractionDigits: 1 });
+
 function frase(
   preferencia: ComunaUBI,
   mejorPreferencia: ZonaRankeada | undefined,
@@ -91,7 +94,7 @@ function frase(
     .filter(([, d]) => d > 0)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 2)
-    .map(([f, d]) => `${minuscula(ETIQUETA_FACTOR[f])} (+${d})`);
-  const base = `Si consideras ${nombre(comunaMotor)}, ganarías ${diferencia} puntos`;
+    .map(([f, d]) => `${minuscula(ETIQUETA_FACTOR[f])} (+${decimal(d)})`);
+  const base = `Si consideras ${nombre(comunaMotor)}, ganarías ${decimal(diferencia)} puntos`;
   return ganancias.length ? `${base}, sobre todo en ${ganancias.join(" y ")}.` : `${base}.`;
 }
