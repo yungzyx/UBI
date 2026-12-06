@@ -6,9 +6,11 @@ import type { ComparacionPreferencia, Perfil, ResultadoAnalisis, Zona, ZonaDesca
 import type { ConfigDemo } from "./config";
 import { deliberar, type ResultadoDeliberacion } from "./deliberacion";
 import { explicar, type ResultadoExplicador } from "./explicador";
+import { PreguntaAnalisis, revisarCoherencia } from "./coherencia";
 import { BloqueoGuardian, guardian, type OrigenGuardian } from "./guardian";
 import { interpretar, type ResultadoInterprete } from "./interprete";
 import type { LLM } from "./llm";
+import { preguntaDe } from "./seguridad";
 
 export type AnalizarZonas = (
   perfil: Perfil,
@@ -49,9 +51,17 @@ export async function analizar(texto: string, deps: DependenciasAnalisis, opcion
     interpretar(texto, { llm: deps.llm, config: deps.config, historial: opciones.historial }),
     guardian(texto, { llm: deps.llm, historial: opciones.historial }),
   ]);
-  // Solo bloquea un veredicto válido del LLM; si falló, decide el filtro de código (ya pasó).
-  if (guardia.veredicto && guardia.veredicto.veredicto !== "permitir") throw new BloqueoGuardian(guardia.veredicto);
-  const { perfil, zonas } = acotarAlRadio(interpretado, await deps.obtenerZonas());
+  // Solo bloquea (o pregunta) un veredicto válido del LLM; si falló, decide el filtro de código (ya pasó).
+  if (guardia.veredicto && guardia.veredicto.veredicto !== "permitir") {
+    const pregunta = preguntaDe(guardia.veredicto.veredicto);
+    if (pregunta) throw new PreguntaAnalisis(pregunta, "guardian", guardia.veredicto);
+    throw new BloqueoGuardian(guardia.veredicto);
+  }
+  // Guardrail de entrada: cifras imposibles o comuna y lugar que no calzan nunca llegan al motor.
+  const revision = revisarCoherencia(interpretado, texto);
+  if (revision.pregunta) throw new PreguntaAnalisis(revision.pregunta, "coherencia");
+  if (revision.ajustes.length > 0) console.warn("[analizar] coherencia:", revision.ajustes.join("; "));
+  const { perfil, zonas } = acotarAlRadio(revision.perfil, await deps.obtenerZonas());
   avisar({ tipo: "perfil", perfil, zonasPorAnalizar: zonas.length, comunas: comunasDe(zonas) });
 
   const inicioMotor = Date.now();

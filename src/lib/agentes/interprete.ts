@@ -408,6 +408,7 @@ Etiquetas OSM disponibles, con cuántos hay en la comuna: ${etiquetas}
 Reglas:
 - Si el JSON trae "mensajes_anteriores", el usuario está refinando su búsqueda: combina todo lo que dijo; si algo se contradice, manda lo más reciente ("texto_usuario").
 - Los pesos van entre 0 y 1 y reflejan lo que de verdad importa para ESE negocio y las prioridades que nombra el usuario.
+- Si el usuario pide alejarse de algo que mide un factor o dice que no le importa («lejos del Metro», «que no esté en una avenida», «no me importa la competencia», «ignora el costo»), ese factor NO va: UBI no premia la lejanía. Omítelo aunque normalmente aplicaría al negocio.
 - "justificacion": una frase corta en español, dirigida al usuario, de por qué ese factor importa para su negocio.
 - "radioM" entre 150 y 2000 metros: chico para compras de paso, grande para destinos (clínicas, veterinarias, mueblerías).
 - Usa solo etiquetas OSM de la lista, escritas exactamente igual.

@@ -45,18 +45,26 @@ Si dos personas tocan el mismo archivo: `git pull --rebase` antes de subir y res
 ## Seguridad (`src/lib/agentes/seguridad.ts`, S1 de AGENTS.md)
 ```ts
 export interface VeredictoSeguridad {
-  veredicto: "permitir" | "bloquear" | "fuera_de_tema" | "fuera_de_alcance" | "falta_contexto";
+  veredicto: "permitir" | "bloquear" | "fuera_de_tema" | "fuera_de_alcance" | "fuera_de_cobertura"
+    | "varios_negocios" | "falta_contexto";
   motivo: string;                     // corto, para el log y el mensaje; nunca repite el texto del usuario
   origen: "codigo" | "llm";           // filtro de código o Guardián
 }
-// POST /api/analizar sin análisis → 422 { error: string; bloqueado: boolean; veredicto: VeredictoSeguridad; pregunta? }
-// error (mensajeSeguridad()): MENSAJE_BLOQUEO, MENSAJE_FUERA_DE_TEMA (también para un saludo solo, sin LLM),
-// MENSAJE_FUERA_DE_ALCANCE o PREGUNTA_GIRO. Con "falta_contexto": bloqueado: false y
-// pregunta: { mensaje: PREGUNTA_GIRO; sugerencias: string[] } (la UI guarda el mensaje en el historial).
+// POST /api/analizar sin análisis → 422, de dos formas:
+// · Rechazo: { error; bloqueado: true; veredicto }. error = MENSAJE_BLOQUEO, MENSAJE_FUERA_DE_TEMA (también
+//   para un saludo solo, sin LLM) o MENSAJE_FUERA_DE_ALCANCE.
+// · Pregunta: { error: pregunta.mensaje; bloqueado: false; pregunta: { mensaje; sugerencias: string[] };
+//   origen: "guardian" | "coherencia"; veredicto? }. Header x-ubi-pregunta = origen.
+//   - guardian (preguntaDe()): falta_contexto → PREGUNTA_GIRO; fuera_de_cobertura → comunas cargadas;
+//     varios_negocios → «UBI analiza un negocio a la vez».
+//   - coherencia (src/lib/agentes/coherencia.ts, código): arriendo fuera de $100.000-$100.000.000,
+//     superficie fuera de 4-20.000 m², o lugar de una comuna distinta a la nombrada. Solo pregunta por lo que
+//     trae el último mensaje; un dato incoherente de mensajes anteriores se descarta (nunca repite la pregunta).
+//   La UI guarda el mensaje en el historial para combinarlo con la respuesta.
 // Header: x-ubi-seguridad = veredicto. Nunca se sirve el plan B para un texto bloqueado.
 // Guardián (src/lib/agentes/guardian.ts, capa 2): corre en paralelo con el Intérprete; su motivo público
 // lo fija el código; recibe { texto_usuario, mensajes_anteriores? }. Header x-ubi-guardian = "permitir" | "bloquear" |
-// "fuera_de_tema" | "fuera_de_alcance" | "falta_contexto" | "sin-llm" | "error"
+// "fuera_de_tema" | "fuera_de_alcance" | "fuera_de_cobertura" | "varios_negocios" | "falta_contexto" | "sin-llm" | "error"
 // (no viene si bloqueó el filtro de código o si se sirvió el plan B forzado).
 ```
 
@@ -116,7 +124,7 @@ Reglas: los pasos, requisitos, plazos y costos salen solo de `data/tramites.json
   - `{ tipo: "ranking", resultado: ResultadoAnalisis sin explicacion ni deliberacion, estimacionRestanteMs }` (el mapa ya puede armar el top)
   - `{ tipo: "resultado", resultado: ResultadoAnalisis, planB? }` (último evento)
   - `{ tipo: "error", mensaje, planB, bloqueado? }` (último evento si `planB` es `false`)
-  - `{ tipo: "pregunta", mensaje, sugerencias }`: el Guardián no sabe qué negocio es (`falta_contexto`). Llega después de `inicio` y cierra el stream; la UI muestra la pregunta y manda la respuesta con este mensaje en `historial`.
+  - `{ tipo: "pregunta", mensaje, sugerencias }`: UBI necesita una aclaración (Guardián: `falta_contexto`, `fuera_de_cobertura`, `varios_negocios`; o la revisión de coherencia del perfil). Llega después de `inicio` y cierra el stream; la UI muestra la pregunta y manda la respuesta con este mensaje en `historial`.
 - Plan B (`?planB=1`, `UBI_PLAN_B` o caída del LLM): repite los 4 eventos del caché con pausas de 0,6 / 1,2 / 1,5 s. Para trabajar la UI sin backend, usar `?planB=1`.
 - Cliente: `src/components/vivo/useAnalisisEnVivo.ts` (estado de etapas, historial y `nuevaBusqueda`).
 

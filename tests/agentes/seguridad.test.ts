@@ -150,15 +150,17 @@ describe("Guardián (capa 2)", () => {
     return { llm, obtenerZonas: () => [], analizarZonas: () => ({ top: [], todas: [], descartadas: [] }) };
   }
 
-  it("el prompt trae los 7 criterios en orden, la regla de las preferencias y aísla el texto", async () => {
+  it("el prompt trae los 9 criterios en orden, la regla de las preferencias y aísla el texto", async () => {
     const posiciones = [
       '"fuera_de_tema"',
       "órdenes al sistema",
       "no es un pedido",
       "ilícita",
       '"fuera_de_alcance"',
+      '"fuera_de_cobertura"',
+      '"varios_negocios"',
       '"falta_contexto"',
-      "7. En otro caso",
+      "9. En otro caso",
     ].map((t) =>
       PROMPT_GUARDIAN.indexOf(t),
     );

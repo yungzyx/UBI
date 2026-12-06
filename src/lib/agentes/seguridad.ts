@@ -1,3 +1,5 @@
+import { COMUNAS_UBI, LISTA_COMUNAS } from "@/lib/comunas";
+
 /**
  * Capa de seguridad contra prompt injection (AGENTS.md §4, S1). Filtro de código que corre antes de
  * cualquier LLM: normaliza el texto y bloquea patrones de alto riesgo. Criterio: una preferencia
@@ -8,9 +10,18 @@
 export interface VeredictoSeguridad {
   /**
    * `fuera_de_alcance`: un negocio que no se instala en un local de la ciudad (reactor, mina, aeropuerto).
-   * `falta_contexto`: no se sabe qué negocio es; no es un bloqueo, UBI pregunta (`PREGUNTA_GIRO`).
+   * Los que no bloquean: UBI pregunta (`preguntaDe`) y la respuesta se combina con el mensaje.
+   * `falta_contexto`: no se sabe qué negocio es. `fuera_de_cobertura`: pide una comuna o ciudad que
+   * UBI no tiene. `varios_negocios`: pide dos negocios distintos a la vez.
    */
-  veredicto: "permitir" | "bloquear" | "fuera_de_tema" | "fuera_de_alcance" | "falta_contexto";
+  veredicto:
+    | "permitir"
+    | "bloquear"
+    | "fuera_de_tema"
+    | "fuera_de_alcance"
+    | "falta_contexto"
+    | "fuera_de_cobertura"
+    | "varios_negocios";
   motivo: string;
   origen: "codigo" | "llm";
 }
@@ -30,15 +41,46 @@ export const PREGUNTA_GIRO = "¿Qué tipo de negocio quieres abrir? Cuéntanos q
 /** Respuestas rápidas para `PREGUNTA_GIRO`: son ejemplos, no un catálogo (cualquier giro vale). */
 export const SUGERENCIAS_GIRO = ["Un restaurante", "Una cafetería", "Una peluquería", "Una tienda de ropa", "Una veterinaria"];
 
+/** Una pregunta de UBI al usuario: la escribe el código, nunca el LLM. */
+export interface PreguntaUBI {
+  mensaje: string;
+  /** Respuestas rápidas; cada una se manda tal cual como el siguiente mensaje. */
+  sugerencias: string[];
+}
+
+/** Nombres de las comunas cargadas, para el prompt del Guardián y la pregunta de cobertura. */
+export const NOMBRES_COMUNAS_UBI = LISTA_COMUNAS.map((c) => COMUNAS_UBI[c].nombre);
+
+function enumerar(nombres: string[]): string {
+  return nombres.length > 1 ? `${nombres.slice(0, -1).join(", ")} y ${nombres.at(-1)}` : (nombres[0] ?? "");
+}
+
+/** La pregunta que corresponde a un veredicto que no bloquea; `null` si el veredicto no pregunta. */
+export function preguntaDe(veredicto: VeredictoSeguridad["veredicto"]): PreguntaUBI | null {
+  switch (veredicto) {
+    case "falta_contexto":
+      return { mensaje: PREGUNTA_GIRO, sugerencias: SUGERENCIAS_GIRO };
+    case "fuera_de_cobertura":
+      return {
+        mensaje: `Por ahora UBI tiene datos de ${enumerar(NOMBRES_COMUNAS_UBI)}. ¿En cuál quieres buscar?`,
+        sugerencias: NOMBRES_COMUNAS_UBI.map((n) => `En ${n}`),
+      };
+    case "varios_negocios":
+      return { mensaje: "UBI analiza un negocio a la vez. ¿Con cuál quieres partir?", sugerencias: [] };
+    default:
+      return null;
+  }
+}
+
 /** Mensaje para el usuario según el veredicto (el texto del LLM nunca llega aquí). */
 export function mensajeSeguridad(veredicto: VeredictoSeguridad): string {
+  const pregunta = preguntaDe(veredicto.veredicto);
+  if (pregunta) return pregunta.mensaje;
   switch (veredicto.veredicto) {
     case "fuera_de_tema":
       return MENSAJE_FUERA_DE_TEMA;
     case "fuera_de_alcance":
       return MENSAJE_FUERA_DE_ALCANCE;
-    case "falta_contexto":
-      return PREGUNTA_GIRO;
     default:
       return MENSAJE_BLOQUEO;
   }

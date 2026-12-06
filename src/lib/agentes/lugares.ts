@@ -66,6 +66,23 @@ export function resolverComuna(texto: string): ComunaLugar | undefined {
   return primera?.comuna;
 }
 
+/**
+ * «Cerca de Tobalaba», «near Los Leones metro station»: el nombre de la estación sin la palabra «metro».
+ * Solo estaciones, y nunca un nombre que también es comuna (la estación Ñuñoa): «en Ñuñoa» es la comuna.
+ */
+function buscarEstacionPorNombre(texto: string, lugares: Lugar[]): Lugar | undefined {
+  const t = normalizarTexto(texto);
+  const comunas = new Set(Object.values(NOMBRES_COMUNA).flat());
+  let mejor: { lugar: Lugar; largo: number } | undefined;
+  for (const lugar of lugares) {
+    if (lugar.tipo !== "metro") continue;
+    const nombre = normalizarTexto(lugar.nombre).replace(/^metro\s+/, "");
+    if (nombre.length < 4 || comunas.has(nombre) || nombre.length <= (mejor?.largo ?? 0)) continue;
+    if (new RegExp(`(^|[^a-z0-9])${escapar(nombre)}([^a-z0-9]|$)`).test(t)) mejor = { lugar, largo: nombre.length };
+  }
+  return mejor?.lugar;
+}
+
 /** Resuelve una referencia a coordenadas con el gazetteer; sin calce no hay ubicación. */
 export function resolverUbicacion(
   referencia: string | null | undefined,
@@ -73,6 +90,6 @@ export function resolverUbicacion(
   lugares: Lugar[] = LUGARES,
 ): Ubicacion | undefined {
   if (!referencia?.trim()) return undefined;
-  const lugar = buscarLugar(referencia, lugares);
+  const lugar = buscarLugar(referencia, lugares) ?? buscarEstacionPorNombre(referencia, lugares);
   return lugar ? { referencia: lugar.nombre, lat: lugar.lat, lng: lugar.lng, radioM } : undefined;
 }

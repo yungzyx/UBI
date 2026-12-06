@@ -2,14 +2,8 @@ import { z } from "zod";
 import { analizar, type DependenciasAnalisis } from "./analizar";
 import { buscarCaso, CASOS_DEMO, casoExacto, type CasoDemo } from "./plan-b";
 import { BloqueoGuardian } from "./guardian";
-import {
-  mensajeSeguridad,
-  normalizarEntrada,
-  PREGUNTA_GIRO,
-  revisarEntrada,
-  SUGERENCIAS_GIRO,
-  type VeredictoSeguridad,
-} from "./seguridad";
+import { PreguntaAnalisis } from "./coherencia";
+import { mensajeSeguridad, normalizarEntrada, revisarEntrada, type VeredictoSeguridad } from "./seguridad";
 
 const CuerpoSchema = z.object({
   texto: z.string().trim().min(1).max(2000),
@@ -78,6 +72,7 @@ export async function atenderAnalizar(
       },
     });
   } catch (e) {
+    if (e instanceof PreguntaAnalisis) return respuestaPregunta(e);
     if (e instanceof BloqueoGuardian) {
       // El Guardián bloqueó: se descarta el perfil y nunca se sirve el plan B. Se registra el motivo, no el texto.
       console.warn("[analizar] bloqueado por el Guardián:", e.veredicto.veredicto);
@@ -90,25 +85,34 @@ export async function atenderAnalizar(
   }
 }
 
-/**
- * 422 sin análisis. Con `falta_contexto` no es un bloqueo: UBI pregunta qué negocio es y la UI guarda
- * el mensaje en el historial para combinarlo con la respuesta (`pregunta` trae el texto y las sugerencias).
- */
 export function respuestaBloqueo(veredicto: VeredictoSeguridad, origenGuardian?: string): Response {
-  const pregunta = veredicto.veredicto === "falta_contexto";
   return Response.json(
-    {
-      error: mensajeSeguridad(veredicto),
-      bloqueado: !pregunta,
-      veredicto,
-      ...(pregunta ? { pregunta: { mensaje: PREGUNTA_GIRO, sugerencias: SUGERENCIAS_GIRO } } : {}),
-    },
+    { error: mensajeSeguridad(veredicto), bloqueado: true, veredicto },
     {
       status: 422,
       headers: {
         ...SIN_CACHE,
         "x-ubi-seguridad": veredicto.veredicto,
         ...(origenGuardian ? { "x-ubi-guardian": origenGuardian } : {}),
+      },
+    },
+  );
+}
+
+/**
+ * 422 sin análisis y sin bloqueo: UBI pregunta antes de buscar. La UI muestra `pregunta` y guarda el
+ * mensaje en el historial para combinarlo con la respuesta. Nunca se sirve el plan B.
+ */
+export function respuestaPregunta(e: PreguntaAnalisis): Response {
+  return Response.json(
+    { error: e.pregunta.mensaje, bloqueado: false, pregunta: e.pregunta, origen: e.origen, ...(e.veredicto ? { veredicto: e.veredicto } : {}) },
+    {
+      status: 422,
+      headers: {
+        ...SIN_CACHE,
+        "x-ubi-seguridad": e.veredicto?.veredicto ?? "permitir",
+        "x-ubi-pregunta": e.origen,
+        ...(e.veredicto ? { "x-ubi-guardian": e.veredicto.veredicto } : {}),
       },
     },
   );
