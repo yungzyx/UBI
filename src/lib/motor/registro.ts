@@ -43,11 +43,23 @@ export const evaluadores: RegistroEvaluadores = {
 /**
  * Corre cada evaluador del registro sobre las zonas y entrega los resultados listos para
  * `calcularRanking`, en orden fijo de dimensión (normativa primero).
+ *
+ * Si un departamento ponderado lanza un error, el análisis sigue sin esa dimensión (el motor
+ * reparte su peso entre las presentes) y el error queda en el log. Si falla Normativa, el error
+ * se propaga: sin normativa no se puede recomendar ninguna zona, y /api/analizar pasa al plan B.
  */
 export function evaluarZonas(
   perfil: Perfil,
   zonas: Zona[],
   registro: RegistroEvaluadores = evaluadores,
 ): ResultadoEvaluador[] {
-  return DIMENSIONES.flatMap((dimension) => registro[dimension](perfil, zonas));
+  return DIMENSIONES.flatMap((dimension) => {
+    if (dimension === "normativa") return registro.normativa(perfil, zonas);
+    try {
+      return registro[dimension](perfil, zonas);
+    } catch (error) {
+      console.error(`[motor] el departamento ${dimension} falló; se analiza sin él`, error);
+      return [];
+    }
+  });
 }

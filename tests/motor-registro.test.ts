@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { Evaluador, ResultadoEvaluador } from "@/lib/types";
 import {
   analizarZonas,
@@ -55,6 +55,32 @@ describe("registro de evaluadores", () => {
     for (const d of DIMENSIONES.filter((x) => x !== "demanda")) {
       expect(porDimension(cambiado, d)).toEqual(porDimension(base, d));
     }
+  });
+
+  it("si un departamento ponderado falla, el análisis sigue sin él", () => {
+    const roto: Evaluador = () => {
+      throw new Error("datos corruptos");
+    };
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const registro = registroProvidencia();
+    const r = analizarZonas(PERFIL_RESTAURANTE, ZONAS_PROVIDENCIA, { ...registro, costo: roto });
+    expect(error).toHaveBeenCalledOnce();
+    error.mockRestore();
+    expect(r.top).toHaveLength(3);
+    for (const z of r.todas) expect(z.resultados.map((x) => x.dimension)).not.toContain("costo");
+    const pesosSinCosto = { ...PERFIL_RESTAURANTE.pesos, costo: 0 };
+    const pesoCero = analizarZonas({ ...PERFIL_RESTAURANTE, pesos: pesosSinCosto }, ZONAS_PROVIDENCIA, registro);
+    const orden = (x: typeof r) => x.todas.map((z) => [z.zona, z.puntajeFinal]);
+    expect(orden(r)).toEqual(orden(pesoCero));
+  });
+
+  it("si falla Normativa, el error se propaga (sin normativa no se recomienda nada)", () => {
+    const rota = () => {
+      throw new Error("PRC no disponible");
+    };
+    expect(() => analizarZonas(PERFIL_RESTAURANTE, ZONAS_PROVIDENCIA, { ...registroProvidencia(), normativa: rota })).toThrow(
+      "PRC no disponible",
+    );
   });
 
   it("analizarZonas = calcularRanking sobre evaluarZonas", () => {
