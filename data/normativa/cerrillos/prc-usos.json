@@ -1,0 +1,2169 @@
+{
+ "version": 1,
+ "comuna": "Cerrillos",
+ "datoDeEjemplo": true,
+ "fuente": {
+  "nombre": "MINVU, IDE: capa de zonas del PRC de Cerrillos (PRC_Cerrillos), campos de usos permitidos y prohibidos",
+  "detalle": "NORMATIVA INFERIDA: no se leyó la ordenanza local. Se clasificaron con reglas de código los textos de usos de suelo permitidos y prohibidos que el MINVU publica por zona (tipos de uso de la OGUC art. 2.1.25 y 2.1.33: residencial, equipamiento de comercio, servicios, salud, educación, deporte…). Solo se marca «permitido» o «prohibido» cuando esos textos lo dicen sin calificativos; con «algunas actividades», «ver ordenanza» o alcohol queda «ambiguo» y se deriva a la Dirección de Obras Municipales (DOM). Confirmar siempre con la DOM de Cerrillos antes de decidir.",
+  "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRC_RM_Sur/MapServer/1",
+  "fecha": "2026-12-06"
+ },
+ "giros": [
+  {
+   "codigo": "restaurante",
+   "nombre": "Restaurante (diurno o nocturno)"
+  },
+  {
+   "codigo": "cafeteria",
+   "nombre": "Cafetería o salón de té sin patente de alcohol"
+  },
+  {
+   "codigo": "jardin_infantil",
+   "nombre": "Jardín infantil o sala cuna"
+  },
+  {
+   "codigo": "bar",
+   "nombre": "Bar, pub o cantina"
+  },
+  {
+   "codigo": "botilleria",
+   "nombre": "Botillería (depósito de bebidas alcohólicas)"
+  },
+  {
+   "codigo": "panaderia",
+   "nombre": "Panadería o pastelería"
+  },
+  {
+   "codigo": "comercio_menor",
+   "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+  },
+  {
+   "codigo": "oficina",
+   "nombre": "Oficina o agencia (servicios profesionales)"
+  },
+  {
+   "codigo": "servicios_personales",
+   "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+  },
+  {
+   "codigo": "centro_medico",
+   "nombre": "Centro médico, dental o de estética"
+  },
+  {
+   "codigo": "veterinaria",
+   "nombre": "Consulta o clínica veterinaria"
+  },
+  {
+   "codigo": "gimnasio",
+   "nombre": "Gimnasio"
+  }
+ ],
+ "zonas": [
+  {
+   "codigo": "Zona C",
+   "nombre": "Zona C - Sector Buzeta",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria y almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Industria y almacenamiento molesto». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona C"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria y almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Industria y almacenamiento molesto». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona C"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria y almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Industria y almacenamiento molesto». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona C"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria y almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Industria y almacenamiento molesto». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona C"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria y almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Industria y almacenamiento molesto». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona C"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria y almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Industria y almacenamiento molesto». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona C"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria y almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Industria y almacenamiento molesto». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona C"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria y almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Industria y almacenamiento molesto». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona C"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria y almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Industria y almacenamiento molesto». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona C"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria y almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Industria y almacenamiento molesto». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona C"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria y almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Industria y almacenamiento molesto». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona C"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria y almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Industria y almacenamiento molesto». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona C"
+    }
+   ]
+  },
+  {
+   "codigo": "ZIEAM",
+   "nombre": "Zona industrial exclusiva con actividad molesta reincorporada",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria molesta o inofensivas, equipamiento, actividades de vialidad - transporte y talleres» Prohibidos: «Salud, educación, cultura, esparcimiento y turismo». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZIEAM"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria molesta o inofensivas, equipamiento, actividades de vialidad - transporte y talleres» Prohibidos: «Salud, educación, cultura, esparcimiento y turismo». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZIEAM"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Industria molesta o inofensivas, equipamiento, actividades de vialidad - transporte y talleres» Prohibidos: «Salud, educación, cultura, esparcimiento y turismo». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZIEAM"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Industria molesta o inofensivas, equipamiento, actividades de vialidad - transporte y talleres» Prohibidos: «Salud, educación, cultura, esparcimiento y turismo». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZIEAM"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Industria molesta o inofensivas, equipamiento, actividades de vialidad - transporte y talleres» Prohibidos: «Salud, educación, cultura, esparcimiento y turismo». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZIEAM"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria molesta o inofensivas, equipamiento, actividades de vialidad - transporte y talleres» Prohibidos: «Salud, educación, cultura, esparcimiento y turismo». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZIEAM"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria molesta o inofensivas, equipamiento, actividades de vialidad - transporte y talleres» Prohibidos: «Salud, educación, cultura, esparcimiento y turismo». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZIEAM"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria molesta o inofensivas, equipamiento, actividades de vialidad - transporte y talleres» Prohibidos: «Salud, educación, cultura, esparcimiento y turismo». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZIEAM"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria molesta o inofensivas, equipamiento, actividades de vialidad - transporte y talleres» Prohibidos: «Salud, educación, cultura, esparcimiento y turismo». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZIEAM"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria molesta o inofensivas, equipamiento, actividades de vialidad - transporte y talleres» Prohibidos: «Salud, educación, cultura, esparcimiento y turismo». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZIEAM"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria molesta o inofensivas, equipamiento, actividades de vialidad - transporte y talleres» Prohibidos: «Salud, educación, cultura, esparcimiento y turismo». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZIEAM"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria molesta o inofensivas, equipamiento, actividades de vialidad - transporte y talleres» Prohibidos: «Salud, educación, cultura, esparcimiento y turismo». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZIEAM"
+    }
+   ]
+  },
+  {
+   "codigo": "ZRM",
+   "nombre": "Zona residencial mixta",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación y religioso. Comercio, bomberos, carabineros. Usos sociales, talleres, bodegas inofensivas.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRM"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación y religioso. Comercio, bomberos, carabineros. Usos sociales, talleres, bodegas inofensivas.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRM"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación y religioso. Comercio, bomberos, carabineros. Usos sociales, talleres, bodegas inofensivas.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRM"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación y religioso. Comercio, bomberos, carabineros. Usos sociales, talleres, bodegas inofensivas.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRM"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación y religioso. Comercio, bomberos, carabineros. Usos sociales, talleres, bodegas inofensivas.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRM"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación y religioso. Comercio, bomberos, carabineros. Usos sociales, talleres, bodegas inofensivas.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRM"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación y religioso. Comercio, bomberos, carabineros. Usos sociales, talleres, bodegas inofensivas.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRM"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación y religioso. Comercio, bomberos, carabineros. Usos sociales, talleres, bodegas inofensivas.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRM"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación y religioso. Comercio, bomberos, carabineros. Usos sociales, talleres, bodegas inofensivas.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRM"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación y religioso. Comercio, bomberos, carabineros. Usos sociales, talleres, bodegas inofensivas.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRM"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación y religioso. Comercio, bomberos, carabineros. Usos sociales, talleres, bodegas inofensivas.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRM"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación y religioso. Comercio, bomberos, carabineros. Usos sociales, talleres, bodegas inofensivas.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRM"
+    }
+   ]
+  },
+  {
+   "codigo": "ZMH 1",
+   "nombre": "Zona de uso mixto preferentemente en densidad alta",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 1"
+    }
+   ]
+  },
+  {
+   "codigo": "ZMH 3",
+   "nombre": "Zona de uso preferentemente residencial en densidad media",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 3"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 3"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 3"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 3"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 3"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 3"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 3"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 3"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 3"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 3"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 3"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 3"
+    }
+   ]
+  },
+  {
+   "codigo": "ZEE",
+   "nombre": "Zona equipamiento exclusivo",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Comercio, científico, culto y cultura, deporte, educación, esparcimiento, salud y social, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEE"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Comercio, científico, culto y cultura, deporte, educación, esparcimiento, salud y social, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEE"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Comercio, científico, culto y cultura, deporte, educación, esparcimiento, salud y social, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEE"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Comercio, científico, culto y cultura, deporte, educación, esparcimiento, salud y social, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEE"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Comercio, científico, culto y cultura, deporte, educación, esparcimiento, salud y social, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEE"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Comercio, científico, culto y cultura, deporte, educación, esparcimiento, salud y social, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEE"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Comercio, científico, culto y cultura, deporte, educación, esparcimiento, salud y social, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEE"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Comercio, científico, culto y cultura, deporte, educación, esparcimiento, salud y social, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEE"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Comercio, científico, culto y cultura, deporte, educación, esparcimiento, salud y social, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEE"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Comercio, científico, culto y cultura, deporte, educación, esparcimiento, salud y social, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEE"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Comercio, científico, culto y cultura, deporte, educación, esparcimiento, salud y social, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEE"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Comercio, científico, culto y cultura, deporte, educación, esparcimiento, salud y social, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEE"
+    }
+   ]
+  },
+  {
+   "codigo": "ZME",
+   "nombre": "Zona de uso mixto preferentemente equipamiento",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, infraestructura de transporte, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZME"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, infraestructura de transporte, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZME"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, equipamiento, infraestructura de transporte, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZME"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, infraestructura de transporte, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZME"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, infraestructura de transporte, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZME"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, infraestructura de transporte, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZME"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, infraestructura de transporte, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZME"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, infraestructura de transporte, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZME"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, infraestructura de transporte, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZME"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, infraestructura de transporte, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZME"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, infraestructura de transporte, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZME"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, infraestructura de transporte, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZME"
+    }
+   ]
+  },
+  {
+   "codigo": "27 H2",
+   "nombre": "Zona subsector geográfico sur poniente 27 H 2",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H2"
+    }
+   ]
+  },
+  {
+   "codigo": "27 H1",
+   "nombre": "Zona subsector geográfico sur poniente 27 H 1",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 H1"
+    }
+   ]
+  },
+  {
+   "codigo": "AV intercomunal parque Cerrillos",
+   "nombre": "AV intercomunal parque Cerrillos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Según art. 5.2.5 Área verde intercomunal» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV intercomunal parque Cerrillos"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Según art. 5.2.5 Área verde intercomunal» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV intercomunal parque Cerrillos"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Según art. 5.2.5 Área verde intercomunal» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV intercomunal parque Cerrillos"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Según art. 5.2.5 Área verde intercomunal» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV intercomunal parque Cerrillos"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Según art. 5.2.5 Área verde intercomunal» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV intercomunal parque Cerrillos"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Según art. 5.2.5 Área verde intercomunal» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV intercomunal parque Cerrillos"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Según art. 5.2.5 Área verde intercomunal» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV intercomunal parque Cerrillos"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Según art. 5.2.5 Área verde intercomunal» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV intercomunal parque Cerrillos"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Según art. 5.2.5 Área verde intercomunal» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV intercomunal parque Cerrillos"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Según art. 5.2.5 Área verde intercomunal» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV intercomunal parque Cerrillos"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Según art. 5.2.5 Área verde intercomunal» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV intercomunal parque Cerrillos"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Según art. 5.2.5 Área verde intercomunal» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV intercomunal parque Cerrillos"
+    }
+   ]
+  },
+  {
+   "codigo": "25 F",
+   "nombre": "Zona subsector geográfico sur poniente 25 F",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 25 F"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 25 F"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 25 F"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 25 F"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 25 F"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 25 F"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 25 F"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 25 F"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 25 F"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 25 F"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 25 F"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, industria, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 25 F"
+    }
+   ]
+  },
+  {
+   "codigo": "Parque Cerrillos",
+   "nombre": "Parque Cerrillos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Cerrillos"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Cerrillos"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU no precisa el equipamiento de educación de esta zona. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Cerrillos"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Cerrillos"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Cerrillos"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Cerrillos"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Cerrillos"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Cerrillos"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Cerrillos"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Cerrillos"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Cerrillos"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Cerrillos"
+    }
+   ]
+  },
+  {
+   "codigo": "ZMH 2",
+   "nombre": "Zona de uso preferentemente residencial en densidad media, cabezal sur",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, área verde y espacio público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZMH 2"
+    }
+   ]
+  },
+  {
+   "codigo": "ZI",
+   "nombre": "Zona industrial",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Industria y talleres» Prohibidos: «Residencia, excepto que sea parte de la industria». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZI"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Industria y talleres» Prohibidos: «Residencia, excepto que sea parte de la industria». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZI"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Industria y talleres» Prohibidos: «Residencia, excepto que sea parte de la industria». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZI"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Industria y talleres» Prohibidos: «Residencia, excepto que sea parte de la industria». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZI"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Industria y talleres» Prohibidos: «Residencia, excepto que sea parte de la industria». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZI"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Industria y talleres» Prohibidos: «Residencia, excepto que sea parte de la industria». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZI"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Industria y talleres» Prohibidos: «Residencia, excepto que sea parte de la industria». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZI"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Industria y talleres» Prohibidos: «Residencia, excepto que sea parte de la industria». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZI"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Industria y talleres» Prohibidos: «Residencia, excepto que sea parte de la industria». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZI"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Industria y talleres» Prohibidos: «Residencia, excepto que sea parte de la industria». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZI"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Industria y talleres» Prohibidos: «Residencia, excepto que sea parte de la industria». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZI"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Industria y talleres» Prohibidos: «Residencia, excepto que sea parte de la industria». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZI"
+    }
+   ]
+  },
+  {
+   "codigo": "Zona actividades productivas e industrial",
+   "nombre": "Zona de actividades productivas y de servicios de carácter industrial",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria, equipamiento y transporte.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona actividades productivas e industrial"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria, equipamiento y transporte.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona actividades productivas e industrial"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Industria, equipamiento y transporte.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona actividades productivas e industrial"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Industria, equipamiento y transporte.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona actividades productivas e industrial"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Industria, equipamiento y transporte.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona actividades productivas e industrial"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria, equipamiento y transporte.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona actividades productivas e industrial"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria, equipamiento y transporte.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona actividades productivas e industrial"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria, equipamiento y transporte.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona actividades productivas e industrial"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria, equipamiento y transporte.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona actividades productivas e industrial"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria, equipamiento y transporte.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona actividades productivas e industrial"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria, equipamiento y transporte.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona actividades productivas e industrial"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria, equipamiento y transporte.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona actividades productivas e industrial"
+    }
+   ]
+  },
+  {
+   "codigo": "ZRE",
+   "nombre": "Zona residencial exclusiva",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, comercio, equipamiento y religiso» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRE"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, comercio, equipamiento y religiso» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRE"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, comercio, equipamiento y religiso» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRE"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, comercio, equipamiento y religiso» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRE"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, comercio, equipamiento y religiso» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRE"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, comercio, equipamiento y religiso» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRE"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, comercio, equipamiento y religiso» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRE"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, comercio, equipamiento y religiso» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRE"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, comercio, equipamiento y religiso» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRE"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, comercio, equipamiento y religiso» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRE"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, comercio, equipamiento y religiso» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRE"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, comercio, equipamiento y religiso» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZRE"
+    }
+   ]
+  },
+  {
+   "codigo": "Avenida parque Américo Vespucio",
+   "nombre": "Avenida parque Américo Vespucio",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Acorde al art. 5.2.3.4 del PRMS área de uso público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Avenida parque Américo Vespucio"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Acorde al art. 5.2.3.4 del PRMS área de uso público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Avenida parque Américo Vespucio"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Acorde al art. 5.2.3.4 del PRMS área de uso público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Avenida parque Américo Vespucio"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Acorde al art. 5.2.3.4 del PRMS área de uso público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Avenida parque Américo Vespucio"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Acorde al art. 5.2.3.4 del PRMS área de uso público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Avenida parque Américo Vespucio"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Acorde al art. 5.2.3.4 del PRMS área de uso público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Avenida parque Américo Vespucio"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Acorde al art. 5.2.3.4 del PRMS área de uso público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Avenida parque Américo Vespucio"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Acorde al art. 5.2.3.4 del PRMS área de uso público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Avenida parque Américo Vespucio"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Acorde al art. 5.2.3.4 del PRMS área de uso público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Avenida parque Américo Vespucio"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Acorde al art. 5.2.3.4 del PRMS área de uso público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Avenida parque Américo Vespucio"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Acorde al art. 5.2.3.4 del PRMS área de uso público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Avenida parque Américo Vespucio"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Acorde al art. 5.2.3.4 del PRMS área de uso público» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Avenida parque Américo Vespucio"
+    }
+   ]
+  },
+  {
+   "codigo": "ZEES",
+   "nombre": "Zona equipamiento salud y educación",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y salud» Prohibidos: «Todos los no mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEES"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y salud» Prohibidos: «Todos los no mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEES"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento y salud» Prohibidos: «Todos los no mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEES"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento y salud» Prohibidos: «Todos los no mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEES"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento y salud» Prohibidos: «Todos los no mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEES"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y salud» Prohibidos: «Todos los no mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEES"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y salud» Prohibidos: «Todos los no mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEES"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y salud» Prohibidos: «Todos los no mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEES"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y salud» Prohibidos: «Todos los no mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEES"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento y salud» Prohibidos: «Todos los no mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEES"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento y salud» Prohibidos: «Todos los no mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEES"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y salud» Prohibidos: «Todos los no mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZEES"
+    }
+   ]
+  },
+  {
+   "codigo": "ZHMM",
+   "nombre": "Zona habitacional mixta metropolitana",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, actividades productivas y de almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZHMM"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, actividades productivas y de almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZHMM"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, equipamiento, actividades productivas y de almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZHMM"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, actividades productivas y de almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZHMM"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, actividades productivas y de almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZHMM"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, actividades productivas y de almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZHMM"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, actividades productivas y de almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZHMM"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, actividades productivas y de almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZHMM"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, actividades productivas y de almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZHMM"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, actividades productivas y de almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZHMM"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, actividades productivas y de almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZHMM"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, actividades productivas y de almacenamiento inofensivo, infraestructura y transporte» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZHMM"
+    }
+   ]
+  },
+  {
+   "codigo": "ZUE",
+   "nombre": "Zona uso especial",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Facultad de arquitectura y urbanismo de la universidad de Chile y , Escuela de formación policial de Carabineros de Chile.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZUE"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Facultad de arquitectura y urbanismo de la universidad de Chile y , Escuela de formación policial de Carabineros de Chile.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZUE"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Facultad de arquitectura y urbanismo de la universidad de Chile y , Escuela de formación policial de Carabineros de Chile.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZUE"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Facultad de arquitectura y urbanismo de la universidad de Chile y , Escuela de formación policial de Carabineros de Chile.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZUE"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Facultad de arquitectura y urbanismo de la universidad de Chile y , Escuela de formación policial de Carabineros de Chile.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZUE"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Facultad de arquitectura y urbanismo de la universidad de Chile y , Escuela de formación policial de Carabineros de Chile.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZUE"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Facultad de arquitectura y urbanismo de la universidad de Chile y , Escuela de formación policial de Carabineros de Chile.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZUE"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Facultad de arquitectura y urbanismo de la universidad de Chile y , Escuela de formación policial de Carabineros de Chile.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZUE"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Facultad de arquitectura y urbanismo de la universidad de Chile y , Escuela de formación policial de Carabineros de Chile.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZUE"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Facultad de arquitectura y urbanismo de la universidad de Chile y , Escuela de formación policial de Carabineros de Chile.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZUE"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Facultad de arquitectura y urbanismo de la universidad de Chile y , Escuela de formación policial de Carabineros de Chile.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZUE"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Facultad de arquitectura y urbanismo de la universidad de Chile y , Escuela de formación policial de Carabineros de Chile.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZUE"
+    }
+   ]
+  },
+  {
+   "codigo": "Zona B",
+   "nombre": "Zona B - Seccional Lo Errázuriz",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Áreas verdes» Prohibidos: «Todas excepto relacionadas a áreas verdes». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona B"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Áreas verdes» Prohibidos: «Todas excepto relacionadas a áreas verdes». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona B"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Áreas verdes» Prohibidos: «Todas excepto relacionadas a áreas verdes». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona B"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Áreas verdes» Prohibidos: «Todas excepto relacionadas a áreas verdes». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona B"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Áreas verdes» Prohibidos: «Todas excepto relacionadas a áreas verdes». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona B"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Áreas verdes» Prohibidos: «Todas excepto relacionadas a áreas verdes». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona B"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Áreas verdes» Prohibidos: «Todas excepto relacionadas a áreas verdes». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona B"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Áreas verdes» Prohibidos: «Todas excepto relacionadas a áreas verdes». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona B"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Áreas verdes» Prohibidos: «Todas excepto relacionadas a áreas verdes». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona B"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Áreas verdes» Prohibidos: «Todas excepto relacionadas a áreas verdes». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona B"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Áreas verdes» Prohibidos: «Todas excepto relacionadas a áreas verdes». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona B"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Áreas verdes» Prohibidos: «Todas excepto relacionadas a áreas verdes». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona B"
+    }
+   ]
+  },
+  {
+   "codigo": "Zona A",
+   "nombre": "Zona A - Seccional Lo Errázuriz",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación, culto y comercio.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona A"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación, culto y comercio.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona A"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación, culto y comercio.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona A"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación, culto y comercio.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona A"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación, culto y comercio.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona A"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación, culto y comercio.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona A"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación, culto y comercio.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona A"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación, culto y comercio.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona A"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación, culto y comercio.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona A"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación, culto y comercio.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona A"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación, culto y comercio.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona A"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, educación, culto y comercio.» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona A"
+    }
+   ]
+  },
+  {
+   "codigo": "AV Parque Las Torres",
+   "nombre": "AV Parque Las Torres",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV Parque Las Torres"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV Parque Las Torres"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU no precisa el equipamiento de educación de esta zona. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV Parque Las Torres"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV Parque Las Torres"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV Parque Las Torres"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV Parque Las Torres"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV Parque Las Torres"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV Parque Las Torres"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV Parque Las Torres"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV Parque Las Torres"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV Parque Las Torres"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona AV Parque Las Torres"
+    }
+   ]
+  },
+  {
+   "codigo": "Parque Isabel Riquelme",
+   "nombre": "Parque Isabel Riquelme",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Isabel Riquelme"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Isabel Riquelme"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU no precisa el equipamiento de educación de esta zona. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Isabel Riquelme"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Isabel Riquelme"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Isabel Riquelme"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Isabel Riquelme"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Isabel Riquelme"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Isabel Riquelme"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Isabel Riquelme"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Isabel Riquelme"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Isabel Riquelme"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Áreas verdes, recreación, deporte, culto y cultura, científico, esparcimiento y turismo» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Parque Isabel Riquelme"
+    }
+   ]
+  },
+  {
+   "codigo": "27 E2",
+   "nombre": "Zona subsector geográfico sur poniente 27 E 2",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 E2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 E2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, equipamiento, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 E2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 E2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 E2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 E2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 E2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 E2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 E2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 E2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 E2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento, talleres inofensivos y actividades de vialidad - transporte» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona 27 E2"
+    }
+   ]
+  },
+  {
+   "codigo": "Zona de derrumbes y asentamiento del suelo",
+   "nombre": "Zona de derrumbes y asentamiento del suelo",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, culto y cultura, deportivo y esparcimiento» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona de derrumbes y asentamiento del suelo"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, culto y cultura, deportivo y esparcimiento» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona de derrumbes y asentamiento del suelo"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU no precisa el equipamiento de educación de esta zona. Usos permitidos según el MINVU: «Áreas verdes, culto y cultura, deportivo y esparcimiento» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona de derrumbes y asentamiento del suelo"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Áreas verdes, culto y cultura, deportivo y esparcimiento» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona de derrumbes y asentamiento del suelo"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Áreas verdes, culto y cultura, deportivo y esparcimiento» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona de derrumbes y asentamiento del suelo"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, culto y cultura, deportivo y esparcimiento» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona de derrumbes y asentamiento del suelo"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, culto y cultura, deportivo y esparcimiento» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona de derrumbes y asentamiento del suelo"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, culto y cultura, deportivo y esparcimiento» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona de derrumbes y asentamiento del suelo"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, culto y cultura, deportivo y esparcimiento» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona de derrumbes y asentamiento del suelo"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, culto y cultura, deportivo y esparcimiento» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona de derrumbes y asentamiento del suelo"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Áreas verdes, culto y cultura, deportivo y esparcimiento» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona de derrumbes y asentamiento del suelo"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Áreas verdes, culto y cultura, deportivo y esparcimiento» Prohibidos: «Todos los no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona Zona de derrumbes y asentamiento del suelo"
+    }
+   ]
+  },
+  {
+   "codigo": "ZCO",
+   "nombre": "Zona comercial obligatoria",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Comercio, educación y residencial.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZCO"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Comercio, educación y residencial.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZCO"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Comercio, educación y residencial.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZCO"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Comercio, educación y residencial.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZCO"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Comercio, educación y residencial.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZCO"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Comercio, educación y residencial.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZCO"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Comercio, educación y residencial.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZCO"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Comercio, educación y residencial.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZCO"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Comercio, educación y residencial.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZCO"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Comercio, educación y residencial.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZCO"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Comercio, educación y residencial.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZCO"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Comercio, educación y residencial.» Prohibidos: «En calles menores a 15 mts supermercados, bodegas, carabineros». Confirmar con la DOM.",
+     "articulo": "Capa PRC Cerrillos (MINVU), zona ZCO"
+    }
+   ]
+  }
+ ]
+}

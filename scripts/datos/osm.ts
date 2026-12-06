@@ -12,7 +12,7 @@ const SALIDA = join(RAIZ, "data", "osm");
 const CACHE = join(import.meta.dirname, ".cache-osm");
 const LISTA = Object.values(COMUNAS);
 const CRUDO = join(CACHE, `overpass-${LISTA.map((c) => c.slug).join("-")}.json`);
-const ENDPOINT = "https://overpass-api.de/api/interpreter";
+const ENDPOINT = process.env.OVERPASS_URL ?? "https://overpass-api.de/api/interpreter";
 const BUFFER_M = 500;
 
 const GASTRONOMIA = "^(restaurant|fast_food|cafe|bar|pub|food_court)$";

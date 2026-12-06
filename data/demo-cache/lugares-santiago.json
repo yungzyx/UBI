@@ -1,0 +1,406 @@
+{
+  "comuna": "Santiago",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/AN-NA",
+      "nombre": "Metro Santa Ana",
+      "tipo": "metro",
+      "lat": -33.4383,
+      "lng": -70.659737,
+      "alias": [
+        "metro santa ana",
+        "estacion santa ana",
+        "estacion de metro santa ana",
+        "estacion del metro santa ana"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/BE",
+      "nombre": "Metro Bellas Artes",
+      "tipo": "metro",
+      "lat": -33.436437,
+      "lng": -70.644239,
+      "alias": [
+        "metro bellas artes",
+        "estacion bellas artes",
+        "estacion de metro bellas artes",
+        "estacion del metro bellas artes"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/BIO",
+      "nombre": "Metro Bío Bío",
+      "tipo": "metro",
+      "lat": -33.47666,
+      "lng": -70.64236,
+      "alias": [
+        "metro bio bio",
+        "estacion bio bio",
+        "estacion de metro bio bio",
+        "estacion del metro bio bio"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/CA-PCA",
+      "nombre": "Metro Puente Cal y Canto",
+      "tipo": "metro",
+      "lat": -33.432945,
+      "lng": -70.653219,
+      "alias": [
+        "metro puente cal y canto",
+        "estacion puente cal y canto",
+        "estacion de metro puente cal y canto",
+        "estacion del metro puente cal y canto"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/CH-UCH",
+      "nombre": "Metro Universidad de Chile",
+      "tipo": "metro",
+      "lat": -33.443674,
+      "lng": -70.650357,
+      "alias": [
+        "metro universidad de chile",
+        "estacion universidad de chile",
+        "estacion de metro universidad de chile",
+        "estacion del metro universidad de chile"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/EL",
+      "nombre": "Metro Estación Central",
+      "tipo": "metro",
+      "lat": -33.45104,
+      "lng": -70.679076,
+      "alias": [
+        "metro estacion central",
+        "estacion estacion central",
+        "estacion de metro estacion central",
+        "estacion del metro estacion central"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/FRA-FR",
+      "nombre": "Metro Franklin",
+      "tipo": "metro",
+      "lat": -33.476364,
+      "lng": -70.649112,
+      "alias": [
+        "metro franklin",
+        "estacion franklin",
+        "estacion de metro franklin",
+        "estacion del metro franklin"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/LA",
+      "nombre": "Metro Unión Latinoamericana",
+      "tipo": "metro",
+      "lat": -33.449305,
+      "lng": -70.673397,
+      "alias": [
+        "metro union latinoamericana",
+        "estacion union latinoamericana",
+        "estacion de metro union latinoamericana",
+        "estacion del metro union latinoamericana"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/LH-HE",
+      "nombre": "Metro Los Héroes",
+      "tipo": "metro",
+      "lat": -33.446414,
+      "lng": -70.661486,
+      "alias": [
+        "metro los heroes",
+        "estacion los heroes",
+        "estacion de metro los heroes",
+        "estacion del metro los heroes"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/LM",
+      "nombre": "Metro La Moneda",
+      "tipo": "metro",
+      "lat": -33.444869,
+      "lng": -70.655185,
+      "alias": [
+        "metro la moneda",
+        "estacion la moneda",
+        "estacion de metro la moneda",
+        "estacion del metro la moneda"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/MAT",
+      "nombre": "Metro Matta",
+      "tipo": "metro",
+      "lat": -33.457966,
+      "lng": -70.642977,
+      "alias": [
+        "metro matta",
+        "estacion matta",
+        "estacion de metro matta",
+        "estacion del metro matta"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/PAL",
+      "nombre": "Metro Parque Almagro",
+      "tipo": "metro",
+      "lat": -33.451431,
+      "lng": -70.650662,
+      "alias": [
+        "metro parque almagro",
+        "estacion parque almagro",
+        "estacion de metro parque almagro",
+        "estacion del metro parque almagro"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/PQ",
+      "nombre": "Metro Parque O'Higgins",
+      "tipo": "metro",
+      "lat": -33.460701,
+      "lng": -70.656876,
+      "alias": [
+        "metro parque o'higgins",
+        "estacion parque o'higgins",
+        "estacion de metro parque o'higgins",
+        "estacion del metro parque o'higgins"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/PZ-PZA",
+      "nombre": "Metro Plaza de Armas",
+      "tipo": "metro",
+      "lat": -33.437454,
+      "lng": -70.650989,
+      "alias": [
+        "metro plaza de armas",
+        "estacion plaza de armas",
+        "estacion de metro plaza de armas",
+        "estacion del metro plaza de armas"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/QN",
+      "nombre": "Metro Quinta Normal",
+      "tipo": "metro",
+      "lat": -33.440395,
+      "lng": -70.680446,
+      "alias": [
+        "metro quinta normal",
+        "estacion quinta normal",
+        "estacion de metro quinta normal",
+        "estacion del metro quinta normal"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/RC",
+      "nombre": "Metro Cumming",
+      "tipo": "metro",
+      "lat": -33.439081,
+      "lng": -70.668727,
+      "alias": [
+        "metro cumming",
+        "estacion cumming",
+        "estacion de metro cumming",
+        "estacion del metro cumming"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/RO",
+      "nombre": "Metro Rondizzoni",
+      "tipo": "metro",
+      "lat": -33.470183,
+      "lng": -70.656325,
+      "alias": [
+        "metro rondizzoni",
+        "estacion rondizzoni",
+        "estacion de metro rondizzoni",
+        "estacion del metro rondizzoni"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/RP",
+      "nombre": "Metro República",
+      "tipo": "metro",
+      "lat": -33.447704,
+      "lng": -70.666738,
+      "alias": [
+        "metro republica",
+        "estacion republica",
+        "estacion de metro republica",
+        "estacion del metro republica"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/SL",
+      "nombre": "Metro Santa Lucía",
+      "tipo": "metro",
+      "lat": -33.442602,
+      "lng": -70.645014,
+      "alias": [
+        "metro santa lucia",
+        "estacion santa lucia",
+        "estacion de metro santa lucia",
+        "estacion del metro santa lucia"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/TO",
+      "nombre": "Metro Toesca",
+      "tipo": "metro",
+      "lat": -33.452974,
+      "lng": -70.658582,
+      "alias": [
+        "metro toesca",
+        "estacion toesca",
+        "estacion de metro toesca",
+        "estacion del metro toesca"
+      ],
+      "comuna": "santiago",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

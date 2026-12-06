@@ -84,7 +84,14 @@ async function main() {
   const refrescar = process.argv.includes("--refrescar");
   const comuna = comunaDeArgs();
   if (comuna.sii == null) throw new Error(`Falta el código SII de ${comuna.nombre} en scripts/datos/comunas.ts`);
-  const comunaSii = comuna.sii;
+  const codigosSii = [comuna.sii].flat();
+  // --grilla <m>: una sola consulta por celda de m metros (la manzana más cercana a su esquina) en vez de una
+  // por manzana. Para comunas donde no hay tiempo de consultar todo: el evaluador de Costo usa la muestra más
+  // cercana (hasta 300 m) y deja «sin dato» (percentil neutro) lo que queda lejos.
+  const iGrilla = process.argv.indexOf("--grilla");
+  const grillaM = iGrilla >= 0 ? Number(process.argv[iGrilla + 1]) : 0;
+  const iPar = process.argv.indexOf("--paralelo");
+  const paralelo = iPar >= 0 ? Math.max(1, Number(process.argv[iPar + 1])) : 1;
   const MANZANAS = join(RAIZ, "data", "demanda", `${comuna.slug}-manzanas.json`);
   const ZONAS = join(RAIZ, "data", "zonas", `${comuna.slug}.json`);
   // Providencia conserva la caché histórica en la raíz; las demás comunas usan un subdirectorio.
@@ -102,37 +109,58 @@ async function main() {
 
   // Puntos a consultar: uno interior por manzana censal y el centro de cada zona de análisis (hay zonas
   // angostas, como franjas a lo largo de avenidas, que no contienen el centro de ninguna manzana).
-  const puntos = [
+  let puntos = [
     ...manzanas.features.map((m) => ({
       id: m.id,
       punto: turf.pointOnFeature(m).geometry.coordinates.map((x) => Number(x.toFixed(6))) as [number, number],
     })),
     ...zonas.zonas.map((z) => ({ id: `zona:${z.id}`, punto: z.centroide })),
   ];
+  if (grillaM > 0) {
+    const dLat = grillaM / 110_574;
+    const vistas = new Set<string>();
+    puntos = puntos.filter(({ punto: [lng, lat] }) => {
+      const dLng = grillaM / (111_320 * Math.cos((lat * Math.PI) / 180));
+      const celda = `${Math.floor(lng / dLng)}:${Math.floor(lat / dLat)}`;
+      return !vistas.has(celda) && vistas.add(celda);
+    });
+    console.log(`Grilla de ${grillaM} m: ${puntos.length} puntos`);
+  }
 
   const muestras: MuestraSuelo[] = [];
   let sinAh = 0;
   let consultas = 0;
-  for (const m of puntos) {
-    const punto = m.punto;
+  // Una comuna puede estar repartida en varios códigos del SII: el primero que devuelve un AH manda.
+  const resolver = async (m: (typeof puntos)[number]): Promise<unknown> => {
     const archivo = join(CACHE, `${m.id.replace(":", "_")}.json`);
+    if (!refrescar && existsSync(archivo)) return JSON.parse(await readFile(archivo, "utf8"));
     let r: unknown;
-    if (!refrescar && existsSync(archivo)) {
-      r = JSON.parse(await readFile(archivo, "utf8"));
-    } else {
-      r = await consultar(punto, comunaSii);
-      await writeFile(archivo, JSON.stringify(r));
-      consultas++;
+    for (const codigo of codigosSii) {
+      r = await consultar(m.punto, codigo);
+      if (leerRespuesta(r)) break;
       await new Promise((ok) => setTimeout(ok, PAUSA_MS));
-      if (consultas % 100 === 0) console.log(`${consultas} consultas…`);
     }
-    const leido = leerRespuesta(r);
-    if (!leido) {
-      sinAh++;
-      continue;
-    }
-    muestras.push({ manzana: m.id, coordenadas: punto, ...leido });
-  }
+    await writeFile(archivo, JSON.stringify(r));
+    consultas++;
+    await new Promise((ok) => setTimeout(ok, PAUSA_MS));
+    if (consultas % 100 === 0) console.log(`${consultas} consultas…`);
+    return r;
+  };
+  const respuestas: unknown[] = new Array(puntos.length);
+  let siguiente = 0;
+  await Promise.all(
+    Array.from({ length: paralelo }, async () => {
+      while (siguiente < puntos.length) {
+        const i = siguiente++;
+        respuestas[i] = await resolver(puntos[i]);
+      }
+    }),
+  );
+  puntos.forEach((m, i) => {
+    const leido = leerRespuesta(respuestas[i]);
+    if (!leido) sinAh++;
+    else muestras.push({ manzana: m.id, coordenadas: m.punto, ...leido });
+  });
 
   const ahs: Record<string, { valorM2: number; rangoSuperficie: string | null; manzanas: number }> = {};
   for (const s of muestras) {

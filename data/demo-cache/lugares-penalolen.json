@@ -1,0 +1,66 @@
+{
+  "comuna": "Peñalolén",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/LPR",
+      "nombre": "Metro Los Presidentes",
+      "tipo": "metro",
+      "lat": -33.479612,
+      "lng": -70.578619,
+      "alias": [
+        "metro los presidentes",
+        "estacion los presidentes",
+        "estacion de metro los presidentes",
+        "estacion del metro los presidentes"
+      ],
+      "comuna": "penalolen",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/LTO",
+      "nombre": "Metro Las Torres",
+      "tipo": "metro",
+      "lat": -33.499429,
+      "lng": -70.586675,
+      "alias": [
+        "metro las torres",
+        "estacion las torres",
+        "estacion de metro las torres",
+        "estacion del metro las torres"
+      ],
+      "comuna": "penalolen",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/RQU",
+      "nombre": "Metro Quilín",
+      "tipo": "metro",
+      "lat": -33.488276,
+      "lng": -70.580248,
+      "alias": [
+        "metro quilin",
+        "estacion quilin",
+        "estacion de metro quilin",
+        "estacion del metro quilin"
+      ],
+      "comuna": "penalolen",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

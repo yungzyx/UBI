@@ -12,7 +12,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { type Comuna, cajaComuna, comunaDeArgs } from "./comunas.ts";
 
-const OVERPASS = "https://overpass-api.de/api/interpreter";
+const OVERPASS = process.env.OVERPASS_URL ?? "https://overpass-api.de/api/interpreter";
 /** Caja de la comuna (sur, oeste, norte, este): hay otras "Providencia" en OSM (por ejemplo, en Perú). */
 export const CAJA_PROVIDENCIA = "-33.46,-70.65,-33.40,-70.57";
 const COMUNA = comunaDeArgs();

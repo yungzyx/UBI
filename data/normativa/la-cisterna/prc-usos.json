@@ -1,0 +1,999 @@
+{
+ "version": 1,
+ "comuna": "La Cisterna",
+ "datoDeEjemplo": true,
+ "fuente": {
+  "nombre": "MINVU, IDE: capa de zonas del PRC de La Cisterna (PRC_La_Cisterna), campos de usos permitidos y prohibidos",
+  "detalle": "NORMATIVA INFERIDA: no se leyó la ordenanza local. Se clasificaron con reglas de código los textos de usos de suelo permitidos y prohibidos que el MINVU publica por zona (tipos de uso de la OGUC art. 2.1.25 y 2.1.33: residencial, equipamiento de comercio, servicios, salud, educación, deporte…). Solo se marca «permitido» o «prohibido» cuando esos textos lo dicen sin calificativos; con «algunas actividades», «ver ordenanza» o alcohol queda «ambiguo» y se deriva a la Dirección de Obras Municipales (DOM). Confirmar siempre con la DOM de La Cisterna antes de decidir.",
+  "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRC_RM_Sur/MapServer/4",
+  "fecha": "2026-12-06"
+ },
+ "giros": [
+  {
+   "codigo": "restaurante",
+   "nombre": "Restaurante (diurno o nocturno)"
+  },
+  {
+   "codigo": "cafeteria",
+   "nombre": "Cafetería o salón de té sin patente de alcohol"
+  },
+  {
+   "codigo": "jardin_infantil",
+   "nombre": "Jardín infantil o sala cuna"
+  },
+  {
+   "codigo": "bar",
+   "nombre": "Bar, pub o cantina"
+  },
+  {
+   "codigo": "botilleria",
+   "nombre": "Botillería (depósito de bebidas alcohólicas)"
+  },
+  {
+   "codigo": "panaderia",
+   "nombre": "Panadería o pastelería"
+  },
+  {
+   "codigo": "comercio_menor",
+   "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+  },
+  {
+   "codigo": "oficina",
+   "nombre": "Oficina o agencia (servicios profesionales)"
+  },
+  {
+   "codigo": "servicios_personales",
+   "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+  },
+  {
+   "codigo": "centro_medico",
+   "nombre": "Centro médico, dental o de estética"
+  },
+  {
+   "codigo": "veterinaria",
+   "nombre": "Consulta o clínica veterinaria"
+  },
+  {
+   "codigo": "gimnasio",
+   "nombre": "Gimnasio"
+  }
+ ],
+ "zonas": [
+  {
+   "codigo": "ZU-7",
+   "nombre": "ZU-7 Zona de Mixta de Talleres y Vivienda",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU-7A",
+   "nombre": "ZU-7A Zona de Restricción Aérea",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7A"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7A"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7A"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7A"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7A"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7A"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7A"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7A"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7A"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7A"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7A"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad, servicio y social comunal; actividad productiva inofensiva; espacio público y áreas verde.» Prohibidos: «Equipamiento científico y cementerio; infraestructura de transporte, sanitaria y energética; actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-7A"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU-9",
+   "nombre": "ZU-9 Zona Industrial Exclusiva",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial, culto, deporte, educación, salud, seguridad servicio, social y científico intercomunal; actividad productiva molesta; espacio público y áreas verde.» Prohibidos: «Infraestructura de transporte, energética y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-9"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial, culto, deporte, educación, salud, seguridad servicio, social y científico intercomunal; actividad productiva molesta; espacio público y áreas verde.» Prohibidos: «Infraestructura de transporte, energética y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-9"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento comercial, culto, deporte, educación, salud, seguridad servicio, social y científico intercomunal; actividad productiva molesta; espacio público y áreas verde.» Prohibidos: «Infraestructura de transporte, energética y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-9"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento comercial, culto, deporte, educación, salud, seguridad servicio, social y científico intercomunal; actividad productiva molesta; espacio público y áreas verde.» Prohibidos: «Infraestructura de transporte, energética y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-9"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento comercial, culto, deporte, educación, salud, seguridad servicio, social y científico intercomunal; actividad productiva molesta; espacio público y áreas verde.» Prohibidos: «Infraestructura de transporte, energética y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-9"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial, culto, deporte, educación, salud, seguridad servicio, social y científico intercomunal; actividad productiva molesta; espacio público y áreas verde.» Prohibidos: «Infraestructura de transporte, energética y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-9"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial, culto, deporte, educación, salud, seguridad servicio, social y científico intercomunal; actividad productiva molesta; espacio público y áreas verde.» Prohibidos: «Infraestructura de transporte, energética y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-9"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial, culto, deporte, educación, salud, seguridad servicio, social y científico intercomunal; actividad productiva molesta; espacio público y áreas verde.» Prohibidos: «Infraestructura de transporte, energética y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-9"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial, culto, deporte, educación, salud, seguridad servicio, social y científico intercomunal; actividad productiva molesta; espacio público y áreas verde.» Prohibidos: «Infraestructura de transporte, energética y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-9"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial, culto, deporte, educación, salud, seguridad servicio, social y científico intercomunal; actividad productiva molesta; espacio público y áreas verde.» Prohibidos: «Infraestructura de transporte, energética y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-9"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial, culto, deporte, educación, salud, seguridad servicio, social y científico intercomunal; actividad productiva molesta; espacio público y áreas verde.» Prohibidos: «Infraestructura de transporte, energética y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-9"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial, culto, deporte, educación, salud, seguridad servicio, social y científico intercomunal; actividad productiva molesta; espacio público y áreas verde.» Prohibidos: «Infraestructura de transporte, energética y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-9"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU-6",
+   "nombre": "ZU-6 Zona Industrial Inofensiva",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, deporte y seguridad comunal, y social; espacio público y áreas verde.» Prohibidos: «Equipamiento de culto, educación, esparcimiento, salud, servicios y social; actividad productiva peligrosa y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-6"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, deporte y seguridad comunal, y social; espacio público y áreas verde.» Prohibidos: «Equipamiento de culto, educación, esparcimiento, salud, servicios y social; actividad productiva peligrosa y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-6"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, deporte y seguridad comunal, y social; espacio público y áreas verde.» Prohibidos: «Equipamiento de culto, educación, esparcimiento, salud, servicios y social; actividad productiva peligrosa y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-6"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, deporte y seguridad comunal, y social; espacio público y áreas verde.» Prohibidos: «Equipamiento de culto, educación, esparcimiento, salud, servicios y social; actividad productiva peligrosa y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-6"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, deporte y seguridad comunal, y social; espacio público y áreas verde.» Prohibidos: «Equipamiento de culto, educación, esparcimiento, salud, servicios y social; actividad productiva peligrosa y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-6"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, deporte y seguridad comunal, y social; espacio público y áreas verde.» Prohibidos: «Equipamiento de culto, educación, esparcimiento, salud, servicios y social; actividad productiva peligrosa y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-6"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, deporte y seguridad comunal, y social; espacio público y áreas verde.» Prohibidos: «Equipamiento de culto, educación, esparcimiento, salud, servicios y social; actividad productiva peligrosa y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-6"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, deporte y seguridad comunal, y social; espacio público y áreas verde.» Prohibidos: «Equipamiento de culto, educación, esparcimiento, salud, servicios y social; actividad productiva peligrosa y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-6"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, deporte y seguridad comunal, y social; espacio público y áreas verde.» Prohibidos: «Equipamiento de culto, educación, esparcimiento, salud, servicios y social; actividad productiva peligrosa y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-6"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, deporte y seguridad comunal, y social; espacio público y áreas verde.» Prohibidos: «Equipamiento de culto, educación, esparcimiento, salud, servicios y social; actividad productiva peligrosa y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-6"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, deporte y seguridad comunal, y social; espacio público y áreas verde.» Prohibidos: «Equipamiento de culto, educación, esparcimiento, salud, servicios y social; actividad productiva peligrosa y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-6"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, deporte y seguridad comunal, y social; espacio público y áreas verde.» Prohibidos: «Equipamiento de culto, educación, esparcimiento, salud, servicios y social; actividad productiva peligrosa y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-6"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU-4",
+   "nombre": "ZU-4 Zona de Renovación Residencial",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad comunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, servicios y científico; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-4"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad comunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, servicios y científico; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-4"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad comunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, servicios y científico; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-4"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad comunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, servicios y científico; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-4"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad comunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, servicios y científico; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-4"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad comunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, servicios y científico; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-4"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad comunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, servicios y científico; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-4"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad comunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, servicios y científico; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-4"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad comunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, servicios y científico; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-4"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad comunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, servicios y científico; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-4"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad comunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, servicios y científico; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-4"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad comunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, servicios y científico; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-4"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU-2",
+   "nombre": "ZU-2 Zona Preferentemente Comercial",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-2"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU-8",
+   "nombre": "ZU-8 Zona Deportiva y recreacional",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial local y deporte intercomunal; infraestructura de transporte; espacio público y áreas verde.» Prohibidos: «Residencial; equipamiento no mencionado anteriormente; actividad productiva; infraestructura sanitaria, energética y pesca.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-8"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial local y deporte intercomunal; infraestructura de transporte; espacio público y áreas verde.» Prohibidos: «Residencial; equipamiento no mencionado anteriormente; actividad productiva; infraestructura sanitaria, energética y pesca.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-8"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento comercial local y deporte intercomunal; infraestructura de transporte; espacio público y áreas verde.» Prohibidos: «Residencial; equipamiento no mencionado anteriormente; actividad productiva; infraestructura sanitaria, energética y pesca.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-8"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento comercial local y deporte intercomunal; infraestructura de transporte; espacio público y áreas verde.» Prohibidos: «Residencial; equipamiento no mencionado anteriormente; actividad productiva; infraestructura sanitaria, energética y pesca.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-8"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento comercial local y deporte intercomunal; infraestructura de transporte; espacio público y áreas verde.» Prohibidos: «Residencial; equipamiento no mencionado anteriormente; actividad productiva; infraestructura sanitaria, energética y pesca.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-8"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial local y deporte intercomunal; infraestructura de transporte; espacio público y áreas verde.» Prohibidos: «Residencial; equipamiento no mencionado anteriormente; actividad productiva; infraestructura sanitaria, energética y pesca.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-8"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial local y deporte intercomunal; infraestructura de transporte; espacio público y áreas verde.» Prohibidos: «Residencial; equipamiento no mencionado anteriormente; actividad productiva; infraestructura sanitaria, energética y pesca.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-8"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento comercial local y deporte intercomunal; infraestructura de transporte; espacio público y áreas verde.» Prohibidos: «Residencial; equipamiento no mencionado anteriormente; actividad productiva; infraestructura sanitaria, energética y pesca.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-8"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial local y deporte intercomunal; infraestructura de transporte; espacio público y áreas verde.» Prohibidos: «Residencial; equipamiento no mencionado anteriormente; actividad productiva; infraestructura sanitaria, energética y pesca.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-8"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento comercial local y deporte intercomunal; infraestructura de transporte; espacio público y áreas verde.» Prohibidos: «Residencial; equipamiento no mencionado anteriormente; actividad productiva; infraestructura sanitaria, energética y pesca.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-8"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento comercial local y deporte intercomunal; infraestructura de transporte; espacio público y áreas verde.» Prohibidos: «Residencial; equipamiento no mencionado anteriormente; actividad productiva; infraestructura sanitaria, energética y pesca.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-8"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento comercial local y deporte intercomunal; infraestructura de transporte; espacio público y áreas verde.» Prohibidos: «Residencial; equipamiento no mencionado anteriormente; actividad productiva; infraestructura sanitaria, energética y pesca.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-8"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU-5",
+   "nombre": "ZU-5 Zona Residencial Baja Densidad",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad servicio y social intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, científico y turismo; actividad productiva peligrosa, contaminantes y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad servicio y social intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, científico y turismo; actividad productiva peligrosa, contaminantes y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad servicio y social intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, científico y turismo; actividad productiva peligrosa, contaminantes y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad servicio y social intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, científico y turismo; actividad productiva peligrosa, contaminantes y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad servicio y social intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, científico y turismo; actividad productiva peligrosa, contaminantes y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad servicio y social intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, científico y turismo; actividad productiva peligrosa, contaminantes y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad servicio y social intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, científico y turismo; actividad productiva peligrosa, contaminantes y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad servicio y social intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, científico y turismo; actividad productiva peligrosa, contaminantes y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad servicio y social intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, científico y turismo; actividad productiva peligrosa, contaminantes y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad servicio y social intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, científico y turismo; actividad productiva peligrosa, contaminantes y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad servicio y social intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, científico y turismo; actividad productiva peligrosa, contaminantes y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, salud, seguridad servicio y social intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de esparcimiento, científico y turismo; actividad productiva peligrosa, contaminantes y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU-3",
+   "nombre": "ZU-3 Zona de Renovación Mixta",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-3"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-3"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-3"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-3"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-3"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-3"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-3"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-3"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-3"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-3"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-3"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial, culto, deporte, educación, esparcimiento, salud, seguridad, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Cementerio; actividad productiva peligrosa; molesta e inofensiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-3"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU-1",
+   "nombre": "ZU-1 Zona de Centro Cívico",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial local, culto, deporte, educación, esparcimiento, salud, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de oficina, turismo y cementerio; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte; sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial local, culto, deporte, educación, esparcimiento, salud, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de oficina, turismo y cementerio; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte; sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial, equipamiento comercial local, culto, deporte, educación, esparcimiento, salud, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de oficina, turismo y cementerio; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte; sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, equipamiento comercial local, culto, deporte, educación, esparcimiento, salud, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de oficina, turismo y cementerio; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte; sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, equipamiento comercial local, culto, deporte, educación, esparcimiento, salud, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de oficina, turismo y cementerio; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte; sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial local, culto, deporte, educación, esparcimiento, salud, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de oficina, turismo y cementerio; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte; sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial local, culto, deporte, educación, esparcimiento, salud, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de oficina, turismo y cementerio; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte; sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU prohíbe expresamente este uso en la zona. Usos permitidos según el MINVU: «Residencial, equipamiento comercial local, culto, deporte, educación, esparcimiento, salud, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de oficina, turismo y cementerio; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte; sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial local, culto, deporte, educación, esparcimiento, salud, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de oficina, turismo y cementerio; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte; sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial local, culto, deporte, educación, esparcimiento, salud, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de oficina, turismo y cementerio; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte; sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial local, culto, deporte, educación, esparcimiento, salud, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de oficina, turismo y cementerio; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte; sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, equipamiento comercial local, culto, deporte, educación, esparcimiento, salud, servicio, social y científico intercomunal; espacio público y áreas verde.» Prohibidos: «Equipamiento de oficina, turismo y cementerio; actividad productiva peligrosa, molesta e inofensiva; infraestructura de transporte; sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-1"
+    }
+   ]
+  },
+  {
+   "codigo": "AV",
+   "nombre": "AV Zona de Áreas Verdes",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área verde.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona AV"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área verde.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona AV"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Área verde.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona AV"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área verde.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona AV"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área verde.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona AV"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área verde.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona AV"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área verde.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona AV"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área verde.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona AV"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área verde.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona AV"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área verde.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona AV"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área verde.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona AV"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área verde.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona AV"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU-5A",
+   "nombre": "ZU-5A Zona de Restricción Aérea",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Equipamiento científico y cementerio; actividad productiva peligrosa, contaminante y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5A"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Equipamiento científico y cementerio; actividad productiva peligrosa, contaminante y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5A"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Equipamiento científico y cementerio; actividad productiva peligrosa, contaminante y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5A"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Equipamiento científico y cementerio; actividad productiva peligrosa, contaminante y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5A"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Equipamiento científico y cementerio; actividad productiva peligrosa, contaminante y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5A"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Equipamiento científico y cementerio; actividad productiva peligrosa, contaminante y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5A"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Equipamiento científico y cementerio; actividad productiva peligrosa, contaminante y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5A"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Equipamiento científico y cementerio; actividad productiva peligrosa, contaminante y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5A"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Equipamiento científico y cementerio; actividad productiva peligrosa, contaminante y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5A"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Equipamiento científico y cementerio; actividad productiva peligrosa, contaminante y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5A"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Equipamiento científico y cementerio; actividad productiva peligrosa, contaminante y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5A"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento comercial, culto, deporte, educación, salud y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Equipamiento científico y cementerio; actividad productiva peligrosa, contaminante y molesta; infraestructura de transporte, sanitaria y energética.». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Cisterna (MINVU), zona ZU-5A"
+    }
+   ]
+  }
+ ]
+}

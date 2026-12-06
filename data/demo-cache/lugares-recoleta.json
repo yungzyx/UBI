@@ -1,0 +1,146 @@
+{
+  "comuna": "Recoleta",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/CB",
+      "nombre": "Metro Cerro Blanco",
+      "tipo": "metro",
+      "lat": -33.422701,
+      "lng": -70.645234,
+      "alias": [
+        "metro cerro blanco",
+        "estacion cerro blanco",
+        "estacion de metro cerro blanco",
+        "estacion del metro cerro blanco"
+      ],
+      "comuna": "recoleta",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/PT",
+      "nombre": "Metro Patronato",
+      "tipo": "metro",
+      "lat": -33.429494,
+      "lng": -70.647186,
+      "alias": [
+        "metro patronato",
+        "estacion patronato",
+        "estacion de metro patronato",
+        "estacion del metro patronato"
+      ],
+      "comuna": "recoleta",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/AV",
+      "nombre": "Metro Vespucio Norte",
+      "tipo": "metro",
+      "lat": -33.380833,
+      "lng": -70.646629,
+      "alias": [
+        "metro vespucio norte",
+        "estacion vespucio norte",
+        "estacion de metro vespucio norte",
+        "estacion del metro vespucio norte"
+      ],
+      "comuna": "recoleta",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/CE",
+      "nombre": "Metro Cementerios",
+      "tipo": "metro",
+      "lat": -33.413869,
+      "lng": -70.643831,
+      "alias": [
+        "metro cementerios",
+        "estacion cementerios",
+        "estacion de metro cementerios",
+        "estacion del metro cementerios"
+      ],
+      "comuna": "recoleta",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/DO",
+      "nombre": "Metro Dorsal",
+      "tipo": "metro",
+      "lat": -33.396749,
+      "lng": -70.642995,
+      "alias": [
+        "metro dorsal",
+        "estacion dorsal",
+        "estacion de metro dorsal",
+        "estacion del metro dorsal"
+      ],
+      "comuna": "recoleta",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/EI",
+      "nombre": "Metro Einstein",
+      "tipo": "metro",
+      "lat": -33.405617,
+      "lng": -70.64351,
+      "alias": [
+        "metro einstein",
+        "estacion einstein",
+        "estacion de metro einstein",
+        "estacion del metro einstein"
+      ],
+      "comuna": "recoleta",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/ZA",
+      "nombre": "Metro Zapadores",
+      "tipo": "metro",
+      "lat": -33.391309,
+      "lng": -70.642581,
+      "alias": [
+        "metro zapadores",
+        "estacion zapadores",
+        "estacion de metro zapadores",
+        "estacion del metro zapadores"
+      ],
+      "comuna": "recoleta",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

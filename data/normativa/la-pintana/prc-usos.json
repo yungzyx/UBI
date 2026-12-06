@@ -1,0 +1,141 @@
+{
+ "version": 1,
+ "comuna": "La Pintana",
+ "datoDeEjemplo": true,
+ "fuente": {
+  "nombre": "MINVU, IDE: capa de zonas del PRC de La Pintana (PRC_La_Pintana), campos de usos permitidos y prohibidos",
+  "detalle": "NORMATIVA INFERIDA: no se leyó la ordenanza local. Se clasificaron con reglas de código los textos de usos de suelo permitidos y prohibidos que el MINVU publica por zona (tipos de uso de la OGUC art. 2.1.25 y 2.1.33: residencial, equipamiento de comercio, servicios, salud, educación, deporte…). Solo se marca «permitido» o «prohibido» cuando esos textos lo dicen sin calificativos; con «algunas actividades», «ver ordenanza» o alcohol queda «ambiguo» y se deriva a la Dirección de Obras Municipales (DOM). Confirmar siempre con la DOM de La Pintana antes de decidir.",
+  "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRC_RM_Sur/MapServer/7",
+  "fecha": "2026-12-06"
+ },
+ "giros": [
+  {
+   "codigo": "restaurante",
+   "nombre": "Restaurante (diurno o nocturno)"
+  },
+  {
+   "codigo": "cafeteria",
+   "nombre": "Cafetería o salón de té sin patente de alcohol"
+  },
+  {
+   "codigo": "jardin_infantil",
+   "nombre": "Jardín infantil o sala cuna"
+  },
+  {
+   "codigo": "bar",
+   "nombre": "Bar, pub o cantina"
+  },
+  {
+   "codigo": "botilleria",
+   "nombre": "Botillería (depósito de bebidas alcohólicas)"
+  },
+  {
+   "codigo": "panaderia",
+   "nombre": "Panadería o pastelería"
+  },
+  {
+   "codigo": "comercio_menor",
+   "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+  },
+  {
+   "codigo": "oficina",
+   "nombre": "Oficina o agencia (servicios profesionales)"
+  },
+  {
+   "codigo": "servicios_personales",
+   "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+  },
+  {
+   "codigo": "centro_medico",
+   "nombre": "Centro médico, dental o de estética"
+  },
+  {
+   "codigo": "veterinaria",
+   "nombre": "Consulta o clínica veterinaria"
+  },
+  {
+   "codigo": "gimnasio",
+   "nombre": "Gimnasio"
+  }
+ ],
+ "zonas": [
+  {
+   "codigo": "PRMS",
+   "nombre": "PRMS",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «PRMS» Prohibidos: «PRMS». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Pintana (MINVU), zona PRMS"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «PRMS» Prohibidos: «PRMS». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Pintana (MINVU), zona PRMS"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «PRMS» Prohibidos: «PRMS». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Pintana (MINVU), zona PRMS"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «PRMS» Prohibidos: «PRMS». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Pintana (MINVU), zona PRMS"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «PRMS» Prohibidos: «PRMS». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Pintana (MINVU), zona PRMS"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «PRMS» Prohibidos: «PRMS». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Pintana (MINVU), zona PRMS"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «PRMS» Prohibidos: «PRMS». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Pintana (MINVU), zona PRMS"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «PRMS» Prohibidos: «PRMS». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Pintana (MINVU), zona PRMS"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «PRMS» Prohibidos: «PRMS». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Pintana (MINVU), zona PRMS"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «PRMS» Prohibidos: «PRMS». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Pintana (MINVU), zona PRMS"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «PRMS» Prohibidos: «PRMS». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Pintana (MINVU), zona PRMS"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «PRMS» Prohibidos: «PRMS». Confirmar con la DOM.",
+     "articulo": "Capa PRC La Pintana (MINVU), zona PRMS"
+    }
+   ]
+  }
+ ]
+}

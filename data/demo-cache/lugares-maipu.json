@@ -1,0 +1,106 @@
+{
+  "comuna": "Maipú",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/DS",
+      "nombre": "Metro Del Sol",
+      "tipo": "metro",
+      "lat": -33.489988,
+      "lng": -70.753539,
+      "alias": [
+        "metro del sol",
+        "estacion del sol",
+        "estacion de metro del sol",
+        "estacion del metro del sol"
+      ],
+      "comuna": "maipu",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/LP",
+      "nombre": "Metro Las Parcelas",
+      "tipo": "metro",
+      "lat": -33.475021,
+      "lng": -70.740398,
+      "alias": [
+        "metro las parcelas",
+        "estacion las parcelas",
+        "estacion de metro las parcelas",
+        "estacion del metro las parcelas"
+      ],
+      "comuna": "maipu",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/MT",
+      "nombre": "Metro Monte Tabor",
+      "tipo": "metro",
+      "lat": -33.482091,
+      "lng": -70.745823,
+      "alias": [
+        "metro monte tabor",
+        "estacion monte tabor",
+        "estacion de metro monte tabor",
+        "estacion del metro monte tabor"
+      ],
+      "comuna": "maipu",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/PM",
+      "nombre": "Metro Plaza de Maipú",
+      "tipo": "metro",
+      "lat": -33.509923,
+      "lng": -70.756893,
+      "alias": [
+        "metro plaza de maipu",
+        "estacion plaza de maipu",
+        "estacion de metro plaza de maipu",
+        "estacion del metro plaza de maipu"
+      ],
+      "comuna": "maipu",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/SB",
+      "nombre": "Metro Santiago Bueras",
+      "tipo": "metro",
+      "lat": -33.496779,
+      "lng": -70.757302,
+      "alias": [
+        "metro santiago bueras",
+        "estacion santiago bueras",
+        "estacion de metro santiago bueras",
+        "estacion del metro santiago bueras"
+      ],
+      "comuna": "maipu",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

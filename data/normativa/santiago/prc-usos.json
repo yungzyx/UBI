@@ -1,0 +1,453 @@
+{
+  "version": 1,
+  "comuna": "Santiago",
+  "datoDeEjemplo": false,
+  "fuente": {
+    "nombre": "PRC Santiago, Ordenanza Local (texto refundido municipal, junio 2026)",
+    "detalle": "Texto refundido por la Subdirección de Asesoría Urbana de la Municipalidad de Santiago (portada «Junio – 2026»; el día 1 es solo convención del esquema de fecha) a partir de la Res. 26 de 1989 (D.O. 27-01-1990) y 55 modificaciones, la última el Dec. Secc. 2da. N° 6847 (D.O. 02-12-2021). No es un texto oficial publicado en el Diario Oficial: es una reconstrucción municipal. Usos de suelo: art. 29 (zonas A, B, D, E, F, G, H), art. 30 (cuadros por zona), art. 27 (cuadro CUS 1 para inmuebles y zonas de conservación histórica, monumentos y zonas típicas) y art. 9 (clasificación de locales y TAP). Se cargaron solo las zonas generales A, B, D, E y F. No se cargaron: la zona G (la ordenanza dice solo «Espacio Público» y «Areas Verdes», pero la capa del MINVU describe equipamiento: contradicción), la zona H (remite al PRMS art. 5.2.4.1), las variantes -EI y -Pq (dependen del PRMS) ni los Sectores Especiales, Zonas de Conservación Histórica, Zonas Típicas e Inmuebles de Conservación Histórica del Plano PRS-02H, cuyas normas de uso propias la capa del MINVU no distingue; cada regla lo advierte.",
+    "url": "https://documentos.munistgo.cl/wp-content/uploads/2026/06/Texto-refundido-PRCS-JUNIO-2026.pdf",
+    "fecha": "2026-06-01"
+  },
+  "giros": [
+    {
+      "codigo": "restaurante",
+      "nombre": "Restaurante (diurno o nocturno)"
+    },
+    {
+      "codigo": "cafeteria",
+      "nombre": "Cafetería o salón de té sin patente de alcohol"
+    },
+    {
+      "codigo": "jardin_infantil",
+      "nombre": "Jardín infantil o sala cuna"
+    },
+    {
+      "codigo": "bar",
+      "nombre": "Bar, pub o cantina"
+    },
+    {
+      "codigo": "botilleria",
+      "nombre": "Botillería (depósito de bebidas alcohólicas)"
+    },
+    {
+      "codigo": "panaderia",
+      "nombre": "Panadería o pastelería"
+    },
+    {
+      "codigo": "comercio_menor",
+      "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+    },
+    {
+      "codigo": "oficina",
+      "nombre": "Oficina o agencia (servicios profesionales)"
+    },
+    {
+      "codigo": "servicios_personales",
+      "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+    },
+    {
+      "codigo": "centro_medico",
+      "nombre": "Centro médico, dental o de estética"
+    },
+    {
+      "codigo": "veterinaria",
+      "nombre": "Consulta o clínica veterinaria"
+    },
+    {
+      "codigo": "gimnasio",
+      "nombre": "Gimnasio"
+    }
+  ],
+  "zonas": [
+    {
+      "codigo": "A",
+      "nombre": "Zona A (Art. 30)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "razon": "La zona A (Art. 30, Zona A) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Ferias libres, establecimientos de venta minorista de combustibles líquidos y/o centros de servicio automotriz (excepto en subterráneos). Reciclaje de papeles, cartones, plásticos y/o envases de cualquier tipo. Compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores, desarmaduría. Deporte: Estadios, canchas, centros deportivos, medialunas y/o coliseos. Esparcimiento: Zoológicos, hipódromos, circos y/o parques de entretenciones, zonas de picnic, casinos de juegos y/o quintas de recreo, juegos de habilidad o destreza como pin ball, cascada y/o similares, lugares de apuesta hípica, a excepción del Sector Especial A5. Salud: Cementerios. Seguridad: Bases militares y/o cárceles. Servicios: Estacionamiento comercial no edificado». Los restaurantes (alimentación: Esparcimiento y Turismo según el Art. 9 a, o Comercio según la OGUC art. 2.1.33) no están en la lista de prohibidos. El Art. 9 a) clasifica los locales como «Equipamiento de comercio Minorista, cuando involucren la venta de productos» y como «Equipamiento de Esparcimiento y Turismo, cuando involucren la prestación de servicios comerciales, de alojamiento, alimentación y diversión». En la manzana de la ZCH A7 entre las calles Ismael Valdés Vergara, José Miguel de la Barra y Monjitas «todos los usos de suelo estarán prohibidos a excepción de» vivienda, «Servicios profesionales o privados» y comercio «siempre y cuando se instale en locales comerciales con permiso de edificación con ese destino». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona A"
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "razon": "La zona A (Art. 30, Zona A) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Ferias libres, establecimientos de venta minorista de combustibles líquidos y/o centros de servicio automotriz (excepto en subterráneos). Reciclaje de papeles, cartones, plásticos y/o envases de cualquier tipo. Compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores, desarmaduría. Deporte: Estadios, canchas, centros deportivos, medialunas y/o coliseos. Esparcimiento: Zoológicos, hipódromos, circos y/o parques de entretenciones, zonas de picnic, casinos de juegos y/o quintas de recreo, juegos de habilidad o destreza como pin ball, cascada y/o similares, lugares de apuesta hípica, a excepción del Sector Especial A5. Salud: Cementerios. Seguridad: Bases militares y/o cárceles. Servicios: Estacionamiento comercial no edificado». Las cafeterías sin alcohol (Comercio o Esparcimiento y Turismo, Art. 9 a) no están en la lista de prohibidos. En Inmuebles y Zonas de Conservación Histórica, Monumentos y Zonas Típicas el cuadro CUS 1 (Art. 27) prohíbe «Cafés y/o Cibercafé, Locutorios y/o similares» salvo con «vitrinas y/o ventanales y accesos 100% transparentes». En la manzana de la ZCH A7 entre las calles Ismael Valdés Vergara, José Miguel de la Barra y Monjitas «todos los usos de suelo estarán prohibidos a excepción de» vivienda, «Servicios profesionales o privados» y comercio «siempre y cuando se instale en locales comerciales con permiso de edificación con ese destino». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona A"
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "razon": "La zona A (Art. 30, Zona A) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Ferias libres, establecimientos de venta minorista de combustibles líquidos y/o centros de servicio automotriz (excepto en subterráneos). Reciclaje de papeles, cartones, plásticos y/o envases de cualquier tipo. Compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores, desarmaduría. Deporte: Estadios, canchas, centros deportivos, medialunas y/o coliseos. Esparcimiento: Zoológicos, hipódromos, circos y/o parques de entretenciones, zonas de picnic, casinos de juegos y/o quintas de recreo, juegos de habilidad o destreza como pin ball, cascada y/o similares, lugares de apuesta hípica, a excepción del Sector Especial A5. Salud: Cementerios. Seguridad: Bases militares y/o cárceles. Servicios: Estacionamiento comercial no edificado». El jardín infantil y la sala cuna (Equipamiento de Educación) no están en la lista de prohibidos. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona A"
+        },
+        {
+          "giro": "bar",
+          "permitido": true,
+          "razon": "La zona A (Art. 30, Zona A) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Ferias libres, establecimientos de venta minorista de combustibles líquidos y/o centros de servicio automotriz (excepto en subterráneos). Reciclaje de papeles, cartones, plásticos y/o envases de cualquier tipo. Compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores, desarmaduría. Deporte: Estadios, canchas, centros deportivos, medialunas y/o coliseos. Esparcimiento: Zoológicos, hipódromos, circos y/o parques de entretenciones, zonas de picnic, casinos de juegos y/o quintas de recreo, juegos de habilidad o destreza como pin ball, cascada y/o similares, lugares de apuesta hípica, a excepción del Sector Especial A5. Salud: Cementerios. Seguridad: Bases militares y/o cárceles. Servicios: Estacionamiento comercial no edificado». Los bares (Comercio o Esparcimiento y Turismo) no están en la lista de prohibidos de la zona A, que no nombra bares ni discotecas. La patente de alcoholes es un trámite aparte (Ley 19.925) que el PRC no resuelve. En la manzana de la ZCH A7 entre las calles Ismael Valdés Vergara, José Miguel de la Barra y Monjitas «todos los usos de suelo estarán prohibidos a excepción de» vivienda, «Servicios profesionales o privados» y comercio «siempre y cuando se instale en locales comerciales con permiso de edificación con ese destino». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona A"
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "razon": "La zona A (Art. 30, Zona A) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Ferias libres, establecimientos de venta minorista de combustibles líquidos y/o centros de servicio automotriz (excepto en subterráneos). Reciclaje de papeles, cartones, plásticos y/o envases de cualquier tipo. Compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores, desarmaduría. Deporte: Estadios, canchas, centros deportivos, medialunas y/o coliseos. Esparcimiento: Zoológicos, hipódromos, circos y/o parques de entretenciones, zonas de picnic, casinos de juegos y/o quintas de recreo, juegos de habilidad o destreza como pin ball, cascada y/o similares, lugares de apuesta hípica, a excepción del Sector Especial A5. Salud: Cementerios. Seguridad: Bases militares y/o cárceles. Servicios: Estacionamiento comercial no edificado». Las botillerías (Comercio minorista) no están en la lista de prohibidos. La patente de alcoholes es un trámite aparte (Ley 19.925) que el PRC no resuelve. En la manzana de la ZCH A7 entre las calles Ismael Valdés Vergara, José Miguel de la Barra y Monjitas «todos los usos de suelo estarán prohibidos a excepción de» vivienda, «Servicios profesionales o privados» y comercio «siempre y cuando se instale en locales comerciales con permiso de edificación con ese destino». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona A"
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "razon": "La zona A (Art. 30, Zona A) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Ferias libres, establecimientos de venta minorista de combustibles líquidos y/o centros de servicio automotriz (excepto en subterráneos). Reciclaje de papeles, cartones, plásticos y/o envases de cualquier tipo. Compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores, desarmaduría. Deporte: Estadios, canchas, centros deportivos, medialunas y/o coliseos. Esparcimiento: Zoológicos, hipódromos, circos y/o parques de entretenciones, zonas de picnic, casinos de juegos y/o quintas de recreo, juegos de habilidad o destreza como pin ball, cascada y/o similares, lugares de apuesta hípica, a excepción del Sector Especial A5. Salud: Cementerios. Seguridad: Bases militares y/o cárceles. Servicios: Estacionamiento comercial no edificado». La venta de pan y pastelería es Comercio minorista y no está en la lista de prohibidos. Si elabora en el local, es «Taller Artesanal de acuerdo a la definición establecida en el artículo 9 y de acuerdo a la TAP N°2», y la TAP N°2 lista «107100 Elaboración de productos de panadería y pastelería»; el Art. 9 b.1.3) define taller artesanal con «como máximo 3 personas» dedicadas al proceso, y la zona prohíbe las demás actividades productivas. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona A"
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "razon": "La zona A (Art. 30, Zona A) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Ferias libres, establecimientos de venta minorista de combustibles líquidos y/o centros de servicio automotriz (excepto en subterráneos). Reciclaje de papeles, cartones, plásticos y/o envases de cualquier tipo. Compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores, desarmaduría. Deporte: Estadios, canchas, centros deportivos, medialunas y/o coliseos. Esparcimiento: Zoológicos, hipódromos, circos y/o parques de entretenciones, zonas de picnic, casinos de juegos y/o quintas de recreo, juegos de habilidad o destreza como pin ball, cascada y/o similares, lugares de apuesta hípica, a excepción del Sector Especial A5. Salud: Cementerios. Seguridad: Bases militares y/o cárceles. Servicios: Estacionamiento comercial no edificado». Los locales de comercio minorista no están en la lista de prohibidos (solo ferias libres, combustibles, reciclaje y desarmaduría). En la manzana de la ZCH A7 entre las calles Ismael Valdés Vergara, José Miguel de la Barra y Monjitas «todos los usos de suelo estarán prohibidos a excepción de» vivienda, «Servicios profesionales o privados» y comercio «siempre y cuando se instale en locales comerciales con permiso de edificación con ese destino». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona A"
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "razon": "La zona A (Art. 30, Zona A) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Ferias libres, establecimientos de venta minorista de combustibles líquidos y/o centros de servicio automotriz (excepto en subterráneos). Reciclaje de papeles, cartones, plásticos y/o envases de cualquier tipo. Compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores, desarmaduría. Deporte: Estadios, canchas, centros deportivos, medialunas y/o coliseos. Esparcimiento: Zoológicos, hipódromos, circos y/o parques de entretenciones, zonas de picnic, casinos de juegos y/o quintas de recreo, juegos de habilidad o destreza como pin ball, cascada y/o similares, lugares de apuesta hípica, a excepción del Sector Especial A5. Salud: Cementerios. Seguridad: Bases militares y/o cárceles. Servicios: Estacionamiento comercial no edificado». Las oficinas y agencias (Equipamiento de Servicios) no están en la lista de prohibidos (solo «Estacionamiento comercial no edificado»). Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona A"
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "razon": "La zona A (Art. 30, Zona A) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Ferias libres, establecimientos de venta minorista de combustibles líquidos y/o centros de servicio automotriz (excepto en subterráneos). Reciclaje de papeles, cartones, plásticos y/o envases de cualquier tipo. Compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores, desarmaduría. Deporte: Estadios, canchas, centros deportivos, medialunas y/o coliseos. Esparcimiento: Zoológicos, hipódromos, circos y/o parques de entretenciones, zonas de picnic, casinos de juegos y/o quintas de recreo, juegos de habilidad o destreza como pin ball, cascada y/o similares, lugares de apuesta hípica, a excepción del Sector Especial A5. Salud: Cementerios. Seguridad: Bases militares y/o cárceles. Servicios: Estacionamiento comercial no edificado». Peluquerías, salones de belleza y lavasecos (Equipamiento de Servicios) no están en la lista de prohibidos. Si el local incluye planta de lavado en seco, la DOM puede calificarlo como taller (actividad productiva), prohibido salvo «Taller Artesanal … TAP N°2». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona A"
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "razon": "La zona A (Art. 30, Zona A) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Ferias libres, establecimientos de venta minorista de combustibles líquidos y/o centros de servicio automotriz (excepto en subterráneos). Reciclaje de papeles, cartones, plásticos y/o envases de cualquier tipo. Compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores, desarmaduría. Deporte: Estadios, canchas, centros deportivos, medialunas y/o coliseos. Esparcimiento: Zoológicos, hipódromos, circos y/o parques de entretenciones, zonas de picnic, casinos de juegos y/o quintas de recreo, juegos de habilidad o destreza como pin ball, cascada y/o similares, lugares de apuesta hípica, a excepción del Sector Especial A5. Salud: Cementerios. Seguridad: Bases militares y/o cárceles. Servicios: Estacionamiento comercial no edificado». Los centros médicos, dentales o de estética (Equipamiento de Salud o Servicios) no están en la lista de prohibidos (solo «Salud: Cementerios»). Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona A"
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "razon": "La zona A (Art. 30, Zona A) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Ferias libres, establecimientos de venta minorista de combustibles líquidos y/o centros de servicio automotriz (excepto en subterráneos). Reciclaje de papeles, cartones, plásticos y/o envases de cualquier tipo. Compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores, desarmaduría. Deporte: Estadios, canchas, centros deportivos, medialunas y/o coliseos. Esparcimiento: Zoológicos, hipódromos, circos y/o parques de entretenciones, zonas de picnic, casinos de juegos y/o quintas de recreo, juegos de habilidad o destreza como pin ball, cascada y/o similares, lugares de apuesta hípica, a excepción del Sector Especial A5. Salud: Cementerios. Seguridad: Bases militares y/o cárceles. Servicios: Estacionamiento comercial no edificado». Las consultas y clínicas veterinarias (Equipamiento de Servicios o Salud) no están en la lista de prohibidos. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona A"
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": "ambiguo",
+          "razon": "La zona A permite «Deporte» pero prohíbe «Deporte: Estadios, canchas, centros deportivos, medialunas y/o coliseos»; un gimnasio puede entenderse como «centro deportivo» (prohibido) o como deporte menor (permitido) y el texto no lo resuelve. Se deriva a la DOM (Dirección de Obras Municipales). Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona A"
+        }
+      ]
+    },
+    {
+      "codigo": "B",
+      "nombre": "Zona B (Art. 30)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "razon": "La zona B (Art. 30, Zona B) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Venta de vehículos motorizados y/o venta de partes, repuestos, piezas y accesorios de vehículos motorizados y/o similares, compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores (desarmaduría), excepto en los Sectores Especiales B2a1 y B16, donde estos usos estarán permitidos. Ferias libres. Deportes: Medialunas. Esparcimiento: Hipódromos y zoológicos. Salud: Cementerios. Morgue, exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles. Servicios: Estacionamiento comercial no edificado». Los restaurantes (Esparcimiento y Turismo según el Art. 9 a, o Comercio) no están en la lista de prohibidos, y Comercio y Esparcimiento sí admiten cambio de destino. El Art. 9 a) clasifica los locales como «Equipamiento de comercio Minorista, cuando involucren la venta de productos» y como «Equipamiento de Esparcimiento y Turismo, cuando involucren la prestación de servicios comerciales, de alojamiento, alimentación y diversión». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona B"
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "razon": "La zona B (Art. 30, Zona B) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Venta de vehículos motorizados y/o venta de partes, repuestos, piezas y accesorios de vehículos motorizados y/o similares, compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores (desarmaduría), excepto en los Sectores Especiales B2a1 y B16, donde estos usos estarán permitidos. Ferias libres. Deportes: Medialunas. Esparcimiento: Hipódromos y zoológicos. Salud: Cementerios. Morgue, exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles. Servicios: Estacionamiento comercial no edificado». Las cafeterías sin alcohol (Comercio o Esparcimiento y Turismo) no están en la lista de prohibidos. En Inmuebles y Zonas de Conservación Histórica, Monumentos y Zonas Típicas el cuadro CUS 1 (Art. 27) prohíbe «Cafés y/o Cibercafé, Locutorios y/o similares» salvo con «vitrinas y/o ventanales y accesos 100% transparentes». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona B"
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "razon": "La zona B (Art. 30, Zona B) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Venta de vehículos motorizados y/o venta de partes, repuestos, piezas y accesorios de vehículos motorizados y/o similares, compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores (desarmaduría), excepto en los Sectores Especiales B2a1 y B16, donde estos usos estarán permitidos. Ferias libres. Deportes: Medialunas. Esparcimiento: Hipódromos y zoológicos. Salud: Cementerios. Morgue, exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles. Servicios: Estacionamiento comercial no edificado». El jardín infantil y la sala cuna (Equipamiento de Educación) no están en la lista de prohibidos y Educación admite cambio de destino. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona B"
+        },
+        {
+          "giro": "bar",
+          "permitido": true,
+          "razon": "La zona B (Art. 30, Zona B) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Venta de vehículos motorizados y/o venta de partes, repuestos, piezas y accesorios de vehículos motorizados y/o similares, compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores (desarmaduría), excepto en los Sectores Especiales B2a1 y B16, donde estos usos estarán permitidos. Ferias libres. Deportes: Medialunas. Esparcimiento: Hipódromos y zoológicos. Salud: Cementerios. Morgue, exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles. Servicios: Estacionamiento comercial no edificado». Los bares (Comercio o Esparcimiento y Turismo) no están en la lista de prohibidos de la zona B, que no nombra bares ni discotecas. La patente de alcoholes es un trámite aparte (Ley 19.925) que el PRC no resuelve. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona B"
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "razon": "La zona B (Art. 30, Zona B) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Venta de vehículos motorizados y/o venta de partes, repuestos, piezas y accesorios de vehículos motorizados y/o similares, compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores (desarmaduría), excepto en los Sectores Especiales B2a1 y B16, donde estos usos estarán permitidos. Ferias libres. Deportes: Medialunas. Esparcimiento: Hipódromos y zoológicos. Salud: Cementerios. Morgue, exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles. Servicios: Estacionamiento comercial no edificado». Las botillerías (Comercio minorista) no están en la lista de prohibidos. La patente de alcoholes es un trámite aparte (Ley 19.925) que el PRC no resuelve. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona B"
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "razon": "La zona B (Art. 30, Zona B) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Venta de vehículos motorizados y/o venta de partes, repuestos, piezas y accesorios de vehículos motorizados y/o similares, compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores (desarmaduría), excepto en los Sectores Especiales B2a1 y B16, donde estos usos estarán permitidos. Ferias libres. Deportes: Medialunas. Esparcimiento: Hipódromos y zoológicos. Salud: Cementerios. Morgue, exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles. Servicios: Estacionamiento comercial no edificado». La venta de pan y pastelería es Comercio minorista y no está en la lista de prohibidos. Si elabora en el local, es «Taller Artesanal de acuerdo a la definición establecida en el artículo 9 y de acuerdo a la TAP N°2», y la TAP N°2 lista «107100 Elaboración de productos de panadería y pastelería»; el Art. 9 b.1.3) define taller artesanal con «como máximo 3 personas» dedicadas al proceso, y la zona prohíbe las demás actividades productivas. Al norte de Alameda y al poniente de Av. Alessandri rige la TAP N°3.1, que también lista «107100». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona B"
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "razon": "La zona B (Art. 30, Zona B) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Venta de vehículos motorizados y/o venta de partes, repuestos, piezas y accesorios de vehículos motorizados y/o similares, compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores (desarmaduría), excepto en los Sectores Especiales B2a1 y B16, donde estos usos estarán permitidos. Ferias libres. Deportes: Medialunas. Esparcimiento: Hipódromos y zoológicos. Salud: Cementerios. Morgue, exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles. Servicios: Estacionamiento comercial no edificado». Los locales de comercio minorista no están en la lista de prohibidos (solo vehículos y repuestos, desarmaduría y ferias libres). Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona B"
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "razon": "La zona B (Art. 30, Zona B) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Venta de vehículos motorizados y/o venta de partes, repuestos, piezas y accesorios de vehículos motorizados y/o similares, compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores (desarmaduría), excepto en los Sectores Especiales B2a1 y B16, donde estos usos estarán permitidos. Ferias libres. Deportes: Medialunas. Esparcimiento: Hipódromos y zoológicos. Salud: Cementerios. Morgue, exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles. Servicios: Estacionamiento comercial no edificado». Las oficinas y agencias (Equipamiento de Servicios) no están en la lista de prohibidos y Servicios admite cambio de destino. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona B"
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "razon": "La zona B (Art. 30, Zona B) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Venta de vehículos motorizados y/o venta de partes, repuestos, piezas y accesorios de vehículos motorizados y/o similares, compra y/o venta de reciclaje de partes, piezas y accesorios de vehículos automotores (desarmaduría), excepto en los Sectores Especiales B2a1 y B16, donde estos usos estarán permitidos. Ferias libres. Deportes: Medialunas. Esparcimiento: Hipódromos y zoológicos. Salud: Cementerios. Morgue, exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles. Servicios: Estacionamiento comercial no edificado». Peluquerías, salones de belleza y lavasecos (Equipamiento de Servicios) no están en la lista de prohibidos. Si el local incluye planta de lavado en seco, la DOM puede calificarlo como taller (actividad productiva), prohibido salvo «Taller Artesanal … TAP N°2». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona B"
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": "ambiguo",
+          "razon": "La zona B permite «Salud» (solo prohíbe «Salud: Cementerios. Morgue»), pero la letra h) limita el cambio de destino a «Equipamiento de Servicios, Educación, Comercio y/o Esparcimiento»; si el local hoy tiene otro destino y la DOM clasifica el centro médico como Salud (y no como Servicios profesionales), no se autoriza. Se deriva a la DOM (Dirección de Obras Municipales). Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona B"
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": "ambiguo",
+          "razon": "La zona B permite Servicios y Salud, pero la letra h) limita el cambio de destino a «Equipamiento de Servicios, Educación, Comercio y/o Esparcimiento»; la ordenanza no dice si una consulta o clínica veterinaria es Servicios o Salud. Se deriva a la DOM (Dirección de Obras Municipales). Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona B"
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": "ambiguo",
+          "razon": "La zona B permite «Deporte» (solo prohíbe «Deportes: Medialunas»), pero la letra h) limita el cambio de destino a «Equipamiento de Servicios, Educación, Comercio y/o Esparcimiento», que no incluye Deporte; si el local hoy tiene otro destino no se autoriza. Se deriva a la DOM (Dirección de Obras Municipales). Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona B"
+        }
+      ]
+    },
+    {
+      "codigo": "D",
+      "nombre": "Zona D (Art. 30)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "razon": "La zona D (Art. 30, Zona D) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Casa de remate y/o consignaciones; compra, venta y reciclajes de papeles, cartones, fierro, plásticos, botellas y/o envases de cualquier tipo; venta de casas prefabricadas y/o rodantes; venta de maquinaria pesada y/o venta de vehículos motorizados. Deporte: Estadios, centros deportivos, medialunas, coliseos. Esparcimiento: Zoológicos, hipódromos, parques de entretenciones. Salud: Hospitales, cementerios, morgue; exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles». Los restaurantes (Esparcimiento y Turismo según el Art. 9 a, o Comercio) no están en la lista de prohibidos. El Art. 9 a) clasifica los locales como «Equipamiento de comercio Minorista, cuando involucren la venta de productos» y como «Equipamiento de Esparcimiento y Turismo, cuando involucren la prestación de servicios comerciales, de alojamiento, alimentación y diversión». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona D"
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": true,
+          "razon": "La zona D (Art. 30, Zona D) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Casa de remate y/o consignaciones; compra, venta y reciclajes de papeles, cartones, fierro, plásticos, botellas y/o envases de cualquier tipo; venta de casas prefabricadas y/o rodantes; venta de maquinaria pesada y/o venta de vehículos motorizados. Deporte: Estadios, centros deportivos, medialunas, coliseos. Esparcimiento: Zoológicos, hipódromos, parques de entretenciones. Salud: Hospitales, cementerios, morgue; exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles». Las cafeterías sin alcohol (Comercio o Esparcimiento y Turismo) no están en la lista de prohibidos. En Inmuebles y Zonas de Conservación Histórica, Monumentos y Zonas Típicas el cuadro CUS 1 (Art. 27) prohíbe «Cafés y/o Cibercafé, Locutorios y/o similares» salvo con «vitrinas y/o ventanales y accesos 100% transparentes». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona D"
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "razon": "La zona D (Art. 30, Zona D) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Casa de remate y/o consignaciones; compra, venta y reciclajes de papeles, cartones, fierro, plásticos, botellas y/o envases de cualquier tipo; venta de casas prefabricadas y/o rodantes; venta de maquinaria pesada y/o venta de vehículos motorizados. Deporte: Estadios, centros deportivos, medialunas, coliseos. Esparcimiento: Zoológicos, hipódromos, parques de entretenciones. Salud: Hospitales, cementerios, morgue; exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles». El jardín infantil y la sala cuna (Equipamiento de Educación) no están en la lista de prohibidos. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona D"
+        },
+        {
+          "giro": "bar",
+          "permitido": true,
+          "razon": "La zona D (Art. 30, Zona D) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Casa de remate y/o consignaciones; compra, venta y reciclajes de papeles, cartones, fierro, plásticos, botellas y/o envases de cualquier tipo; venta de casas prefabricadas y/o rodantes; venta de maquinaria pesada y/o venta de vehículos motorizados. Deporte: Estadios, centros deportivos, medialunas, coliseos. Esparcimiento: Zoológicos, hipódromos, parques de entretenciones. Salud: Hospitales, cementerios, morgue; exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles». Los bares (Comercio o Esparcimiento y Turismo) no están en la lista de prohibidos de la zona D, que no nombra bares ni discotecas. La patente de alcoholes es un trámite aparte (Ley 19.925) que el PRC no resuelve. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona D"
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "razon": "La zona D (Art. 30, Zona D) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Casa de remate y/o consignaciones; compra, venta y reciclajes de papeles, cartones, fierro, plásticos, botellas y/o envases de cualquier tipo; venta de casas prefabricadas y/o rodantes; venta de maquinaria pesada y/o venta de vehículos motorizados. Deporte: Estadios, centros deportivos, medialunas, coliseos. Esparcimiento: Zoológicos, hipódromos, parques de entretenciones. Salud: Hospitales, cementerios, morgue; exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles». Las botillerías (Comercio minorista) no están en la lista de prohibidos. La patente de alcoholes es un trámite aparte (Ley 19.925) que el PRC no resuelve. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona D"
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "razon": "La zona D (Art. 30, Zona D) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Casa de remate y/o consignaciones; compra, venta y reciclajes de papeles, cartones, fierro, plásticos, botellas y/o envases de cualquier tipo; venta de casas prefabricadas y/o rodantes; venta de maquinaria pesada y/o venta de vehículos motorizados. Deporte: Estadios, centros deportivos, medialunas, coliseos. Esparcimiento: Zoológicos, hipódromos, parques de entretenciones. Salud: Hospitales, cementerios, morgue; exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles». La venta de pan y pastelería es Comercio minorista y no está en la lista de prohibidos. Si elabora en el local, es «Taller Artesanal de acuerdo a la definición establecida en el artículo 9 y de acuerdo a la TAP N°3», y la TAP N°3 lista «107100 Elaboración de productos de panadería y pastelería»; el Art. 9 b.1.3) define taller artesanal con «como máximo 3 personas» dedicadas al proceso, y la zona prohíbe las demás actividades productivas. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona D"
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "razon": "La zona D (Art. 30, Zona D) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Casa de remate y/o consignaciones; compra, venta y reciclajes de papeles, cartones, fierro, plásticos, botellas y/o envases de cualquier tipo; venta de casas prefabricadas y/o rodantes; venta de maquinaria pesada y/o venta de vehículos motorizados. Deporte: Estadios, centros deportivos, medialunas, coliseos. Esparcimiento: Zoológicos, hipódromos, parques de entretenciones. Salud: Hospitales, cementerios, morgue; exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles». Los locales de comercio minorista no están en la lista de prohibidos. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona D"
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "razon": "La zona D (Art. 30, Zona D) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Casa de remate y/o consignaciones; compra, venta y reciclajes de papeles, cartones, fierro, plásticos, botellas y/o envases de cualquier tipo; venta de casas prefabricadas y/o rodantes; venta de maquinaria pesada y/o venta de vehículos motorizados. Deporte: Estadios, centros deportivos, medialunas, coliseos. Esparcimiento: Zoológicos, hipódromos, parques de entretenciones. Salud: Hospitales, cementerios, morgue; exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles». Las oficinas y agencias (Equipamiento de Servicios) no están en la lista de prohibidos. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona D"
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "razon": "La zona D (Art. 30, Zona D) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Casa de remate y/o consignaciones; compra, venta y reciclajes de papeles, cartones, fierro, plásticos, botellas y/o envases de cualquier tipo; venta de casas prefabricadas y/o rodantes; venta de maquinaria pesada y/o venta de vehículos motorizados. Deporte: Estadios, centros deportivos, medialunas, coliseos. Esparcimiento: Zoológicos, hipódromos, parques de entretenciones. Salud: Hospitales, cementerios, morgue; exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles». Peluquerías, salones de belleza y lavasecos (Equipamiento de Servicios) no están en la lista de prohibidos. Si el local incluye planta de lavado en seco, la DOM puede calificarlo como taller (actividad productiva), prohibido salvo «Taller Artesanal … TAP N°3». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona D"
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "razon": "La zona D (Art. 30, Zona D) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Casa de remate y/o consignaciones; compra, venta y reciclajes de papeles, cartones, fierro, plásticos, botellas y/o envases de cualquier tipo; venta de casas prefabricadas y/o rodantes; venta de maquinaria pesada y/o venta de vehículos motorizados. Deporte: Estadios, centros deportivos, medialunas, coliseos. Esparcimiento: Zoológicos, hipódromos, parques de entretenciones. Salud: Hospitales, cementerios, morgue; exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles». Los centros médicos, dentales o de estética (Equipamiento de Salud o Servicios) no están nombrados entre los prohibidos, que en Salud son solo «Hospitales, cementerios, morgue». Un establecimiento con hospitalización sí sería «Hospitales» (prohibido). Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona D"
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "razon": "La zona D (Art. 30, Zona D) permite «Equipamiento: con las excepciones indicadas en a.2.1) … Científico, Comercio, Culto y Cultura, Deporte, Educación, Esparcimiento, Salud, Seguridad, Servicios, Social» y solo prohíbe «Comercio: Casa de remate y/o consignaciones; compra, venta y reciclajes de papeles, cartones, fierro, plásticos, botellas y/o envases de cualquier tipo; venta de casas prefabricadas y/o rodantes; venta de maquinaria pesada y/o venta de vehículos motorizados. Deporte: Estadios, centros deportivos, medialunas, coliseos. Esparcimiento: Zoológicos, hipódromos, parques de entretenciones. Salud: Hospitales, cementerios, morgue; exceptuándose las complementarias a los hospitales. Seguridad: Bases militares, cuarteles y/o cárceles». Las consultas y clínicas veterinarias (Equipamiento de Servicios o Salud) no están nombradas entre los prohibidos, que en Salud son solo «Hospitales, cementerios, morgue». Un «hospital» veterinario con hospitalización podría entenderse como «Hospitales» (prohibido). Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona D"
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": "ambiguo",
+          "razon": "La zona D permite «Deporte» pero prohíbe «Deporte: Estadios, centros deportivos, medialunas, coliseos»; un gimnasio puede entenderse como «centro deportivo» (prohibido) o como deporte menor (permitido) y el texto no lo resuelve. Se deriva a la DOM (Dirección de Obras Municipales). Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona D"
+        }
+      ]
+    },
+    {
+      "codigo": "E",
+      "nombre": "Zona E (Art. 30)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": true,
+          "razon": "La zona E (Art. 30, Zona E, cuadro CUS 3) permite «cuadro CUS 3» (para predios fuera de la Zona Típica), que permite «Residencial», «Equipamiento» y «Actividades Productivas: Taller de la TAP N° 4a» y solo prohíbe «Comercio: Discoteca, salón de baile o similar; Bares y Pubs; venta de vehículos motorizados y/o repuestos; venta de maquinarias; reciclaje de partes (desarmaduría); Supermercados (salvo condiciones); compra, venta y/o reciclaje de papeles, cartones, fierros, latas, plásticos, botellas y/o envases; venta minorista de combustibles. Culto y Cultura: Equipamiento Mediano y Mayor. Deporte: Equipamiento Mediano y Mayor. Educación: Educación superior. Esparcimiento: Locales de apuesta hípica, juegos de azar, casinos, máquinas de juegos, parques y recintos cerrados de entretenciones. Salud: Cementerios, morgues, crematorios y/o cinerarios. Seguridad: Bases militares, cuarteles, cárceles. Servicios: Estacionamiento comercial no edificado». Los restaurantes (Esparcimiento y Turismo según el Art. 9 a, o Comercio) no están en la lista de prohibidos. El Art. 9 a) clasifica los locales como «Equipamiento de comercio Minorista, cuando involucren la venta de productos» y como «Equipamiento de Esparcimiento y Turismo, cuando involucren la prestación de servicios comerciales, de alojamiento, alimentación y diversión». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona E, cuadro CUS 3"
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": "ambiguo",
+          "razon": "La zona E (cuadro CUS 3) no prohíbe cafeterías, pero el Sector Especial E9 (cuadro CUS 4) prohíbe «Comercio: … Cafés y/o Cibercafé, Locutorios y/o similares» y la capa del MINVU no distingue ese sector; en las zonas de conservación rige además el cuadro CUS 1 (Art. 27) con una condición de transparencia. Se deriva a la DOM (Dirección de Obras Municipales). Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona E, cuadro CUS 3"
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": true,
+          "razon": "La zona E (Art. 30, Zona E, cuadro CUS 3) permite «cuadro CUS 3» (para predios fuera de la Zona Típica), que permite «Residencial», «Equipamiento» y «Actividades Productivas: Taller de la TAP N° 4a» y solo prohíbe «Comercio: Discoteca, salón de baile o similar; Bares y Pubs; venta de vehículos motorizados y/o repuestos; venta de maquinarias; reciclaje de partes (desarmaduría); Supermercados (salvo condiciones); compra, venta y/o reciclaje de papeles, cartones, fierros, latas, plásticos, botellas y/o envases; venta minorista de combustibles. Culto y Cultura: Equipamiento Mediano y Mayor. Deporte: Equipamiento Mediano y Mayor. Educación: Educación superior. Esparcimiento: Locales de apuesta hípica, juegos de azar, casinos, máquinas de juegos, parques y recintos cerrados de entretenciones. Salud: Cementerios, morgues, crematorios y/o cinerarios. Seguridad: Bases militares, cuarteles, cárceles. Servicios: Estacionamiento comercial no edificado». El jardín infantil y la sala cuna (Equipamiento de Educación) no están en la lista de prohibidos: de Educación solo se prohíbe «Educación superior». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona E, cuadro CUS 3"
+        },
+        {
+          "giro": "bar",
+          "permitido": "ambiguo",
+          "razon": "En la zona E el cuadro CUS 3 prohíbe «Comercio: … Bares y Pubs» y los Sectores Especiales E3, E4 y E5 prohíben «Bares, discotecas, salón de baile y/o similares», pero el Sector Especial E2 permite todo el Equipamiento y la capa del MINVU no distingue los sectores. Se deriva a la DOM (Dirección de Obras Municipales). La patente de alcoholes es un trámite aparte (Ley 19.925) que el PRC no resuelve. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona E, cuadro CUS 3"
+        },
+        {
+          "giro": "botilleria",
+          "permitido": true,
+          "razon": "La zona E (Art. 30, Zona E, cuadro CUS 3) permite «cuadro CUS 3» (para predios fuera de la Zona Típica), que permite «Residencial», «Equipamiento» y «Actividades Productivas: Taller de la TAP N° 4a» y solo prohíbe «Comercio: Discoteca, salón de baile o similar; Bares y Pubs; venta de vehículos motorizados y/o repuestos; venta de maquinarias; reciclaje de partes (desarmaduría); Supermercados (salvo condiciones); compra, venta y/o reciclaje de papeles, cartones, fierros, latas, plásticos, botellas y/o envases; venta minorista de combustibles. Culto y Cultura: Equipamiento Mediano y Mayor. Deporte: Equipamiento Mediano y Mayor. Educación: Educación superior. Esparcimiento: Locales de apuesta hípica, juegos de azar, casinos, máquinas de juegos, parques y recintos cerrados de entretenciones. Salud: Cementerios, morgues, crematorios y/o cinerarios. Seguridad: Bases militares, cuarteles, cárceles. Servicios: Estacionamiento comercial no edificado». Las botillerías (Comercio minorista) no están en la lista de prohibidos (el cuadro CUS 3 prohíbe «Bares y Pubs», no la venta para llevar). La patente de alcoholes es un trámite aparte (Ley 19.925) que el PRC no resuelve. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona E, cuadro CUS 3"
+        },
+        {
+          "giro": "panaderia",
+          "permitido": true,
+          "razon": "La zona E (Art. 30, Zona E, cuadro CUS 3) permite «cuadro CUS 3» (para predios fuera de la Zona Típica), que permite «Residencial», «Equipamiento» y «Actividades Productivas: Taller de la TAP N° 4a» y solo prohíbe «Comercio: Discoteca, salón de baile o similar; Bares y Pubs; venta de vehículos motorizados y/o repuestos; venta de maquinarias; reciclaje de partes (desarmaduría); Supermercados (salvo condiciones); compra, venta y/o reciclaje de papeles, cartones, fierros, latas, plásticos, botellas y/o envases; venta minorista de combustibles. Culto y Cultura: Equipamiento Mediano y Mayor. Deporte: Equipamiento Mediano y Mayor. Educación: Educación superior. Esparcimiento: Locales de apuesta hípica, juegos de azar, casinos, máquinas de juegos, parques y recintos cerrados de entretenciones. Salud: Cementerios, morgues, crematorios y/o cinerarios. Seguridad: Bases militares, cuarteles, cárceles. Servicios: Estacionamiento comercial no edificado». La venta de pan y pastelería es Comercio minorista y no está en la lista de prohibidos. Si elabora en el local, es «Taller Artesanal de acuerdo a la definición establecida en el artículo 9 y de acuerdo a la TAP N°4a», y la TAP N°4a lista «107100 Elaboración de productos de panadería y pastelería»; el Art. 9 b.1.3) define taller artesanal con «como máximo 3 personas» dedicadas al proceso, y la zona prohíbe las demás actividades productivas. Ojo: en los sectores E10a, E10b y E10c rige la TAP N°5a. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona E, cuadro CUS 3"
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": true,
+          "razon": "La zona E (Art. 30, Zona E, cuadro CUS 3) permite «cuadro CUS 3» (para predios fuera de la Zona Típica), que permite «Residencial», «Equipamiento» y «Actividades Productivas: Taller de la TAP N° 4a» y solo prohíbe «Comercio: Discoteca, salón de baile o similar; Bares y Pubs; venta de vehículos motorizados y/o repuestos; venta de maquinarias; reciclaje de partes (desarmaduría); Supermercados (salvo condiciones); compra, venta y/o reciclaje de papeles, cartones, fierros, latas, plásticos, botellas y/o envases; venta minorista de combustibles. Culto y Cultura: Equipamiento Mediano y Mayor. Deporte: Equipamiento Mediano y Mayor. Educación: Educación superior. Esparcimiento: Locales de apuesta hípica, juegos de azar, casinos, máquinas de juegos, parques y recintos cerrados de entretenciones. Salud: Cementerios, morgues, crematorios y/o cinerarios. Seguridad: Bases militares, cuarteles, cárceles. Servicios: Estacionamiento comercial no edificado». Los locales de comercio minorista no están en la lista de prohibidos (solo vehículos, repuestos, maquinarias, reciclaje, combustibles y supermercados grandes). Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona E, cuadro CUS 3"
+        },
+        {
+          "giro": "oficina",
+          "permitido": true,
+          "razon": "La zona E (Art. 30, Zona E, cuadro CUS 3) permite «cuadro CUS 3» (para predios fuera de la Zona Típica), que permite «Residencial», «Equipamiento» y «Actividades Productivas: Taller de la TAP N° 4a» y solo prohíbe «Comercio: Discoteca, salón de baile o similar; Bares y Pubs; venta de vehículos motorizados y/o repuestos; venta de maquinarias; reciclaje de partes (desarmaduría); Supermercados (salvo condiciones); compra, venta y/o reciclaje de papeles, cartones, fierros, latas, plásticos, botellas y/o envases; venta minorista de combustibles. Culto y Cultura: Equipamiento Mediano y Mayor. Deporte: Equipamiento Mediano y Mayor. Educación: Educación superior. Esparcimiento: Locales de apuesta hípica, juegos de azar, casinos, máquinas de juegos, parques y recintos cerrados de entretenciones. Salud: Cementerios, morgues, crematorios y/o cinerarios. Seguridad: Bases militares, cuarteles, cárceles. Servicios: Estacionamiento comercial no edificado». Las oficinas y agencias (Equipamiento de Servicios) no están en la lista de prohibidos. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona E, cuadro CUS 3"
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": true,
+          "razon": "La zona E (Art. 30, Zona E, cuadro CUS 3) permite «cuadro CUS 3» (para predios fuera de la Zona Típica), que permite «Residencial», «Equipamiento» y «Actividades Productivas: Taller de la TAP N° 4a» y solo prohíbe «Comercio: Discoteca, salón de baile o similar; Bares y Pubs; venta de vehículos motorizados y/o repuestos; venta de maquinarias; reciclaje de partes (desarmaduría); Supermercados (salvo condiciones); compra, venta y/o reciclaje de papeles, cartones, fierros, latas, plásticos, botellas y/o envases; venta minorista de combustibles. Culto y Cultura: Equipamiento Mediano y Mayor. Deporte: Equipamiento Mediano y Mayor. Educación: Educación superior. Esparcimiento: Locales de apuesta hípica, juegos de azar, casinos, máquinas de juegos, parques y recintos cerrados de entretenciones. Salud: Cementerios, morgues, crematorios y/o cinerarios. Seguridad: Bases militares, cuarteles, cárceles. Servicios: Estacionamiento comercial no edificado». Peluquerías, salones de belleza y lavasecos (Equipamiento de Servicios) no están en la lista de prohibidos. Si el local incluye planta de lavado en seco, la DOM puede calificarlo como taller (actividad productiva), prohibido salvo «Taller de la TAP N° 4a». Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona E, cuadro CUS 3"
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": true,
+          "razon": "La zona E (Art. 30, Zona E, cuadro CUS 3) permite «cuadro CUS 3» (para predios fuera de la Zona Típica), que permite «Residencial», «Equipamiento» y «Actividades Productivas: Taller de la TAP N° 4a» y solo prohíbe «Comercio: Discoteca, salón de baile o similar; Bares y Pubs; venta de vehículos motorizados y/o repuestos; venta de maquinarias; reciclaje de partes (desarmaduría); Supermercados (salvo condiciones); compra, venta y/o reciclaje de papeles, cartones, fierros, latas, plásticos, botellas y/o envases; venta minorista de combustibles. Culto y Cultura: Equipamiento Mediano y Mayor. Deporte: Equipamiento Mediano y Mayor. Educación: Educación superior. Esparcimiento: Locales de apuesta hípica, juegos de azar, casinos, máquinas de juegos, parques y recintos cerrados de entretenciones. Salud: Cementerios, morgues, crematorios y/o cinerarios. Seguridad: Bases militares, cuarteles, cárceles. Servicios: Estacionamiento comercial no edificado». Los centros médicos, dentales o de estética (Equipamiento de Salud o Servicios) no están en la lista de prohibidos (en Salud solo «Cementerios, Morgues, Crematorios y/o cinerarios»). Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona E, cuadro CUS 3"
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": true,
+          "razon": "La zona E (Art. 30, Zona E, cuadro CUS 3) permite «cuadro CUS 3» (para predios fuera de la Zona Típica), que permite «Residencial», «Equipamiento» y «Actividades Productivas: Taller de la TAP N° 4a» y solo prohíbe «Comercio: Discoteca, salón de baile o similar; Bares y Pubs; venta de vehículos motorizados y/o repuestos; venta de maquinarias; reciclaje de partes (desarmaduría); Supermercados (salvo condiciones); compra, venta y/o reciclaje de papeles, cartones, fierros, latas, plásticos, botellas y/o envases; venta minorista de combustibles. Culto y Cultura: Equipamiento Mediano y Mayor. Deporte: Equipamiento Mediano y Mayor. Educación: Educación superior. Esparcimiento: Locales de apuesta hípica, juegos de azar, casinos, máquinas de juegos, parques y recintos cerrados de entretenciones. Salud: Cementerios, morgues, crematorios y/o cinerarios. Seguridad: Bases militares, cuarteles, cárceles. Servicios: Estacionamiento comercial no edificado». Las consultas y clínicas veterinarias (Equipamiento de Servicios o Salud) no están en la lista de prohibidos. Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona E, cuadro CUS 3"
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": "ambiguo",
+          "razon": "La zona E permite «Equipamiento» pero prohíbe «Deporte: Equipamiento Mediano y Mayor»; si un gimnasio es de escala menor se permite, y la escala depende de su capacidad (OGUC), que el filtro no conoce. Se deriva a la DOM (Dirección de Obras Municipales). Ojo: la capa del MINVU solo trae la zona general; el predio puede estar además en un Sector Especial, una Zona de Conservación Histórica o una Zona Típica, o ser Inmueble de Conservación Histórica o Monumento Histórico (Plano PRS-02H), con normas de uso propias (Art. 27, cuadro CUS 1, y Art. 30) que este filtro no distingue; la DOM (Dirección de Obras Municipales) lo confirma por predio.",
+          "articulo": "Art. 30, Zona E, cuadro CUS 3"
+        }
+      ]
+    },
+    {
+      "codigo": "F",
+      "nombre": "Zona F (Art. 30)",
+      "usos": [
+        {
+          "giro": "restaurante",
+          "permitido": false,
+          "razon": "La zona F (Art. 30, Zona F) solo permite «Equipamiento: Cultura, Deportes», «Espacio Público» y «Areas Verdes», y dice «Usos Prohibidos: Todos los no indicados». El uso restaurante no es Cultura ni Deportes, por lo que está prohibido. El Art. 27 exceptúa del cuadro CUS 1 a los inmuebles y zonas de conservación, monumentos y zonas típicas emplazados en las zonas F, G y H, donde «los usos permitidos son los indicados en el Artículo 30».",
+          "articulo": "Art. 30, Zona F"
+        },
+        {
+          "giro": "cafeteria",
+          "permitido": false,
+          "razon": "La zona F (Art. 30, Zona F) solo permite «Equipamiento: Cultura, Deportes», «Espacio Público» y «Areas Verdes», y dice «Usos Prohibidos: Todos los no indicados». El uso cafetería no es Cultura ni Deportes, por lo que está prohibido. El Art. 27 exceptúa del cuadro CUS 1 a los inmuebles y zonas de conservación, monumentos y zonas típicas emplazados en las zonas F, G y H, donde «los usos permitidos son los indicados en el Artículo 30».",
+          "articulo": "Art. 30, Zona F"
+        },
+        {
+          "giro": "jardin_infantil",
+          "permitido": false,
+          "razon": "La zona F (Art. 30, Zona F) solo permite «Equipamiento: Cultura, Deportes», «Espacio Público» y «Areas Verdes», y dice «Usos Prohibidos: Todos los no indicados». El uso jardín infantil no es Cultura ni Deportes, por lo que está prohibido. El Art. 27 exceptúa del cuadro CUS 1 a los inmuebles y zonas de conservación, monumentos y zonas típicas emplazados en las zonas F, G y H, donde «los usos permitidos son los indicados en el Artículo 30».",
+          "articulo": "Art. 30, Zona F"
+        },
+        {
+          "giro": "bar",
+          "permitido": false,
+          "razon": "La zona F (Art. 30, Zona F) solo permite «Equipamiento: Cultura, Deportes», «Espacio Público» y «Areas Verdes», y dice «Usos Prohibidos: Todos los no indicados». El uso bar no es Cultura ni Deportes, por lo que está prohibido. El Art. 27 exceptúa del cuadro CUS 1 a los inmuebles y zonas de conservación, monumentos y zonas típicas emplazados en las zonas F, G y H, donde «los usos permitidos son los indicados en el Artículo 30».",
+          "articulo": "Art. 30, Zona F"
+        },
+        {
+          "giro": "botilleria",
+          "permitido": false,
+          "razon": "La zona F (Art. 30, Zona F) solo permite «Equipamiento: Cultura, Deportes», «Espacio Público» y «Areas Verdes», y dice «Usos Prohibidos: Todos los no indicados». El uso botillería no es Cultura ni Deportes, por lo que está prohibido. El Art. 27 exceptúa del cuadro CUS 1 a los inmuebles y zonas de conservación, monumentos y zonas típicas emplazados en las zonas F, G y H, donde «los usos permitidos son los indicados en el Artículo 30».",
+          "articulo": "Art. 30, Zona F"
+        },
+        {
+          "giro": "panaderia",
+          "permitido": false,
+          "razon": "La zona F (Art. 30, Zona F) solo permite «Equipamiento: Cultura, Deportes», «Espacio Público» y «Areas Verdes», y dice «Usos Prohibidos: Todos los no indicados». El uso panadería no es Cultura ni Deportes, por lo que está prohibido. El Art. 27 exceptúa del cuadro CUS 1 a los inmuebles y zonas de conservación, monumentos y zonas típicas emplazados en las zonas F, G y H, donde «los usos permitidos son los indicados en el Artículo 30».",
+          "articulo": "Art. 30, Zona F"
+        },
+        {
+          "giro": "comercio_menor",
+          "permitido": false,
+          "razon": "La zona F (Art. 30, Zona F) solo permite «Equipamiento: Cultura, Deportes», «Espacio Público» y «Areas Verdes», y dice «Usos Prohibidos: Todos los no indicados». El uso comercio minorista no es Cultura ni Deportes, por lo que está prohibido. El Art. 27 exceptúa del cuadro CUS 1 a los inmuebles y zonas de conservación, monumentos y zonas típicas emplazados en las zonas F, G y H, donde «los usos permitidos son los indicados en el Artículo 30».",
+          "articulo": "Art. 30, Zona F"
+        },
+        {
+          "giro": "oficina",
+          "permitido": false,
+          "razon": "La zona F (Art. 30, Zona F) solo permite «Equipamiento: Cultura, Deportes», «Espacio Público» y «Areas Verdes», y dice «Usos Prohibidos: Todos los no indicados». El uso oficina no es Cultura ni Deportes, por lo que está prohibido. El Art. 27 exceptúa del cuadro CUS 1 a los inmuebles y zonas de conservación, monumentos y zonas típicas emplazados en las zonas F, G y H, donde «los usos permitidos son los indicados en el Artículo 30».",
+          "articulo": "Art. 30, Zona F"
+        },
+        {
+          "giro": "servicios_personales",
+          "permitido": false,
+          "razon": "La zona F (Art. 30, Zona F) solo permite «Equipamiento: Cultura, Deportes», «Espacio Público» y «Areas Verdes», y dice «Usos Prohibidos: Todos los no indicados». El uso servicio personal (peluquería, lavaseco) no es Cultura ni Deportes, por lo que está prohibido. El Art. 27 exceptúa del cuadro CUS 1 a los inmuebles y zonas de conservación, monumentos y zonas típicas emplazados en las zonas F, G y H, donde «los usos permitidos son los indicados en el Artículo 30».",
+          "articulo": "Art. 30, Zona F"
+        },
+        {
+          "giro": "centro_medico",
+          "permitido": false,
+          "razon": "La zona F (Art. 30, Zona F) solo permite «Equipamiento: Cultura, Deportes», «Espacio Público» y «Areas Verdes», y dice «Usos Prohibidos: Todos los no indicados». El uso centro médico no es Cultura ni Deportes, por lo que está prohibido. El Art. 27 exceptúa del cuadro CUS 1 a los inmuebles y zonas de conservación, monumentos y zonas típicas emplazados en las zonas F, G y H, donde «los usos permitidos son los indicados en el Artículo 30».",
+          "articulo": "Art. 30, Zona F"
+        },
+        {
+          "giro": "veterinaria",
+          "permitido": false,
+          "razon": "La zona F (Art. 30, Zona F) solo permite «Equipamiento: Cultura, Deportes», «Espacio Público» y «Areas Verdes», y dice «Usos Prohibidos: Todos los no indicados». El uso veterinaria no es Cultura ni Deportes, por lo que está prohibido. El Art. 27 exceptúa del cuadro CUS 1 a los inmuebles y zonas de conservación, monumentos y zonas típicas emplazados en las zonas F, G y H, donde «los usos permitidos son los indicados en el Artículo 30».",
+          "articulo": "Art. 30, Zona F"
+        },
+        {
+          "giro": "gimnasio",
+          "permitido": "ambiguo",
+          "razon": "La zona F (Art. 30, Zona F) solo permite «Equipamiento: Cultura, Deportes», «Espacio Público» y «Areas Verdes», y dice «Usos Prohibidos: Todos los no indicados». El gimnasio es «Deportes» (permitido), pero la zona F solo acepta «construcciones complementarias a los usos del suelo permitidos» con ocupación máxima de «0.01», y son áreas de parque; que un gimnasio privado quepa lo decide la DOM. Se deriva a la DOM (Dirección de Obras Municipales).",
+          "articulo": "Art. 30, Zona F"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "comuna": "Estación Central",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/AH",
+      "nombre": "Metro San Alberto Hurtado",
+      "tipo": "metro",
+      "lat": -33.454211,
+      "lng": -70.692277,
+      "alias": [
+        "metro san alberto hurtado",
+        "estacion san alberto hurtado",
+        "estacion de metro san alberto hurtado",
+        "estacion del metro san alberto hurtado"
+      ],
+      "comuna": "estacion-central",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/EC",
+      "nombre": "Metro Ecuador",
+      "tipo": "metro",
+      "lat": -33.455852,
+      "lng": -70.699709,
+      "alias": [
+        "metro ecuador",
+        "estacion ecuador",
+        "estacion de metro ecuador",
+        "estacion del metro ecuador"
+      ],
+      "comuna": "estacion-central",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/US",
+      "nombre": "Metro Universidad de Santiago",
+      "tipo": "metro",
+      "lat": -33.452711,
+      "lng": -70.686188,
+      "alias": [
+        "metro universidad de santiago",
+        "estacion universidad de santiago",
+        "estacion de metro universidad de santiago",
+        "estacion del metro universidad de santiago"
+      ],
+      "comuna": "estacion-central",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/LR",
+      "nombre": "Metro Las Rejas",
+      "tipo": "metro",
+      "lat": -33.457514,
+      "lng": -70.706599,
+      "alias": [
+        "metro las rejas",
+        "estacion las rejas",
+        "estacion de metro las rejas",
+        "estacion del metro las rejas"
+      ],
+      "comuna": "estacion-central",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

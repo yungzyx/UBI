@@ -1,0 +1,26 @@
+{
+  "comuna": "La Reina",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/FCV",
+      "nombre": "Metro Fernando Castillo Velasco",
+      "tipo": "metro",
+      "lat": -33.452321,
+      "lng": -70.558179,
+      "alias": [
+        "metro fernando castillo velasco",
+        "estacion fernando castillo velasco",
+        "estacion de metro fernando castillo velasco",
+        "estacion del metro fernando castillo velasco"
+      ],
+      "comuna": "la-reina",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

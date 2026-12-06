@@ -1,0 +1,1389 @@
+{
+ "version": 1,
+ "comuna": "San Joaquín",
+ "datoDeEjemplo": true,
+ "fuente": {
+  "nombre": "MINVU, IDE: capa de zonas del PRC de San Joaquín (PRC_San_Joaquín), campos de usos permitidos y prohibidos",
+  "detalle": "NORMATIVA INFERIDA: no se leyó la ordenanza local. Se clasificaron con reglas de código los textos de usos de suelo permitidos y prohibidos que el MINVU publica por zona (tipos de uso de la OGUC art. 2.1.25 y 2.1.33: residencial, equipamiento de comercio, servicios, salud, educación, deporte…). Solo se marca «permitido» o «prohibido» cuando esos textos lo dicen sin calificativos; con «algunas actividades», «ver ordenanza» o alcohol queda «ambiguo» y se deriva a la Dirección de Obras Municipales (DOM). Confirmar siempre con la DOM de San Joaquín antes de decidir.",
+  "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRC_RM_Sur/MapServer/26",
+  "fecha": "2026-12-06"
+ },
+ "giros": [
+  {
+   "codigo": "restaurante",
+   "nombre": "Restaurante (diurno o nocturno)"
+  },
+  {
+   "codigo": "cafeteria",
+   "nombre": "Cafetería o salón de té sin patente de alcohol"
+  },
+  {
+   "codigo": "jardin_infantil",
+   "nombre": "Jardín infantil o sala cuna"
+  },
+  {
+   "codigo": "bar",
+   "nombre": "Bar, pub o cantina"
+  },
+  {
+   "codigo": "botilleria",
+   "nombre": "Botillería (depósito de bebidas alcohólicas)"
+  },
+  {
+   "codigo": "panaderia",
+   "nombre": "Panadería o pastelería"
+  },
+  {
+   "codigo": "comercio_menor",
+   "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+  },
+  {
+   "codigo": "oficina",
+   "nombre": "Oficina o agencia (servicios profesionales)"
+  },
+  {
+   "codigo": "servicios_personales",
+   "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+  },
+  {
+   "codigo": "centro_medico",
+   "nombre": "Centro médico, dental o de estética"
+  },
+  {
+   "codigo": "veterinaria",
+   "nombre": "Consulta o clínica veterinaria"
+  },
+  {
+   "codigo": "gimnasio",
+   "nombre": "Gimnasio"
+  }
+ ],
+ "zonas": [
+  {
+   "codigo": "AV",
+   "nombre": "Plazas y Parques Existentes",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a plazas, parques y áreas verdes públicas, en su calidad de bienes nacionales de uso público existentes, las que se rigen por lo dispuesto en la OGUC para el tipo de uso Espacio Público». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AV"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a plazas, parques y áreas verdes públicas, en su calidad de bienes nacionales de uso público existentes, las que se rigen por lo dispuesto en la OGUC para el tipo de uso Espacio Público». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AV"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Corresponden a plazas, parques y áreas verdes públicas, en su calidad de bienes nacionales de uso público existentes, las que se rigen por lo dispuesto en la OGUC para el tipo de uso Espacio Público». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AV"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a plazas, parques y áreas verdes públicas, en su calidad de bienes nacionales de uso público existentes, las que se rigen por lo dispuesto en la OGUC para el tipo de uso Espacio Público». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AV"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a plazas, parques y áreas verdes públicas, en su calidad de bienes nacionales de uso público existentes, las que se rigen por lo dispuesto en la OGUC para el tipo de uso Espacio Público». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AV"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a plazas, parques y áreas verdes públicas, en su calidad de bienes nacionales de uso público existentes, las que se rigen por lo dispuesto en la OGUC para el tipo de uso Espacio Público». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AV"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a plazas, parques y áreas verdes públicas, en su calidad de bienes nacionales de uso público existentes, las que se rigen por lo dispuesto en la OGUC para el tipo de uso Espacio Público». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AV"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a plazas, parques y áreas verdes públicas, en su calidad de bienes nacionales de uso público existentes, las que se rigen por lo dispuesto en la OGUC para el tipo de uso Espacio Público». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AV"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a plazas, parques y áreas verdes públicas, en su calidad de bienes nacionales de uso público existentes, las que se rigen por lo dispuesto en la OGUC para el tipo de uso Espacio Público». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AV"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a plazas, parques y áreas verdes públicas, en su calidad de bienes nacionales de uso público existentes, las que se rigen por lo dispuesto en la OGUC para el tipo de uso Espacio Público». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AV"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a plazas, parques y áreas verdes públicas, en su calidad de bienes nacionales de uso público existentes, las que se rigen por lo dispuesto en la OGUC para el tipo de uso Espacio Público». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AV"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a plazas, parques y áreas verdes públicas, en su calidad de bienes nacionales de uso público existentes, las que se rigen por lo dispuesto en la OGUC para el tipo de uso Espacio Público». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AV"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU5",
+   "nombre": "Zona Residencial Mixta de Densidad Media-Baja",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU5"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU5"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU5"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU5"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU5"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU5"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU5"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU5"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU5"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU5"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU5"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU5"
+    }
+   ]
+  },
+  {
+   "codigo": "AVI (2)",
+   "nombre": "Parques Intercomunales 2",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes, que fueron incorporadas al Sistema Metropolitano de Áreas Verdes y Recreación, de acuerdo al artículo 5.2.3.5 d…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (2)"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes, que fueron incorporadas al Sistema Metropolitano de Áreas Verdes y Recreación, de acuerdo al artículo 5.2.3.5 d…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (2)"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes, que fueron incorporadas al Sistema Metropolitano de Áreas Verdes y Recreación, de acuerdo al artículo 5.2.3.5 d…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (2)"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes, que fueron incorporadas al Sistema Metropolitano de Áreas Verdes y Recreación, de acuerdo al artículo 5.2.3.5 d…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (2)"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes, que fueron incorporadas al Sistema Metropolitano de Áreas Verdes y Recreación, de acuerdo al artículo 5.2.3.5 d…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (2)"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes, que fueron incorporadas al Sistema Metropolitano de Áreas Verdes y Recreación, de acuerdo al artículo 5.2.3.5 d…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (2)"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes, que fueron incorporadas al Sistema Metropolitano de Áreas Verdes y Recreación, de acuerdo al artículo 5.2.3.5 d…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (2)"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes, que fueron incorporadas al Sistema Metropolitano de Áreas Verdes y Recreación, de acuerdo al artículo 5.2.3.5 d…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (2)"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes, que fueron incorporadas al Sistema Metropolitano de Áreas Verdes y Recreación, de acuerdo al artículo 5.2.3.5 d…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (2)"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes, que fueron incorporadas al Sistema Metropolitano de Áreas Verdes y Recreación, de acuerdo al artículo 5.2.3.5 d…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (2)"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes, que fueron incorporadas al Sistema Metropolitano de Áreas Verdes y Recreación, de acuerdo al artículo 5.2.3.5 d…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (2)"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes, que fueron incorporadas al Sistema Metropolitano de Áreas Verdes y Recreación, de acuerdo al artículo 5.2.3.5 d…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (2)"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU2a",
+   "nombre": "Zona Residencial de Densidad Baja A",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; talleres, almacenaje y bodegaje calificados como inofen…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2a"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; talleres, almacenaje y bodegaje calificados como inofen…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2a"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; talleres, almacenaje y bodegaje calificados como inofen…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2a"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; talleres, almacenaje y bodegaje calificados como inofen…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2a"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; talleres, almacenaje y bodegaje calificados como inofen…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2a"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; talleres, almacenaje y bodegaje calificados como inofen…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2a"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; talleres, almacenaje y bodegaje calificados como inofen…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2a"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; talleres, almacenaje y bodegaje calificados como inofen…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2a"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; talleres, almacenaje y bodegaje calificados como inofen…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2a"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; talleres, almacenaje y bodegaje calificados como inofen…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2a"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; talleres, almacenaje y bodegaje calificados como inofen…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2a"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; talleres, almacenaje y bodegaje calificados como inofen…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2a"
+    }
+   ]
+  },
+  {
+   "codigo": "ZAPP",
+   "nombre": "Zona de Actividades Productivas Preferentes",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas: industria, talleres, almacenamiento y bodegaje calificados como inofensivas; Infraestructura: transporte; Espacio Púb…» Prohibidos: «Residencial: vivienda (excepto la vivienda necesaria para complementar actividades permitidas conforme a la OGUC, hospedaje, hogares de acogida; Equipamiento: educación (algunas actividades), salud (…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPP"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas: industria, talleres, almacenamiento y bodegaje calificados como inofensivas; Infraestructura: transporte; Espacio Púb…» Prohibidos: «Residencial: vivienda (excepto la vivienda necesaria para complementar actividades permitidas conforme a la OGUC, hospedaje, hogares de acogida; Equipamiento: educación (algunas actividades), salud (…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPP"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas: industria, talleres, almacenamiento y bodegaje calificados como inofensivas; Infraestructura: transporte; Espacio Púb…» Prohibidos: «Residencial: vivienda (excepto la vivienda necesaria para complementar actividades permitidas conforme a la OGUC, hospedaje, hogares de acogida; Equipamiento: educación (algunas actividades), salud (…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPP"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas: industria, talleres, almacenamiento y bodegaje calificados como inofensivas; Infraestructura: transporte; Espacio Púb…» Prohibidos: «Residencial: vivienda (excepto la vivienda necesaria para complementar actividades permitidas conforme a la OGUC, hospedaje, hogares de acogida; Equipamiento: educación (algunas actividades), salud (…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPP"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas: industria, talleres, almacenamiento y bodegaje calificados como inofensivas; Infraestructura: transporte; Espacio Púb…» Prohibidos: «Residencial: vivienda (excepto la vivienda necesaria para complementar actividades permitidas conforme a la OGUC, hospedaje, hogares de acogida; Equipamiento: educación (algunas actividades), salud (…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPP"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas: industria, talleres, almacenamiento y bodegaje calificados como inofensivas; Infraestructura: transporte; Espacio Púb…» Prohibidos: «Residencial: vivienda (excepto la vivienda necesaria para complementar actividades permitidas conforme a la OGUC, hospedaje, hogares de acogida; Equipamiento: educación (algunas actividades), salud (…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPP"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas: industria, talleres, almacenamiento y bodegaje calificados como inofensivas; Infraestructura: transporte; Espacio Púb…» Prohibidos: «Residencial: vivienda (excepto la vivienda necesaria para complementar actividades permitidas conforme a la OGUC, hospedaje, hogares de acogida; Equipamiento: educación (algunas actividades), salud (…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPP"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas: industria, talleres, almacenamiento y bodegaje calificados como inofensivas; Infraestructura: transporte; Espacio Púb…» Prohibidos: «Residencial: vivienda (excepto la vivienda necesaria para complementar actividades permitidas conforme a la OGUC, hospedaje, hogares de acogida; Equipamiento: educación (algunas actividades), salud (…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPP"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas: industria, talleres, almacenamiento y bodegaje calificados como inofensivas; Infraestructura: transporte; Espacio Púb…» Prohibidos: «Residencial: vivienda (excepto la vivienda necesaria para complementar actividades permitidas conforme a la OGUC, hospedaje, hogares de acogida; Equipamiento: educación (algunas actividades), salud (…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPP"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas: industria, talleres, almacenamiento y bodegaje calificados como inofensivas; Infraestructura: transporte; Espacio Púb…» Prohibidos: «Residencial: vivienda (excepto la vivienda necesaria para complementar actividades permitidas conforme a la OGUC, hospedaje, hogares de acogida; Equipamiento: educación (algunas actividades), salud (…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPP"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas: industria, talleres, almacenamiento y bodegaje calificados como inofensivas; Infraestructura: transporte; Espacio Púb…» Prohibidos: «Residencial: vivienda (excepto la vivienda necesaria para complementar actividades permitidas conforme a la OGUC, hospedaje, hogares de acogida; Equipamiento: educación (algunas actividades), salud (…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPP"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas: industria, talleres, almacenamiento y bodegaje calificados como inofensivas; Infraestructura: transporte; Espacio Púb…» Prohibidos: «Residencial: vivienda (excepto la vivienda necesaria para complementar actividades permitidas conforme a la OGUC, hospedaje, hogares de acogida; Equipamiento: educación (algunas actividades), salud (…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPP"
+    }
+   ]
+  },
+  {
+   "codigo": "ZAV",
+   "nombre": "Zona de Áreas Verdes",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas, destinadas al uso de suelo de área verde, y regidas en conformidad a lo establecido la OGUC para el tipo de uso Área Verde». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAV"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas, destinadas al uso de suelo de área verde, y regidas en conformidad a lo establecido la OGUC para el tipo de uso Área Verde». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAV"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas, destinadas al uso de suelo de área verde, y regidas en conformidad a lo establecido la OGUC para el tipo de uso Área Verde». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAV"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas, destinadas al uso de suelo de área verde, y regidas en conformidad a lo establecido la OGUC para el tipo de uso Área Verde». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAV"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas, destinadas al uso de suelo de área verde, y regidas en conformidad a lo establecido la OGUC para el tipo de uso Área Verde». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAV"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas, destinadas al uso de suelo de área verde, y regidas en conformidad a lo establecido la OGUC para el tipo de uso Área Verde». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAV"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas, destinadas al uso de suelo de área verde, y regidas en conformidad a lo establecido la OGUC para el tipo de uso Área Verde». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAV"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas, destinadas al uso de suelo de área verde, y regidas en conformidad a lo establecido la OGUC para el tipo de uso Área Verde». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAV"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas, destinadas al uso de suelo de área verde, y regidas en conformidad a lo establecido la OGUC para el tipo de uso Área Verde». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAV"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas, destinadas al uso de suelo de área verde, y regidas en conformidad a lo establecido la OGUC para el tipo de uso Área Verde». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAV"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas, destinadas al uso de suelo de área verde, y regidas en conformidad a lo establecido la OGUC para el tipo de uso Área Verde». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAV"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas, destinadas al uso de suelo de área verde, y regidas en conformidad a lo establecido la OGUC para el tipo de uso Área Verde». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAV"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU12",
+   "nombre": "Zona Residencial Mixta de Densidad Alta",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio, deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades),…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU12"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio, deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades),…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU12"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio, deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades),…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU12"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio, deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades),…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU12"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio, deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades),…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU12"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio, deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades),…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU12"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio, deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades),…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU12"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio, deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades),…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU12"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio, deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades),…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU12"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio, deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades),…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU12"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio, deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades),…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU12"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio, deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades),…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU12"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU6",
+   "nombre": "Zona Residencial Mixta de Densidad Media",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU6"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU6"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU6"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU6"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU6"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU6"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU6"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU6"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU6"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU6"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU6"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU6"
+    }
+   ]
+  },
+  {
+   "codigo": "ZE",
+   "nombre": "zona de Equipamiento Exclusivo",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: científico, educación, salud, esparcimiento, culto y cultura, social y seguridad; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZE"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: científico, educación, salud, esparcimiento, culto y cultura, social y seguridad; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZE"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: científico, educación, salud, esparcimiento, culto y cultura, social y seguridad; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZE"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, educación, salud, esparcimiento, culto y cultura, social y seguridad; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZE"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, educación, salud, esparcimiento, culto y cultura, social y seguridad; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZE"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: científico, educación, salud, esparcimiento, culto y cultura, social y seguridad; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZE"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: científico, educación, salud, esparcimiento, culto y cultura, social y seguridad; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZE"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: científico, educación, salud, esparcimiento, culto y cultura, social y seguridad; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZE"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: científico, educación, salud, esparcimiento, culto y cultura, social y seguridad; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZE"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, educación, salud, esparcimiento, culto y cultura, social y seguridad; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZE"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, educación, salud, esparcimiento, culto y cultura, social y seguridad; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZE"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, educación, salud, esparcimiento, culto y cultura, social y seguridad; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZE"
+    }
+   ]
+  },
+  {
+   "codigo": "AVP",
+   "nombre": "Plazas y Parques Proyectados",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a los terrenos destinados a plazas y parques consultados en el Plan Regulador Comunal, que son declarados de utilidad pública de conformidad con lo establecido en el artículo 59 de la Ley General de Urbanismo y Construcciones.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVP"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a los terrenos destinados a plazas y parques consultados en el Plan Regulador Comunal, que son declarados de utilidad pública de conformidad con lo establecido en el artículo 59 de la Ley General de Urbanismo y Construcciones.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVP"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Corresponden a los terrenos destinados a plazas y parques consultados en el Plan Regulador Comunal, que son declarados de utilidad pública de conformidad con lo establecido en el artículo 59 de la Ley General de Urbanismo y Construcciones.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVP"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a los terrenos destinados a plazas y parques consultados en el Plan Regulador Comunal, que son declarados de utilidad pública de conformidad con lo establecido en el artículo 59 de la Ley General de Urbanismo y Construcciones.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVP"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a los terrenos destinados a plazas y parques consultados en el Plan Regulador Comunal, que son declarados de utilidad pública de conformidad con lo establecido en el artículo 59 de la Ley General de Urbanismo y Construcciones.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVP"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a los terrenos destinados a plazas y parques consultados en el Plan Regulador Comunal, que son declarados de utilidad pública de conformidad con lo establecido en el artículo 59 de la Ley General de Urbanismo y Construcciones.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVP"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a los terrenos destinados a plazas y parques consultados en el Plan Regulador Comunal, que son declarados de utilidad pública de conformidad con lo establecido en el artículo 59 de la Ley General de Urbanismo y Construcciones.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVP"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a los terrenos destinados a plazas y parques consultados en el Plan Regulador Comunal, que son declarados de utilidad pública de conformidad con lo establecido en el artículo 59 de la Ley General de Urbanismo y Construcciones.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVP"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a los terrenos destinados a plazas y parques consultados en el Plan Regulador Comunal, que son declarados de utilidad pública de conformidad con lo establecido en el artículo 59 de la Ley General de Urbanismo y Construcciones.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVP"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a los terrenos destinados a plazas y parques consultados en el Plan Regulador Comunal, que son declarados de utilidad pública de conformidad con lo establecido en el artículo 59 de la Ley General de Urbanismo y Construcciones.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVP"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a los terrenos destinados a plazas y parques consultados en el Plan Regulador Comunal, que son declarados de utilidad pública de conformidad con lo establecido en el artículo 59 de la Ley General de Urbanismo y Construcciones.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVP"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a los terrenos destinados a plazas y parques consultados en el Plan Regulador Comunal, que son declarados de utilidad pública de conformidad con lo establecido en el artículo 59 de la Ley General de Urbanismo y Construcciones.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVP"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU8",
+   "nombre": "Zona Residencial Mixta de Densidad Media-Alta",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU8"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU8"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU8"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU8"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU8"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU8"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU8"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU8"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU8"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU8"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU8"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Residencial: hospedaje (algunas actividades); Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU8"
+    }
+   ]
+  },
+  {
+   "codigo": "ZAPR",
+   "nombre": "Zona de Actividades Productivas de Reconversión",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados como ino…» Prohibidos: «Equipamiento: educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades) y social; Actividades Productivas: industrias, tallere…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPR"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados como ino…» Prohibidos: «Equipamiento: educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades) y social; Actividades Productivas: industrias, tallere…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPR"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados como ino…» Prohibidos: «Equipamiento: educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades) y social; Actividades Productivas: industrias, tallere…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPR"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados como ino…» Prohibidos: «Equipamiento: educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades) y social; Actividades Productivas: industrias, tallere…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPR"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados como ino…» Prohibidos: «Equipamiento: educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades) y social; Actividades Productivas: industrias, tallere…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPR"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados como ino…» Prohibidos: «Equipamiento: educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades) y social; Actividades Productivas: industrias, tallere…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPR"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados como ino…» Prohibidos: «Equipamiento: educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades) y social; Actividades Productivas: industrias, tallere…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPR"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados como ino…» Prohibidos: «Equipamiento: educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades) y social; Actividades Productivas: industrias, tallere…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPR"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados como ino…» Prohibidos: «Equipamiento: educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades) y social; Actividades Productivas: industrias, tallere…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPR"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados como ino…» Prohibidos: «Equipamiento: educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades) y social; Actividades Productivas: industrias, tallere…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPR"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados como ino…» Prohibidos: «Equipamiento: educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades) y social; Actividades Productivas: industrias, tallere…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPR"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados como ino…» Prohibidos: «Equipamiento: educación (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades) y social; Actividades Productivas: industrias, tallere…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZAPR"
+    }
+   ]
+  },
+  {
+   "codigo": "ZED",
+   "nombre": "Zona de Equipamiento Deportivo",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZED"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZED"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: deporte; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZED"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: deporte; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZED"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: deporte; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZED"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZED"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZED"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZED"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZED"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZED"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZED"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: deporte; Áreas Verdes; Espacio Público» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZED"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU2b",
+   "nombre": "Zona Residencial de Densidad Baja B",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; almacenaje y bodegaje calificados como inofensivos; Esp…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2b"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; almacenaje y bodegaje calificados como inofensivos; Esp…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2b"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; almacenaje y bodegaje calificados como inofensivos; Esp…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2b"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; almacenaje y bodegaje calificados como inofensivos; Esp…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2b"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; almacenaje y bodegaje calificados como inofensivos; Esp…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2b"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; almacenaje y bodegaje calificados como inofensivos; Esp…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2b"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; almacenaje y bodegaje calificados como inofensivos; Esp…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2b"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; almacenaje y bodegaje calificados como inofensivos; Esp…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2b"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; almacenaje y bodegaje calificados como inofensivos; Esp…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2b"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; almacenaje y bodegaje calificados como inofensivos; Esp…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2b"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; almacenaje y bodegaje calificados como inofensivos; Esp…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2b"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; almacenaje y bodegaje calificados como inofensivos; Esp…» Prohibidos: «Equipamiento: comercio (algunas actividades), culto y cultura (algunas actividades), deporte (algunas actividades), educación (algunas actividades), esparcimiento (algunas actividades), salud (alguna…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU2b"
+    }
+   ]
+  },
+  {
+   "codigo": "AVI (1)",
+   "nombre": "Parques Intercomunales 1",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes de uso público, y regidas en conformidad a lo dispuesto en el artículo 59 de la Ley General de Urbanismo y Const…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (1)"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes de uso público, y regidas en conformidad a lo dispuesto en el artículo 59 de la Ley General de Urbanismo y Const…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (1)"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes de uso público, y regidas en conformidad a lo dispuesto en el artículo 59 de la Ley General de Urbanismo y Const…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (1)"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes de uso público, y regidas en conformidad a lo dispuesto en el artículo 59 de la Ley General de Urbanismo y Const…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (1)"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes de uso público, y regidas en conformidad a lo dispuesto en el artículo 59 de la Ley General de Urbanismo y Const…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (1)"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes de uso público, y regidas en conformidad a lo dispuesto en el artículo 59 de la Ley General de Urbanismo y Const…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (1)"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes de uso público, y regidas en conformidad a lo dispuesto en el artículo 59 de la Ley General de Urbanismo y Const…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (1)"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes de uso público, y regidas en conformidad a lo dispuesto en el artículo 59 de la Ley General de Urbanismo y Const…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (1)"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes de uso público, y regidas en conformidad a lo dispuesto en el artículo 59 de la Ley General de Urbanismo y Const…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (1)"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes de uso público, y regidas en conformidad a lo dispuesto en el artículo 59 de la Ley General de Urbanismo y Const…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (1)"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes de uso público, y regidas en conformidad a lo dispuesto en el artículo 59 de la Ley General de Urbanismo y Const…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (1)"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Corresponden a las áreas planificadas por el Plan Regulador Metropolitano de Santiago según lo señalado en su ordenanza, destinadas a áreas verdes de uso público, y regidas en conformidad a lo dispuesto en el artículo 59 de la Ley General de Urbanismo y Const…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona AVI (1)"
+    }
+   ]
+  },
+  {
+   "codigo": "ZI",
+   "nombre": "Zona de Infraestructura Energética",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura: energética» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZI"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura: energética» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZI"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Infraestructura: energética» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZI"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Infraestructura: energética» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZI"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Infraestructura: energética» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZI"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura: energética» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZI"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura: energética» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZI"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura: energética» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZI"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura: energética» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZI"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura: energética» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZI"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura: energética» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZI"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura: energética» Prohibidos: «Todos los mencionados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZI"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU4",
+   "nombre": "Zona Residencial Mixta de Densidad Baja",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU4"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU4"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU4"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU4"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU4"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU4"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU4"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU4"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU4"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU4"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU4"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; Actividades Productivas; industria, talleres, almacenaje y bodegaje calificados …» Prohibidos: «Equipamiento: comercio (algunas actividades), deporte (algunas actividades), esparcimiento (algunas actividades), salud (algunas actividades), seguridad (algunas actividades); Actividades Productivas…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Joaquín (MINVU), zona ZU4"
+    }
+   ]
+  }
+ ]
+}

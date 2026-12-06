@@ -1,0 +1,86 @@
+{
+  "comuna": "La Cisterna",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/EB",
+      "nombre": "Metro El Bosque",
+      "tipo": "metro",
+      "lat": -33.54642,
+      "lng": -70.66699,
+      "alias": [
+        "metro el bosque",
+        "estacion el bosque",
+        "estacion de metro el bosque",
+        "estacion del metro el bosque"
+      ],
+      "comuna": "la-cisterna",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/EP",
+      "nombre": "Metro El Parrón",
+      "tipo": "metro",
+      "lat": -33.52643,
+      "lng": -70.661392,
+      "alias": [
+        "metro el parron",
+        "estacion el parron",
+        "estacion de metro el parron",
+        "estacion del metro el parron"
+      ],
+      "comuna": "la-cisterna",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/LC-LCI",
+      "nombre": "Metro La Cisterna",
+      "tipo": "metro",
+      "lat": -33.537626,
+      "lng": -70.664509,
+      "alias": [
+        "metro la cisterna",
+        "estacion la cisterna",
+        "estacion de metro la cisterna",
+        "estacion del metro la cisterna"
+      ],
+      "comuna": "la-cisterna",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/LO",
+      "nombre": "Metro Lo Ovalle",
+      "tipo": "metro",
+      "lat": -33.51729,
+      "lng": -70.658853,
+      "alias": [
+        "metro lo ovalle",
+        "estacion lo ovalle",
+        "estacion de metro lo ovalle",
+        "estacion del metro lo ovalle"
+      ],
+      "comuna": "la-cisterna",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "comuna": "Quilicura",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/FER",
+      "nombre": "Metro Ferrocarril",
+      "tipo": "metro",
+      "lat": -33.36515,
+      "lng": -70.70593,
+      "alias": [
+        "metro ferrocarril",
+        "estacion ferrocarril",
+        "estacion de metro ferrocarril",
+        "estacion del metro ferrocarril"
+      ],
+      "comuna": "quilicura",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/LCR",
+      "nombre": "Metro Lo Cruzat",
+      "tipo": "metro",
+      "lat": -33.366443,
+      "lng": -70.720481,
+      "alias": [
+        "metro lo cruzat",
+        "estacion lo cruzat",
+        "estacion de metro lo cruzat",
+        "estacion del metro lo cruzat"
+      ],
+      "comuna": "quilicura",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/PQU",
+      "nombre": "Metro Plaza Quilicura",
+      "tipo": "metro",
+      "lat": -33.365694,
+      "lng": -70.72939,
+      "alias": [
+        "metro plaza quilicura",
+        "estacion plaza quilicura",
+        "estacion de metro plaza quilicura",
+        "estacion del metro plaza quilicura"
+      ],
+      "comuna": "quilicura",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

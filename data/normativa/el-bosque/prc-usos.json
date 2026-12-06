@@ -1,0 +1,1623 @@
+{
+ "version": 1,
+ "comuna": "El Bosque",
+ "datoDeEjemplo": true,
+ "fuente": {
+  "nombre": "MINVU, IDE: capa de zonas del PRC de El Bosque (PRC_El_Bosque), campos de usos permitidos y prohibidos",
+  "detalle": "NORMATIVA INFERIDA: no se leyó la ordenanza local. Se clasificaron con reglas de código los textos de usos de suelo permitidos y prohibidos que el MINVU publica por zona (tipos de uso de la OGUC art. 2.1.25 y 2.1.33: residencial, equipamiento de comercio, servicios, salud, educación, deporte…). Solo se marca «permitido» o «prohibido» cuando esos textos lo dicen sin calificativos; con «algunas actividades», «ver ordenanza» o alcohol queda «ambiguo» y se deriva a la Dirección de Obras Municipales (DOM). Confirmar siempre con la DOM de El Bosque antes de decidir.",
+  "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRC_RM_Sur/MapServer/2",
+  "fecha": "2026-12-06"
+ },
+ "giros": [
+  {
+   "codigo": "restaurante",
+   "nombre": "Restaurante (diurno o nocturno)"
+  },
+  {
+   "codigo": "cafeteria",
+   "nombre": "Cafetería o salón de té sin patente de alcohol"
+  },
+  {
+   "codigo": "jardin_infantil",
+   "nombre": "Jardín infantil o sala cuna"
+  },
+  {
+   "codigo": "bar",
+   "nombre": "Bar, pub o cantina"
+  },
+  {
+   "codigo": "botilleria",
+   "nombre": "Botillería (depósito de bebidas alcohólicas)"
+  },
+  {
+   "codigo": "panaderia",
+   "nombre": "Panadería o pastelería"
+  },
+  {
+   "codigo": "comercio_menor",
+   "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+  },
+  {
+   "codigo": "oficina",
+   "nombre": "Oficina o agencia (servicios profesionales)"
+  },
+  {
+   "codigo": "servicios_personales",
+   "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+  },
+  {
+   "codigo": "centro_medico",
+   "nombre": "Centro médico, dental o de estética"
+  },
+  {
+   "codigo": "veterinaria",
+   "nombre": "Consulta o clínica veterinaria"
+  },
+  {
+   "codigo": "gimnasio",
+   "nombre": "Gimnasio"
+  }
+ ],
+ "zonas": [
+  {
+   "codigo": "HC",
+   "nombre": "ZONA HC",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona HC"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona HC"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona HC"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona HC"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona HC"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona HC"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona HC"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona HC"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona HC"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona HC"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona HC"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona HC"
+    }
+   ]
+  },
+  {
+   "codigo": "H",
+   "nombre": "Zona H",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona H"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona H"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona H"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona H"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona H"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona H"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona H"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona H"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona H"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona H"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona H"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona H"
+    }
+   ]
+  },
+  {
+   "codigo": "RC",
+   "nombre": "Zona RC",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona RC"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona RC"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona RC"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona RC"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona RC"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona RC"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona RC"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona RC"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona RC"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona RC"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona RC"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona RC"
+    }
+   ]
+  },
+  {
+   "codigo": "R",
+   "nombre": "Zona R",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona R"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona R"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona R"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona R"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona R"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona R"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona R"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona R"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona R"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona R"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona R"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres inofensivos.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona R"
+    }
+   ]
+  },
+  {
+   "codigo": "2C",
+   "nombre": "Zona 2C",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva: talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2C"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva: talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2C"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva: talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2C"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva: talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2C"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva: talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2C"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva: talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2C"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva: talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2C"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva: talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2C"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva: talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2C"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva: talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2C"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva: talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2C"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva: talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2C"
+    }
+   ]
+  },
+  {
+   "codigo": "1C",
+   "nombre": "Zona 1C",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres e industrias inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1C"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres e industrias inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1C"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres e industrias inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1C"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres e industrias inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1C"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres e industrias inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1C"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres e industrias inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1C"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres e industrias inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1C"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres e industrias inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1C"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres e industrias inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1C"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres e industrias inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1C"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres e industrias inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1C"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividades productivas: talleres e industrias inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1C"
+    }
+   ]
+  },
+  {
+   "codigo": "1",
+   "nombre": "1 Sector 1 Área Residencial",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 1"
+    }
+   ]
+  },
+  {
+   "codigo": "2",
+   "nombre": "2 Sector 2 Área Residencial",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 2"
+    }
+   ]
+  },
+  {
+   "codigo": "LMC",
+   "nombre": "Zona LMC",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LMC"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LMC"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LMC"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LMC"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LMC"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LMC"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LMC"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LMC"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LMC"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LMC"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LMC"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LMC"
+    }
+   ]
+  },
+  {
+   "codigo": "3AMIRC",
+   "nombre": "Zona 3AMIRC",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIRC"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIRC"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIRC"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIRC"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIRC"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIRC"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIRC"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIRC"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIRC"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIRC"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIRC"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIRC"
+    }
+   ]
+  },
+  {
+   "codigo": "3AMIR",
+   "nombre": "3AMIR Sector 3 Área Mixta Industrial Residencial",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad peroductiva como talleres e industria y/o bodega inofensiva .» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR"
+    }
+   ]
+  },
+  {
+   "codigo": "3AR/ a",
+   "nombre": "Zona 3AR/ a Área de Resguardo de Infraestructura Metropolitana (Aeródromo)",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR/ a"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR/ a"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR/ a"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR/ a"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR/ a"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR/ a"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR/ a"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR/ a"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR/ a"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR/ a"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR/ a"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR/ a"
+    }
+   ]
+  },
+  {
+   "codigo": "3ARC",
+   "nombre": "Zona 3ARC",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3ARC"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3ARC"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3ARC"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3ARC"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3ARC"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3ARC"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3ARC"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3ARC"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3ARC"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3ARC"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3ARC"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva. Talleres e industria inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3ARC"
+    }
+   ]
+  },
+  {
+   "codigo": "C",
+   "nombre": "Zona C",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda;, equipamiento; áreas verdes; actividades productivas: talleres artesanales e industrias y/o bodegas inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona C"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda;, equipamiento; áreas verdes; actividades productivas: talleres artesanales e industrias y/o bodegas inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona C"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda;, equipamiento; áreas verdes; actividades productivas: talleres artesanales e industrias y/o bodegas inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona C"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda;, equipamiento; áreas verdes; actividades productivas: talleres artesanales e industrias y/o bodegas inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona C"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda;, equipamiento; áreas verdes; actividades productivas: talleres artesanales e industrias y/o bodegas inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona C"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda;, equipamiento; áreas verdes; actividades productivas: talleres artesanales e industrias y/o bodegas inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona C"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda;, equipamiento; áreas verdes; actividades productivas: talleres artesanales e industrias y/o bodegas inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona C"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda;, equipamiento; áreas verdes; actividades productivas: talleres artesanales e industrias y/o bodegas inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona C"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda;, equipamiento; áreas verdes; actividades productivas: talleres artesanales e industrias y/o bodegas inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona C"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda;, equipamiento; áreas verdes; actividades productivas: talleres artesanales e industrias y/o bodegas inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona C"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda;, equipamiento; áreas verdes; actividades productivas: talleres artesanales e industrias y/o bodegas inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona C"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda;, equipamiento; áreas verdes; actividades productivas: talleres artesanales e industrias y/o bodegas inofensivas.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona C"
+    }
+   ]
+  },
+  {
+   "codigo": "3AR",
+   "nombre": "Zona 3AR",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AR"
+    }
+   ]
+  },
+  {
+   "codigo": "3AMIR/ a",
+   "nombre": "3AMIR/ a Área de Resguardo de Infraestructura Metropolitana (Aeródromo)",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; equipameinto; actividad productiva inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR/ a"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; equipameinto; actividad productiva inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR/ a"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipameinto; actividad productiva inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR/ a"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Residencial; equipameinto; actividad productiva inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR/ a"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Residencial; equipameinto; actividad productiva inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR/ a"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; equipameinto; actividad productiva inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR/ a"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; equipameinto; actividad productiva inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR/ a"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; equipameinto; actividad productiva inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR/ a"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; equipameinto; actividad productiva inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR/ a"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; equipameinto; actividad productiva inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR/ a"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; equipameinto; actividad productiva inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR/ a"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; equipameinto; actividad productiva inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 3AMIR/ a"
+    }
+   ]
+  },
+  {
+   "codigo": "f",
+   "nombre": "f Área de Resguardo de Infraestructura Metropolitana de Transición",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura de transporte.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona f"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura de transporte.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona f"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Infraestructura de transporte.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona f"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Infraestructura de transporte.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona f"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Infraestructura de transporte.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona f"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura de transporte.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona f"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura de transporte.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona f"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura de transporte.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona f"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura de transporte.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona f"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura de transporte.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona f"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura de transporte.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona f"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Infraestructura de transporte.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona f"
+    }
+   ]
+  },
+  {
+   "codigo": "a",
+   "nombre": "a Área de Resguardo de Infraestructura Metropolitana (Aeródromo)",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Riesgo, según el PRMS.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona a"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Riesgo, según el PRMS.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona a"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Riesgo, según el PRMS.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona a"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Riesgo, según el PRMS.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona a"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Riesgo, según el PRMS.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona a"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Riesgo, según el PRMS.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona a"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Riesgo, según el PRMS.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona a"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Riesgo, según el PRMS.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona a"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Riesgo, según el PRMS.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona a"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Riesgo, según el PRMS.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona a"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Riesgo, según el PRMS.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona a"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Riesgo, según el PRMS.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona a"
+    }
+   ]
+  },
+  {
+   "codigo": "LM",
+   "nombre": "Zona SECCIONAL LO MORENO",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LM"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LM"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LM"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LM"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LM"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LM"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LM"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LM"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LM"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LM"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LM"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona LM"
+    }
+   ]
+  },
+  {
+   "codigo": "4AI",
+   "nombre": "4AI Área Industrial y Sector 4",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividad productiva molesta e inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 4AI"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividad productiva molesta e inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 4AI"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Actividad productiva molesta e inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 4AI"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Actividad productiva molesta e inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 4AI"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Actividad productiva molesta e inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 4AI"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividad productiva molesta e inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 4AI"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividad productiva molesta e inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 4AI"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividad productiva molesta e inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 4AI"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividad productiva molesta e inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 4AI"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividad productiva molesta e inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 4AI"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividad productiva molesta e inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 4AI"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividad productiva molesta e inofensiva.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC El Bosque (MINVU), zona 4AI"
+    }
+   ]
+  }
+ ]
+}

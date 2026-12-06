@@ -1,0 +1,1311 @@
+{
+ "version": 1,
+ "comuna": "San Miguel",
+ "datoDeEjemplo": true,
+ "fuente": {
+  "nombre": "MINVU, IDE: capa de zonas del PRC de San Miguel (PRC_San_Miguel), campos de usos permitidos y prohibidos",
+  "detalle": "NORMATIVA INFERIDA: no se leyó la ordenanza local. Se clasificaron con reglas de código los textos de usos de suelo permitidos y prohibidos que el MINVU publica por zona (tipos de uso de la OGUC art. 2.1.25 y 2.1.33: residencial, equipamiento de comercio, servicios, salud, educación, deporte…). Solo se marca «permitido» o «prohibido» cuando esos textos lo dicen sin calificativos; con «algunas actividades», «ver ordenanza» o alcohol queda «ambiguo» y se deriva a la Dirección de Obras Municipales (DOM). Confirmar siempre con la DOM de San Miguel antes de decidir.",
+  "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRC_RM_Sur/MapServer/23",
+  "fecha": "2026-12-06"
+ },
+ "giros": [
+  {
+   "codigo": "restaurante",
+   "nombre": "Restaurante (diurno o nocturno)"
+  },
+  {
+   "codigo": "cafeteria",
+   "nombre": "Cafetería o salón de té sin patente de alcohol"
+  },
+  {
+   "codigo": "jardin_infantil",
+   "nombre": "Jardín infantil o sala cuna"
+  },
+  {
+   "codigo": "bar",
+   "nombre": "Bar, pub o cantina"
+  },
+  {
+   "codigo": "botilleria",
+   "nombre": "Botillería (depósito de bebidas alcohólicas)"
+  },
+  {
+   "codigo": "panaderia",
+   "nombre": "Panadería o pastelería"
+  },
+  {
+   "codigo": "comercio_menor",
+   "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+  },
+  {
+   "codigo": "oficina",
+   "nombre": "Oficina o agencia (servicios profesionales)"
+  },
+  {
+   "codigo": "servicios_personales",
+   "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+  },
+  {
+   "codigo": "centro_medico",
+   "nombre": "Centro médico, dental o de estética"
+  },
+  {
+   "codigo": "veterinaria",
+   "nombre": "Consulta o clínica veterinaria"
+  },
+  {
+   "codigo": "gimnasio",
+   "nombre": "Gimnasio"
+  }
+ ],
+ "zonas": [
+  {
+   "codigo": "Z-6",
+   "nombre": "Z-6 Mixto en altura",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-6"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-6"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-6"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-6"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-6"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-6"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-6"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-6"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-6"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-6"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-6"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-6"
+    }
+   ]
+  },
+  {
+   "codigo": "AM1",
+   "nombre": "AM1 Área verde metropolitana",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo de uso; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de transporte y san…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AM1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo de uso; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de transporte y san…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AM1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo de uso; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de transporte y san…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AM1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo de uso; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de transporte y san…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AM1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo de uso; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de transporte y san…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AM1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo de uso; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de transporte y san…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AM1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo de uso; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de transporte y san…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AM1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo de uso; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de transporte y san…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AM1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo de uso; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de transporte y san…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AM1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo de uso; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de transporte y san…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AM1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo de uso; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de transporte y san…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AM1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo de uso; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de transporte y san…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AM1"
+    }
+   ]
+  },
+  {
+   "codigo": "AC1",
+   "nombre": "AC1 Área verde comunal",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social, infraestructura de transporte y sanitaria. Mayor detalle en …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social, infraestructura de transporte y sanitaria. Mayor detalle en …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social, infraestructura de transporte y sanitaria. Mayor detalle en …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social, infraestructura de transporte y sanitaria. Mayor detalle en …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social, infraestructura de transporte y sanitaria. Mayor detalle en …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social, infraestructura de transporte y sanitaria. Mayor detalle en …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social, infraestructura de transporte y sanitaria. Mayor detalle en …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social, infraestructura de transporte y sanitaria. Mayor detalle en …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social, infraestructura de transporte y sanitaria. Mayor detalle en …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social, infraestructura de transporte y sanitaria. Mayor detalle en …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social, infraestructura de transporte y sanitaria. Mayor detalle en …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social, infraestructura de transporte y sanitaria. Mayor detalle en …». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC1"
+    }
+   ]
+  },
+  {
+   "codigo": "Z-5",
+   "nombre": "Z-5 Mixto",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-5"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-5"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-5"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-5"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-5"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-5"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-5"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-5"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-5"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-5"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-5"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Talleres, industria inofensiva; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenan» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-5"
+    }
+   ]
+  },
+  {
+   "codigo": "Z-3",
+   "nombre": "Z-3 Residencial baja altura",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-3"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-3"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-3"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-3"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-3"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-3"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-3"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-3"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-3"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-3"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-3"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-3"
+    }
+   ]
+  },
+  {
+   "codigo": "Z-1",
+   "nombre": "Z-1 Preferente Comercio y servicios",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-1"
+    }
+   ]
+  },
+  {
+   "codigo": "EM1",
+   "nombre": "EM1 Equipamiento metropolitana",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de deporte, servicios, esparcimiento, comercio, social; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial vivienda unifamiliar, colectiva; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de t…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EM1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de deporte, servicios, esparcimiento, comercio, social; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial vivienda unifamiliar, colectiva; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de t…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EM1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento de deporte, servicios, esparcimiento, comercio, social; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial vivienda unifamiliar, colectiva; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de t…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EM1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento de deporte, servicios, esparcimiento, comercio, social; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial vivienda unifamiliar, colectiva; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de t…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EM1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento de deporte, servicios, esparcimiento, comercio, social; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial vivienda unifamiliar, colectiva; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de t…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EM1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de deporte, servicios, esparcimiento, comercio, social; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial vivienda unifamiliar, colectiva; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de t…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EM1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de deporte, servicios, esparcimiento, comercio, social; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial vivienda unifamiliar, colectiva; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de t…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EM1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de deporte, servicios, esparcimiento, comercio, social; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial vivienda unifamiliar, colectiva; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de t…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EM1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de deporte, servicios, esparcimiento, comercio, social; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial vivienda unifamiliar, colectiva; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de t…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EM1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de deporte, servicios, esparcimiento, comercio, social; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial vivienda unifamiliar, colectiva; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de t…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EM1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de deporte, servicios, esparcimiento, comercio, social; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial vivienda unifamiliar, colectiva; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de t…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EM1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento de deporte, servicios, esparcimiento, comercio, social; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial vivienda unifamiliar, colectiva; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud; todo tipo de actividad productiva; infraestructura de t…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EM1"
+    }
+   ]
+  },
+  {
+   "codigo": "ES",
+   "nombre": "ES Equipamiento Regional de Salud",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda del cuidador; Equipamiento de salud, educación, culto y cultura, científico, áreas verdes. Mayor detalle en Ordenanza; Áreas verdes. Mayor detalle en Ordenanza». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ES"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda del cuidador; Equipamiento de salud, educación, culto y cultura, científico, áreas verdes. Mayor detalle en Ordenanza; Áreas verdes. Mayor detalle en Ordenanza». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ES"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda del cuidador; Equipamiento de salud, educación, culto y cultura, científico, áreas verdes. Mayor detalle en Ordenanza; Áreas verdes. Mayor detalle en Ordenanza». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ES"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda del cuidador; Equipamiento de salud, educación, culto y cultura, científico, áreas verdes. Mayor detalle en Ordenanza; Áreas verdes. Mayor detalle en Ordenanza». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ES"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda del cuidador; Equipamiento de salud, educación, culto y cultura, científico, áreas verdes. Mayor detalle en Ordenanza; Áreas verdes. Mayor detalle en Ordenanza». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ES"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda del cuidador; Equipamiento de salud, educación, culto y cultura, científico, áreas verdes. Mayor detalle en Ordenanza; Áreas verdes. Mayor detalle en Ordenanza». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ES"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda del cuidador; Equipamiento de salud, educación, culto y cultura, científico, áreas verdes. Mayor detalle en Ordenanza; Áreas verdes. Mayor detalle en Ordenanza». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ES"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda del cuidador; Equipamiento de salud, educación, culto y cultura, científico, áreas verdes. Mayor detalle en Ordenanza; Áreas verdes. Mayor detalle en Ordenanza». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ES"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda del cuidador; Equipamiento de salud, educación, culto y cultura, científico, áreas verdes. Mayor detalle en Ordenanza; Áreas verdes. Mayor detalle en Ordenanza». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ES"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador; Equipamiento de salud, educación, culto y cultura, científico, áreas verdes. Mayor detalle en Ordenanza; Áreas verdes. Mayor detalle en Ordenanza». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ES"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador; Equipamiento de salud, educación, culto y cultura, científico, áreas verdes. Mayor detalle en Ordenanza; Áreas verdes. Mayor detalle en Ordenanza». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ES"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda del cuidador; Equipamiento de salud, educación, culto y cultura, científico, áreas verdes. Mayor detalle en Ordenanza; Áreas verdes. Mayor detalle en Ordenanza». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ES"
+    }
+   ]
+  },
+  {
+   "codigo": "Z-2",
+   "nombre": "Z-2 Comercio y vivienda",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda y hospedaje; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-2"
+    }
+   ]
+  },
+  {
+   "codigo": "EC-1",
+   "nombre": "EC-1 Equipamiento comunal",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-1"
+    }
+   ]
+  },
+  {
+   "codigo": "ZCH",
+   "nombre": "ZCH Zona de Conservación Histórica",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Uso actual, equipamiento de culto y cultura, de educación.» Prohibidos: «Residencial; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, salud, deporte; todo tipo de actividad productiva; Infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZCH"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Uso actual, equipamiento de culto y cultura, de educación.» Prohibidos: «Residencial; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, salud, deporte; todo tipo de actividad productiva; Infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZCH"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Uso actual, equipamiento de culto y cultura, de educación.» Prohibidos: «Residencial; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, salud, deporte; todo tipo de actividad productiva; Infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZCH"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Uso actual, equipamiento de culto y cultura, de educación.» Prohibidos: «Residencial; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, salud, deporte; todo tipo de actividad productiva; Infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZCH"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Uso actual, equipamiento de culto y cultura, de educación.» Prohibidos: «Residencial; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, salud, deporte; todo tipo de actividad productiva; Infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZCH"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Uso actual, equipamiento de culto y cultura, de educación.» Prohibidos: «Residencial; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, salud, deporte; todo tipo de actividad productiva; Infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZCH"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Uso actual, equipamiento de culto y cultura, de educación.» Prohibidos: «Residencial; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, salud, deporte; todo tipo de actividad productiva; Infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZCH"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Uso actual, equipamiento de culto y cultura, de educación.» Prohibidos: «Residencial; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, salud, deporte; todo tipo de actividad productiva; Infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZCH"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Uso actual, equipamiento de culto y cultura, de educación.» Prohibidos: «Residencial; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, salud, deporte; todo tipo de actividad productiva; Infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZCH"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Uso actual, equipamiento de culto y cultura, de educación.» Prohibidos: «Residencial; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, salud, deporte; todo tipo de actividad productiva; Infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZCH"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Uso actual, equipamiento de culto y cultura, de educación.» Prohibidos: «Residencial; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, salud, deporte; todo tipo de actividad productiva; Infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZCH"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Uso actual, equipamiento de culto y cultura, de educación.» Prohibidos: «Residencial; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, científico, salud, deporte; todo tipo de actividad productiva; Infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZCH"
+    }
+   ]
+  },
+  {
+   "codigo": "Z-4",
+   "nombre": "Z-4 Residencial en Altura",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-4"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-4"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-4"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-4"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-4"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-4"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-4"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-4"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-4"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-4"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-4"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, vivienda; Equipamiento de comercio, servicio, culto y cultura, esparcimiento, seguridad, educación, salud, deportivo, social; Infraestructura de transporte, energética; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, establecimientos industriales inofensivos, peligrosos, insalubres o contaminantes; infraestructura de transporte y sanitaria, Mayor det…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-4"
+    }
+   ]
+  },
+  {
+   "codigo": "AC2",
+   "nombre": "AC2 Área verde comunal Proyectada",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social; todo tipo de actividad productiva; infraestructura de transp…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social; todo tipo de actividad productiva; infraestructura de transp…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social; todo tipo de actividad productiva; infraestructura de transp…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social; todo tipo de actividad productiva; infraestructura de transp…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social; todo tipo de actividad productiva; infraestructura de transp…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social; todo tipo de actividad productiva; infraestructura de transp…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social; todo tipo de actividad productiva; infraestructura de transp…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social; todo tipo de actividad productiva; infraestructura de transp…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social; todo tipo de actividad productiva; infraestructura de transp…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social; todo tipo de actividad productiva; infraestructura de transp…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social; todo tipo de actividad productiva; infraestructura de transp…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento de comercio, culto y cultura, esparcimiento, deporte; Áreas verdes. Mayor detalle en Ordenanza.» Prohibidos: «Residencial todo tipo; Equipamiento de comercio, servicios, culto y cultura, esparcimiento, seguridad, científico, salud, deporte, social; todo tipo de actividad productiva; infraestructura de transp…». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona AC2"
+    }
+   ]
+  },
+  {
+   "codigo": "Z-7",
+   "nombre": "Z-7 Industria exclusiva",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda sólo ciudador; Equipamiento de escala metropolitana, intercomunal y comunal, excepto salud, educación, cultura, esparcimiento y turismo; industria molesto o inofensivo; infraestructura de transporte; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Todos los no mencionados como permitidos. No se permite vivienda.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-7"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda sólo ciudador; Equipamiento de escala metropolitana, intercomunal y comunal, excepto salud, educación, cultura, esparcimiento y turismo; industria molesto o inofensivo; infraestructura de transporte; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Todos los no mencionados como permitidos. No se permite vivienda.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-7"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda sólo ciudador; Equipamiento de escala metropolitana, intercomunal y comunal, excepto salud, educación, cultura, esparcimiento y turismo; industria molesto o inofensivo; infraestructura de transporte; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Todos los no mencionados como permitidos. No se permite vivienda.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-7"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda sólo ciudador; Equipamiento de escala metropolitana, intercomunal y comunal, excepto salud, educación, cultura, esparcimiento y turismo; industria molesto o inofensivo; infraestructura de transporte; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Todos los no mencionados como permitidos. No se permite vivienda.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-7"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda sólo ciudador; Equipamiento de escala metropolitana, intercomunal y comunal, excepto salud, educación, cultura, esparcimiento y turismo; industria molesto o inofensivo; infraestructura de transporte; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Todos los no mencionados como permitidos. No se permite vivienda.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-7"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda sólo ciudador; Equipamiento de escala metropolitana, intercomunal y comunal, excepto salud, educación, cultura, esparcimiento y turismo; industria molesto o inofensivo; infraestructura de transporte; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Todos los no mencionados como permitidos. No se permite vivienda.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-7"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda sólo ciudador; Equipamiento de escala metropolitana, intercomunal y comunal, excepto salud, educación, cultura, esparcimiento y turismo; industria molesto o inofensivo; infraestructura de transporte; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Todos los no mencionados como permitidos. No se permite vivienda.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-7"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda sólo ciudador; Equipamiento de escala metropolitana, intercomunal y comunal, excepto salud, educación, cultura, esparcimiento y turismo; industria molesto o inofensivo; infraestructura de transporte; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Todos los no mencionados como permitidos. No se permite vivienda.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-7"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda sólo ciudador; Equipamiento de escala metropolitana, intercomunal y comunal, excepto salud, educación, cultura, esparcimiento y turismo; industria molesto o inofensivo; infraestructura de transporte; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Todos los no mencionados como permitidos. No se permite vivienda.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-7"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda sólo ciudador; Equipamiento de escala metropolitana, intercomunal y comunal, excepto salud, educación, cultura, esparcimiento y turismo; industria molesto o inofensivo; infraestructura de transporte; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Todos los no mencionados como permitidos. No se permite vivienda.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-7"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda sólo ciudador; Equipamiento de escala metropolitana, intercomunal y comunal, excepto salud, educación, cultura, esparcimiento y turismo; industria molesto o inofensivo; infraestructura de transporte; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Todos los no mencionados como permitidos. No se permite vivienda.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-7"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda sólo ciudador; Equipamiento de escala metropolitana, intercomunal y comunal, excepto salud, educación, cultura, esparcimiento y turismo; industria molesto o inofensivo; infraestructura de transporte; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Todos los no mencionados como permitidos. No se permite vivienda.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona Z-7"
+    }
+   ]
+  },
+  {
+   "codigo": "ZU-2",
+   "nombre": "ZU-2 Residencial de renovación",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, vivienda; Área verde.» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, vivienda; Área verde.» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial, vivienda; Área verde.» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Residencial, vivienda; Área verde.» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Residencial, vivienda; Área verde.» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, vivienda; Área verde.» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, vivienda; Área verde.» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, vivienda; Área verde.» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, vivienda; Área verde.» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, vivienda; Área verde.» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, vivienda; Área verde.» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZU-2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, vivienda; Área verde.» Prohibidos: «Equipamiento, mayor detalle en ordenanza; Actividad productiva, todas con excepción del artículo 2.1.26 de la OGUC; infraestructura de transporte y sanitaria, Mayor detalle en Ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona ZU-2"
+    }
+   ]
+  },
+  {
+   "codigo": "EC-2",
+   "nombre": "EC-2 Equipamiento comunal proyectado",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda del cuidador y complementario al equip. deportivo; Equipamiento de deporte, comercio, servicios, culto y cultura, esparcimiento; Áreas verdes. Mayor detalle en Ordenanza» Prohibidos: «Vivienda unifamiliar, equipamientos, todo tipo de actividad productiva; infraestructura de transporte y sanitaria. Ver mayor detalle en ordenanza.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Miguel (MINVU), zona EC-2"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+  "comuna": "San Miguel",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/LL",
+      "nombre": "Metro El Llano",
+      "tipo": "metro",
+      "lat": -33.482592,
+      "lng": -70.649491,
+      "alias": [
+        "metro el llano",
+        "estacion el llano",
+        "estacion de metro el llano",
+        "estacion del metro el llano"
+      ],
+      "comuna": "san-miguel",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/CN",
+      "nombre": "Metro Ciudad del Niño",
+      "tipo": "metro",
+      "lat": -33.509613,
+      "lng": -70.656663,
+      "alias": [
+        "metro ciudad del nino",
+        "estacion ciudad del nino",
+        "estacion de metro ciudad del nino",
+        "estacion del metro ciudad del nino"
+      ],
+      "comuna": "san-miguel",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/DE",
+      "nombre": "Metro Departamental",
+      "tipo": "metro",
+      "lat": -33.502504,
+      "lng": -70.654644,
+      "alias": [
+        "metro departamental",
+        "estacion departamental",
+        "estacion de metro departamental",
+        "estacion del metro departamental"
+      ],
+      "comuna": "san-miguel",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/LV",
+      "nombre": "Metro Lo Vial",
+      "tipo": "metro",
+      "lat": -33.496842,
+      "lng": -70.652997,
+      "alias": [
+        "metro lo vial",
+        "estacion lo vial",
+        "estacion de metro lo vial",
+        "estacion del metro lo vial"
+      ],
+      "comuna": "san-miguel",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/SM",
+      "nombre": "Metro San Miguel",
+      "tipo": "metro",
+      "lat": -33.488729,
+      "lng": -70.651106,
+      "alias": [
+        "metro san miguel",
+        "estacion san miguel",
+        "estacion de metro san miguel",
+        "estacion del metro san miguel"
+      ],
+      "comuna": "san-miguel",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

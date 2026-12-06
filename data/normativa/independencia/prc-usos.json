@@ -1,0 +1,1545 @@
+{
+ "version": 1,
+ "comuna": "Independencia",
+ "datoDeEjemplo": true,
+ "fuente": {
+  "nombre": "MINVU, IDE: capa de zonas del PRC de Independencia (PRC_Independencia), campos de usos permitidos y prohibidos",
+  "detalle": "NORMATIVA INFERIDA: no se leyó la ordenanza local. Se clasificaron con reglas de código los textos de usos de suelo permitidos y prohibidos que el MINVU publica por zona (tipos de uso de la OGUC art. 2.1.25 y 2.1.33: residencial, equipamiento de comercio, servicios, salud, educación, deporte…). Solo se marca «permitido» o «prohibido» cuando esos textos lo dicen sin calificativos; con «algunas actividades», «ver ordenanza» o alcohol queda «ambiguo» y se deriva a la Dirección de Obras Municipales (DOM). Confirmar siempre con la DOM de Independencia antes de decidir.",
+  "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRC_RM_Norte/MapServer/9",
+  "fecha": "2026-12-06"
+ },
+ "giros": [
+  {
+   "codigo": "restaurante",
+   "nombre": "Restaurante (diurno o nocturno)"
+  },
+  {
+   "codigo": "cafeteria",
+   "nombre": "Cafetería o salón de té sin patente de alcohol"
+  },
+  {
+   "codigo": "jardin_infantil",
+   "nombre": "Jardín infantil o sala cuna"
+  },
+  {
+   "codigo": "bar",
+   "nombre": "Bar, pub o cantina"
+  },
+  {
+   "codigo": "botilleria",
+   "nombre": "Botillería (depósito de bebidas alcohólicas)"
+  },
+  {
+   "codigo": "panaderia",
+   "nombre": "Panadería o pastelería"
+  },
+  {
+   "codigo": "comercio_menor",
+   "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+  },
+  {
+   "codigo": "oficina",
+   "nombre": "Oficina o agencia (servicios profesionales)"
+  },
+  {
+   "codigo": "servicios_personales",
+   "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+  },
+  {
+   "codigo": "centro_medico",
+   "nombre": "Centro médico, dental o de estética"
+  },
+  {
+   "codigo": "veterinaria",
+   "nombre": "Consulta o clínica veterinaria"
+  },
+  {
+   "codigo": "gimnasio",
+   "nombre": "Gimnasio"
+  }
+ ],
+ "zonas": [
+  {
+   "codigo": "C",
+   "nombre": "Zona C Renovación",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C"
+    }
+   ]
+  },
+  {
+   "codigo": "A-1P",
+   "nombre": "Zona A-1 P Residencial Mixta Baja Altura con Actividades Productivas Inofensivas",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1P"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1P"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1P"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1P"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1P"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1P"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1P"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1P"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1P"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1P"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1P"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1P"
+    }
+   ]
+  },
+  {
+   "codigo": "RD-2",
+   "nombre": "Zona RD-2 Áreas Recreacionales y Deportivas de Nivel Comunal",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: comercio, culto y cultura, deportes, esparcimiento, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: comercio, culto y cultura, deportes, esparcimiento, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: comercio, culto y cultura, deportes, esparcimiento, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: comercio, culto y cultura, deportes, esparcimiento, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: comercio, culto y cultura, deportes, esparcimiento, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: comercio, culto y cultura, deportes, esparcimiento, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: comercio, culto y cultura, deportes, esparcimiento, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: comercio, culto y cultura, deportes, esparcimiento, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: comercio, culto y cultura, deportes, esparcimiento, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: comercio, culto y cultura, deportes, esparcimiento, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: comercio, culto y cultura, deportes, esparcimiento, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: comercio, culto y cultura, deportes, esparcimiento, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-2"
+    }
+   ]
+  },
+  {
+   "codigo": "AV",
+   "nombre": "Zona AV Área Verde Pública",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área Verde.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona AV"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área Verde.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona AV"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Área Verde.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona AV"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área Verde.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona AV"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área Verde.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona AV"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área Verde.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona AV"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área Verde.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona AV"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área Verde.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona AV"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área Verde.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona AV"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área Verde.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona AV"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área Verde.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona AV"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Área Verde.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona AV"
+    }
+   ]
+  },
+  {
+   "codigo": "A-1",
+   "nombre": "Zona A-1 Residencial Mixta Baja Altura",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A-1"
+    }
+   ]
+  },
+  {
+   "codigo": "P-1-1-2",
+   "nombre": "Zona P-1-1-2 Zona Típica Población Manuel Montt",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-2"
+    }
+   ]
+  },
+  {
+   "codigo": "EQ",
+   "nombre": "Zona EQ Equipamiento de Salud",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ"
+    }
+   ]
+  },
+  {
+   "codigo": "C-1",
+   "nombre": "Zona C-1 Renovación Avenida La Paz",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-1"
+    }
+   ]
+  },
+  {
+   "codigo": "EQ-1",
+   "nombre": "Zona EQ-1 Equipamiento de Educación Superior",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, educación, salud, servicios, social; área verde; espacio público. Para mayor detalle revisar ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona EQ-1"
+    }
+   ]
+  },
+  {
+   "codigo": "C-2",
+   "nombre": "Zona C-2 Renovación Avenida Independencia",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-2"
+    }
+   ]
+  },
+  {
+   "codigo": "B",
+   "nombre": "Zona B Transición",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B"
+    }
+   ]
+  },
+  {
+   "codigo": "RD-1",
+   "nombre": "Zona RD-1 Áreas Recreacionales y Deportivas de Nivel Metropolitano",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona RD-1"
+    }
+   ]
+  },
+  {
+   "codigo": "D",
+   "nombre": "Zona D Frente Urbano",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: hospedaje; equipamiento: científico, comercio , deporte, educación, salud, servicios, social; actividades productivas inofensivas; infraestructura de transporte; áreas verdes; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona D"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: hospedaje; equipamiento: científico, comercio , deporte, educación, salud, servicios, social; actividades productivas inofensivas; infraestructura de transporte; áreas verdes; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona D"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: hospedaje; equipamiento: científico, comercio , deporte, educación, salud, servicios, social; actividades productivas inofensivas; infraestructura de transporte; áreas verdes; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona D"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: hospedaje; equipamiento: científico, comercio , deporte, educación, salud, servicios, social; actividades productivas inofensivas; infraestructura de transporte; áreas verdes; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona D"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: hospedaje; equipamiento: científico, comercio , deporte, educación, salud, servicios, social; actividades productivas inofensivas; infraestructura de transporte; áreas verdes; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona D"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: hospedaje; equipamiento: científico, comercio , deporte, educación, salud, servicios, social; actividades productivas inofensivas; infraestructura de transporte; áreas verdes; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona D"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: hospedaje; equipamiento: científico, comercio , deporte, educación, salud, servicios, social; actividades productivas inofensivas; infraestructura de transporte; áreas verdes; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona D"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: hospedaje; equipamiento: científico, comercio , deporte, educación, salud, servicios, social; actividades productivas inofensivas; infraestructura de transporte; áreas verdes; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona D"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: hospedaje; equipamiento: científico, comercio , deporte, educación, salud, servicios, social; actividades productivas inofensivas; infraestructura de transporte; áreas verdes; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona D"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: hospedaje; equipamiento: científico, comercio , deporte, educación, salud, servicios, social; actividades productivas inofensivas; infraestructura de transporte; áreas verdes; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona D"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: hospedaje; equipamiento: científico, comercio , deporte, educación, salud, servicios, social; actividades productivas inofensivas; infraestructura de transporte; áreas verdes; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona D"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: hospedaje; equipamiento: científico, comercio , deporte, educación, salud, servicios, social; actividades productivas inofensivas; infraestructura de transporte; áreas verdes; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Se prohíbe el destino de vivienda y todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona D"
+    }
+   ]
+  },
+  {
+   "codigo": "A",
+   "nombre": "Zona A Baja Altura",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; área verde; espacio público. Mayor detalle en ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos. En forma expresa se prohíbe las actividades compra y venta de vehículos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona A"
+    }
+   ]
+  },
+  {
+   "codigo": "C-P",
+   "nombre": "Zona C-P Renovación con Actividades Productivas Inofensivas",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Detalles en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-P"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Detalles en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-P"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Detalles en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-P"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Detalles en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-P"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Detalles en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-P"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Detalles en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-P"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Detalles en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-P"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Detalles en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-P"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Detalles en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-P"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Detalles en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-P"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Detalles en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-P"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Detalles en ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona C-P"
+    }
+   ]
+  },
+  {
+   "codigo": "B-P",
+   "nombre": "Zona B-P Transición con Actividades Productivas Inofensivas",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B-P"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B-P"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B-P"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B-P"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B-P"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B-P"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B-P"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B-P"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B-P"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B-P"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B-P"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda; equipamiento: comercio, culto y cultura, deporte, educación, esparcimiento, salud, seguridad, servicios, social; actividades productivas inofensivas; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos los usos no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona B-P"
+    }
+   ]
+  },
+  {
+   "codigo": "P-1-1-1",
+   "nombre": "Zona P-1-1-1 Zona Típica Población Los Castaños",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial: vivienda; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial: vivienda; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Residencial: vivienda; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Residencial: vivienda; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial: vivienda; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial: vivienda; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial: vivienda; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial: vivienda; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial: vivienda; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial: vivienda; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial: vivienda; área verde; espacio público. Para mayor detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-1-1-1"
+    }
+   ]
+  },
+  {
+   "codigo": "P-2-1-2",
+   "nombre": "Zona P-2-1-2 Zona de Conservación Histórica Barrio Los Carmelitos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-2"
+    }
+   ]
+  },
+  {
+   "codigo": "P-2-1-1",
+   "nombre": "Zona P-2-1-1 Zona de Conservación Histórica Cité",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial: vivienda; Equipamiento: científico, comercio (restaurante, fuente de soda, salón de té), culto, cultura; área verde; espacio público. Para más detalle ver ordenanza.» Prohibidos: «Todos lo no indicados como permitidos.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Independencia (MINVU), zona P-2-1-1"
+    }
+   ]
+  }
+ ]
+}

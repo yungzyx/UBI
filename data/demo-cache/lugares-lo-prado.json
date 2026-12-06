@@ -1,0 +1,126 @@
+{
+  "comuna": "Lo Prado",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/PJ",
+      "nombre": "Metro Pajaritos",
+      "tipo": "metro",
+      "lat": -33.457361,
+      "lng": -70.715639,
+      "alias": [
+        "metro pajaritos",
+        "estacion pajaritos",
+        "estacion de metro pajaritos",
+        "estacion del metro pajaritos"
+      ],
+      "comuna": "lo-prado",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/BL",
+      "nombre": "Metro Blanqueado",
+      "tipo": "metro",
+      "lat": -33.441131,
+      "lng": -70.706884,
+      "alias": [
+        "metro blanqueado",
+        "estacion blanqueado",
+        "estacion de metro blanqueado",
+        "estacion del metro blanqueado"
+      ],
+      "comuna": "lo-prado",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/PR",
+      "nombre": "Metro Lo Prado",
+      "tipo": "metro",
+      "lat": -33.443204,
+      "lng": -70.716864,
+      "alias": [
+        "metro lo prado",
+        "estacion lo prado",
+        "estacion de metro lo prado",
+        "estacion del metro lo prado"
+      ],
+      "comuna": "lo-prado",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/PU",
+      "nombre": "Metro Pudahuel",
+      "tipo": "metro",
+      "lat": -33.4447,
+      "lng": -70.740976,
+      "alias": [
+        "metro pudahuel",
+        "estacion pudahuel",
+        "estacion de metro pudahuel",
+        "estacion del metro pudahuel"
+      ],
+      "comuna": "lo-prado",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/SP-SO",
+      "nombre": "Metro San Pablo",
+      "tipo": "metro",
+      "lat": -33.444865,
+      "lng": -70.723021,
+      "alias": [
+        "metro san pablo",
+        "estacion san pablo",
+        "estacion de metro san pablo",
+        "estacion del metro san pablo"
+      ],
+      "comuna": "lo-prado",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/NP",
+      "nombre": "Metro Neptuno",
+      "tipo": "metro",
+      "lat": -33.451466,
+      "lng": -70.722665,
+      "alias": [
+        "metro neptuno",
+        "estacion neptuno",
+        "estacion de metro neptuno",
+        "estacion del metro neptuno"
+      ],
+      "comuna": "lo-prado",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

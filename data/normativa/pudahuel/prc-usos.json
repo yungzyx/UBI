@@ -1,0 +1,1623 @@
+{
+ "version": 1,
+ "comuna": "Pudahuel",
+ "datoDeEjemplo": true,
+ "fuente": {
+  "nombre": "MINVU, IDE: capa de zonas del PRC de Pudahuel (PRC_Pudahuel), campos de usos permitidos y prohibidos",
+  "detalle": "NORMATIVA INFERIDA: no se leyó la ordenanza local. Se clasificaron con reglas de código los textos de usos de suelo permitidos y prohibidos que el MINVU publica por zona (tipos de uso de la OGUC art. 2.1.25 y 2.1.33: residencial, equipamiento de comercio, servicios, salud, educación, deporte…). Solo se marca «permitido» o «prohibido» cuando esos textos lo dicen sin calificativos; con «algunas actividades», «ver ordenanza» o alcohol queda «ambiguo» y se deriva a la Dirección de Obras Municipales (DOM). Confirmar siempre con la DOM de Pudahuel antes de decidir.",
+  "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRC_RM_Norte/MapServer/19",
+  "fecha": "2026-12-06"
+ },
+ "giros": [
+  {
+   "codigo": "restaurante",
+   "nombre": "Restaurante (diurno o nocturno)"
+  },
+  {
+   "codigo": "cafeteria",
+   "nombre": "Cafetería o salón de té sin patente de alcohol"
+  },
+  {
+   "codigo": "jardin_infantil",
+   "nombre": "Jardín infantil o sala cuna"
+  },
+  {
+   "codigo": "bar",
+   "nombre": "Bar, pub o cantina"
+  },
+  {
+   "codigo": "botilleria",
+   "nombre": "Botillería (depósito de bebidas alcohólicas)"
+  },
+  {
+   "codigo": "panaderia",
+   "nombre": "Panadería o pastelería"
+  },
+  {
+   "codigo": "comercio_menor",
+   "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+  },
+  {
+   "codigo": "oficina",
+   "nombre": "Oficina o agencia (servicios profesionales)"
+  },
+  {
+   "codigo": "servicios_personales",
+   "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+  },
+  {
+   "codigo": "centro_medico",
+   "nombre": "Centro médico, dental o de estética"
+  },
+  {
+   "codigo": "veterinaria",
+   "nombre": "Consulta o clínica veterinaria"
+  },
+  {
+   "codigo": "gimnasio",
+   "nombre": "Gimnasio"
+  }
+ ],
+ "zonas": [
+  {
+   "codigo": "AVUP",
+   "nombre": "Zona Área Verde Utilidad Pública",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Plazas, parques y áreas verdes afectas a utilidad pública de conformidad con el artículo 59 LGUC. Plazas, parques y áreas verdes en su calidad de bienes nacionales de uso público, aplican las normas del artículo 2.1.30. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AVUP"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Plazas, parques y áreas verdes afectas a utilidad pública de conformidad con el artículo 59 LGUC. Plazas, parques y áreas verdes en su calidad de bienes nacionales de uso público, aplican las normas del artículo 2.1.30. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AVUP"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Plazas, parques y áreas verdes afectas a utilidad pública de conformidad con el artículo 59 LGUC. Plazas, parques y áreas verdes en su calidad de bienes nacionales de uso público, aplican las normas del artículo 2.1.30. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AVUP"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Plazas, parques y áreas verdes afectas a utilidad pública de conformidad con el artículo 59 LGUC. Plazas, parques y áreas verdes en su calidad de bienes nacionales de uso público, aplican las normas del artículo 2.1.30. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AVUP"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Plazas, parques y áreas verdes afectas a utilidad pública de conformidad con el artículo 59 LGUC. Plazas, parques y áreas verdes en su calidad de bienes nacionales de uso público, aplican las normas del artículo 2.1.30. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AVUP"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Plazas, parques y áreas verdes afectas a utilidad pública de conformidad con el artículo 59 LGUC. Plazas, parques y áreas verdes en su calidad de bienes nacionales de uso público, aplican las normas del artículo 2.1.30. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AVUP"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Plazas, parques y áreas verdes afectas a utilidad pública de conformidad con el artículo 59 LGUC. Plazas, parques y áreas verdes en su calidad de bienes nacionales de uso público, aplican las normas del artículo 2.1.30. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AVUP"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Plazas, parques y áreas verdes afectas a utilidad pública de conformidad con el artículo 59 LGUC. Plazas, parques y áreas verdes en su calidad de bienes nacionales de uso público, aplican las normas del artículo 2.1.30. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AVUP"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Plazas, parques y áreas verdes afectas a utilidad pública de conformidad con el artículo 59 LGUC. Plazas, parques y áreas verdes en su calidad de bienes nacionales de uso público, aplican las normas del artículo 2.1.30. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AVUP"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Plazas, parques y áreas verdes afectas a utilidad pública de conformidad con el artículo 59 LGUC. Plazas, parques y áreas verdes en su calidad de bienes nacionales de uso público, aplican las normas del artículo 2.1.30. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AVUP"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Plazas, parques y áreas verdes afectas a utilidad pública de conformidad con el artículo 59 LGUC. Plazas, parques y áreas verdes en su calidad de bienes nacionales de uso público, aplican las normas del artículo 2.1.30. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AVUP"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Plazas, parques y áreas verdes afectas a utilidad pública de conformidad con el artículo 59 LGUC. Plazas, parques y áreas verdes en su calidad de bienes nacionales de uso público, aplican las normas del artículo 2.1.30. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AVUP"
+    }
+   ]
+  },
+  {
+   "codigo": "C",
+   "nombre": "Zona C",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona C"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona C"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona C"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona C"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona C"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona C"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona C"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona C"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona C"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona C"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona C"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona C"
+    }
+   ]
+  },
+  {
+   "codigo": "A",
+   "nombre": "Zona A",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona A"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona A"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona A"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona A"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona A"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona A"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona A"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona A"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona A"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona A"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona A"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona A"
+    }
+   ]
+  },
+  {
+   "codigo": "B",
+   "nombre": "Zona B",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona B"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona B"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona B"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona B"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona B"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona B"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona B"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona B"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona B"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona B"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona B"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona B"
+    }
+   ]
+  },
+  {
+   "codigo": "D",
+   "nombre": "Zona D",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona D"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona D"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona D"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona D"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona D"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona D"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona D"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona D"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona D"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona D"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona D"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona D"
+    }
+   ]
+  },
+  {
+   "codigo": "E",
+   "nombre": "Zona E",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona E"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona E"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona E"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona E"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona E"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona E"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona E"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona E"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona E"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona E"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona E"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona E"
+    }
+   ]
+  },
+  {
+   "codigo": "F",
+   "nombre": "Zona F",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanitaria y energética; Espacio Público; Área Verde» Prohibidos: «Equipamiento: todas las clases; Actividades Productivas: todas las clases y actividades; Infraestructura: todos los tipos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona F"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanitaria y energética; Espacio Público; Área Verde» Prohibidos: «Equipamiento: todas las clases; Actividades Productivas: todas las clases y actividades; Infraestructura: todos los tipos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona F"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanitaria y energética; Espacio Público; Área Verde» Prohibidos: «Equipamiento: todas las clases; Actividades Productivas: todas las clases y actividades; Infraestructura: todos los tipos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona F"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanitaria y energética; Espacio Público; Área Verde» Prohibidos: «Equipamiento: todas las clases; Actividades Productivas: todas las clases y actividades; Infraestructura: todos los tipos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona F"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanitaria y energética; Espacio Público; Área Verde» Prohibidos: «Equipamiento: todas las clases; Actividades Productivas: todas las clases y actividades; Infraestructura: todos los tipos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona F"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanitaria y energética; Espacio Público; Área Verde» Prohibidos: «Equipamiento: todas las clases; Actividades Productivas: todas las clases y actividades; Infraestructura: todos los tipos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona F"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanitaria y energética; Espacio Público; Área Verde» Prohibidos: «Equipamiento: todas las clases; Actividades Productivas: todas las clases y actividades; Infraestructura: todos los tipos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona F"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanitaria y energética; Espacio Público; Área Verde» Prohibidos: «Equipamiento: todas las clases; Actividades Productivas: todas las clases y actividades; Infraestructura: todos los tipos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona F"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanitaria y energética; Espacio Público; Área Verde» Prohibidos: «Equipamiento: todas las clases; Actividades Productivas: todas las clases y actividades; Infraestructura: todos los tipos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona F"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanitaria y energética; Espacio Público; Área Verde» Prohibidos: «Equipamiento: todas las clases; Actividades Productivas: todas las clases y actividades; Infraestructura: todos los tipos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona F"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanitaria y energética; Espacio Público; Área Verde» Prohibidos: «Equipamiento: todas las clases; Actividades Productivas: todas las clases y actividades; Infraestructura: todos los tipos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona F"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanitaria y energética; Espacio Público; Área Verde» Prohibidos: «Equipamiento: todas las clases; Actividades Productivas: todas las clases y actividades; Infraestructura: todos los tipos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona F"
+    }
+   ]
+  },
+  {
+   "codigo": "G",
+   "nombre": "Zona G",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona G"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona G"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona G"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona G"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona G"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona G"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona G"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona G"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona G"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona G"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona G"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona G"
+    }
+   ]
+  },
+  {
+   "codigo": "H",
+   "nombre": "Zona H",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona H"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona H"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona H"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona H"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona H"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona H"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona H"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona H"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona H"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona H"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona H"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona H"
+    }
+   ]
+  },
+  {
+   "codigo": "I",
+   "nombre": "Zona I",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona I"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona I"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona I"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona I"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona I"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona I"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona I"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona I"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona I"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona I"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona I"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hospedaje, hogares de acogida; Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención), salud (cementerio); Actividades productivas; Infraestructura». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona I"
+    }
+   ]
+  },
+  {
+   "codigo": "J",
+   "nombre": "Zona J",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Infraestructura de transporte; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona J"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Infraestructura de transporte; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona J"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Infraestructura de transporte; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona J"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Infraestructura de transporte; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona J"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Infraestructura de transporte; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona J"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Infraestructura de transporte; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona J"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Infraestructura de transporte; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona J"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Infraestructura de transporte; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona J"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Infraestructura de transporte; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona J"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Infraestructura de transporte; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona J"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Infraestructura de transporte; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona J"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Infraestructura de transporte; Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona J"
+    }
+   ]
+  },
+  {
+   "codigo": "K",
+   "nombre": "Zona K",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: todos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona K"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: todos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona K"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: todos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona K"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: todos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona K"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: todos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona K"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: todos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona K"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: todos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona K"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: todos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona K"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: todos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona K"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: todos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona K"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: todos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona K"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas y molestas; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: todos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona K"
+    }
+   ]
+  },
+  {
+   "codigo": "L",
+   "nombre": "Zona L",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas; Infraestructura: transporte+; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona L"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas; Infraestructura: transporte+; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona L"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas; Infraestructura: transporte+; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona L"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas; Infraestructura: transporte+; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona L"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas; Infraestructura: transporte+; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona L"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas; Infraestructura: transporte+; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona L"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas; Infraestructura: transporte+; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona L"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas; Infraestructura: transporte+; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona L"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas; Infraestructura: transporte+; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona L"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas; Infraestructura: transporte+; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona L"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas; Infraestructura: transporte+; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona L"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social; Actividades Productivas: inofensivas; Infraestructura: transporte+; Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Actividades Productivas: peligrosas, insalubres y contaminantes; Residencial (todos); Equipamiento (educación y salud); Infraestructura: sanita…». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona L"
+    }
+   ]
+  },
+  {
+   "codigo": "M",
+   "nombre": "Zona M",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social: Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Equipamiento (educación y salud); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona M"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social: Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Equipamiento (educación y salud); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona M"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social: Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Equipamiento (educación y salud); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona M"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social: Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Equipamiento (educación y salud); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona M"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social: Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Equipamiento (educación y salud); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona M"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social: Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Equipamiento (educación y salud); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona M"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social: Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Equipamiento (educación y salud); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona M"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social: Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Equipamiento (educación y salud); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona M"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social: Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Equipamiento (educación y salud); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona M"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social: Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Equipamiento (educación y salud); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona M"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social: Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Equipamiento (educación y salud); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona M"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, esparcimiento, seguridad, servicios, social: Espacio Público; Área Verde» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Equipamiento (educación y salud); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona M"
+    }
+   ]
+  },
+  {
+   "codigo": "N",
+   "nombre": "Zona N",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social: Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social: Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social: Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social: Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social: Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social: Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social: Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social: Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social: Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social: Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social: Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: científico, comercio, culto y cultura, deporte, educación, esparcimiento, seguridad, salud, servicios, social: Espacio Público; Área Verde.» Prohibidos: «Equipamiento: seguridad (cárcel y centro de detención); Residencial (todos); Actividades Productivas: (todas); Infraestructura: (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N"
+    }
+   ]
+  },
+  {
+   "codigo": "N1",
+   "nombre": "Zona N1",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas; Infraestructura. Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas; Infraestructura. Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: deporte; Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas; Infraestructura. Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: deporte; Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas; Infraestructura. Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: deporte; Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas; Infraestructura. Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas; Infraestructura. Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas; Infraestructura. Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas; Infraestructura. Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas; Infraestructura. Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas; Infraestructura. Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte; Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas; Infraestructura. Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: deporte; Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas; Infraestructura. Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N1"
+    }
+   ]
+  },
+  {
+   "codigo": "N2",
+   "nombre": "Zona N2",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte, esparcimiento; Espacio Público; Área verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas: (todas); Infraestructura (todos). Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte, esparcimiento; Espacio Público; Área verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas: (todas); Infraestructura (todos). Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: deporte, esparcimiento; Espacio Público; Área verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas: (todas); Infraestructura (todos). Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: deporte, esparcimiento; Espacio Público; Área verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas: (todas); Infraestructura (todos). Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: deporte, esparcimiento; Espacio Público; Área verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas: (todas); Infraestructura (todos). Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte, esparcimiento; Espacio Público; Área verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas: (todas); Infraestructura (todos). Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte, esparcimiento; Espacio Público; Área verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas: (todas); Infraestructura (todos). Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte, esparcimiento; Espacio Público; Área verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas: (todas); Infraestructura (todos). Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte, esparcimiento; Espacio Público; Área verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas: (todas); Infraestructura (todos). Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte, esparcimiento; Espacio Público; Área verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas: (todas); Infraestructura (todos). Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: deporte, esparcimiento; Espacio Público; Área verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas: (todas); Infraestructura (todos). Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: deporte, esparcimiento; Espacio Público; Área verde» Prohibidos: «Residencial: (todos); Equipamiento; Actividades Productivas: (todas); Infraestructura (todos). Para revisar el detalle de las actividades prohibidas revisar ordenanza local.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona N2"
+    }
+   ]
+  },
+  {
+   "codigo": "CE",
+   "nombre": "Zona CE",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: salud (cementerio y crematorio); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas); Infraestructura (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona CE"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: salud (cementerio y crematorio); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas); Infraestructura (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona CE"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: salud (cementerio y crematorio); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas); Infraestructura (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona CE"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: salud (cementerio y crematorio); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas); Infraestructura (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona CE"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: salud (cementerio y crematorio); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas); Infraestructura (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona CE"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: salud (cementerio y crematorio); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas); Infraestructura (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona CE"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: salud (cementerio y crematorio); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas); Infraestructura (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona CE"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: salud (cementerio y crematorio); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas); Infraestructura (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona CE"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: salud (cementerio y crematorio); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas); Infraestructura (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona CE"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento: salud (cementerio y crematorio); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas); Infraestructura (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona CE"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La clase de uso está permitida solo en parte («algunas actividades»); depende de la ordenanza o de la DOM. Usos permitidos según el MINVU: «Equipamiento: salud (cementerio y crematorio); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas); Infraestructura (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona CE"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: salud (cementerio y crematorio); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas); Infraestructura (todos)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona CE"
+    }
+   ]
+  },
+  {
+   "codigo": "INF",
+   "nombre": "Zona INF",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Infraestructura: (todas); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona INF"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Infraestructura: (todas); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona INF"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Infraestructura: (todas); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona INF"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Infraestructura: (todas); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona INF"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Infraestructura: (todas); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona INF"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Infraestructura: (todas); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona INF"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Infraestructura: (todas); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona INF"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Infraestructura: (todas); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona INF"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Infraestructura: (todas); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona INF"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Infraestructura: (todas); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona INF"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Infraestructura: (todas); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona INF"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Infraestructura: (todas); Espacio Público; Área Verde» Prohibidos: «Residencial: (todos); Equipamiento (todos); Actividades Productivas: (todas)». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona INF"
+    }
+   ]
+  },
+  {
+   "codigo": "AV",
+   "nombre": "Zona AV",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Parques, plazas y áreas libres destinadas a área verde, que no son Bienes Nacionales de uso público. Aplican las normas del artículo 2.1.31. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AV"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Parques, plazas y áreas libres destinadas a área verde, que no son Bienes Nacionales de uso público. Aplican las normas del artículo 2.1.31. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AV"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Parques, plazas y áreas libres destinadas a área verde, que no son Bienes Nacionales de uso público. Aplican las normas del artículo 2.1.31. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AV"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Parques, plazas y áreas libres destinadas a área verde, que no son Bienes Nacionales de uso público. Aplican las normas del artículo 2.1.31. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AV"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Parques, plazas y áreas libres destinadas a área verde, que no son Bienes Nacionales de uso público. Aplican las normas del artículo 2.1.31. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AV"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Parques, plazas y áreas libres destinadas a área verde, que no son Bienes Nacionales de uso público. Aplican las normas del artículo 2.1.31. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AV"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Parques, plazas y áreas libres destinadas a área verde, que no son Bienes Nacionales de uso público. Aplican las normas del artículo 2.1.31. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AV"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Parques, plazas y áreas libres destinadas a área verde, que no son Bienes Nacionales de uso público. Aplican las normas del artículo 2.1.31. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AV"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Parques, plazas y áreas libres destinadas a área verde, que no son Bienes Nacionales de uso público. Aplican las normas del artículo 2.1.31. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AV"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Parques, plazas y áreas libres destinadas a área verde, que no son Bienes Nacionales de uso público. Aplican las normas del artículo 2.1.31. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AV"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Parques, plazas y áreas libres destinadas a área verde, que no son Bienes Nacionales de uso público. Aplican las normas del artículo 2.1.31. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AV"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Parques, plazas y áreas libres destinadas a área verde, que no son Bienes Nacionales de uso público. Aplican las normas del artículo 2.1.31. OGUC» Prohibidos: «Para mayor detalle revisar ordenanza local». Confirmar con la DOM.",
+     "articulo": "Capa PRC Pudahuel (MINVU), zona AV"
+    }
+   ]
+  }
+ ]
+}

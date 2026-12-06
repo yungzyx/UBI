@@ -1,0 +1,1155 @@
+{
+ "version": 1,
+ "comuna": "Estación Central",
+ "datoDeEjemplo": true,
+ "fuente": {
+  "nombre": "MINVU, IDE: capa de zonas del PRC de Estación Central (PRC_Estacion_Central), campos de usos permitidos y prohibidos",
+  "detalle": "NORMATIVA INFERIDA: no se leyó la ordenanza local. Se clasificaron con reglas de código los textos de usos de suelo permitidos y prohibidos que el MINVU publica por zona (tipos de uso de la OGUC art. 2.1.25 y 2.1.33: residencial, equipamiento de comercio, servicios, salud, educación, deporte…). Solo se marca «permitido» o «prohibido» cuando esos textos lo dicen sin calificativos; con «algunas actividades», «ver ordenanza» o alcohol queda «ambiguo» y se deriva a la Dirección de Obras Municipales (DOM). Confirmar siempre con la DOM de Estación Central antes de decidir.",
+  "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRC_RM_Norte/MapServer/7",
+  "fecha": "2026-12-06"
+ },
+ "giros": [
+  {
+   "codigo": "restaurante",
+   "nombre": "Restaurante (diurno o nocturno)"
+  },
+  {
+   "codigo": "cafeteria",
+   "nombre": "Cafetería o salón de té sin patente de alcohol"
+  },
+  {
+   "codigo": "jardin_infantil",
+   "nombre": "Jardín infantil o sala cuna"
+  },
+  {
+   "codigo": "bar",
+   "nombre": "Bar, pub o cantina"
+  },
+  {
+   "codigo": "botilleria",
+   "nombre": "Botillería (depósito de bebidas alcohólicas)"
+  },
+  {
+   "codigo": "panaderia",
+   "nombre": "Panadería o pastelería"
+  },
+  {
+   "codigo": "comercio_menor",
+   "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+  },
+  {
+   "codigo": "oficina",
+   "nombre": "Oficina o agencia (servicios profesionales)"
+  },
+  {
+   "codigo": "servicios_personales",
+   "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+  },
+  {
+   "codigo": "centro_medico",
+   "nombre": "Centro médico, dental o de estética"
+  },
+  {
+   "codigo": "veterinaria",
+   "nombre": "Consulta o clínica veterinaria"
+  },
+  {
+   "codigo": "gimnasio",
+   "nombre": "Gimnasio"
+  }
+ ],
+ "zonas": [
+  {
+   "codigo": "IPI",
+   "nombre": "IPI Zonas PRMS",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun Plan Regulador Metropolitano de Santiago» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPI"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun Plan Regulador Metropolitano de Santiago» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPI"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Segun Plan Regulador Metropolitano de Santiago» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPI"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Segun Plan Regulador Metropolitano de Santiago» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPI"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Segun Plan Regulador Metropolitano de Santiago» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPI"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun Plan Regulador Metropolitano de Santiago» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPI"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun Plan Regulador Metropolitano de Santiago» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPI"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun Plan Regulador Metropolitano de Santiago» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPI"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun Plan Regulador Metropolitano de Santiago» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPI"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun Plan Regulador Metropolitano de Santiago» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPI"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun Plan Regulador Metropolitano de Santiago» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPI"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun Plan Regulador Metropolitano de Santiago» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPI"
+    }
+   ]
+  },
+  {
+   "codigo": "IPH",
+   "nombre": "IPH Zona residencial",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y vivienda» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPH"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y vivienda» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPH"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento y vivienda» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPH"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento y vivienda» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPH"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento y vivienda» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPH"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y vivienda» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPH"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y vivienda» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPH"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y vivienda» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPH"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y vivienda» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPH"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y vivienda» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPH"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y vivienda» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPH"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento y vivienda» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPH"
+    }
+   ]
+  },
+  {
+   "codigo": "IPX",
+   "nombre": "IPX Zonas seccionales",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun seccional comunal» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPX"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun seccional comunal» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPX"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Segun seccional comunal» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPX"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Segun seccional comunal» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPX"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Segun seccional comunal» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPX"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun seccional comunal» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPX"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun seccional comunal» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPX"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun seccional comunal» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPX"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun seccional comunal» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPX"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun seccional comunal» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPX"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun seccional comunal» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPX"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Segun seccional comunal» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPX"
+    }
+   ]
+  },
+  {
+   "codigo": "IPA",
+   "nombre": "IPA Zona industrial exclusiva",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria inofensiva e.i.s.i. e inofensiva, equipamiento restringido» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPA"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria inofensiva e.i.s.i. e inofensiva, equipamiento restringido» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPA"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Industria inofensiva e.i.s.i. e inofensiva, equipamiento restringido» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPA"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Industria inofensiva e.i.s.i. e inofensiva, equipamiento restringido» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPA"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Industria inofensiva e.i.s.i. e inofensiva, equipamiento restringido» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPA"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria inofensiva e.i.s.i. e inofensiva, equipamiento restringido» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPA"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria inofensiva e.i.s.i. e inofensiva, equipamiento restringido» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPA"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria inofensiva e.i.s.i. e inofensiva, equipamiento restringido» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPA"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria inofensiva e.i.s.i. e inofensiva, equipamiento restringido» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPA"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria inofensiva e.i.s.i. e inofensiva, equipamiento restringido» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPA"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria inofensiva e.i.s.i. e inofensiva, equipamiento restringido» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPA"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Industria inofensiva e.i.s.i. e inofensiva, equipamiento restringido» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPA"
+    }
+   ]
+  },
+  {
+   "codigo": "IPC",
+   "nombre": "IPC Zona mixta",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento e industria inofensiva» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPC"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento e industria inofensiva» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPC"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, equipamiento e industria inofensiva» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPC"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento e industria inofensiva» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPC"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento e industria inofensiva» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPC"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento e industria inofensiva» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPC"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento e industria inofensiva» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPC"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento e industria inofensiva» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPC"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento e industria inofensiva» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPC"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento e industria inofensiva» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPC"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento e industria inofensiva» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPC"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento e industria inofensiva» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPC"
+    }
+   ]
+  },
+  {
+   "codigo": "IPB",
+   "nombre": "IPB Zona mixta",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPB"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPB"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPB"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPB"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPB"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPB"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPB"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPB"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPB"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPB"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPB"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPB"
+    }
+   ]
+  },
+  {
+   "codigo": "Z-LBO",
+   "nombre": "Zona Z-LBO",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-LBO"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-LBO"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-LBO"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU prohíbe en la zona bares, discotecas o expendio de bebidas alcohólicas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-LBO"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-LBO"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-LBO"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-LBO"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-LBO"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-LBO"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-LBO"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-LBO"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-LBO"
+    }
+   ]
+  },
+  {
+   "codigo": "Z-RI",
+   "nombre": "Zona Z-RI",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RI"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RI"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RI"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU prohíbe en la zona bares, discotecas o expendio de bebidas alcohólicas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RI"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RI"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RI"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RI"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RI"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RI"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RI"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RI"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RI"
+    }
+   ]
+  },
+  {
+   "codigo": "IPG",
+   "nombre": "IPG Zona residencial",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Construccion congelada» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPG"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Construccion congelada» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPG"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Construccion congelada» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPG"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Construccion congelada» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPG"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Construccion congelada» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPG"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Construccion congelada» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPG"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Construccion congelada» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPG"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Construccion congelada» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPG"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Construccion congelada» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPG"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Construccion congelada» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPG"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Construccion congelada» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPG"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Construccion congelada» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPG"
+    }
+   ]
+  },
+  {
+   "codigo": "IPE",
+   "nombre": "IPE Zona mixta",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPE"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPE"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPE"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPE"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPE"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPE"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPE"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPE"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPE"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPE"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPE"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y actividades inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPE"
+    }
+   ]
+  },
+  {
+   "codigo": "IPF",
+   "nombre": "IPF Zona residencial",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPF"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPF"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPF"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPF"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPF"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPF"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPF"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPF"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPF"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPF"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPF"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda y equipamiento» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPF"
+    }
+   ]
+  },
+  {
+   "codigo": "IPD",
+   "nombre": "IPD Zona mixta",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y bodegas inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPD"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y bodegas inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPD"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda, equipamiento y bodegas inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPD"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento y bodegas inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPD"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda, equipamiento y bodegas inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPD"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y bodegas inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPD"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y bodegas inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPD"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y bodegas inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPD"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y bodegas inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPD"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y bodegas inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPD"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y bodegas inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPD"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda, equipamiento y bodegas inofensivas» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona IPD"
+    }
+   ]
+  },
+  {
+   "codigo": "AV",
+   "nombre": "AV Area verde",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Area verde» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona AV"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Area verde» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona AV"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Area verde» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona AV"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Area verde» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona AV"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Area verde» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona AV"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Area verde» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona AV"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Area verde» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona AV"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Area verde» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona AV"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Area verde» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona AV"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Area verde» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona AV"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Area verde» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona AV"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Area verde» Prohibidos: «Todos los no indicados como permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona AV"
+    }
+   ]
+  },
+  {
+   "codigo": "Z-RB",
+   "nombre": "Zona Z-RB",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RB"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RB"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RB"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU prohíbe en la zona bares, discotecas o expendio de bebidas alcohólicas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RB"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RB"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RB"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RB"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RB"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RB"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RB"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RB"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial: vivienda, hotel; Equpamiento: Científico, comercio con excepción de las actividades prohibidas, culto y cultura, deporte, educación, esparcimiento, excepto actividades prohibidas, salud, seguridad, servicios y social; Actidad Productiva: inofensi*» Prohibidos: «Moteles, bares, discotecas, casinos. Actividad productiva molestas, insalubres, contaminantes o peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Estación Central (MINVU), zona Z-RB"
+    }
+   ]
+  }
+ ]
+}

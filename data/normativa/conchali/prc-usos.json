@@ -1,0 +1,1701 @@
+{
+ "version": 1,
+ "comuna": "Conchalí",
+ "datoDeEjemplo": true,
+ "fuente": {
+  "nombre": "MINVU, IDE: capa de zonas del PRC de Conchalí (PRC_Conchalí), campos de usos permitidos y prohibidos",
+  "detalle": "NORMATIVA INFERIDA: no se leyó la ordenanza local. Se clasificaron con reglas de código los textos de usos de suelo permitidos y prohibidos que el MINVU publica por zona (tipos de uso de la OGUC art. 2.1.25 y 2.1.33: residencial, equipamiento de comercio, servicios, salud, educación, deporte…). Solo se marca «permitido» o «prohibido» cuando esos textos lo dicen sin calificativos; con «algunas actividades», «ver ordenanza» o alcohol queda «ambiguo» y se deriva a la Dirección de Obras Municipales (DOM). Confirmar siempre con la DOM de Conchalí antes de decidir.",
+  "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRC_RM_Norte/MapServer/5",
+  "fecha": "2026-12-06"
+ },
+ "giros": [
+  {
+   "codigo": "restaurante",
+   "nombre": "Restaurante (diurno o nocturno)"
+  },
+  {
+   "codigo": "cafeteria",
+   "nombre": "Cafetería o salón de té sin patente de alcohol"
+  },
+  {
+   "codigo": "jardin_infantil",
+   "nombre": "Jardín infantil o sala cuna"
+  },
+  {
+   "codigo": "bar",
+   "nombre": "Bar, pub o cantina"
+  },
+  {
+   "codigo": "botilleria",
+   "nombre": "Botillería (depósito de bebidas alcohólicas)"
+  },
+  {
+   "codigo": "panaderia",
+   "nombre": "Panadería o pastelería"
+  },
+  {
+   "codigo": "comercio_menor",
+   "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+  },
+  {
+   "codigo": "oficina",
+   "nombre": "Oficina o agencia (servicios profesionales)"
+  },
+  {
+   "codigo": "servicios_personales",
+   "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+  },
+  {
+   "codigo": "centro_medico",
+   "nombre": "Centro médico, dental o de estética"
+  },
+  {
+   "codigo": "veterinaria",
+   "nombre": "Consulta o clínica veterinaria"
+  },
+  {
+   "codigo": "gimnasio",
+   "nombre": "Gimnasio"
+  }
+ ],
+ "zonas": [
+  {
+   "codigo": "ZR-2",
+   "nombre": "ZR-2 Zona Preferentemente Residencial. Zona Barrios Residenciales Interiores",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva local; infraetsructura; espacio público y áreas verdes.» Prohibidos: «Equipamiento comercial, culto, deporte, educación, esparcimiento, salud y seguridad; infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva local; infraetsructura; espacio público y áreas verdes.» Prohibidos: «Equipamiento comercial, culto, deporte, educación, esparcimiento, salud y seguridad; infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva local; infraetsructura; espacio público y áreas verdes.» Prohibidos: «Equipamiento comercial, culto, deporte, educación, esparcimiento, salud y seguridad; infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva local; infraetsructura; espacio público y áreas verdes.» Prohibidos: «Equipamiento comercial, culto, deporte, educación, esparcimiento, salud y seguridad; infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva local; infraetsructura; espacio público y áreas verdes.» Prohibidos: «Equipamiento comercial, culto, deporte, educación, esparcimiento, salud y seguridad; infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva local; infraetsructura; espacio público y áreas verdes.» Prohibidos: «Equipamiento comercial, culto, deporte, educación, esparcimiento, salud y seguridad; infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva local; infraetsructura; espacio público y áreas verdes.» Prohibidos: «Equipamiento comercial, culto, deporte, educación, esparcimiento, salud y seguridad; infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva local; infraetsructura; espacio público y áreas verdes.» Prohibidos: «Equipamiento comercial, culto, deporte, educación, esparcimiento, salud y seguridad; infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva local; infraetsructura; espacio público y áreas verdes.» Prohibidos: «Equipamiento comercial, culto, deporte, educación, esparcimiento, salud y seguridad; infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva local; infraetsructura; espacio público y áreas verdes.» Prohibidos: «Equipamiento comercial, culto, deporte, educación, esparcimiento, salud y seguridad; infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva local; infraetsructura; espacio público y áreas verdes.» Prohibidos: «Equipamiento comercial, culto, deporte, educación, esparcimiento, salud y seguridad; infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva local; infraetsructura; espacio público y áreas verdes.» Prohibidos: «Equipamiento comercial, culto, deporte, educación, esparcimiento, salud y seguridad; infraestructura de transporte y sanitaria.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-2"
+    }
+   ]
+  },
+  {
+   "codigo": "ZE-1",
+   "nombre": "ZE-1 Zona de Equipamiento Exclusivo",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Equipamient; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZE-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Equipamient; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZE-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Equipamient; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZE-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Equipamient; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZE-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Equipamient; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZE-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Equipamient; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZE-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Equipamient; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZE-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Equipamient; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZE-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Equipamient; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZE-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Equipamient; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZE-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Equipamient; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZE-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Equipamient; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZE-1"
+    }
+   ]
+  },
+  {
+   "codigo": "ZI",
+   "nombre": "ZI Zona Industrial Exclusiva con Actividades Productivas Molestas - Art. 6.1.3.1 PRMS",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura de transporte; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZI"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura de transporte; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZI"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura de transporte; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZI"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura de transporte; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZI"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura de transporte; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZI"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura de transporte; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZI"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura de transporte; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZI"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura de transporte; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZI"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura de transporte; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZI"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura de transporte; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZI"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura de transporte; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZI"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura de transporte; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZI"
+    }
+   ]
+  },
+  {
+   "codigo": "ZM-5",
+   "nombre": "ZM-5 Zona Ejes Interiores",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-5"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-5"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-5"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-5"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-5"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-5"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-5"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-5"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-5"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-5"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-5"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-5"
+    }
+   ]
+  },
+  {
+   "codigo": "ZM-4",
+   "nombre": "ZM-4 Zona Subcentros Locales",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-4"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-4"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-4"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-4"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-4"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-4"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-4"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-4"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-4"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-4"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-4"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-4"
+    }
+   ]
+  },
+  {
+   "codigo": "ZAV",
+   "nombre": "ZAV Áreas verdes públicas de Plazas y Parques Comunales",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZAV"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZAV"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZAV"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZAV"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZAV"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZAV"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZAV"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZAV"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZAV"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZAV"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZAV"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZAV"
+    }
+   ]
+  },
+  {
+   "codigo": "ZM-6",
+   "nombre": "ZM-6 Zona Fundacional Dorsal",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-6"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-6"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-6"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-6"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-6"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-6"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-6"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-6"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-6"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-6"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-6"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-6"
+    }
+   ]
+  },
+  {
+   "codigo": "ZM-1",
+   "nombre": "ZM-1 Zona Mixta, Centro Cívico",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-1"
+    }
+   ]
+  },
+  {
+   "codigo": "ZEs-1",
+   "nombre": "ZEs-1 Zona Especial Residencial",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial; actividad productiva; infraestructura.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-1"
+    }
+   ]
+  },
+  {
+   "codigo": "ZM-2",
+   "nombre": "ZM-2 Zona Independencia",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-2"
+    }
+   ]
+  },
+  {
+   "codigo": "Z2",
+   "nombre": "Z2 Áreas Verdes, Equipamiento Turístico, Recreacional, Deportivo, Cultural y de Esparcimiento y Comercio",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de culto y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de culto y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento de culto y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento de culto y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento de culto y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de culto y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de culto y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de culto y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de culto y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de culto y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento de culto y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento de culto y esparcimiento; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z2"
+    }
+   ]
+  },
+  {
+   "codigo": "ZM-7",
+   "nombre": "ZM-7 Zona Borde Américo Vespucio",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-7"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-7"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-7"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-7"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-7"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-7"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-7"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-7"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-7"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-7"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-7"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-7"
+    }
+   ]
+  },
+  {
+   "codigo": "ZR-1",
+   "nombre": "ZR-1 Zona Preferentemente Residencial. Zona Residencial, Barrio El Carmen",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZR-1"
+    }
+   ]
+  },
+  {
+   "codigo": "ZM-3",
+   "nombre": "ZM-3 Zona Pericentro",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-3"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-3"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-3"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-3"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-3"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-3"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-3"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-3"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-3"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-3"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-3"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento de comercio; actividad productiva peligrosa; infraestructura; espacio público y áreas verdes.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZM-3"
+    }
+   ]
+  },
+  {
+   "codigo": "Z3",
+   "nombre": "Z3 Zona Mixta- Zona de Vivienda, comercio. equipamiento, industria inofensiva, oficinas, y áreas verdes",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva; espacio público y áreas verdes.» Prohibidos: «Actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z3"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva; espacio público y áreas verdes.» Prohibidos: «Actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z3"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva; espacio público y áreas verdes.» Prohibidos: «Actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z3"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva; espacio público y áreas verdes.» Prohibidos: «Actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z3"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva; espacio público y áreas verdes.» Prohibidos: «Actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z3"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva; espacio público y áreas verdes.» Prohibidos: «Actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z3"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva; espacio público y áreas verdes.» Prohibidos: «Actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z3"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva; espacio público y áreas verdes.» Prohibidos: «Actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z3"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva; espacio público y áreas verdes.» Prohibidos: «Actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z3"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva; espacio público y áreas verdes.» Prohibidos: «Actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z3"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva; espacio público y áreas verdes.» Prohibidos: «Actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z3"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva; espacio público y áreas verdes.» Prohibidos: «Actividad productiva molesta.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z3"
+    }
+   ]
+  },
+  {
+   "codigo": "ERD",
+   "nombre": "ERD Equipamiento Recreacional y Deportivo",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento deportivo y recreacional, usos según PRMS.» Prohibidos: «Sujeto a ordenanza del PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ERD"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento deportivo y recreacional, usos según PRMS.» Prohibidos: «Sujeto a ordenanza del PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ERD"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento deportivo y recreacional, usos según PRMS.» Prohibidos: «Sujeto a ordenanza del PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ERD"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento deportivo y recreacional, usos según PRMS.» Prohibidos: «Sujeto a ordenanza del PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ERD"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento deportivo y recreacional, usos según PRMS.» Prohibidos: «Sujeto a ordenanza del PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ERD"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento deportivo y recreacional, usos según PRMS.» Prohibidos: «Sujeto a ordenanza del PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ERD"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento deportivo y recreacional, usos según PRMS.» Prohibidos: «Sujeto a ordenanza del PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ERD"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento deportivo y recreacional, usos según PRMS.» Prohibidos: «Sujeto a ordenanza del PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ERD"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento deportivo y recreacional, usos según PRMS.» Prohibidos: «Sujeto a ordenanza del PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ERD"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento deportivo y recreacional, usos según PRMS.» Prohibidos: «Sujeto a ordenanza del PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ERD"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento deportivo y recreacional, usos según PRMS.» Prohibidos: «Sujeto a ordenanza del PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ERD"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento deportivo y recreacional, usos según PRMS.» Prohibidos: «Sujeto a ordenanza del PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ERD"
+    }
+   ]
+  },
+  {
+   "codigo": "Z4",
+   "nombre": "Z4 Zona Mixta. Zona de Vivienda, comercio, equipamiento, oficina y talleres artecanales",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva.» Prohibidos: «Actividad productiva». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z4"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva.» Prohibidos: «Actividad productiva». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z4"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva.» Prohibidos: «Actividad productiva». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z4"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva.» Prohibidos: «Actividad productiva». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z4"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva.» Prohibidos: «Actividad productiva». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z4"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva.» Prohibidos: «Actividad productiva». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z4"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva.» Prohibidos: «Actividad productiva». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z4"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva.» Prohibidos: «Actividad productiva». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z4"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva.» Prohibidos: «Actividad productiva». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z4"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva.» Prohibidos: «Actividad productiva». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z4"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva.» Prohibidos: «Actividad productiva». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z4"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial; equipamiento; actividad productiva inofensiva.» Prohibidos: «Actividad productiva». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona Z4"
+    }
+   ]
+  },
+  {
+   "codigo": "ZCH-1",
+   "nombre": "ZCH-1 Zona de Conservación Histórica Monumento Nacional Histórico",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Conservación histórica.» Prohibidos: «Conservación histórica.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZCH-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Conservación histórica.» Prohibidos: «Conservación histórica.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZCH-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Conservación histórica.» Prohibidos: «Conservación histórica.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZCH-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Conservación histórica.» Prohibidos: «Conservación histórica.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZCH-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Conservación histórica.» Prohibidos: «Conservación histórica.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZCH-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Conservación histórica.» Prohibidos: «Conservación histórica.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZCH-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Conservación histórica.» Prohibidos: «Conservación histórica.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZCH-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Conservación histórica.» Prohibidos: «Conservación histórica.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZCH-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Conservación histórica.» Prohibidos: «Conservación histórica.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZCH-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Conservación histórica.» Prohibidos: «Conservación histórica.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZCH-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Conservación histórica.» Prohibidos: «Conservación histórica.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZCH-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Conservación histórica.» Prohibidos: «Conservación histórica.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZCH-1"
+    }
+   ]
+  },
+  {
+   "codigo": "ZEs-2",
+   "nombre": "ZEs-2 Canal Pinto Solar",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-2"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacios públicos y áreas verdes intercomunal.» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona ZEs-2"
+    }
+   ]
+  },
+  {
+   "codigo": "AR-1",
+   "nombre": "AR-1 Área de Resguardo de la Infraestructura Energética)",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona AR-1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona AR-1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona AR-1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona AR-1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona AR-1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona AR-1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona AR-1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona AR-1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona AR-1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona AR-1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona AR-1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Sin información.» Prohibidos: «Sin información.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona AR-1"
+    }
+   ]
+  },
+  {
+   "codigo": "EP",
+   "nombre": "Espacio Público",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio Público» Prohibidos: «--». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona EP"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio Público» Prohibidos: «--». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona EP"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Espacio Público» Prohibidos: «--». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona EP"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio Público» Prohibidos: «--». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona EP"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio Público» Prohibidos: «--». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona EP"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio Público» Prohibidos: «--». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona EP"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio Público» Prohibidos: «--». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona EP"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio Público» Prohibidos: «--». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona EP"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio Público» Prohibidos: «--». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona EP"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio Público» Prohibidos: «--». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona EP"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio Público» Prohibidos: «--». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona EP"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio Público» Prohibidos: «--». Confirmar con la DOM.",
+     "articulo": "Capa PRC Conchalí (MINVU), zona EP"
+    }
+   ]
+  }
+ ]
+}

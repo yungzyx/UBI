@@ -1,0 +1,46 @@
+{
+  "comuna": "El Bosque",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/CM",
+      "nombre": "Metro Copa Lo Martinez",
+      "tipo": "metro",
+      "lat": -33.57088,
+      "lng": -70.67366,
+      "alias": [
+        "metro copa lo martinez",
+        "estacion copa lo martinez",
+        "estacion de metro copa lo martinez",
+        "estacion del metro copa lo martinez"
+      ],
+      "comuna": "el-bosque",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/OB",
+      "nombre": "Metro Observatorio",
+      "tipo": "metro",
+      "lat": -33.56039,
+      "lng": -70.6703,
+      "alias": [
+        "metro observatorio",
+        "estacion observatorio",
+        "estacion de metro observatorio",
+        "estacion del metro observatorio"
+      ],
+      "comuna": "el-bosque",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

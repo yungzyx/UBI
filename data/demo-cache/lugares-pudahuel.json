@@ -1,0 +1,46 @@
+{
+  "comuna": "Pudahuel",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/LS",
+      "nombre": "Metro Laguna Sur",
+      "tipo": "metro",
+      "lat": -33.462384,
+      "lng": -70.738134,
+      "alias": [
+        "metro laguna sur",
+        "estacion laguna sur",
+        "estacion de metro laguna sur",
+        "estacion del metro laguna sur"
+      ],
+      "comuna": "pudahuel",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/BR",
+      "nombre": "Metro Barrancas",
+      "tipo": "metro",
+      "lat": -33.4527,
+      "lng": -70.739578,
+      "alias": [
+        "metro barrancas",
+        "estacion barrancas",
+        "estacion de metro barrancas",
+        "estacion del metro barrancas"
+      ],
+      "comuna": "pudahuel",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

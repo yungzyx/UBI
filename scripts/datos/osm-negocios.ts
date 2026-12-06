@@ -14,7 +14,7 @@ const SALIDA = join(RAIZ, "data", "osm");
 const CACHE = join(import.meta.dirname, ".cache-osm");
 const LISTA = Object.values(COMUNAS);
 const CRUDO = join(CACHE, `overpass-negocios-${LISTA.map((c) => c.slug).join("-")}.json`);
-const ENDPOINT = "https://overpass-api.de/api/interpreter";
+const ENDPOINT = process.env.OVERPASS_URL ?? "https://overpass-api.de/api/interpreter";
 const BUFFER_M = 500;
 const NOMBRES = LISTA.map((c) => c.nombre).join(" y ");
 const CODIGOS = LISTA.map((c) => c.cut).join(" y ");

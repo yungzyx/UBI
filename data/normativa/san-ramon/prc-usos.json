@@ -1,0 +1,297 @@
+{
+ "version": 1,
+ "comuna": "San Ramón",
+ "datoDeEjemplo": true,
+ "fuente": {
+  "nombre": "MINVU, IDE: capa de zonas del PRC de San Ramón (PRC_San_Ramón), campos de usos permitidos y prohibidos",
+  "detalle": "NORMATIVA INFERIDA: no se leyó la ordenanza local. Se clasificaron con reglas de código los textos de usos de suelo permitidos y prohibidos que el MINVU publica por zona (tipos de uso de la OGUC art. 2.1.25 y 2.1.33: residencial, equipamiento de comercio, servicios, salud, educación, deporte…). Solo se marca «permitido» o «prohibido» cuando esos textos lo dicen sin calificativos; con «algunas actividades», «ver ordenanza» o alcohol queda «ambiguo» y se deriva a la Dirección de Obras Municipales (DOM). Confirmar siempre con la DOM de San Ramón antes de decidir.",
+  "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRC_RM_Sur/MapServer/0",
+  "fecha": "2026-12-06"
+ },
+ "giros": [
+  {
+   "codigo": "restaurante",
+   "nombre": "Restaurante (diurno o nocturno)"
+  },
+  {
+   "codigo": "cafeteria",
+   "nombre": "Cafetería o salón de té sin patente de alcohol"
+  },
+  {
+   "codigo": "jardin_infantil",
+   "nombre": "Jardín infantil o sala cuna"
+  },
+  {
+   "codigo": "bar",
+   "nombre": "Bar, pub o cantina"
+  },
+  {
+   "codigo": "botilleria",
+   "nombre": "Botillería (depósito de bebidas alcohólicas)"
+  },
+  {
+   "codigo": "panaderia",
+   "nombre": "Panadería o pastelería"
+  },
+  {
+   "codigo": "comercio_menor",
+   "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+  },
+  {
+   "codigo": "oficina",
+   "nombre": "Oficina o agencia (servicios profesionales)"
+  },
+  {
+   "codigo": "servicios_personales",
+   "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+  },
+  {
+   "codigo": "centro_medico",
+   "nombre": "Centro médico, dental o de estética"
+  },
+  {
+   "codigo": "veterinaria",
+   "nombre": "Consulta o clínica veterinaria"
+  },
+  {
+   "codigo": "gimnasio",
+   "nombre": "Gimnasio"
+  }
+ ],
+ "zonas": [
+  {
+   "codigo": "Zona 4",
+   "nombre": "Zona 4 Residencial Económica. 200 m2",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, además de instalaciones de artesanías» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 4"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, además de instalaciones de artesanías» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 4"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial, además de instalaciones de artesanías» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 4"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Residencial, además de instalaciones de artesanías» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 4"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Residencial, además de instalaciones de artesanías» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 4"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, además de instalaciones de artesanías» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 4"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, además de instalaciones de artesanías» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 4"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, además de instalaciones de artesanías» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 4"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, además de instalaciones de artesanías» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 4"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, además de instalaciones de artesanías» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 4"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, además de instalaciones de artesanías» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 4"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, además de instalaciones de artesanías» Prohibidos: «Todo uso no mencionado como permitido.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 4"
+    }
+   ]
+  },
+  {
+   "codigo": "Zona 6",
+   "nombre": "Zona 6 Quintas Residenciales 800 m2",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, además de establecimientos comerciales, o industriales agropecuarios con autorización especial de la Municipalidad.» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 6"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, además de establecimientos comerciales, o industriales agropecuarios con autorización especial de la Municipalidad.» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 6"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial, además de establecimientos comerciales, o industriales agropecuarios con autorización especial de la Municipalidad.» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 6"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, además de establecimientos comerciales, o industriales agropecuarios con autorización especial de la Municipalidad.» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 6"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial, además de establecimientos comerciales, o industriales agropecuarios con autorización especial de la Municipalidad.» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 6"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, además de establecimientos comerciales, o industriales agropecuarios con autorización especial de la Municipalidad.» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 6"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, además de establecimientos comerciales, o industriales agropecuarios con autorización especial de la Municipalidad.» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 6"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, además de establecimientos comerciales, o industriales agropecuarios con autorización especial de la Municipalidad.» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 6"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial, además de establecimientos comerciales, o industriales agropecuarios con autorización especial de la Municipalidad.» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 6"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, además de establecimientos comerciales, o industriales agropecuarios con autorización especial de la Municipalidad.» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 6"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, además de establecimientos comerciales, o industriales agropecuarios con autorización especial de la Municipalidad.» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 6"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Residencial, además de establecimientos comerciales, o industriales agropecuarios con autorización especial de la Municipalidad.» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 6"
+    }
+   ]
+  },
+  {
+   "codigo": "Zona 5",
+   "nombre": "Zona 5 Huertos Familiares - 500 m2",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Artesanía, industrias agropecuarias y comercio, junto al destino residencial. el emplazamiento de industrias no molestass ni insalubres se admitirá e*» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 5"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Artesanía, industrias agropecuarias y comercio, junto al destino residencial. el emplazamiento de industrias no molestass ni insalubres se admitirá e*» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 5"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Artesanía, industrias agropecuarias y comercio, junto al destino residencial. el emplazamiento de industrias no molestass ni insalubres se admitirá e*» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 5"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Artesanía, industrias agropecuarias y comercio, junto al destino residencial. el emplazamiento de industrias no molestass ni insalubres se admitirá e*» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 5"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Artesanía, industrias agropecuarias y comercio, junto al destino residencial. el emplazamiento de industrias no molestass ni insalubres se admitirá e*» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 5"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Artesanía, industrias agropecuarias y comercio, junto al destino residencial. el emplazamiento de industrias no molestass ni insalubres se admitirá e*» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 5"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Artesanía, industrias agropecuarias y comercio, junto al destino residencial. el emplazamiento de industrias no molestass ni insalubres se admitirá e*» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 5"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Artesanía, industrias agropecuarias y comercio, junto al destino residencial. el emplazamiento de industrias no molestass ni insalubres se admitirá e*» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 5"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Artesanía, industrias agropecuarias y comercio, junto al destino residencial. el emplazamiento de industrias no molestass ni insalubres se admitirá e*» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 5"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Artesanía, industrias agropecuarias y comercio, junto al destino residencial. el emplazamiento de industrias no molestass ni insalubres se admitirá e*» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 5"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Artesanía, industrias agropecuarias y comercio, junto al destino residencial. el emplazamiento de industrias no molestass ni insalubres se admitirá e*» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 5"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Artesanía, industrias agropecuarias y comercio, junto al destino residencial. el emplazamiento de industrias no molestass ni insalubres se admitirá e*» Prohibidos: «Todo uso no mencionado como permitido, en especial la instalación de industrias y artesanías.». Confirmar con la DOM.",
+     "articulo": "Capa PRC San Ramón (MINVU), zona Zona 5"
+    }
+   ]
+  }
+ ]
+}

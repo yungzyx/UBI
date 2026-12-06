@@ -1,0 +1,531 @@
+{
+ "version": 1,
+ "comuna": "Quilicura",
+ "datoDeEjemplo": true,
+ "fuente": {
+  "nombre": "MINVU, IDE: capa de zonas del PRC de Quilicura (PRC_Quilicura), campos de usos permitidos y prohibidos",
+  "detalle": "NORMATIVA INFERIDA: no se leyó la ordenanza local. Se clasificaron con reglas de código los textos de usos de suelo permitidos y prohibidos que el MINVU publica por zona (tipos de uso de la OGUC art. 2.1.25 y 2.1.33: residencial, equipamiento de comercio, servicios, salud, educación, deporte…). Solo se marca «permitido» o «prohibido» cuando esos textos lo dicen sin calificativos; con «algunas actividades», «ver ordenanza» o alcohol queda «ambiguo» y se deriva a la Dirección de Obras Municipales (DOM). Confirmar siempre con la DOM de Quilicura antes de decidir.",
+  "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRC_RM_Norte/MapServer/22",
+  "fecha": "2026-12-06"
+ },
+ "giros": [
+  {
+   "codigo": "restaurante",
+   "nombre": "Restaurante (diurno o nocturno)"
+  },
+  {
+   "codigo": "cafeteria",
+   "nombre": "Cafetería o salón de té sin patente de alcohol"
+  },
+  {
+   "codigo": "jardin_infantil",
+   "nombre": "Jardín infantil o sala cuna"
+  },
+  {
+   "codigo": "bar",
+   "nombre": "Bar, pub o cantina"
+  },
+  {
+   "codigo": "botilleria",
+   "nombre": "Botillería (depósito de bebidas alcohólicas)"
+  },
+  {
+   "codigo": "panaderia",
+   "nombre": "Panadería o pastelería"
+  },
+  {
+   "codigo": "comercio_menor",
+   "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+  },
+  {
+   "codigo": "oficina",
+   "nombre": "Oficina o agencia (servicios profesionales)"
+  },
+  {
+   "codigo": "servicios_personales",
+   "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+  },
+  {
+   "codigo": "centro_medico",
+   "nombre": "Centro médico, dental o de estética"
+  },
+  {
+   "codigo": "veterinaria",
+   "nombre": "Consulta o clínica veterinaria"
+  },
+  {
+   "codigo": "gimnasio",
+   "nombre": "Gimnasio"
+  }
+ ],
+ "zonas": [
+  {
+   "codigo": "I2",
+   "nombre": "Zona I2",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio; oficinas; equipamiento; áreas verdes; talleres artesanales inofensivos, vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias inofensivas, molestas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio; oficinas; equipamiento; áreas verdes; talleres artesanales inofensivos, vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias inofensivas, molestas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda; comercio; oficinas; equipamiento; áreas verdes; talleres artesanales inofensivos, vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias inofensivas, molestas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda; comercio; oficinas; equipamiento; áreas verdes; talleres artesanales inofensivos, vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias inofensivas, molestas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda; comercio; oficinas; equipamiento; áreas verdes; talleres artesanales inofensivos, vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias inofensivas, molestas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio; oficinas; equipamiento; áreas verdes; talleres artesanales inofensivos, vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias inofensivas, molestas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio; oficinas; equipamiento; áreas verdes; talleres artesanales inofensivos, vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias inofensivas, molestas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio; oficinas; equipamiento; áreas verdes; talleres artesanales inofensivos, vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias inofensivas, molestas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio; oficinas; equipamiento; áreas verdes; talleres artesanales inofensivos, vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias inofensivas, molestas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio; oficinas; equipamiento; áreas verdes; talleres artesanales inofensivos, vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias inofensivas, molestas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio; oficinas; equipamiento; áreas verdes; talleres artesanales inofensivos, vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias inofensivas, molestas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda; comercio; oficinas; equipamiento; áreas verdes; talleres artesanales inofensivos, vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias inofensivas, molestas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I2"
+    }
+   ]
+  },
+  {
+   "codigo": "I1",
+   "nombre": "Zona I1",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Talleres artesanales inofensivos y molestos; industrias y/o bodegas inofensivas y molestas; área verde; vialidad.» Prohibidos: «Talleres artesanales peligrosos; industrias y/o bodegas peligrosas; comercio; oficinas y equipamiento.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Talleres artesanales inofensivos y molestos; industrias y/o bodegas inofensivas y molestas; área verde; vialidad.» Prohibidos: «Talleres artesanales peligrosos; industrias y/o bodegas peligrosas; comercio; oficinas y equipamiento.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Talleres artesanales inofensivos y molestos; industrias y/o bodegas inofensivas y molestas; área verde; vialidad.» Prohibidos: «Talleres artesanales peligrosos; industrias y/o bodegas peligrosas; comercio; oficinas y equipamiento.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I1"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Talleres artesanales inofensivos y molestos; industrias y/o bodegas inofensivas y molestas; área verde; vialidad.» Prohibidos: «Talleres artesanales peligrosos; industrias y/o bodegas peligrosas; comercio; oficinas y equipamiento.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Talleres artesanales inofensivos y molestos; industrias y/o bodegas inofensivas y molestas; área verde; vialidad.» Prohibidos: «Talleres artesanales peligrosos; industrias y/o bodegas peligrosas; comercio; oficinas y equipamiento.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Talleres artesanales inofensivos y molestos; industrias y/o bodegas inofensivas y molestas; área verde; vialidad.» Prohibidos: «Talleres artesanales peligrosos; industrias y/o bodegas peligrosas; comercio; oficinas y equipamiento.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Talleres artesanales inofensivos y molestos; industrias y/o bodegas inofensivas y molestas; área verde; vialidad.» Prohibidos: «Talleres artesanales peligrosos; industrias y/o bodegas peligrosas; comercio; oficinas y equipamiento.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Talleres artesanales inofensivos y molestos; industrias y/o bodegas inofensivas y molestas; área verde; vialidad.» Prohibidos: «Talleres artesanales peligrosos; industrias y/o bodegas peligrosas; comercio; oficinas y equipamiento.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Talleres artesanales inofensivos y molestos; industrias y/o bodegas inofensivas y molestas; área verde; vialidad.» Prohibidos: «Talleres artesanales peligrosos; industrias y/o bodegas peligrosas; comercio; oficinas y equipamiento.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Talleres artesanales inofensivos y molestos; industrias y/o bodegas inofensivas y molestas; área verde; vialidad.» Prohibidos: «Talleres artesanales peligrosos; industrias y/o bodegas peligrosas; comercio; oficinas y equipamiento.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Talleres artesanales inofensivos y molestos; industrias y/o bodegas inofensivas y molestas; área verde; vialidad.» Prohibidos: «Talleres artesanales peligrosos; industrias y/o bodegas peligrosas; comercio; oficinas y equipamiento.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Talleres artesanales inofensivos y molestos; industrias y/o bodegas inofensivas y molestas; área verde; vialidad.» Prohibidos: «Talleres artesanales peligrosos; industrias y/o bodegas peligrosas; comercio; oficinas y equipamiento.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I1"
+    }
+   ]
+  },
+  {
+   "codigo": "H2",
+   "nombre": "Zona H2",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H2"
+    }
+   ]
+  },
+  {
+   "codigo": "AV",
+   "nombre": "AV Zona de Áreas Verdes",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público y áreas verdes.» Prohibidos: «Residencial; equipamiento; actividad productiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona AV"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público y áreas verdes.» Prohibidos: «Residencial; equipamiento; actividad productiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona AV"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Espacio público y áreas verdes.» Prohibidos: «Residencial; equipamiento; actividad productiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona AV"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público y áreas verdes.» Prohibidos: «Residencial; equipamiento; actividad productiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona AV"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público y áreas verdes.» Prohibidos: «Residencial; equipamiento; actividad productiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona AV"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público y áreas verdes.» Prohibidos: «Residencial; equipamiento; actividad productiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona AV"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público y áreas verdes.» Prohibidos: «Residencial; equipamiento; actividad productiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona AV"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público y áreas verdes.» Prohibidos: «Residencial; equipamiento; actividad productiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona AV"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público y áreas verdes.» Prohibidos: «Residencial; equipamiento; actividad productiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona AV"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público y áreas verdes.» Prohibidos: «Residencial; equipamiento; actividad productiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona AV"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público y áreas verdes.» Prohibidos: «Residencial; equipamiento; actividad productiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona AV"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público y áreas verdes.» Prohibidos: «Residencial; equipamiento; actividad productiva; infraestructura.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona AV"
+    }
+   ]
+  },
+  {
+   "codigo": "I3",
+   "nombre": "Zona I3",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Regirán las disposiciones del Decreto Supremo N°255 (Vivienda y Urbanismo), de 1° de septiembre de 1980.» Prohibidos: «Uso de suelo según PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I3"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Regirán las disposiciones del Decreto Supremo N°255 (Vivienda y Urbanismo), de 1° de septiembre de 1980.» Prohibidos: «Uso de suelo según PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I3"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Regirán las disposiciones del Decreto Supremo N°255 (Vivienda y Urbanismo), de 1° de septiembre de 1980.» Prohibidos: «Uso de suelo según PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I3"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Regirán las disposiciones del Decreto Supremo N°255 (Vivienda y Urbanismo), de 1° de septiembre de 1980.» Prohibidos: «Uso de suelo según PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I3"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Regirán las disposiciones del Decreto Supremo N°255 (Vivienda y Urbanismo), de 1° de septiembre de 1980.» Prohibidos: «Uso de suelo según PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I3"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Regirán las disposiciones del Decreto Supremo N°255 (Vivienda y Urbanismo), de 1° de septiembre de 1980.» Prohibidos: «Uso de suelo según PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I3"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Regirán las disposiciones del Decreto Supremo N°255 (Vivienda y Urbanismo), de 1° de septiembre de 1980.» Prohibidos: «Uso de suelo según PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I3"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Regirán las disposiciones del Decreto Supremo N°255 (Vivienda y Urbanismo), de 1° de septiembre de 1980.» Prohibidos: «Uso de suelo según PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I3"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Regirán las disposiciones del Decreto Supremo N°255 (Vivienda y Urbanismo), de 1° de septiembre de 1980.» Prohibidos: «Uso de suelo según PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I3"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Regirán las disposiciones del Decreto Supremo N°255 (Vivienda y Urbanismo), de 1° de septiembre de 1980.» Prohibidos: «Uso de suelo según PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I3"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Regirán las disposiciones del Decreto Supremo N°255 (Vivienda y Urbanismo), de 1° de septiembre de 1980.» Prohibidos: «Uso de suelo según PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I3"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Regirán las disposiciones del Decreto Supremo N°255 (Vivienda y Urbanismo), de 1° de septiembre de 1980.» Prohibidos: «Uso de suelo según PRMS.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona I3"
+    }
+   ]
+  },
+  {
+   "codigo": "H1",
+   "nombre": "Zona H1",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Vivienda; comercio, oficina y equipamiento; taller artesanal inofensivo; área verde; vialidad.» Prohibidos: «Talleres artesanales molestos y peligrosos. Industrias y/o bodegas molestas, inofensivas y peligrosas.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Quilicura (MINVU), zona H1"
+    }
+   ]
+  }
+ ]
+}

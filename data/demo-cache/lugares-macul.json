@@ -1,0 +1,66 @@
+{
+  "comuna": "Macul",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/CV",
+      "nombre": "Metro Carlos Valdovinos",
+      "tipo": "metro",
+      "lat": -33.486573,
+      "lng": -70.619021,
+      "alias": [
+        "metro carlos valdovinos",
+        "estacion carlos valdovinos",
+        "estacion de metro carlos valdovinos",
+        "estacion del metro carlos valdovinos"
+      ],
+      "comuna": "macul",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/AG",
+      "nombre": "Metro Camino Agrícola",
+      "tipo": "metro",
+      "lat": -33.491921,
+      "lng": -70.617491,
+      "alias": [
+        "metro camino agricola",
+        "estacion camino agricola",
+        "estacion de metro camino agricola",
+        "estacion del metro camino agricola"
+      ],
+      "comuna": "macul",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/SJ",
+      "nombre": "Metro San Joaquín",
+      "tipo": "metro",
+      "lat": -33.498833,
+      "lng": -70.615762,
+      "alias": [
+        "metro san joaquin",
+        "estacion san joaquin",
+        "estacion de metro san joaquin",
+        "estacion del metro san joaquin"
+      ],
+      "comuna": "macul",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

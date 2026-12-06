@@ -1,0 +1,86 @@
+{
+  "comuna": "Puente Alto",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/HSR",
+      "nombre": "Metro Hospital Sótero del Río",
+      "tipo": "metro",
+      "lat": -33.576746,
+      "lng": -70.582317,
+      "alias": [
+        "metro hospital sotero del rio",
+        "estacion hospital sotero del rio",
+        "estacion de metro hospital sotero del rio",
+        "estacion del metro hospital sotero del rio"
+      ],
+      "comuna": "puente-alto",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/LME",
+      "nombre": "Metro Las Mercedes",
+      "tipo": "metro",
+      "lat": -33.601407,
+      "lng": -70.577489,
+      "alias": [
+        "metro las mercedes",
+        "estacion las mercedes",
+        "estacion de metro las mercedes",
+        "estacion del metro las mercedes"
+      ],
+      "comuna": "puente-alto",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/PIN",
+      "nombre": "Metro Protectora de la Infancia",
+      "tipo": "metro",
+      "lat": -33.589281,
+      "lng": -70.579677,
+      "alias": [
+        "metro protectora de la infancia",
+        "estacion protectora de la infancia",
+        "estacion de metro protectora de la infancia",
+        "estacion del metro protectora de la infancia"
+      ],
+      "comuna": "puente-alto",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/PPA",
+      "nombre": "Metro Plaza de Puente Alto",
+      "tipo": "metro",
+      "lat": -33.60942,
+      "lng": -70.575633,
+      "alias": [
+        "metro plaza de puente alto",
+        "estacion plaza de puente alto",
+        "estacion de metro plaza de puente alto",
+        "estacion del metro plaza de puente alto"
+      ],
+      "comuna": "puente-alto",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

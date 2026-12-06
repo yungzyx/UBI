@@ -1,0 +1,46 @@
+{
+  "comuna": "Pedro Aguirre Cerda",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/LVA",
+      "nombre": "Metro Lo Valledor",
+      "tipo": "metro",
+      "lat": -33.477694,
+      "lng": -70.680962,
+      "alias": [
+        "metro lo valledor",
+        "estacion lo valledor",
+        "estacion de metro lo valledor",
+        "estacion del metro lo valledor"
+      ],
+      "comuna": "pedro-aguirre-cerda",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/PAC",
+      "nombre": "Metro Presidente Pedro Aguirre Cerda",
+      "tipo": "metro",
+      "lat": -33.478477,
+      "lng": -70.664988,
+      "alias": [
+        "metro presidente pedro aguirre cerda",
+        "estacion presidente pedro aguirre cerda",
+        "estacion de metro presidente pedro aguirre cerda",
+        "estacion del metro presidente pedro aguirre cerda"
+      ],
+      "comuna": "pedro-aguirre-cerda",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

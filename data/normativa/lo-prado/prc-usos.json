@@ -1,0 +1,1389 @@
+{
+ "version": 1,
+ "comuna": "Lo Prado",
+ "datoDeEjemplo": true,
+ "fuente": {
+  "nombre": "MINVU, IDE: capa de zonas del PRC de Lo Prado (PRC_Lo_Prado), campos de usos permitidos y prohibidos",
+  "detalle": "NORMATIVA INFERIDA: no se leyó la ordenanza local. Se clasificaron con reglas de código los textos de usos de suelo permitidos y prohibidos que el MINVU publica por zona (tipos de uso de la OGUC art. 2.1.25 y 2.1.33: residencial, equipamiento de comercio, servicios, salud, educación, deporte…). Solo se marca «permitido» o «prohibido» cuando esos textos lo dicen sin calificativos; con «algunas actividades», «ver ordenanza» o alcohol queda «ambiguo» y se deriva a la Dirección de Obras Municipales (DOM). Confirmar siempre con la DOM de Lo Prado antes de decidir.",
+  "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRC_RM_Norte/MapServer/15",
+  "fecha": "2026-12-06"
+ },
+ "giros": [
+  {
+   "codigo": "restaurante",
+   "nombre": "Restaurante (diurno o nocturno)"
+  },
+  {
+   "codigo": "cafeteria",
+   "nombre": "Cafetería o salón de té sin patente de alcohol"
+  },
+  {
+   "codigo": "jardin_infantil",
+   "nombre": "Jardín infantil o sala cuna"
+  },
+  {
+   "codigo": "bar",
+   "nombre": "Bar, pub o cantina"
+  },
+  {
+   "codigo": "botilleria",
+   "nombre": "Botillería (depósito de bebidas alcohólicas)"
+  },
+  {
+   "codigo": "panaderia",
+   "nombre": "Panadería o pastelería"
+  },
+  {
+   "codigo": "comercio_menor",
+   "nombre": "Comercio minorista: tienda de venta al detalle (bazar, librería, boutique, ferretería, almacén, frutas y verduras, farmacia, tienda de vestuario o calzado, tienda especializada)"
+  },
+  {
+   "codigo": "oficina",
+   "nombre": "Oficina o agencia (servicios profesionales)"
+  },
+  {
+   "codigo": "servicios_personales",
+   "nombre": "Peluquería o salón de belleza, lavaseco o tintorería"
+  },
+  {
+   "codigo": "centro_medico",
+   "nombre": "Centro médico, dental o de estética"
+  },
+  {
+   "codigo": "veterinaria",
+   "nombre": "Consulta o clínica veterinaria"
+  },
+  {
+   "codigo": "gimnasio",
+   "nombre": "Gimnasio"
+  }
+ ],
+ "zonas": [
+  {
+   "codigo": "ZMM-15",
+   "nombre": "Zona Mixta Metropolitana 15 pisos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje, estaciones de servicio, bares, discotectas, estadios, autódromos, saunas, cementerios y cárceles.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-15"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje, estaciones de servicio, bares, discotectas, estadios, autódromos, saunas, cementerios y cárceles.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-15"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje, estaciones de servicio, bares, discotectas, estadios, autódromos, saunas, cementerios y cárceles.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-15"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU prohíbe en la zona bares, discotecas o expendio de bebidas alcohólicas. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje, estaciones de servicio, bares, discotectas, estadios, autódromos, saunas, cementerios y cárceles.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-15"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje, estaciones de servicio, bares, discotectas, estadios, autódromos, saunas, cementerios y cárceles.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-15"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje, estaciones de servicio, bares, discotectas, estadios, autódromos, saunas, cementerios y cárceles.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-15"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje, estaciones de servicio, bares, discotectas, estadios, autódromos, saunas, cementerios y cárceles.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-15"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje, estaciones de servicio, bares, discotectas, estadios, autódromos, saunas, cementerios y cárceles.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-15"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje, estaciones de servicio, bares, discotectas, estadios, autódromos, saunas, cementerios y cárceles.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-15"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje, estaciones de servicio, bares, discotectas, estadios, autódromos, saunas, cementerios y cárceles.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-15"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje, estaciones de servicio, bares, discotectas, estadios, autódromos, saunas, cementerios y cárceles.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-15"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje, estaciones de servicio, bares, discotectas, estadios, autódromos, saunas, cementerios y cárceles.». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-15"
+    }
+   ]
+  },
+  {
+   "codigo": "ZEE-4a",
+   "nombre": "Subzona Equimapiento Exclusivo 4 pisos (a)",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: Deporte, Salud y Seguridad» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos, cementerios y cárceles.0». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4a"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: Deporte, Salud y Seguridad» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos, cementerios y cárceles.0». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4a"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: Deporte, Salud y Seguridad» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos, cementerios y cárceles.0». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4a"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: Deporte, Salud y Seguridad» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos, cementerios y cárceles.0». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4a"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: Deporte, Salud y Seguridad» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos, cementerios y cárceles.0». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4a"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: Deporte, Salud y Seguridad» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos, cementerios y cárceles.0». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4a"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: Deporte, Salud y Seguridad» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos, cementerios y cárceles.0». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4a"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: Deporte, Salud y Seguridad» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos, cementerios y cárceles.0». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4a"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: Deporte, Salud y Seguridad» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos, cementerios y cárceles.0». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4a"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: Deporte, Salud y Seguridad» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos, cementerios y cárceles.0». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4a"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: Deporte, Salud y Seguridad» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos, cementerios y cárceles.0». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4a"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: Deporte, Salud y Seguridad» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos, cementerios y cárceles.0». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4a"
+    }
+   ]
+  },
+  {
+   "codigo": "ZIS-4",
+   "nombre": "Zona Infraestructura Sanitaria 4 pisos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura sanitaria» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIS-4"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura sanitaria» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIS-4"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura sanitaria» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIS-4"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura sanitaria» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIS-4"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura sanitaria» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIS-4"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura sanitaria» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIS-4"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura sanitaria» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIS-4"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura sanitaria» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIS-4"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura sanitaria» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIS-4"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura sanitaria» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIS-4"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura sanitaria» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIS-4"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura sanitaria» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIS-4"
+    }
+   ]
+  },
+  {
+   "codigo": "ZRP-3",
+   "nombre": "Zona Residencial Preferente 3 pisos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-3"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-3"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-3"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-3"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-3"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-3"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-3"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-3"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-3"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-3"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-3"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-3"
+    }
+   ]
+  },
+  {
+   "codigo": "AVP",
+   "nombre": "Área Verde Proyectada",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVP"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVP"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVP"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVP"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVP"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVP"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVP"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVP"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVP"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVP"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVP"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVP"
+    }
+   ]
+  },
+  {
+   "codigo": "ZEP",
+   "nombre": "Zona Espacio Público",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEP"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEP"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEP"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEP"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEP"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEP"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEP"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEP"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEP"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEP"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEP"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público: el MINVU no permite uso de equipamiento privado. Usos permitidos según el MINVU: «Espacio público: plazas, parques» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEP"
+    }
+   ]
+  },
+  {
+   "codigo": "ZEE-4b",
+   "nombre": "Subzona Equimapiento Exclusivo 4 pisos (b)",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: Educación prebásica, deporte, servicios y sociales» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4b"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: Educación prebásica, deporte, servicios y sociales» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4b"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Equipamiento: Educación prebásica, deporte, servicios y sociales» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4b"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: Educación prebásica, deporte, servicios y sociales» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4b"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Equipamiento: Educación prebásica, deporte, servicios y sociales» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4b"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: Educación prebásica, deporte, servicios y sociales» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4b"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Equipamiento: Educación prebásica, deporte, servicios y sociales» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4b"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: Educación prebásica, deporte, servicios y sociales» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4b"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: Educación prebásica, deporte, servicios y sociales» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4b"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: Educación prebásica, deporte, servicios y sociales» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4b"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: Educación prebásica, deporte, servicios y sociales» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4b"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Equipamiento: Educación prebásica, deporte, servicios y sociales» Prohibidos: «Todos salvo los permitidos. A los usos permitidos se descartran estadios, autódromos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZEE-4b"
+    }
+   ]
+  },
+  {
+   "codigo": "ZRP-2",
+   "nombre": "Zona Residencial Preferente 2 pisos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, salud, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZRP-2"
+    }
+   ]
+  },
+  {
+   "codigo": "ZIE-4",
+   "nombre": "Zona Infraestructura Energética 4 pisos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura central de distribución de energía, gas y telecomunicaciones» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIE-4"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura central de distribución de energía, gas y telecomunicaciones» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIE-4"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura central de distribución de energía, gas y telecomunicaciones» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIE-4"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura central de distribución de energía, gas y telecomunicaciones» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIE-4"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no permite el equipamiento de comercio en esta zona. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura central de distribución de energía, gas y telecomunicaciones» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIE-4"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura central de distribución de energía, gas y telecomunicaciones» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIE-4"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura central de distribución de energía, gas y telecomunicaciones» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIE-4"
+    },
+    {
+     "giro": "oficina",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura central de distribución de energía, gas y telecomunicaciones» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIE-4"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura central de distribución de energía, gas y telecomunicaciones» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIE-4"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura central de distribución de energía, gas y telecomunicaciones» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIE-4"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura central de distribución de energía, gas y telecomunicaciones» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIE-4"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Entre los usos permitidos que informa el MINVU no está esta clase de equipamiento. Usos permitidos según el MINVU: «Actividades productivas inofensivas, infraestructura central de distribución de energía, gas y telecomunicaciones» Prohibidos: «Todos salvo los permitidos». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZIE-4"
+    }
+   ]
+  },
+  {
+   "codigo": "ZMM-8",
+   "nombre": "Zona Mixta Metropolitana 8 pisos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial y hospedaje, equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, bares, discotecas, estadios, autódromos, cementerios y cárceles». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-8"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial y hospedaje, equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, bares, discotecas, estadios, autódromos, cementerios y cárceles». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-8"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial y hospedaje, equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, bares, discotecas, estadios, autódromos, cementerios y cárceles». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-8"
+    },
+    {
+     "giro": "bar",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU prohíbe en la zona bares, discotecas o expendio de bebidas alcohólicas. Usos permitidos según el MINVU: «Residencial y hospedaje, equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, bares, discotecas, estadios, autódromos, cementerios y cárceles». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-8"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial y hospedaje, equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, bares, discotecas, estadios, autódromos, cementerios y cárceles». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-8"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial y hospedaje, equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, bares, discotecas, estadios, autódromos, cementerios y cárceles». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-8"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial y hospedaje, equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, bares, discotecas, estadios, autódromos, cementerios y cárceles». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-8"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial y hospedaje, equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, bares, discotecas, estadios, autódromos, cementerios y cárceles». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-8"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial y hospedaje, equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, bares, discotecas, estadios, autódromos, cementerios y cárceles». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-8"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial y hospedaje, equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, bares, discotecas, estadios, autódromos, cementerios y cárceles». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-8"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial y hospedaje, equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, bares, discotecas, estadios, autódromos, cementerios y cárceles». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-8"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial y hospedaje, equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, bares, discotecas, estadios, autódromos, cementerios y cárceles». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-8"
+    }
+   ]
+  },
+  {
+   "codigo": "ZMV-5",
+   "nombre": "Subzona Mixta Vecinal 5 pisos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje, salud». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-5"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje, salud». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-5"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje, salud». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-5"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje, salud». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-5"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje, salud». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-5"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje, salud». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-5"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje, salud». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-5"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje, salud». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-5"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje, salud». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-5"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje, salud». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-5"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje, salud». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-5"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje, salud». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-5"
+    }
+   ]
+  },
+  {
+   "codigo": "ZMM-6",
+   "nombre": "Zona Mixta Metropolitana 6 pisos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público, actividades productivas inofensivas, equipamiento de transporte» Prohibidos: «Hospedaje, esparcimiento, industrias, infraestructura sanitaria, infraestructura energética». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-6"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público, actividades productivas inofensivas, equipamiento de transporte» Prohibidos: «Hospedaje, esparcimiento, industrias, infraestructura sanitaria, infraestructura energética». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-6"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público, actividades productivas inofensivas, equipamiento de transporte» Prohibidos: «Hospedaje, esparcimiento, industrias, infraestructura sanitaria, infraestructura energética». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-6"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público, actividades productivas inofensivas, equipamiento de transporte» Prohibidos: «Hospedaje, esparcimiento, industrias, infraestructura sanitaria, infraestructura energética». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-6"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público, actividades productivas inofensivas, equipamiento de transporte» Prohibidos: «Hospedaje, esparcimiento, industrias, infraestructura sanitaria, infraestructura energética». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-6"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público, actividades productivas inofensivas, equipamiento de transporte» Prohibidos: «Hospedaje, esparcimiento, industrias, infraestructura sanitaria, infraestructura energética». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-6"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público, actividades productivas inofensivas, equipamiento de transporte» Prohibidos: «Hospedaje, esparcimiento, industrias, infraestructura sanitaria, infraestructura energética». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-6"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público, actividades productivas inofensivas, equipamiento de transporte» Prohibidos: «Hospedaje, esparcimiento, industrias, infraestructura sanitaria, infraestructura energética». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-6"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público, actividades productivas inofensivas, equipamiento de transporte» Prohibidos: «Hospedaje, esparcimiento, industrias, infraestructura sanitaria, infraestructura energética». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-6"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público, actividades productivas inofensivas, equipamiento de transporte» Prohibidos: «Hospedaje, esparcimiento, industrias, infraestructura sanitaria, infraestructura energética». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-6"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público, actividades productivas inofensivas, equipamiento de transporte» Prohibidos: «Hospedaje, esparcimiento, industrias, infraestructura sanitaria, infraestructura energética». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-6"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público, actividades productivas inofensivas, equipamiento de transporte» Prohibidos: «Hospedaje, esparcimiento, industrias, infraestructura sanitaria, infraestructura energética». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMM-6"
+    }
+   ]
+  },
+  {
+   "codigo": "ZMC-5",
+   "nombre": "Subzona Mixta Comunal 5 pisos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-5"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-5"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-5"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-5"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-5"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-5"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-5"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-5"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-5"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-5"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-5"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento, espacio público» Prohibidos: «Actividades productivas, infraestructura, equipamiento esparcimiento, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-5"
+    }
+   ]
+  },
+  {
+   "codigo": "ZMV-3",
+   "nombre": "Zona Mixta Vecinal 3 pisos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-3"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-3"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-3"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-3"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-3"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-3"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-3"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-3"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-3"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-3"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-3"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMV-3"
+    }
+   ]
+  },
+  {
+   "codigo": "ZMC-2",
+   "nombre": "Zona Mixta Comunal 2 pisos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-2"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-2"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-2"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-2"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-2"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-2"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-2"
+    },
+    {
+     "giro": "oficina",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-2"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-2"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-2"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-2"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud, seguridad y servicios), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-2"
+    }
+   ]
+  },
+  {
+   "codigo": "ZMC-4",
+   "nombre": "Zona Mixta Comunal 4 pisos",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud y seguridad), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-4"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud y seguridad), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-4"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Los jardines infantiles se entienden siempre admitidos donde hay uso residencial o equipamiento (OGUC art. 2.1.24) y el MINVU no los prohíbe aquí. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud y seguridad), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-4"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud y seguridad), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-4"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Se permite el comercio, pero los locales con alcohol suelen tener restricciones propias (ordenanza y patente de alcoholes) que la capa no detalla. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud y seguridad), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-4"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud y seguridad), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-4"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud y seguridad), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-4"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud y seguridad), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-4"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): El MINVU permite «equipamiento» sin detallar las clases; hay que ver la ordenanza. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud y seguridad), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-4"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud y seguridad), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-4"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud y seguridad), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-4"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": true,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU permite esta clase de equipamiento y no la prohíbe en la zona. La ordenanza puede fijar condiciones o actividades excluidas. Usos permitidos según el MINVU: «Residencial , equipamiento (culto, deporte, educación, salud y seguridad), espacio público» Prohibidos: «Actividades productivas, científicas, infraestructura, hospedaje». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona ZMC-4"
+    }
+   ]
+  },
+  {
+   "codigo": "AVI-1.1",
+   "nombre": "AVI-1.1 Parque adyacente a Sistema Vial: Parque Lo Prado",
+   "usos": [
+    {
+     "giro": "restaurante",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2» Prohibidos: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVI-1.1"
+    },
+    {
+     "giro": "cafeteria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2» Prohibidos: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVI-1.1"
+    },
+    {
+     "giro": "jardin_infantil",
+     "permitido": false,
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): Zona de áreas verdes o espacio público, sin uso residencial ni de equipamiento. Usos permitidos según el MINVU: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2» Prohibidos: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVI-1.1"
+    },
+    {
+     "giro": "bar",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2» Prohibidos: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVI-1.1"
+    },
+    {
+     "giro": "botilleria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no deja claro si el comercio con alcohol se permite en esta zona. Usos permitidos según el MINVU: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2» Prohibidos: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVI-1.1"
+    },
+    {
+     "giro": "panaderia",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2» Prohibidos: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVI-1.1"
+    },
+    {
+     "giro": "comercio_menor",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2» Prohibidos: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVI-1.1"
+    },
+    {
+     "giro": "oficina",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2» Prohibidos: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVI-1.1"
+    },
+    {
+     "giro": "servicios_personales",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2» Prohibidos: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVI-1.1"
+    },
+    {
+     "giro": "centro_medico",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2» Prohibidos: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVI-1.1"
+    },
+    {
+     "giro": "veterinaria",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2» Prohibidos: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVI-1.1"
+    },
+    {
+     "giro": "gimnasio",
+     "permitido": "ambiguo",
+     "razon": "Inferido de la capa del MINVU (no de la ordenanza): La capa del MINVU no detalla los usos de esta zona. Usos permitidos según el MINVU: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2» Prohibidos: «Según lo señalado en la ordenanza del PRMS, artículo 5.2.3.4, numeral 2». Confirmar con la DOM.",
+     "articulo": "Capa PRC Lo Prado (MINVU), zona AVI-1.1"
+    }
+   ]
+  }
+ ]
+}

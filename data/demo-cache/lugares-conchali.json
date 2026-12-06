@@ -1,0 +1,86 @@
+{
+  "comuna": "Conchalí",
+  "consultaOverpass": "",
+  "lugares": [
+    {
+      "id": "gtfs/CAR",
+      "nombre": "Metro Cardenal Caro",
+      "tipo": "metro",
+      "lat": -33.373314,
+      "lng": -70.686283,
+      "alias": [
+        "metro cardenal caro",
+        "estacion cardenal caro",
+        "estacion de metro cardenal caro",
+        "estacion del metro cardenal caro"
+      ],
+      "comuna": "conchali",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/CCH",
+      "nombre": "Metro Conchalí",
+      "tipo": "metro",
+      "lat": -33.397531,
+      "lng": -70.669564,
+      "alias": [
+        "metro conchali",
+        "estacion conchali",
+        "estacion de metro conchali",
+        "estacion del metro conchali"
+      ],
+      "comuna": "conchali",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/LIB",
+      "nombre": "Metro Los Libertadores",
+      "tipo": "metro",
+      "lat": -33.365575,
+      "lng": -70.690667,
+      "alias": [
+        "metro los libertadores",
+        "estacion los libertadores",
+        "estacion de metro los libertadores",
+        "estacion del metro los libertadores"
+      ],
+      "comuna": "conchali",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "gtfs/VIV",
+      "nombre": "Metro Vivaceta",
+      "tipo": "metro",
+      "lat": -33.385377,
+      "lng": -70.679303,
+      "alias": [
+        "metro vivaceta",
+        "estacion vivaceta",
+        "estacion de metro vivaceta",
+        "estacion del metro vivaceta"
+      ],
+      "comuna": "conchali",
+      "fuente": {
+        "nombre": "DTPM, GTFS vigente (estaciones de Metro)",
+        "detalle": "Estaciones de Metro del GTFS de data/accesibilidad",
+        "url": "https://dtpm.cl/index.php/gtfs-vigente",
+        "fecha": "2026-12-06"
+      }
+    }
+  ]
+}

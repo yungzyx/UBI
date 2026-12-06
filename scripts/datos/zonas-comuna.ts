@@ -20,7 +20,7 @@ const PRC = join(RAIZ, "data", "normativa", COMUNA.slug, "prc-zonas.geojson");
 const CACHE = join(import.meta.dirname, ".cache-zonas", `calles-${COMUNA.slug}.json`);
 const SALIDA = join(RAIZ, "data", `zonas-${COMUNA.slug}.geojson`);
 /** Servidores de Overpass, en orden: si uno está saturado se prueba el siguiente. */
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+const OVERPASS = process.env.OVERPASS_URL ? [process.env.OVERPASS_URL] : ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
 
 /** Trozos de manzana menores que esto (desfases entre capas) se descartan, como en construir.ts. */
 const MIN_TROZO_M2 = 400;
@@ -36,6 +36,8 @@ const bboxSeTocan = (a: number[], b: number[]) => a[0] <= b[2] && b[0] <= a[2] &
 type Calles = { elements: { type: string; tags?: Record<string, string>; geometry?: { lat: number; lon: number }[] }[] };
 
 async function calles(): Promise<Calles> {
+  // SIN_CALLES=1: sin consultar Overpass (caído o bloqueado): las zonas quedan sin nombre de calle.
+  if (process.env.SIN_CALLES) return { elements: [] };
   if (!process.argv.includes("--refrescar") && existsSync(CACHE)) return JSON.parse(await readFile(CACHE, "utf8"));
   const [o, s, e, n] = cajaComuna(COMUNA, 300);
   const consulta = `[out:json][timeout:120];way["highway"]["name"](${s},${o},${n},${e});out geom tags;`;
