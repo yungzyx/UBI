@@ -48,7 +48,7 @@ describe("Ñuñoa conectada al motor", () => {
     expect(resultado.zonas.every((z) => comunaDeZona(z.id) === "nunoa")).toBe(true);
     expect(resultado.top.length).toBeGreaterThan(0);
     for (const z of resultado.top) expect(z.normativa.permitido).toBe(true);
-  }, 60_000);
+  });
 
   // Diseño 2026-12-06 (refinar, comparar y analizar en vivo): sin comuna ni ubicación se analizan todas
   // las comunas cargadas y se muestra la comuna de la #1, sin comparación.
@@ -63,5 +63,5 @@ describe("Ñuñoa conectada al motor", () => {
     const comuna = comunaDeZona(resultado.top[0].zona);
     expect(resultado.zonas.every((z) => comunaDeZona(z.id) === comuna)).toBe(true);
     expect(resultado.comparacion).toBeUndefined();
-  }, 60_000);
+  });
 });

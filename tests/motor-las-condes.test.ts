@@ -49,5 +49,5 @@ describe("Las Condes conectada al motor", () => {
     // De otra comuna solo viaja la mejor zona del motor, para la comparación.
     const ajenas = resultado.zonas.filter((z) => comunaDeZona(z.id) !== "las-condes").map((z) => z.id);
     expect(ajenas).toEqual(resultado.comparacion ? [resultado.comparacion.motor.mejor.zona] : []);
-  }, 60_000);
+  });
 });
