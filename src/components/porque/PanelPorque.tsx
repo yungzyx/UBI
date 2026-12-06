@@ -5,6 +5,7 @@ import { EvidenciaEvaluador } from "./EvidenciaEvaluador";
 import { DeliberacionZona } from "./Deliberacion";
 import { FranjaImpacto } from "./FranjaImpacto";
 import { ListaFuentes } from "./ListaFuentes";
+import { PlanTramites } from "./PlanTramites";
 import { RadarFactores } from "./RadarFactores";
 import { TarjetaDescartada } from "./TarjetaDescartada";
 import {
@@ -29,6 +30,11 @@ export interface PanelPorqueProps {
 
 function nombreDe(infoZonas: Record<string, InfoZona>, zona: string): string {
   return infoZonas[zona]?.nombre ?? zona;
+}
+
+/** Zonas del top (permitidas) que el plan de trámites ofrece como salida si la zona elegida no sirve. */
+function alternativasDe(resultado: ResultadoAnalisis, infoZonas: Record<string, InfoZona>) {
+  return resultado.top.map((z) => ({ id: z.zona, nombre: nombreDe(infoZonas, z.zona) }));
 }
 
 function ResumenRanking({
@@ -143,6 +149,8 @@ function DetalleRankeada({
         Ver locales disponibles
       </button>
 
+      <PlanTramites perfil={resultado.perfil} zona={zonaId} alternativas={alternativasDe(resultado, infoZonas)} />
+
       <h3 className={estilos.tituloSeccion}>Por qué esta zona</h3>
       {explicacion ? (
         <div className={estilos.explicacion}>
@@ -241,6 +249,13 @@ export function PanelPorque({
           zonaPRC={infoZonas[seleccionada.datos.zona]?.zonaPRC}
           explicacion={destacada}
           puestoSinFiltro={puestoSinFiltro(resultado, seleccionada.datos)}
+        />
+      ) : null}
+      {seleccionada?.tipo === "descartada" ? (
+        <PlanTramites
+          perfil={resultado.perfil}
+          zona={seleccionada.datos.zona}
+          alternativas={alternativasDe(resultado, infoZonas)}
         />
       ) : seleccionada ? (
         <DetalleRankeada

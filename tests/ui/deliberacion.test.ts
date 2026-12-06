@@ -81,3 +81,21 @@ describe("Radar del vector", () => {
     expect(html).toBe("");
   });
 });
+
+describe("UI del plan de trámites", () => {
+  it("muestra la advertencia, los pasos en orden con su fuente y marca los que pueden aplicar", async () => {
+    const { VistaPlan } = await import("@/components/porque/PlanTramites");
+    const plan = (await import("../../data/mock/plan-tramites.json")).default as unknown as import("@/lib/types").PlanTramites;
+    const html = renderToStaticMarkup(createElement(VistaPlan, { plan }));
+    expect(html).toContain("Guía referencial: la confirmación final corresponde a la municipalidad y a cada institución");
+    let ultimo = -1;
+    for (const paso of plan.pasos) {
+      const i = html.indexOf(paso.nombre.replace(/&/g, "&amp;"));
+      expect(i).toBeGreaterThan(ultimo);
+      ultimo = i;
+    }
+    const puede = plan.pasos.filter((p) => p.aplica === "puede_aplicar").length;
+    expect(html.split(">Puede aplicar</span>").length - 1).toBe(puede);
+    if (plan.consultaDOM) expect(html).toContain("Copiar consulta");
+  });
+});

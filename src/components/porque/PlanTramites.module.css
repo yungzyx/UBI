@@ -1,0 +1,276 @@
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.botonPrincipal {
+  align-self: stretch;
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid var(--acento);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--acento);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.botonPrincipal:hover {
+  background: var(--acento-suave);
+}
+
+.botonPrincipal:focus-visible,
+.botonSecundario:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.botonSecundario {
+  min-height: 36px;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--tinta-suave);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cargando,
+.nota {
+  margin: 0;
+  color: var(--tinta-tenue);
+  font-size: 0.88rem;
+}
+
+.error {
+  margin: 0;
+  color: var(--rojo);
+  font-size: 0.88rem;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.advertencia {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: var(--ambar-suave);
+  border: 1px solid #fde68a;
+  color: var(--ambar);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.subtitulo {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-tenue);
+}
+
+.soluciones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.soluciones li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  border-left: 4px solid var(--acento);
+  background: var(--acento-suave);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.condiciones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.condiciones li {
+  font-size: 0.78rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--borde-fuerte);
+}
+
+.cond_si {
+  background: var(--verde-suave);
+  border-color: #bbf7d0 !important;
+  color: var(--verde);
+}
+
+.cond_no {
+  background: var(--fondo);
+  color: var(--tinta-tenue);
+}
+
+.cond_a_confirmar {
+  background: var(--ambar-suave);
+  border-style: dashed !important;
+  color: var(--ambar);
+}
+
+.pasos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.paso,
+.pasoPuede {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+}
+
+.pasoPuede {
+  border-style: dashed;
+  background: #fcfcfd;
+}
+
+.numero {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.pasoPuede .numero {
+  background: var(--tinta-tenue);
+}
+
+.pasoCuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.pasoTitulo {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.chipPuede {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ambar);
+  background: var(--ambar-suave);
+  border-radius: 999px;
+  padding: 0.1rem 0.45rem;
+}
+
+.institucion {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--tinta-tenue);
+}
+
+.institucion a {
+  color: var(--acento);
+  font-weight: 600;
+}
+
+.texto {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
+.porque {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--tinta-tenue);
+  font-style: italic;
+}
+
+.detalles {
+  font-size: 0.82rem;
+  color: var(--tinta-suave);
+}
+
+.detalles summary {
+  cursor: pointer;
+  color: var(--acento);
+  font-weight: 600;
+}
+
+.detalles ul {
+  margin: 0.35rem 0;
+  padding-left: 1.1rem;
+}
+
+.detalles p {
+  margin: 0.3rem 0;
+}
+
+.fuenteChica {
+  font-size: 0.76rem;
+  color: var(--tinta-tenue);
+}
+
+.consulta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  align-items: flex-start;
+}
+
+.consultaTexto {
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px dashed var(--borde-fuerte);
+  background: var(--fondo);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
