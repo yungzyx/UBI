@@ -5,6 +5,7 @@ import { EvidenciaEvaluador } from "./EvidenciaEvaluador";
 import { DeliberacionZona } from "./Deliberacion";
 import { FranjaImpacto } from "./FranjaImpacto";
 import { ListaFuentes } from "./ListaFuentes";
+import { RadarFactores } from "./RadarFactores";
 import { TarjetaDescartada } from "./TarjetaDescartada";
 import {
   DESCRIPCION_DIMENSION,
@@ -165,6 +166,16 @@ function DetalleRankeada({
       ) : null}
 
       <h3 className={estilos.tituloSeccion}>Puntaje por factor</h3>
+      <RadarFactores
+        pesos={pesos}
+        puntajes={datos.puntajes}
+        etiqueta={info?.nombre ?? zonaId}
+        comparacion={
+          resultado.top[0] && resultado.top[0].zona !== zonaId
+            ? { etiqueta: `#1 ${nombreDe(infoZonas, resultado.top[0].zona)}`, puntajes: resultado.top[0].puntajes }
+            : undefined
+        }
+      />
       <ul className={estilos.dimensiones}>
         {factoresElegidos(pesos).map((dimension) => {
           const valor = datos.puntajes[dimension];

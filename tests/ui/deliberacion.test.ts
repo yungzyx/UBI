@@ -54,3 +54,30 @@ describe("Franja de impacto", () => {
     expect(c.fuentes).toBeGreaterThanOrEqual(4);
   });
 });
+
+describe("Radar del vector", () => {
+  it("dibuja un eje por factor elegido y los vértices según el percentil", async () => {
+    const { RadarFactores, verticesRadar } = await import("@/components/porque/RadarFactores");
+    const { factoresElegidos } = await import("@/lib/factores");
+    const zona = resultado.top[0];
+    const factores = factoresElegidos(resultado.perfil.pesos);
+    const html = renderToStaticMarkup(
+      createElement(RadarFactores, { pesos: resultado.perfil.pesos, puntajes: zona.puntajes, etiqueta: "Zona" }),
+    );
+    expect(html.match(/<line /g)?.length).toBe(factores.length);
+    const vertices = verticesRadar(factores, zona.puntajes);
+    // distancia al centro proporcional al percentil (radio 84 = 100)
+    const [cx, cy] = verticesRadar(factores, Object.fromEntries(factores.map((f) => [f, 0])) as typeof zona.puntajes)[0];
+    factores.forEach((f, i) => {
+      const d = Math.hypot(vertices[i][0] - cx, vertices[i][1] - cy);
+      expect(d).toBeCloseTo((84 * zona.puntajes[f]) / 100, 5);
+    });
+  });
+
+  it("no dibuja radar con menos de 3 factores", async () => {
+    const { RadarFactores } = await import("@/components/porque/RadarFactores");
+    const pesos = { ...resultado.perfil.pesos, demanda: 0.5, competencia: 0.5, atractores: 0, costo: 0, acceso_metro: 0, acceso_buses: 0, acceso_vehicular: 0 };
+    const html = renderToStaticMarkup(createElement(RadarFactores, { pesos, puntajes: resultado.top[0].puntajes, etiqueta: "Zona" }));
+    expect(html).toBe("");
+  });
+});
