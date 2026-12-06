@@ -80,7 +80,7 @@ export async function analizar(texto: string, deps: DependenciasAnalisis, opcion
     top,
     todas,
     descartadas,
-    finalistas: elegirFinalistas(todas),
+    finalistas: elegirFinalistas(todas, undefined, top),
     ...(comparacion ? { comparacion } : {}),
   };
   if (opciones.alEtapa) avisar({ tipo: "ranking", resultado: perfil.ubicacion ? parcial : sinExplicacion(recortarEvidencia({ ...parcial, explicacion: SIN_EXPLICACION })) });
@@ -131,7 +131,10 @@ export function conPreferencia(
   bruto: RankingMotor,
 ): { ranking: RankingMotor; comparacion?: ComparacionPreferencia; zonasVisibles: Zona[] } {
   if (perfil.ubicacion) return { ranking: bruto, zonasVisibles: zonas };
-  const { ranking, comparacion, comunasVisibles } = aplicarPreferencia(bruto, perfil.comuna, perfil.pesos);
+  const centros = new Map(zonas.map((z) => [z.id, z.centroide] as const));
+  const { ranking, comparacion, comunasVisibles } = aplicarPreferencia(bruto, perfil.comuna, perfil.pesos, (id) =>
+    centros.get(id),
+  );
   const ids = new Set([...ranking.top.map((z) => z.zona), ...(comparacion ? [comparacion.motor.mejor.zona] : [])]);
   // De la comuna del motor solo viaja su mejor zona (por id): dos comunas completas no caben.
   const visibles = new Set(comunasVisibles.slice(0, 1));

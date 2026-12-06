@@ -118,6 +118,15 @@ function priorizarLoReciente(perfil: PerfilConUbicacion, recientesPrimero: strin
   return copia;
 }
 
+/**
+ * Respuestas del LLM ya validadas, por instancia de LLM y entrada normalizada: el modelo es de
+ * razonamiento y con temperatura 0 igual puede cambiar los pesos entre una llamada y otra. Con esto
+ * el mismo prompt da el mismo perfil (y el mismo ranking) mientras el servidor siga arriba.
+ */
+const MAX_CACHE_INTERPRETE = 100;
+const cacheInterprete = new WeakMap<LLM, Map<string, string>>();
+const normalizarEntrada = (s: string) => s.toLowerCase().replace(/\s+/g, " ").replace(/" /g, '"').replace(/ "/g, '"');
+
 async function interpretarUno(
   texto: string,
   opciones: OpcionesInterprete,
@@ -128,13 +137,20 @@ async function interpretarUno(
     return { perfil: interpretarSinLLM(texto, config), origen: "fallback", motivoFallback: "sin-llm" };
   }
   try {
-    const respuesta = await opciones.llm.completar({
-      sistema: promptSistema(config),
-      usuario: JSON.stringify(entrada),
-      maxTokens: 4096,
-      temperatura: 0,
-    });
-    return { perfil: perfilDesdeLLM(extraerJSON(respuesta), texto, config), origen: "llm" };
+    const sistema = promptSistema(config);
+    const usuario = JSON.stringify(entrada);
+    const clave = normalizarEntrada(`${sistema}|${usuario}`);
+    let cache = cacheInterprete.get(opciones.llm);
+    if (!cache) cacheInterprete.set(opciones.llm, (cache = new Map()));
+    const guardada = cache.get(clave);
+    const respuesta =
+      guardada ?? (await opciones.llm.completar({ sistema, usuario, maxTokens: 4096, temperatura: 0 }));
+    const perfil = perfilDesdeLLM(extraerJSON(respuesta), texto, config);
+    if (!guardada) {
+      if (cache.size >= MAX_CACHE_INTERPRETE) cache.delete(cache.keys().next().value!);
+      cache.set(clave, respuesta);
+    }
+    return { perfil, origen: "llm" };
   } catch (e) {
     const motivo: MotivoFallback =
       e instanceof ErrorLLM && e.tipo !== "json" ? "error-llm" : "salida-invalida";

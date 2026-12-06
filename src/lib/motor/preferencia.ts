@@ -1,7 +1,7 @@
 import { COMUNAS_UBI, COMUNA_POR_DEFECTO, comunaDeZona, type ComunaUBI } from "@/lib/comunas";
 import { ETIQUETA_FACTOR, FACTORES } from "@/lib/factores";
 import type { ComparacionPreferencia, FactorId, ZonaRankeada } from "@/lib/types";
-import type { RankingMotor } from "./index";
+import { elegirTop, type RankingMotor } from "./index";
 
 const TAMANO_TOP = 3;
 
@@ -28,6 +28,8 @@ export function aplicarPreferencia(
   ranking: RankingMotor,
   preferencia: ComunaUBI | undefined,
   pesos: Record<FactorId, number>,
+  /** Centroide de cada zona, para que el top de la comuna pedida no repita la misma esquina. */
+  centroDe: (id: string) => [number, number] | undefined = () => undefined,
 ): ResultadoPreferencia {
   const mejorGlobal = ranking.todas.find((z) => z.normativa.permitido === true);
   if (!preferencia) {
@@ -40,7 +42,7 @@ export function aplicarPreferencia(
   const descartadas = ranking.descartadas
     .filter((d) => enPreferencia(d.zona))
     .map((d) => ({ ...d, posicionSinFiltro: permitidas.filter((p) => p.puntajeFinal > d.puntajeSinFiltro).length + 1 }));
-  const filtrado: RankingMotor = { top: permitidas.slice(0, TAMANO_TOP), todas, descartadas };
+  const filtrado: RankingMotor = { top: elegirTop(permitidas, centroDe, TAMANO_TOP), todas, descartadas };
 
   if (!mejorGlobal || enPreferencia(mejorGlobal.zona)) return { ranking: filtrado, comunasVisibles: [preferencia] };
 

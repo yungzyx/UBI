@@ -8,7 +8,7 @@ import type {
   ZonaRankeada,
 } from "@/lib/types";
 import { evaluadores, evaluarZonas, type RegistroEvaluadores } from "./registro";
-import { zonasEnRadio, type PerfilConUbicacion } from "./ubicacion";
+import { distanciaM, zonasEnRadio, type PerfilConUbicacion } from "./ubicacion";
 import { FACTORES } from "@/lib/factores";
 
 /** Nombre anterior de `FACTORES`. */
@@ -16,6 +16,8 @@ export const DIMENSIONES_PONDERADAS = FACTORES;
 
 export const TAMANO_TOP = 3;
 export const TAMANO_FINALISTAS = 8;
+/** Distancia mínima entre las zonas del top: dos trozos de la misma esquina no son dos opciones. */
+export const SEPARACION_TOP_M = 500;
 
 export const RAZON_SIN_NORMATIVA =
   "No hay evaluación normativa para esta zona: no se puede afirmar que el giro esté permitido. Confirmar con la DOM.";
@@ -111,8 +113,9 @@ export const PERCENTIL_SIN_DATO = 50;
  * - Resultados de zonas que no están en `zonas` se ignoran.
  * - `todas` va ordenada por puntajeFinal desc; empates: primero permitido sobre ambiguo,
  *   luego id de zona ascendente. `descartadas` va por puntajeSinFiltro desc y luego id.
- * - `top` son las primeras 3 de `todas` con permitido === true. Si hay menos de 3 permitidas, el top
- *   queda más corto: no se rellena con zonas ambiguas.
+ * - `top` son las 3 permitidas de mayor fit (puntajeFinal) que están a `SEPARACION_TOP_M` o más entre
+ *   sí (ver `elegirTop`). Si hay menos de 3 permitidas, el top queda más corto: no se rellena con
+ *   zonas ambiguas.
  */
 export function calcularRanking(
   perfil: Perfil,
@@ -189,7 +192,11 @@ export function calcularRanking(
   const permitidas = todas.filter((z) => z.normativa.permitido === true).map((z) => z.puntajeFinal);
   for (const d of descartadas) d.posicionSinFiltro = permitidas.filter((p) => p > d.puntajeSinFiltro).length + 1;
 
-  const top = todas.filter((z) => z.normativa.permitido === true).slice(0, TAMANO_TOP);
+  const centros = new Map(zonas.map((z) => [z.id, z.centroide] as const));
+  const top = elegirTop(
+    todas.filter((z) => z.normativa.permitido === true),
+    (id) => centros.get(id),
+  );
   return { top, todas, descartadas };
 }
 
@@ -226,15 +233,49 @@ export function reescalarPorPercentil(valores: Map<string, number>): Map<string,
 }
 
 /**
- * Finalistas: ids de las primeras `n` zonas de `todas` con permitido === true, en orden (el top
- * son las 3 primeras). Es la única definición de la shortlist: la usan la Deliberación, el recorte
- * de evidencia de /api/analizar y la UI. Las ambiguas nunca son finalistas.
+ * Top por fit: recorre las permitidas de mayor a menor puntajeFinal y toma cada zona que esté a
+ * `separacionM` o más de las ya elegidas, así la #1 es siempre la de mayor fit y las siguientes son
+ * las mejores en otro lugar (no otro trozo de la misma esquina). Si no alcanzan, completa con las de
+ * mayor fit que quedan. Sale en orden de fit. Una zona sin centroide no se compara.
  */
-export function elegirFinalistas(todas: ZonaRankeada[], n = TAMANO_FINALISTAS): string[] {
-  return todas
-    .filter((z) => z.normativa.permitido === true)
-    .slice(0, n)
-    .map((z) => z.zona);
+export function elegirTop(
+  permitidas: ZonaRankeada[],
+  centroDe: (id: string) => [number, number] | undefined,
+  n = TAMANO_TOP,
+  separacionM = SEPARACION_TOP_M,
+): ZonaRankeada[] {
+  const elegidas: ZonaRankeada[] = [];
+  for (const z of permitidas) {
+    if (elegidas.length === n) break;
+    const c = centroDe(z.zona);
+    const lejos =
+      !c ||
+      elegidas.every((e) => {
+        const ce = centroDe(e.zona);
+        return !ce || distanciaM(c, ce) >= separacionM;
+      });
+    if (lejos) elegidas.push(z);
+  }
+  for (const z of permitidas) {
+    if (elegidas.length >= n) break;
+    if (!elegidas.includes(z)) elegidas.push(z);
+  }
+  const posicion = new Map(permitidas.map((z, i) => [z, i] as const));
+  return elegidas.sort((a, b) => posicion.get(a)! - posicion.get(b)!);
+}
+
+/**
+ * Finalistas: ids de hasta `n` zonas permitidas: primero el `top` y luego las de mayor fit de `todas`.
+ * Es la única definición de la shortlist: la usan la Deliberación, el recorte de evidencia de
+ * /api/analizar y la UI. Las ambiguas nunca son finalistas.
+ */
+export function elegirFinalistas(todas: ZonaRankeada[], n = TAMANO_FINALISTAS, top: ZonaRankeada[] = []): string[] {
+  const ids = top.map((z) => z.zona);
+  for (const z of todas) {
+    if (ids.length >= n) break;
+    if (z.normativa.permitido === true && !ids.includes(z.zona)) ids.push(z.zona);
+  }
+  return ids.slice(0, n);
 }
 
 /**

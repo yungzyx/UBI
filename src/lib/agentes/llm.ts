@@ -48,6 +48,9 @@ export class ErrorLLM extends Error {
 
 type Env = Record<string, string | undefined>;
 
+/** Una instancia por configuración: así las cachés por LLM (Intérprete) sobreviven entre requests. */
+const instancias = new Map<string, LLM>();
+
 export function crearLLM(env: Env = process.env): LLM | null {
   const apiKey = env.LLM_API_KEY?.trim();
   if (!apiKey) return null;
@@ -55,9 +58,15 @@ export function crearLLM(env: Env = process.env): LLM | null {
   const modelo = env.LLM_MODEL?.trim() || MODELO_POR_DEFECTO[proveedor];
   const baseUrl = env.LLM_BASE_URL?.trim() || undefined;
   const timeoutMs = Number(env.LLM_TIMEOUT_MS) || TIMEOUT_POR_DEFECTO_MS;
-  if (proveedor === "anthropic") return crearAnthropic(apiKey, modelo, timeoutMs, baseUrl);
-  if (proveedor === "openai") return crearOpenAI(apiKey, modelo, timeoutMs, baseUrl);
-  throw new Error(`LLM_PROVIDER desconocido: ${proveedor}`);
+  const clave = [proveedor, modelo, baseUrl ?? "", timeoutMs, apiKey].join("|");
+  const existente = instancias.get(clave);
+  if (existente) return existente;
+  let llm: LLM;
+  if (proveedor === "anthropic") llm = crearAnthropic(apiKey, modelo, timeoutMs, baseUrl);
+  else if (proveedor === "openai") llm = crearOpenAI(apiKey, modelo, timeoutMs, baseUrl);
+  else throw new Error(`LLM_PROVIDER desconocido: ${proveedor}`);
+  instancias.set(clave, llm);
+  return llm;
 }
 
 function crearAnthropic(apiKey: string, modelo: string, timeoutMs: number, baseUrl?: string): LLM {
