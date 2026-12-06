@@ -156,10 +156,16 @@ function textoEvidencia(e: Evidencia): string {
   return [cifrasEvidencia(e), e.fuente.detalle ?? ""].join(" | ");
 }
 
-/** Texto de la evidencia del que salen las cifras permitidas: sin `fuente.detalle`, que trae ids como roles del SII. */
+/** Texto de la evidencia del que salen las cifras permitidas: el detalle va sin su lista de referencias (roles del SII y otros ids). */
 function cifrasEvidencia(e: Evidencia): string {
   const anio = /^\d{4}/.exec(e.fuente.fecha)?.[0] ?? "";
-  return [e.dato, String(e.valor), e.unidad ?? "", e.fuente.nombre, anio].join(" | ");
+  return [e.dato, String(e.valor), e.unidad ?? "", e.fuente.nombre, detalleSinReferencias(e.fuente.detalle), anio].join(" | ");
+}
+
+function detalleSinReferencias(detalle: string | undefined): string {
+  return (detalle ?? "")
+    .replace(/;?\s*referencias?:[^;|]*/gi, "")
+    .trim();
 }
 
 interface NumeroEnTexto {
@@ -336,7 +342,7 @@ function promptUsuario(perfil: Perfil, contextos: ContextoZona[]) {
         dato: e.dato,
         valor: e.valor,
         unidad: e.unidad,
-        fuente: [e.fuente.nombre, e.fuente.detalle, e.fuente.fecha].filter(Boolean).join(", "),
+        fuente: [e.fuente.nombre, detalleSinReferencias(e.fuente.detalle), e.fuente.fecha].filter(Boolean).join(", "),
       })),
     })),
   };

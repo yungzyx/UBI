@@ -96,13 +96,13 @@ describe("explicar con LLM", () => {
     expect(r.problemas.filter((p) => p.includes("cifra fuera de la evidencia citada"))).toHaveLength(3);
   });
 
-  it("no deja pasar cifras que solo aparecen en el detalle de la fuente, como un rol del SII", async () => {
+  it("no deja pasar los números de la lista de referencias del detalle, como un rol del SII", async () => {
     const [primera, ...resto] = entrada.top;
     const conRol = {
       ...primera,
       resultados: primera.resultados.map((r) => ({
         ...r,
-        evidencia: r.evidencia.map((e) => ({ ...e, fuente: { ...e.fuente, detalle: "referencias: rol 15103-86-1" } })),
+        evidencia: r.evidencia.map((e) => ({ ...e, fuente: { ...e.fuente, detalle: "Rango en la comuna: 120 a 480; referencias: rol 15103-86-1" } })),
       })),
     };
     const r = await explicar(
@@ -115,6 +115,27 @@ describe("explicar con LLM", () => {
     );
     expect(r.problemas).toContain(`${primera.zona}: cifra fuera de la evidencia citada: 86`);
     expect(r.explicacion.porZona[0].texto).not.toContain("86 referencias");
+  });
+
+  it("sí admite las cifras del detalle fuera de la lista de referencias, como un rango", async () => {
+    const [primera, ...resto] = entrada.top;
+    const conRango = {
+      ...primera,
+      resultados: primera.resultados.map((r) => ({
+        ...r,
+        evidencia: r.evidencia.map((e) => ({ ...e, fuente: { ...e.fuente, detalle: "Rango en la comuna: 120 a 480; referencias: rol 15103-86-1" } })),
+      })),
+    };
+    const r = await explicar(
+      { ...entrada, top: [conRango, ...resto] },
+      {
+        llm: redactorHonesto((zona, b) => {
+          if (zona === primera.zona) b.texto += " El rango va de 120 a 480.";
+        }),
+      },
+    );
+    expect(r.problemas.filter((p) => p.startsWith(primera.zona))).toEqual([]);
+    expect(r.explicacion.porZona[0].texto).toContain("de 120 a 480");
   });
 
   it("registra cuando el LLM no entrega borrador para una zona", async () => {
