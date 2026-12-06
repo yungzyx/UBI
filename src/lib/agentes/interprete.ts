@@ -107,7 +107,7 @@ export function perfilDesdeLLM(
       presupuestoArriendoMensualCLP: cifras.presupuesto,
       superficieMinM2: cifras.superficie,
       pesos: normalizarPesos(s.pesos),
-      ubicacion: resolverUbicacion(s.referenciaUbicacion) ?? resolverUbicacion(texto),
+      ubicacion: s.referenciaUbicacion?.trim() ? resolverUbicacion(s.referenciaUbicacion) : resolverUbicacion(texto),
       textoOriginal: texto,
     }),
   );

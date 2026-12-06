@@ -48,6 +48,14 @@ describe("Intérprete: ubicación", () => {
     expect(r.perfil).not.toHaveProperty("ubicacion");
   });
 
+  it("con LLM, una referencia desconocida no se cambia por otro lugar mencionado en el texto", async () => {
+    const r = await interpretar(
+      "Ya tengo un restaurante cerca del Metro Manuel Montt; quiero el nuevo cerca del Teatro Oriente",
+      { llm: llmFalso(salida("Teatro Oriente")) },
+    );
+    expect(r.perfil).not.toHaveProperty("ubicacion");
+  });
+
   it("con LLM sin referencia, igual se resuelve un lugar del gazetteer que esté en el texto", async () => {
     const r = await interpretar("Restaurante familiar cerca del Metro Manuel Montt", { llm: llmFalso(salida(null)) });
     expect(r.perfil.ubicacion).toEqual(UBICACION_MANUEL_MONTT);
