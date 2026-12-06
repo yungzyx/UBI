@@ -32,6 +32,17 @@ pnpm dev               # http://localhost:3000
 
 CI (GitHub Actions) corre `install`, `typecheck`, `test` y `build` en cada PR.
 
+### LLM (Intérprete y Explicador)
+
+El proveedor es **Inkling 2 Mini** de Velum Labs, compatible con la API de OpenAI (`POST /v1/chat/completions`, `Authorization: Bearer <key>`). La key (`rk_live_...`) sale de «Cupones» en platform.hackinfrafuturo.cl. Se configura en `.env`:
+
+| Variable | Uso |
+| --- | --- |
+| `LLM_API_KEY` | Clave del proveedor. Sin ella, el Intérprete usa su fallback determinista por palabras clave. |
+| `LLM_PROVIDER` | `openai` (cualquier API compatible con OpenAI, el default) o `anthropic`. |
+| `LLM_BASE_URL` | Base URL de la API. En `.env.example` viene la de Inkling (`https://inkling.velum.sh/v1`); si va vacía, el código usa `https://api.openai.com/v1`. |
+| `LLM_MODEL` | Modelo. En `.env.example` viene `inkling-2-mini`; si va vacío, el código usa `gpt-4o-mini`. |
+
 ## Estructura
 
 - `src/lib/types.ts`: tipos compartidos, copia literal de [docs/CONTRATOS.md](docs/CONTRATOS.md). Solo los cambia Big Boss (UBIA-6).
