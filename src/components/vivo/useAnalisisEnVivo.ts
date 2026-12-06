@@ -45,7 +45,8 @@ const VACIO: EstadoEnVivo = { etapa: null, perfil: null, parcial: null, zonasPor
 const MAX_HISTORIAL = 5;
 
 export interface OpcionesEnVivo {
-  onResultado: (resultado: ResultadoAnalisis, texto: string) => void;
+  /** `historial` son los mensajes de la búsqueda hasta este resultado, con `texto` al final. */
+  onResultado: (resultado: ResultadoAnalisis, texto: string, historial: string[]) => void;
   /** Llega el ranking (antes de los textos): momento de quitar el resultado anterior. */
   onParcial?: (parcial: ResultadoParcial) => void;
   /** La Deliberación llegó después del resultado (ver `deliberando`). */
@@ -155,7 +156,7 @@ export function useAnalisisEnVivo({ onResultado, onParcial, onDeliberacion }: Op
           setVivo((v) => ({ ...v, etapa: "listo", finEstimado: ahora }));
           setDeliberando(e.deliberacionPendiente === true);
           setCargando(false); // con la Deliberación pendiente el stream sigue abierto, pero ya se puede refinar
-          onResultadoRef.current(e.resultado, texto);
+          onResultadoRef.current(e.resultado, texto, historialRef.current);
           break;
         }
         case "deliberacion":
@@ -244,5 +245,11 @@ export function useAnalisisEnVivo({ onResultado, onParcial, onDeliberacion }: Op
     setDeliberando(false);
   }, []);
 
-  return { vivo, historial, cargando, error, aviso, deliberando, enviar, nuevaBusqueda };
+  /** Retoma una búsqueda guardada (vuelta de la reserva): lo que se escriba después la refina. */
+  const retomar = useCallback((mensajes: string[]) => {
+    historialRef.current = mensajes.slice(-MAX_HISTORIAL - 1);
+    setHistorial(historialRef.current);
+  }, []);
+
+  return { vivo, historial, cargando, error, aviso, deliberando, enviar, nuevaBusqueda, retomar };
 }

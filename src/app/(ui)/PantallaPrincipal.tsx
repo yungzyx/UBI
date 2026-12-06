@@ -3,10 +3,12 @@
 import { AnimatePresence, MotionConfig } from "motion/react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { mensajeOtraComuna, otrasComunas } from "@/components/chat/ajustar";
 import { EntradaChat, type SlotMicrofono } from "@/components/chat/EntradaChat";
 import { PerfilInterpretado } from "@/components/perfil/PerfilInterpretado";
 import type { InfoZona } from "@/components/porque/modelo";
 import { PanelPorque } from "@/components/porque/PanelPorque";
+import { Icono } from "@/components/ui/Icono";
 import { BotonMicrofono } from "@/components/voz";
 import { BarraEtapas } from "@/components/vivo/BarraEtapas";
 import { TarjetaComparacion } from "@/components/vivo/TarjetaComparacion";
@@ -50,9 +52,9 @@ function esResultadoAnalisis(valor: unknown): valor is ResultadoAnalisis {
 // El último análisis sobrevive a la ida y vuelta a la reserva. Si el navegador no deja guardar, no pasa nada.
 const CLAVE_SESION = "ubi:ultimo-analisis";
 
-function guardarSesion(texto: string, resultado: ResultadoAnalisis) {
+function guardarSesion(texto: string, resultado: ResultadoAnalisis, historial: string[]) {
   try {
-    sessionStorage.setItem(CLAVE_SESION, JSON.stringify({ texto, resultado }));
+    sessionStorage.setItem(CLAVE_SESION, JSON.stringify({ texto, resultado, historial }));
   } catch {
     try {
       sessionStorage.removeItem(CLAVE_SESION);
@@ -60,12 +62,14 @@ function guardarSesion(texto: string, resultado: ResultadoAnalisis) {
   }
 }
 
-function leerSesion(): { texto: string; resultado: ResultadoAnalisis } | null {
+function leerSesion(): { texto: string; resultado: ResultadoAnalisis; historial: string[] } | null {
   try {
     const guardado: unknown = JSON.parse(sessionStorage.getItem(CLAVE_SESION) ?? "null");
     if (!guardado || typeof guardado !== "object") return null;
-    const { texto, resultado } = guardado as { texto?: unknown; resultado?: unknown };
-    return typeof texto === "string" && esResultadoAnalisis(resultado) ? { texto, resultado } : null;
+    const { texto, resultado, historial } = guardado as { texto?: unknown; resultado?: unknown; historial?: unknown };
+    if (typeof texto !== "string" || !esResultadoAnalisis(resultado)) return null;
+    const mensajes = Array.isArray(historial) ? historial.filter((m): m is string => typeof m === "string") : [];
+    return { texto, resultado, historial: mensajes.length ? mensajes : [texto] };
   } catch {
     return null;
   }
@@ -87,30 +91,37 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
   const [seleccion, setSeleccion] = useState<string | null>(null);
   const [zonasLocales, setZonasLocales] = useState<string[] | null>(null);
   const [verComparacion, setVerComparacion] = useState(true);
+  // «Ajustar búsqueda»: el chat pide qué cambiar en vez de qué negocio abrir.
+  const [ajustando, setAjustando] = useState(false);
   const ultimoIntentoRef = useRef("");
 
   // Análisis en vivo (POST /api/analizar/stream): etapas, tiempo estimado y refinar con historial.
   // Se limpia desde el evento (no con un efecto sobre vivo.parcial): si ranking y resultado llegan en
   // el mismo trozo del stream, React los agrupa y un efecto borraría el resultado recién llegado.
   const limpiarResultado = useCallback(() => setResultado(null), []);
-  const alResultado = useCallback((datos: ResultadoAnalisis, enviado: string) => {
+  const alResultado = useCallback((datos: ResultadoAnalisis, enviado: string, mensajes: string[]) => {
     setResultado(datos);
     setSeleccion(datos.top[0]?.zona ?? null);
     setZonasLocales(null);
     setVerComparacion(true);
-    guardarSesion(enviado, datos);
-    enviadoRef.current = enviado;
+    // Tras un ajuste, el chat queda vacío y listo para el siguiente cambio; el primer pedido queda a la vista.
+    const ajuste = mensajes.length > 1;
+    setAjustando(ajuste);
+    if (ajuste) setTexto("");
+    guardarSesion(enviado, datos, mensajes);
+    enviadoRef.current = { texto: enviado, historial: mensajes };
   }, []);
   // La Deliberación puede llegar después del resultado: se suma al que está a la vista.
-  const enviadoRef = useRef("");
+  const enviadoRef = useRef<{ texto: string; historial: string[] } | null>(null);
   const alDeliberacion = useCallback((deliberacion: Deliberacion) => {
     setResultado((r) => (r ? { ...r, deliberacion } : r));
   }, []);
   // La Deliberación tardía también queda en la sesión guardada.
   useEffect(() => {
-    if (resultado?.deliberacion && enviadoRef.current) guardarSesion(enviadoRef.current, resultado);
+    const enviado = enviadoRef.current;
+    if (resultado?.deliberacion && enviado) guardarSesion(enviado.texto, resultado, enviado.historial);
   }, [resultado]);
-  const { vivo, historial, cargando, error, aviso, deliberando, enviar: enviarEnVivo, nuevaBusqueda } = useAnalisisEnVivo({
+  const { vivo, historial, cargando, error, aviso, deliberando, enviar: enviarEnVivo, nuevaBusqueda, retomar } = useAnalisisEnVivo({
     onResultado: alResultado,
     onParcial: limpiarResultado,
     onDeliberacion: alDeliberacion,
@@ -142,15 +153,29 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
     setSeleccion(null);
     setZonasLocales(null);
     setTexto("");
+    setAjustando(false);
+    try {
+      sessionStorage.removeItem(CLAVE_SESION); // si no, al recargar volvería la búsqueda que se acaba de borrar
+    } catch {}
   }, [nuevaBusqueda]);
+
+  // El campo queda vacío y con el cursor: lo que se escriba se suma a lo ya pedido (va con el historial).
+  const ajustar = useCallback(() => {
+    setAjustando(true);
+    setTexto("");
+    document.getElementById("texto-negocio")?.focus();
+  }, []);
 
   useEffect(() => {
     const guardado = leerSesion();
     if (!guardado) return;
-    setTexto(guardado.texto);
+    const ajuste = guardado.historial.length > 1;
+    setTexto(ajuste ? "" : guardado.texto);
+    setAjustando(ajuste);
     setResultado(guardado.resultado);
     setSeleccion(guardado.resultado.top[0]?.zona ?? null);
-  }, []);
+    retomar(guardado.historial); // para poder seguir ajustando la búsqueda al volver de la reserva
+  }, [retomar]);
 
   // UBI preguntó qué negocio es: el campo queda vacío para la respuesta (el mensaje ya está en el historial).
   useEffect(() => {
@@ -174,9 +199,22 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
       <main className={estilos.pantalla}>
         {/* Riel izquierdo: islas de vidrio flotando sobre el mapa. */}
         <aside className={estilos.rielIzq} data-riel="izq">
-          <header className={estilos.marca}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- SVG estático de la marca, no necesita optimización. */}
-            <img className={estilos.logo} src="/marca/ubi-logo-claro.svg" alt="UBI" width={48} height={30} />
+          <header className={estilos.cabecera}>
+            <div className={estilos.marca}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- SVG estático de la marca, no necesita optimización. */}
+              <img className={estilos.logo} src="/marca/ubi-logo-claro.svg" alt="UBI" width={48} height={30} />
+            </div>
+            {historial.length > 0 || resultado || aviso ? (
+              <button
+                type="button"
+                className={estilos.reiniciar}
+                onClick={empezarDeNuevo}
+                aria-label="Reiniciar búsqueda"
+                title="Reiniciar búsqueda"
+              >
+                <Icono nombre="repetir" />
+              </button>
+            ) : null}
           </header>
           <EntradaChat
             texto={texto}
@@ -187,17 +225,24 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
             onReintentar={reintentar}
             slotMicrofono={slotMicrofono}
             aviso={aviso}
+            refinando={ajustando}
           />
-          {historial.length > 0 ? (
-            <div className={estilos.refinar}>
-              <span>
-                {resultado ? "Refinando tu búsqueda" : "Tu búsqueda"} · {historial.length}{" "}
-                {historial.length === 1 ? "mensaje" : "mensajes"}
-              </span>
-              <button type="button" onClick={empezarDeNuevo}>
-                Nueva búsqueda
+          {/* Con un resultado a la vista se puede seguir iterando: otra comuna de un toque o un cambio escrito. */}
+          {resultado && !cargando ? (
+            <section className={estilos.ajustar} aria-label="Seguir ajustando la búsqueda">
+              <button type="button" className={estilos.ajustarBoton} onClick={ajustar} aria-pressed={ajustando}>
+                Ajustar búsqueda
+                <Icono nombre="flecha" />
               </button>
-            </div>
+              <div className={estilos.otrasComunas} role="group" aria-label="Probar en otra comuna">
+                <span>Probar en</span>
+                {otrasComunas(resultado.top[0]?.zona).map((comuna) => (
+                  <button key={comuna.id} type="button" onClick={() => alEnviar(mensajeOtraComuna(comuna.nombre))}>
+                    {comuna.nombre}
+                  </button>
+                ))}
+              </div>
+            </section>
           ) : null}
           <PerfilInterpretado perfil={resultado?.perfil ?? vivo.perfil ?? null} cargando={cargando && !vivo.perfil} />
         </aside>

@@ -35,6 +35,8 @@ export interface EntradaChatProps {
   slotMicrofono?: SlotMicrofono;
   /** Respuesta de UBI que no es un análisis: una pregunta o un rechazo, con el mensaje del usuario al que responde. */
   aviso?: AvisoChat | null;
+  /** Ya hay un resultado y el usuario quiere cambiar algo: el campo pide el cambio, no el negocio. */
+  refinando?: boolean;
 }
 
 export function EntradaChat({
@@ -46,6 +48,7 @@ export function EntradaChat({
   onReintentar,
   slotMicrofono,
   aviso,
+  refinando = false,
 }: EntradaChatProps) {
   const pregunta = aviso?.tipo === "pregunta";
   const campoRef = useRef<HTMLTextAreaElement>(null);
@@ -76,7 +79,7 @@ export function EntradaChat({
     >
       {/* Con una pregunta pendiente, la burbuja de UBI hace de título y el campo es la respuesta. */}
       <label htmlFor="texto-negocio" className={pregunta ? "solo-lectores" : estilos.etiqueta}>
-        {pregunta ? "Tu respuesta" : "¿Qué negocio quieres abrir?"}
+        {pregunta ? "Tu respuesta" : refinando ? "¿Qué quieres cambiar?" : "¿Qué negocio quieres abrir?"}
       </label>
       {aviso && !cargando ? (
         <div className={estilos.aviso} data-tipo={aviso.tipo} role="status">
@@ -96,7 +99,9 @@ export function EntradaChat({
         placeholder={
           pregunta
             ? "Escribe tu respuesta…"
-            : "Ej.: Quiero abrir un local para familias jóvenes, con un arriendo de hasta 1,5 millones y al menos 50 m²."
+            : refinando
+              ? "Ej.: mejor en Santiago, con menos competencia y cerca del Metro."
+              : "Ej.: Quiero abrir un local para familias jóvenes, con un arriendo de hasta 1,5 millones y al menos 50 m²."
         }
         rows={4}
         disabled={cargando}
@@ -116,12 +121,14 @@ export function EntradaChat({
             </>
           ) : pregunta ? (
             "Responder"
+          ) : refinando ? (
+            "Actualizar búsqueda"
           ) : (
             "Analizar zonas"
           )}
         </button>
       </div>
-      {pregunta ? null : (
+      {pregunta || refinando ? null : (
       <div className={estilos.ejemplos} role="group" aria-label="Ejemplos para probar">
         {EJEMPLOS.map((caso) => (
           <button
