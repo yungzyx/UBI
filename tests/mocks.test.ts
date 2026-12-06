@@ -98,6 +98,7 @@ const cita = z.strictObject({ zona: z.string(), texto: z.string(), citas: z.arra
 
 const resultadoAnalisis: z.ZodType<ResultadoAnalisis> = z.strictObject({
   perfil,
+  zonas: z.array(zona),
   top: z.array(zonaRankeada),
   todas: z.array(zonaRankeada),
   descartadas: z.array(zonaDescartada),
@@ -152,6 +153,12 @@ describe("mocks de data/mock", () => {
     const suma = Object.values(resultado.perfil.pesos).reduce((s, p) => s + p, 0);
     expect(suma).toBeCloseTo(1);
     for (const r of [...resultado.todas, ...resultado.descartadas]) expect(ids.has(r.zona)).toBe(true);
+  });
+
+  it("resultado-analisis.json trae las geometrías de todas las zonas evaluadas", () => {
+    expect(resultado.zonas).toEqual(zonas);
+    const evaluadas = new Set(resultado.zonas.map((zn) => zn.id));
+    for (const r of [...resultado.todas, ...resultado.descartadas]) expect(evaluadas.has(r.zona)).toBe(true);
   });
 
   it("incluye una zona descartada por normativa con artículo y explicación", () => {

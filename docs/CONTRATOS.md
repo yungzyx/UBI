@@ -17,7 +17,7 @@ Next.js (App Router) + TypeScript, MapLibre GL, Turf.js, Vitest, Zod (esquema de
 Si un módulo necesita tocar una carpeta ajena, el PR va igual, pero hay que avisarle a Big Boss.
 
 ## Flujo de datos
-`POST /api/analizar { texto }` → Intérprete → `Perfil` → evaluadores por `Zona` → motor → `ResultadoAnalisis` (con `explicacion`).
+`POST /api/analizar { texto }` → Intérprete → `Perfil` → evaluadores por `Zona` → motor → `ResultadoAnalisis` (con `zonas` y `explicacion`).
 `GET /api/avisos?giro=&zonas=id1,id2` → `AvisoConSello[]`, ordenados por `calce`.
 
 ## Tipos
@@ -97,6 +97,7 @@ export interface Explicacion {
 
 export interface ResultadoAnalisis {
   perfil: Perfil;
+  zonas: Zona[];                                // geometrías de todas las zonas evaluadas (para el mapa)
   top: ZonaRankeada[];                          // las 3 mejores
   todas: ZonaRankeada[];                        // para colorear el mapa
   descartadas: ZonaDescartada[];
