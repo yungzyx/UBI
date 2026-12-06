@@ -6,11 +6,13 @@ interface Props {
   escala: ClaseEscala[];
   hayDescartadas: boolean;
   hayAmbiguas: boolean;
+  /** Mientras el mapa se pinta por departamento, la escala del puntaje final todavía no aplica. */
+  atenuada?: boolean;
 }
 
-export function LeyendaMapa({ escala, hayDescartadas, hayAmbiguas }: Props) {
+export function LeyendaMapa({ escala, hayDescartadas, hayAmbiguas, atenuada = false }: Props) {
   return (
-    <div className={estilos.leyenda} aria-label="Leyenda del mapa">
+    <div className={`${estilos.leyenda} ${atenuada ? estilos.leyendaAtenuada : ""}`} aria-label="Leyenda del mapa">
       <p className={estilos.leyendaTitulo}>Puntaje UBI (0–100)</p>
       <div className={estilos.leyendaEscala}>
         {escala.map((clase) => (

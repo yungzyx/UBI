@@ -7,16 +7,19 @@ import {
   Marker,
   NavigationControl,
   setWorkerUrl,
+  type ExpressionSpecification,
   type GeoJSONSource,
   type LngLatBoundsLike,
 } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatearNumero } from "@/components/porque/formato";
-import type { ResultadoAnalisis } from "@/lib/types";
+import { ETIQUETA_FACTOR, FACTORES } from "@/lib/factores";
+import type { FactorId, ResultadoAnalisis } from "@/lib/types";
 import type { EstadoVeto, FaseVeto } from "@/components/veto/SecuenciaVeto";
-import { colorPara, crearEscala } from "./escala";
+import { colorPara, crearEscala, PALETA_PUNTAJE } from "./escala";
 import { LeyendaMapa } from "./LeyendaMapa";
 import estilos from "./MapaZonas.module.css";
+import type { PasoPintura } from "./usePinturaFactores";
 
 export interface MapaZonasProps {
   contornoComuna?: Polygon | MultiPolygon;
@@ -25,9 +28,14 @@ export interface MapaZonasProps {
   onSeleccionar: (zona: string) => void;
   cargando?: boolean;
   veto?: EstadoVeto | null;
+  /** Departamento que se está pintando (null = color final por puntajeFinal). */
+  pintura?: PasoPintura | null;
+  onSaltarPintura?: () => void;
 }
 
-interface PropiedadesZona {
+type PercentilesZona = { [K in `p_${FactorId}`]: number };
+
+interface PropiedadesZona extends PercentilesZona {
   id: string;
   nombre: string;
   tipo: "rankeada" | "descartada";
@@ -53,6 +61,33 @@ setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url)
 const CENTRO_POR_DEFECTO: [number, number] = [-70.6483, -33.4569];
 const RAYADO = "rayado-descartada";
 const CAPAS_CLIC = ["zonas-relleno", "descartadas-relleno"];
+/**
+ * Capas del estado final y su opacidad de siempre. Mientras el mapa se pinta por departamento quedan en 0
+ * (incluida la selección: delataría la #1). Se usa la opacidad y no `visibility` ni un `fill-color` nuevo
+ * porque esos cambios obligan a MapLibre a volver a teselar las 1.523 zonas; la opacidad no.
+ */
+const OPACIDAD_FINAL: [capa: string, propiedad: "fill-opacity" | "line-opacity", valor: number][] = [
+  ["zonas-relleno", "fill-opacity", 0.68],
+  ["descartadas-base", "fill-opacity", 0.45],
+  ["descartadas-relleno", "fill-opacity", 1],
+  ["zonas-borde", "line-opacity", 1],
+  ["ambiguas-borde", "line-opacity", 1],
+  ["descartadas-borde", "line-opacity", 1],
+  ["seleccion-halo", "line-opacity", 1],
+  ["seleccion-borde", "line-opacity", 1],
+];
+const OPACIDAD_PINTURA = 0.8;
+
+/** Percentil 0-100 de cada factor como propiedad plana (MapLibre no lee objetos anidados en las propiedades). */
+function percentiles(puntajes: Partial<Record<FactorId, number>> | undefined): PercentilesZona {
+  return Object.fromEntries(FACTORES.map((f) => [`p_${f}`, puntajes?.[f] ?? 0])) as PercentilesZona;
+}
+
+/** Color por percentil del factor, con la misma paleta del puntaje final (0 → 100). */
+function colorPorFactor(factor: FactorId): ExpressionSpecification {
+  const paradas = PALETA_PUNTAJE.flatMap((color, i) => [(i * 100) / (PALETA_PUNTAJE.length - 1), color]);
+  return ["interpolate", ["linear"], ["coalesce", ["get", `p_${factor}`], 0], ...paradas] as ExpressionSpecification;
+}
 
 /** Pintura de la zona del veto en cada fase: dorada cuando «habría ganado», roja cuando la norma la apaga. */
 const PINTURA_VETO: Record<FaseVeto, { relleno: string; opacidad: number; linea: string; ancho: number; difuso: number }> = {
@@ -128,6 +163,7 @@ function construirCapa(resultado: ResultadoAnalisis | null) {
         puesto,
         ambigua: rankeada.normativa.permitido === "ambiguo",
         puntaje: rankeada.puntajeFinal,
+        ...percentiles(rankeada.puntajes),
       },
     });
     if (puesto > 0)
@@ -149,6 +185,7 @@ function construirCapa(resultado: ResultadoAnalisis | null) {
         puesto: 0,
         ambigua: descartada.normativa.permitido === "ambiguo",
         puntaje: descartada.puntajeSinFiltro,
+        ...percentiles(descartada.puntajes),
       },
     });
     marcas.push({ id: zona.id, centroide: zona.centroide, tipo: "descartada", etiqueta: "✕", nombre });
@@ -169,10 +206,13 @@ export default function MapaZonas({
   onSeleccionar,
   cargando,
   veto = null,
+  pintura = null,
+  onSaltarPintura,
 }: MapaZonasProps) {
   const contenedorRef = useRef<HTMLDivElement>(null);
   const mapaRef = useRef<MapaMapLibre | null>(null);
   const seleccionarRef = useRef(onSeleccionar);
+  const saltarPinturaRef = useRef(onSaltarPintura);
   const elementosMarcaRef = useRef(new Map<string, HTMLElement>());
   const contornoRef = useRef(contornoComuna);
   const limitesResultadoRef = useRef<LngLatBoundsLike | null>(null);
@@ -183,6 +223,10 @@ export default function MapaZonas({
   useEffect(() => {
     seleccionarRef.current = onSeleccionar;
   }, [onSeleccionar]);
+
+  useEffect(() => {
+    saltarPinturaRef.current = onSaltarPintura;
+  }, [onSaltarPintura]);
 
   const { coleccion, escala, marcas, hayAmbiguas } = useMemo(() => construirCapa(resultado), [resultado]);
 
@@ -273,6 +317,21 @@ export default function MapaZonas({
         source: "zonas",
         filter: ["all", ["==", ["get", "tipo"], "descartada"], ["!=", ["get", "ambigua"], true]],
         paint: { "line-color": "#dc2626", "line-width": 3.5 },
+      });
+      // Pintura por departamento: una capa por factor (color fijo por su percentil), transparentes salvo durante la secuencia.
+      for (const factor of FACTORES) {
+        mapa.addLayer({
+          id: `pintura-${factor}`,
+          type: "fill",
+          source: "zonas",
+          paint: { "fill-color": colorPorFactor(factor), "fill-opacity": 0 },
+        });
+      }
+      mapa.addLayer({
+        id: "pintura-borde",
+        type: "line",
+        source: "zonas",
+        paint: { "line-color": "#ffffff", "line-width": 0.8, "line-opacity": 0 },
       });
       mapa.addLayer({
         id: "veto-relleno",
@@ -398,6 +457,27 @@ export default function MapaZonas({
     });
   }, [seleccion, listo, marcas]);
 
+  const factorPintado = pintura?.factor ?? null;
+  useEffect(() => {
+    const mapa = mapaRef.current;
+    if (!mapa || !listo) return;
+    const pintar = (factor: FactorId | null) => {
+      for (const f of FACTORES) mapa.setPaintProperty(`pintura-${f}`, "fill-opacity", f === factor ? OPACIDAD_PINTURA : 0);
+      mapa.setPaintProperty("pintura-borde", "line-opacity", factor ? 0.7 : 0);
+      for (const [capa, propiedad, valor] of OPACIDAD_FINAL) mapa.setPaintProperty(capa, propiedad, factor ? 0 : valor);
+    };
+    try {
+      pintar(factorPintado);
+    } catch (error) {
+      // Si la pintura falla, el mapa vuelve a su estado final de siempre.
+      console.warn("No se pudo pintar el mapa por departamento", error);
+      saltarPinturaRef.current?.();
+      try {
+        pintar(null);
+      } catch {}
+    }
+  }, [factorPintado, listo]);
+
   useEffect(() => {
     const mapa = mapaRef.current;
     if (!mapa || !listo) return;
@@ -434,9 +514,29 @@ export default function MapaZonas({
 
   return (
     <div className={estilos.envoltorio}>
-      <div className={estilos.lienzo}>
+      <div
+        className={`${estilos.lienzo} ${pintura ? estilos.pintando : ""}`}
+        // Cualquier clic o arrastre sobre el mapa termina la pintura.
+        onPointerDown={pintura ? () => onSaltarPintura?.() : undefined}
+      >
         <div ref={contenedorRef} className={estilos.mapa} />
-        {infoSobre ? (
+        {pintura ? (
+          <div className={estilos.pintura} role="status" aria-live="polite">
+            <span className={estilos.pinturaPaso}>
+              Departamento {pintura.indice + 1} de {pintura.total}
+            </span>
+            <strong>
+              {ETIQUETA_FACTOR[pintura.factor]} · peso {Math.round(pintura.peso * 100)}%
+            </strong>
+            <span className={estilos.pinturaEscala} aria-label="Percentil del factor, de 0 a 100">
+              0 <span style={{ background: `linear-gradient(90deg, ${PALETA_PUNTAJE.join(", ")})` }} /> 100
+            </span>
+            <button type="button" className={estilos.pinturaSaltar} onClick={() => onSaltarPintura?.()}>
+              Saltar
+            </button>
+          </div>
+        ) : null}
+        {infoSobre && !pintura ? (
           <div className={estilos.tooltip}>
             <strong>{infoSobre.nombre}</strong>
             <span>
@@ -457,7 +557,8 @@ export default function MapaZonas({
         ) : null}
       </div>
       {resultado && escala.length > 0 ? (
-        <LeyendaMapa escala={escala} hayDescartadas={resultado.descartadas.length > 0} hayAmbiguas={hayAmbiguas} />
+        <LeyendaMapa
+          atenuada={pintura !== null} escala={escala} hayDescartadas={resultado.descartadas.length > 0} hayAmbiguas={hayAmbiguas} />
       ) : null}
     </div>
   );

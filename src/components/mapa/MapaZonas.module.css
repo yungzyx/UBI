@@ -180,6 +180,82 @@
   color: var(--tinta-tenue);
 }
 
+.leyendaAtenuada {
+  opacity: 0.35;
+}
+
+/* Pintura por departamento: los marcadores (top y descartadas) aparecen recién con el color final. */
+.marcaTop,
+.marcaDescartada {
+  transition:
+    transform 0.15s,
+    opacity 0.35s ease;
+}
+
+/* !important: MapLibre escribe la opacidad del marcador como estilo en línea. */
+.pintando .marcaTop,
+.pintando .marcaDescartada {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.pintura {
+  position: absolute;
+  left: 50%;
+  top: 0.8rem;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem 0.75rem;
+  max-width: calc(100% - 6rem);
+  padding: 0.5rem 0.6rem 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #fff;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.3);
+}
+
+.pinturaPaso {
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pinturaEscala {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #cbd5e1;
+  font-size: 0.72rem;
+}
+
+.pinturaEscala span {
+  width: 3.5rem;
+  height: 0.55rem;
+  border-radius: 2px;
+}
+
+.pinturaSaltar {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pinturaSaltar:hover,
+.pinturaSaltar:focus-visible {
+  background: rgba(255, 255, 255, 0.15);
+}
+
 .aviso {
   position: absolute;
   left: 50%;
@@ -226,7 +302,18 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .marcaTop,
+  .marcaDescartada {
+    transition: none;
+  }
+}
+
 @media (max-width: 700px) {
+  .pintura {
+    border-radius: 12px;
+  }
+
   .aviso {
     white-space: normal;
     border-radius: 12px;

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { EntradaChat, type SlotMicrofono } from "@/components/chat/EntradaChat";
+import { usePinturaFactores } from "@/components/mapa/usePinturaFactores";
 import { PerfilInterpretado } from "@/components/perfil/PerfilInterpretado";
 import type { InfoZona } from "@/components/porque/modelo";
 import { PanelPorque } from "@/components/porque/PanelPorque";
@@ -71,7 +72,11 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
   const [zonasLocales, setZonasLocales] = useState<string[] | null>(null);
   const ultimoIntentoRef = useRef("");
   const controladorRef = useRef<AbortController | null>(null);
-  const secuenciaVeto = useSecuenciaVeto(resultado);
+  // El mapa se pinta departamento por departamento y recién después parte la secuencia del veto.
+  const pintura = usePinturaFactores(resultado);
+  const secuenciaVeto = useSecuenciaVeto(resultado, pintura.terminada);
+  // Mientras se pinta, el veto no se muestra (ni siquiera el estado final de la corrida anterior).
+  const estadoVeto = pintura.terminada ? secuenciaVeto.estado : null;
 
   const infoZonas = useMemo(() => {
     const info: Record<string, InfoZona> = {};
@@ -155,13 +160,15 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
               seleccion={seleccion}
               onSeleccionar={setSeleccion}
               cargando={cargando}
-              veto={secuenciaVeto.estado}
+              veto={estadoVeto}
+              pintura={pintura.paso}
+              onSaltarPintura={pintura.saltar}
             />
-            {resultado && secuenciaVeto.descartada && secuenciaVeto.estado && !secuenciaVeto.cerrada ? (
+            {resultado && secuenciaVeto.descartada && estadoVeto && !secuenciaVeto.cerrada ? (
               <TarjetaVeto
                 resultado={resultado}
                 descartada={secuenciaVeto.descartada}
-                fase={secuenciaVeto.estado.fase}
+                fase={estadoVeto.fase}
                 tarjetaRef={secuenciaVeto.tarjetaRef}
                 onRepetir={secuenciaVeto.repetir}
                 onCerrar={secuenciaVeto.cerrar}

@@ -26,8 +26,9 @@ export function descartadaDestacada(resultado: ResultadoAnalisis | null): ZonaDe
 /**
  * Orquesta la secuencia del veto con un timeline de GSAP (~3,5 s), una vez por resultado.
  * Sin GSAP, con `prefers-reduced-motion` o si algo falla, salta directo al estado final.
+ * `iniciar` en false la deja en espera (fase null): así parte recién cuando el mapa terminó de pintarse.
  */
-export function useSecuenciaVeto(resultado: ResultadoAnalisis | null) {
+export function useSecuenciaVeto(resultado: ResultadoAnalisis | null, iniciar = true) {
   const descartada = descartadaDestacada(resultado);
   const zona = descartada?.zona ?? null;
   const [fase, setFase] = useState<FaseVeto | null>(null);
@@ -42,6 +43,7 @@ export function useSecuenciaVeto(resultado: ResultadoAnalisis | null) {
     let matar: (() => void) | undefined;
     setFase(null);
     setCerrada(false);
+    if (!iniciar) return;
     if (prefiereMenosMovimiento()) {
       setAnimar(false);
       setFase("final");
@@ -74,7 +76,7 @@ export function useSecuenciaVeto(resultado: ResultadoAnalisis | null) {
       cancelado = true;
       matar?.();
     };
-  }, [zona, ejecucion]);
+  }, [zona, ejecucion, iniciar]);
 
   const estado: EstadoVeto | null = useMemo(() => (zona ? { zona, fase, animar } : null), [zona, fase, animar]);
   return {
