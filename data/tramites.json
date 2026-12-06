@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "comuna": "Providencia",
+  "datoDeEjemplo": false,
+  "advertencia": "Guía referencial: la confirmación final corresponde a la municipalidad y a cada institución",
+  "tramites": [
+    {
+      "id": "certificado_informaciones_previas",
+      "nombre": "Certificado de Informaciones Previas (CIP)",
+      "institucion": "Municipalidad de Providencia, Dirección de Obras Municipales (Departamento de Catastro e Inspección)",
+      "paraQue": "Conocer las normas urbanísticas que afectan al predio y la posibilidad de establecer un destino específico en él (Art. 1.4.4 de la OGUC). Es el documento que indica las normas vigentes aplicables a la propiedad.",
+      "requisitos": [
+        "Registrarse como usuario en catastro.providencia.cl",
+        "Conocer el número de rol de la propiedad o su dirección"
+      ],
+      "dondeSeHace": { "canal": "en_linea", "url": "http://catastro.providencia.cl/" },
+      "dependeDe": [],
+      "activadoPor": { "siempre": true },
+      "plazo": {
+        "texto": "5 días hábiles después de realizada la solicitud",
+        "fuente": {
+          "nombre": "Municipalidad de Providencia, Certificado de Informaciones Previas",
+          "detalle": "Sección «Duración del trámite»",
+          "url": "https://providencia.cl/provi/municipalidad/servicios/obras-municipales/certificado-de-informaciones-previas",
+          "fecha": "2026-12-06"
+        }
+      },
+      "costo": {
+        "texto": "4,000 CAV",
+        "fuente": {
+          "nombre": "Municipalidad de Providencia, Certificado de Informaciones Previas",
+          "detalle": "Sección «Costo»",
+          "url": "https://providencia.cl/provi/municipalidad/servicios/obras-municipales/certificado-de-informaciones-previas",
+          "fecha": "2026-12-06"
+        }
+      },
+      "fuente": {
+        "nombre": "Municipalidad de Providencia, Certificado de Informaciones Previas",
+        "detalle": "Ficha del trámite; Art. 1.4.4 de la Ordenanza General de Urbanismo y Construcciones",
+        "url": "https://providencia.cl/provi/municipalidad/servicios/obras-municipales/certificado-de-informaciones-previas",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "inicio_actividades",
+      "nombre": "Inicio de actividades (persona natural)",
+      "institucion": "Servicio de Impuestos Internos (SII)",
+      "paraQue": "Declaración jurada que te autoriza a iniciar operaciones comerciales que pagan impuestos de primera o segunda categoría. Requiere definir uno o varios códigos de actividad económica.",
+      "requisitos": [
+        "RUT y Clave Tributaria del SII, o ClaveÚnica",
+        "Definir uno o varios códigos de actividad económica",
+        "Actividades de primera categoría (comercio): indicar el rol de avalúo del local y acreditar el domicilio",
+        "Si el local es arrendado: contrato de arriendo a nombre del contribuyente, firmado ante notario"
+      ],
+      "dondeSeHace": { "canal": "en_linea", "url": "https://www.sii.cl/" },
+      "dependeDe": [],
+      "activadoPor": { "siempre": true },
+      "plazo": {
+        "texto": "Dentro de los dos meses siguientes al comienzo de las actividades",
+        "fuente": {
+          "nombre": "ChileAtiende, Inicio de actividades (persona natural), información del SII",
+          "detalle": "Ficha 3025, sección «Descripción»",
+          "url": "https://www.chileatiende.gob.cl/fichas/3025",
+          "fecha": "2026-03-16"
+        }
+      },
+      "fuente": {
+        "nombre": "ChileAtiende, Inicio de actividades (persona natural), información del SII",
+        "detalle": "Ficha 3025; Ley N° 21.210 (presentación por Internet)",
+        "url": "https://www.chileatiende.gob.cl/fichas/3025",
+        "fecha": "2026-03-16"
+      }
+    },
+    {
+      "id": "informe_actividades_no_residenciales",
+      "nombre": "Informe de actividades no residenciales (antes de un cambio de destino)",
+      "institucion": "Municipalidad de Providencia, Dirección de Obras Municipales (Departamento de Catastro e Inspección)",
+      "paraQue": "Para quien quiere hacer un cambio de destino: reúne en un solo informe los permisos municipales de la construcción, sus recepciones finales, superficies y destino actual, y muestra qué hay que regularizar antes del cambio de destino.",
+      "requisitos": [
+        "Indicar el número de rol de la propiedad o su dirección"
+      ],
+      "dondeSeHace": { "canal": "en_linea", "url": "http://catastro.providencia.cl/" },
+      "dependeDe": [],
+      "activadoPor": { "condiciones": ["obras_o_cambio_destino"] },
+      "plazo": {
+        "texto": "Tres días hábiles después de realizada la solicitud",
+        "fuente": {
+          "nombre": "Municipalidad de Providencia, Informe de actividades no residenciales",
+          "detalle": "Sección «Duración del trámite»",
+          "url": "https://providencia.cl/provi/municipalidad/servicios/obras-municipales/informe-actividades-no-residenciales",
+          "fecha": "2026-12-06"
+        }
+      },
+      "costo": {
+        "texto": "0,100 UTM",
+        "fuente": {
+          "nombre": "Municipalidad de Providencia, Informe de actividades no residenciales",
+          "detalle": "Sección «Costo»",
+          "url": "https://providencia.cl/provi/municipalidad/servicios/obras-municipales/informe-actividades-no-residenciales",
+          "fecha": "2026-12-06"
+        }
+      },
+      "fuente": {
+        "nombre": "Municipalidad de Providencia, Informe de actividades no residenciales",
+        "detalle": "Ficha del trámite",
+        "url": "https://providencia.cl/provi/municipalidad/servicios/obras-municipales/informe-actividades-no-residenciales",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "permiso_obra_menor",
+      "nombre": "Permiso de obra menor",
+      "institucion": "Municipalidad de Providencia, Dirección de Obras Municipales (Departamento de Edificación)",
+      "paraQue": "Autoriza obras en el local, como modificaciones que no alteran la estructura. No se necesita para obras no estructurales que no amplían superficie ni cambian la carga de ocupación, el destino o la actividad (Art. 5.1.2 de la OGUC).",
+      "requisitos": [
+        "Formulario de solicitud de obra menor firmado por el propietario y el arquitecto",
+        "Declaración simple del propietario de ser titular del dominio",
+        "Fotocopia del Certificado de Informaciones Previas",
+        "Declaración simple del arquitecto de que la obra cumple la LGUC y la OGUC",
+        "Croquis de emplazamiento y plano a escala 1:50 con planta, elevaciones y cuadro de superficies",
+        "Especificaciones técnicas resumidas y presupuesto firmado por el profesional (Art. 130 LGUC)",
+        "Patente profesional al día de los profesionales del proyecto",
+        "En línea: ClaveÚnica activada"
+      ],
+      "dondeSeHace": { "canal": "en_linea", "url": "https://providencia.smartdom.cl/#/" },
+      "dependeDe": ["certificado_informaciones_previas"],
+      "activadoPor": { "condiciones": ["obras_o_cambio_destino"] },
+      "plazo": {
+        "texto": "La revisión de los expedientes toma de 15 a 30 días, según la materia (Art. 1.4.9 de la OGUC)",
+        "fuente": {
+          "nombre": "Municipalidad de Providencia, Permiso de edificación",
+          "detalle": "Sección «Duración del trámite»",
+          "url": "https://providencia.cl/provi/municipalidad/servicios/obras-municipales/permiso-de-edificacion",
+          "fecha": "2026-12-06"
+        }
+      },
+      "costo": {
+        "texto": "Derechos municipales del 1% del presupuesto de las obras (Art. 130 de la LGUC)",
+        "fuente": {
+          "nombre": "Municipalidad de Providencia, Permiso de edificación",
+          "detalle": "Preguntas frecuentes, pregunta 6",
+          "url": "https://providencia.cl/provi/municipalidad/servicios/obras-municipales/permiso-de-edificacion",
+          "fecha": "2026-12-06"
+        }
+      },
+      "fuente": {
+        "nombre": "Municipalidad de Providencia, Solicitud de permiso de obra menor (modificaciones sin alterar estructura)",
+        "detalle": "Ficha del trámite; requisitos del Art. 5.1.4 de la OGUC según la pregunta 3 de la ficha «Permiso de edificación»",
+        "url": "https://providencia.cl/provi/municipalidad/servicios/obras-municipales/solicitud-permiso-de-obra-menor-modificaciones-sin-alterar-estructura",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "autorizacion_sanitaria_alimentos",
+      "nombre": "Autorización sanitaria de alimentos",
+      "institucion": "SEREMI de Salud RM (Autoridad Sanitaria)",
+      "paraQue": "Autoriza el funcionamiento de locales que producen, elaboran, envasan, almacenan, distribuyen o expenden alimentos. Se pide cuando el local está completamente habilitado; la SEREMI puede fiscalizar días después del ingreso.",
+      "requisitos": [
+        "Autorización municipal, según el plano regulador",
+        "Plano o croquis a escala de la planta y de las instalaciones sanitarias",
+        "Descripción general de los procesos de elaboración, listado de materias primas y de tipos de alimentos",
+        "Comprobantes de pago de alcantarillado y de agua potable de la red pública (o resolución de la obra particular)",
+        "Croquis o memoria técnica de los sistemas de eliminación de calor, olor o vapor y de frío, según corresponda",
+        "Manual de buenas prácticas (sistema de control de calidad sanitaria) y sistema de eliminación de basuras",
+        "ClaveÚnica para ingresar la solicitud"
+      ],
+      "dondeSeHace": { "canal": "en_linea", "url": "https://seremienlinea.minsal.cl/asdigital/index.php?tramites&id_faq=318" },
+      "dependeDe": ["inicio_actividades"],
+      "activadoPor": {
+        "condiciones": ["elabora_alimentos", "vende_alimentos_envasados"],
+        "girosNormativa": ["restaurante", "cafeteria", "panaderia"]
+      },
+      "costo": {
+        "texto": "Arancel base de $12.100 a $899.700 según la instalación, más 0,5% del capital inicial declarado ante el SII",
+        "fuente": {
+          "nombre": "ChileAtiende, Autorización sanitaria de alimentos, información de la Autoridad Sanitaria",
+          "detalle": "Ficha 172, sección «Importante»",
+          "url": "https://www.chileatiende.gob.cl/fichas/172",
+          "fecha": "2026-02-19"
+        }
+      },
+      "fuente": {
+        "nombre": "ChileAtiende, Autorización sanitaria de alimentos, información de la Autoridad Sanitaria",
+        "detalle": "Ficha 172; DFL N° 1 de 1989 de Salud, numerales 30 y 31 (establecimientos de elaboración, manipulación, consumo o venta de alimentos requieren autorización sanitaria expresa)",
+        "url": "https://www.chileatiende.gob.cl/fichas/172",
+        "fecha": "2026-02-19"
+      }
+    },
+    {
+      "id": "patente_comercial",
+      "nombre": "Patente comercial e industrial",
+      "institucion": "Municipalidad de Providencia, Dirección de Atención al Contribuyente (Departamento de Rentas)",
+      "paraQue": "Autoriza el funcionamiento de un local, oficina o establecimiento comercial en Providencia, pagando la contribución de patente, sin importar cuántos giros se ejerzan.",
+      "requisitos": [
+        "Cédula de identidad (persona natural) o RUT de la sociedad y cédula del representante legal",
+        "Declaración jurada de inicio de actividades ante el SII",
+        "Acreditar el uso del local: contrato de arriendo con firma ante notario o certificado de dominio vigente",
+        "Certificado de recepción definitiva o decreto de cambio de destino, con destino acorde al giro",
+        "Resolución sanitaria favorable para las actividades del DFL N° 1 de 1989 de Salud",
+        "Autorización del comité de administración si el inmueble está acogido a copropiedad"
+      ],
+      "dondeSeHace": { "canal": "en_linea", "url": "https://appl.smc.cl/SolPatMunicipal/" },
+      "dependeDe": ["inicio_actividades", "autorizacion_sanitaria_alimentos", "permiso_obra_menor"],
+      "activadoPor": { "siempre": true },
+      "costo": {
+        "texto": "Valor anual: 5 por mil del capital propio declarado ante el SII, con un mínimo de 1 UTM y un máximo de 8.000 UTM, pagado en dos cuotas semestrales (31 de julio y 31 de enero). Se suman los derechos de aseo y otros permisos, como publicidad",
+        "fuente": {
+          "nombre": "Municipalidad de Providencia, Solicitud de patente comercial e industrial",
+          "detalle": "Sección «Valor de la patente»",
+          "url": "https://providencia.cl/provi/municipalidad/servicios/patentes-comerciales/solicitud-de-patente-comercial-e-industrial",
+          "fecha": "2026-12-06"
+        }
+      },
+      "fuente": {
+        "nombre": "Municipalidad de Providencia, Solicitud de patente comercial e industrial",
+        "detalle": "Ficha del trámite; DL N° 3.063 de 1979, Ley de Rentas Municipales",
+        "url": "https://providencia.cl/provi/municipalidad/servicios/patentes-comerciales/solicitud-de-patente-comercial-e-industrial",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "patente_alcoholes",
+      "nombre": "Patente de alcoholes",
+      "institucion": "Municipalidad de Providencia (se inicia en la Dirección de Obras Municipales y sigue en el Departamento de Rentas)",
+      "paraQue": "Autoriza el funcionamiento de un establecimiento que expende, proporciona, distribuye o mantiene bebidas alcohólicas para su venta, pagando la patente respectiva.",
+      "requisitos": [
+        "Aprobación del Concejo Municipal",
+        "Declaración jurada de no estar afecto a las inhabilidades del art. 4° de la Ley N° 19.925",
+        "Declaración jurada de inicio de actividades ante el SII",
+        "Acreditar el uso del local: contrato de arriendo con firma ante notario o certificado de dominio vigente",
+        "Certificado de recepción definitiva o decreto de cambio de destino, con destino acorde al giro",
+        "Resolución sanitaria favorable para las actividades del DFL N° 1 de 1989 de Salud"
+      ],
+      "dondeSeHace": { "canal": "presencial", "url": "https://providencia.cl/provi/municipalidad/servicios/patentes-comerciales/solicitud-de-patente-de-alcoholes" },
+      "dependeDe": ["inicio_actividades", "autorizacion_sanitaria_alimentos", "permiso_obra_menor"],
+      "activadoPor": {
+        "condiciones": ["vende_alcohol"],
+        "girosNormativa": ["bar", "botilleria"]
+      },
+      "costo": {
+        "texto": "Según la categoría de la Ley N° 19.925, por ejemplo: depósito de bebidas alcohólicas (letra A) 1 UTM; restaurante diurno y nocturno (letra C) 1,2 UTM; cantinas, bares, pubs y tabernas (letra E) 2 UTM; minimercado de bebidas alcohólicas (letra H) 1,5 UTM; salones de té o cafeterías (letra Ñ) 0,5 UTM",
+        "fuente": {
+          "nombre": "Municipalidad de Providencia, Solicitud de patente de alcoholes",
+          "detalle": "Sección «Costo»",
+          "url": "https://providencia.cl/provi/municipalidad/servicios/patentes-comerciales/solicitud-de-patente-de-alcoholes",
+          "fecha": "2026-12-06"
+        }
+      },
+      "fuente": {
+        "nombre": "Municipalidad de Providencia, Solicitud de patente de alcoholes",
+        "detalle": "Ficha del trámite; Ley N° 19.925 sobre expendio y consumo de bebidas alcohólicas",
+        "url": "https://providencia.cl/provi/municipalidad/servicios/patentes-comerciales/solicitud-de-patente-de-alcoholes",
+        "fecha": "2026-12-06"
+      }
+    },
+    {
+      "id": "permiso_publicidad",
+      "nombre": "Permiso de publicidad (letreros y avisos)",
+      "institucion": "Municipalidad de Providencia, Dirección de Obras Municipales",
+      "paraQue": "Toda publicidad que se ve desde el espacio público necesita permiso de la DOM para instalarse o modificarse y paga derechos municipales. El permiso es intransferible y precario; se permiten hasta tres elementos publicitarios por frente del inmueble.",
+      "requisitos": [
+        "Informe técnico favorable, cuando corresponda",
+        "Planos en triplicado (escala 1:20 a 1:100), fotomontaje de ubicación y plano de elevación y planta",
+        "Plano estructural si el elemento requiere cálculo de resistencia y estabilidad",
+        "Especificaciones técnicas de material, colores e iluminación",
+        "Letreros iluminados, luminosos o digitales: firma de un instalador autorizado por la SEC",
+        "Autorización del propietario o de la asamblea de copropietarios, según corresponda"
+      ],
+      "dondeSeHace": { "canal": "presencial" },
+      "dependeDe": ["patente_comercial"],
+      "activadoPor": { "condiciones": ["publicidad_exterior"] },
+      "fuente": {
+        "nombre": "Municipalidad de Providencia, Ordenanza N° 222 «Sobre publicidad y propaganda en la comuna de Providencia»",
+        "detalle": "Arts. 2, 6, 14, 18, 19 y 26; Ley N° 21.473",
+        "url": "https://transparencia.providencia.cl/Carpeta/VerTabla/23081",
+        "fecha": "2023-08-10"
+      }
+    }
+  ]
+}
