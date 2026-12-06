@@ -31,6 +31,8 @@ export interface PanelPorqueProps {
   onSeleccionar: (zona: string) => void;
   onVerLocales: (zonaIds: string[]) => void;
   cargando?: boolean;
+  /** El resultado llegó y la Deliberación del top todavía no: la pestaña Debate lo dice. */
+  deliberando?: boolean;
 }
 
 function nombreDe(infoZonas: Record<string, InfoZona>, zona: string): string {
@@ -163,12 +165,14 @@ function DetalleRankeada({
   infoZonas,
   onVerLocales,
   onSeleccionar,
+  deliberando = false,
 }: {
   resultado: ResultadoAnalisis;
   zonaId: string;
   infoZonas: Record<string, InfoZona>;
   onVerLocales: (zonaIds: string[]) => void;
   onSeleccionar: (zona: string) => void;
+  deliberando?: boolean;
 }) {
   const cascada = useCascada<HTMLElement>(zonaId);
   // El debate es lo que el demo muestra primero; si la zona no está en el top (sin debate), parte en «Por qué».
@@ -181,7 +185,7 @@ function DetalleRankeada({
   const estado = estadoNormativa(datos.normativa);
   const pesos = resultado.perfil.pesos;
 
-  const pestanas = PESTANAS.filter((p) => p.id !== "debate" || (resultado.deliberacion && enTop));
+  const pestanas = PESTANAS.filter((p) => p.id !== "debate" || ((resultado.deliberacion || deliberando) && enTop));
   const activa = pestanas.some((p) => p.id === pestana) ? pestana : "porque";
   const argumento = explicacion ? partirArgumento(explicacion.texto) : null;
   // Las dos primeras fuentes a la vista y el resto como «+N»; la lista completa va al desplegar.
@@ -292,6 +296,10 @@ function DetalleRankeada({
                 nombreGanadora={nombreDe(infoZonas, resultado.deliberacion.resumen.zonaGanadora)}
                 onSeleccionar={onSeleccionar}
               />
+            ) : activa === "debate" ? (
+              <p className={estilos.textoTenue} role="status">
+                Los departamentos están deliberando sobre el top…
+              </p>
             ) : null}
 
             {activa === "factores" ? (
@@ -333,6 +341,7 @@ export function PanelPorque({
   onSeleccionar,
   onVerLocales,
   cargando,
+  deliberando,
 }: PanelPorqueProps) {
   if (!resultado) {
     return (
@@ -396,6 +405,7 @@ export function PanelPorque({
           infoZonas={infoZonas}
           onVerLocales={onVerLocales}
           onSeleccionar={onSeleccionar}
+          deliberando={deliberando}
         />
       ) : (
         <p className={estilos.textoTenue}>Selecciona una zona en el mapa o en el ranking para ver su porqué.</p>

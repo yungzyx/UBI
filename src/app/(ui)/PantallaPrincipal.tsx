@@ -14,7 +14,7 @@ import { BarraEtapas } from "@/components/vivo/BarraEtapas";
 import { TarjetaComparacion } from "@/components/vivo/TarjetaComparacion";
 import { useAnalisisEnVivo } from "@/components/vivo/useAnalisisEnVivo";
 import type { MultiPolygon, Polygon } from "geojson";
-import type { ResultadoAnalisis } from "@/lib/types";
+import type { Deliberacion, ResultadoAnalisis } from "@/lib/types";
 import { SlotMarketplace } from "./SlotMarketplace";
 import estilos from "./PantallaPrincipal.module.css";
 
@@ -97,10 +97,21 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
     setZonasLocales(null);
     setVerComparacion(true);
     guardarSesion(enviado, datos);
+    enviadoRef.current = enviado;
   }, []);
-  const { vivo, historial, cargando, error, aviso, enviar: enviarEnVivo, nuevaBusqueda } = useAnalisisEnVivo({
+  // La Deliberación puede llegar después del resultado: se suma al que está a la vista.
+  const enviadoRef = useRef("");
+  const alDeliberacion = useCallback((deliberacion: Deliberacion) => {
+    setResultado((r) => (r ? { ...r, deliberacion } : r));
+  }, []);
+  // La Deliberación tardía también queda en la sesión guardada.
+  useEffect(() => {
+    if (resultado?.deliberacion && enviadoRef.current) guardarSesion(enviadoRef.current, resultado);
+  }, [resultado]);
+  const { vivo, historial, cargando, error, aviso, deliberando, enviar: enviarEnVivo, nuevaBusqueda } = useAnalisisEnVivo({
     onResultado: alResultado,
     onParcial: limpiarResultado,
+    onDeliberacion: alDeliberacion,
   });
 
   // El mapa se pinta departamento por departamento y recién después parte la secuencia del veto.
@@ -248,6 +259,7 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
             onSeleccionar={setSeleccion}
             onVerLocales={setZonasLocales}
             cargando={cargando}
+            deliberando={deliberando}
           />
         </aside>
       </main>

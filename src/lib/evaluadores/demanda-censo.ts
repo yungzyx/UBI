@@ -83,16 +83,51 @@ function metros(a: [number, number], b: [number, number]): number {
   return Math.hypot(dx, dy);
 }
 
+// Grilla de ~500 m para no medir la distancia a todas las manzanas de todas las comunas en cada zona.
+// Solo descarta manzanas que no pueden estar en el radio: el resultado es el mismo que recorrerlas todas.
+const CELDA_GRADOS = 0.005;
+const celda = (v: number) => Math.floor(v / CELDA_GRADOS);
+const grilla = new Map<string, number[]>();
+puntosManzana.forEach(({ punto: [x, y] }, i) => {
+  const clave = `${celda(x)}:${celda(y)}`;
+  const lista = grilla.get(clave);
+  if (lista) lista.push(i);
+  else grilla.set(clave, [i]);
+});
+
+/**
+ * Índices de las manzanas de las celdas que tocan el cuadrado del radio, con 2 % de margen. No se ordenan:
+ * las variables del censo son conteos enteros, así que el orden de la suma no cambia el total.
+ */
+function candidatas(centro: [number, number], radioM: number): number[] {
+  const dy = (radioM / M_POR_GRADO_LAT) * 1.02;
+  const dx = (radioM / (111_320 * Math.cos(centro[1] * (Math.PI / 180)))) * 1.02;
+  const indices: number[] = [];
+  for (let cx = celda(centro[0] - dx); cx <= celda(centro[0] + dx); cx++) {
+    for (let cy = celda(centro[1] - dy); cy <= celda(centro[1] + dy); cy++) {
+      const lista = grilla.get(`${cx}:${cy}`);
+      if (lista) indices.push(...lista);
+    }
+  }
+  return indices;
+}
+
+// Variables de cada manzana en un arreglo plano: sumar por índice es mucho más rápido que por nombre.
+const VARIABLES = manzanasCenso.variables;
+const valores = new Float64Array(puntosManzana.length * VARIABLES.length);
+puntosManzana.forEach(({ props }, i) => VARIABLES.forEach((v, j) => (valores[i * VARIABLES.length + j] = props[v] ?? 0)));
+
 /** Suma de las variables censales de las manzanas cuyo punto interior está a `radioM` o menos de `centro`. */
 export function agregarVecindario(centro: [number, number], radioM: number): { manzanas: number; totales: Record<string, number> } {
-  const totales: Record<string, number> = Object.fromEntries(manzanasCenso.variables.map((v) => [v, 0]));
+  const n = VARIABLES.length;
+  const suma = new Float64Array(n);
   let manzanas = 0;
-  for (const { punto, props } of puntosManzana) {
-    if (metros(centro, punto) > radioM) continue;
+  for (const i of candidatas(centro, radioM)) {
+    if (metros(centro, puntosManzana[i].punto) > radioM) continue;
     manzanas++;
-    for (const v of manzanasCenso.variables) totales[v] += props[v] ?? 0;
+    for (let j = 0, base = i * n; j < n; j++) suma[j] += valores[base + j];
   }
-  return { manzanas, totales };
+  return { manzanas, totales: Object.fromEntries(VARIABLES.map((v, j) => [v, suma[j]])) };
 }
 
 // Distribución de referencia del vecindario: el mismo radio centrado en cada manzana de Providencia.

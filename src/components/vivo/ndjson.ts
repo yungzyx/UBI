@@ -22,9 +22,11 @@ export function progresoEstimado(ahora: number, inicio: number, finEstimado: num
 }
 
 /**
- * ¿Este evento cierra el stream? El resultado y la pregunta siempre; un error, solo si no trae detrás
+ * ¿Este evento cierra el stream? La pregunta siempre; el resultado, salvo que la Deliberación venga
+ * después (entonces la cierra su evento); un error, solo si no trae detrás
  * un resultado del plan B. Sin esto, un bloqueo del Guardián terminaba en «el análisis se cortó».
  */
-export function esEventoFinal(e: { tipo: string; planB?: unknown }): boolean {
-  return e.tipo === "resultado" || e.tipo === "pregunta" || (e.tipo === "error" && e.planB !== true);
+export function esEventoFinal(e: { tipo: string; planB?: unknown; deliberacionPendiente?: unknown }): boolean {
+  if (e.tipo === "resultado") return e.deliberacionPendiente !== true;
+  return e.tipo === "deliberacion" || e.tipo === "pregunta" || (e.tipo === "error" && e.planB !== true);
 }

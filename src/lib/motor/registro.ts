@@ -15,6 +15,7 @@ import {
   evaluarCostoSii,
   evaluarDemandaCenso,
 } from "@/lib/evaluadores";
+import { publicosDelPerfil, radioDelPerfil } from "@/lib/evaluadores/demanda-censo";
 import { FACTORES } from "@/lib/factores";
 import { evaluarNormativa } from "@/lib/normativa";
 
@@ -36,14 +37,48 @@ export type RegistroEvaluadores = Record<FactorId, Evaluador> & {
  */
 export const evaluadores: RegistroEvaluadores = {
   normativa: evaluarNormativa,
-  demanda: evaluarDemandaCenso,
+  demanda: memoPorZona(evaluarDemandaCenso, (p) => `${publicosDelPerfil(p).join(",")}|${radioDelPerfil(p)}`),
   atractores: evaluarAtractores,
   competencia: evaluarCompetenciaOsm,
-  costo: evaluarCostoSii,
-  acceso_metro: evaluarAccesoMetroGtfs,
-  acceso_buses: evaluarAccesoBusesGtfs,
+  costo: memoPorZona(evaluarCostoSii, (p) => (p.presupuestoArriendoMensualCLP ? "con-presupuesto" : "")),
+  acceso_metro: memoPorZona(evaluarAccesoMetroGtfs),
+  acceso_buses: memoPorZona(evaluarAccesoBusesGtfs),
   acceso_vehicular: evaluarAccesoVehicular,
 };
+
+/**
+ * Guarda el resultado de un factor que solo depende de la zona y de `clave(perfil)`, para no recalcularlo
+ * en cada búsqueda: Costo, Metro y Buses miden el lugar, no el negocio; Demanda depende además de los
+ * públicos y el radio. La caché va por objeto de zona
+ * (las zonas de `zonasUBI` se cargan una vez), así que una zona distinta con el mismo id no la reutiliza.
+ * Los resultados se congelan: nadie aguas abajo puede modificarlos.
+ */
+export function memoPorZona(evaluador: Evaluador, clave: (perfil: Perfil) => string = () => ""): Evaluador {
+  const cache = new WeakMap<Zona, Map<string, ResultadoEvaluador>>();
+  return (perfil, zonas) => {
+    const k = clave(perfil);
+    const faltan = zonas.filter((z) => !cache.get(z)?.has(k));
+    if (faltan.length > 0) {
+      const porId = new Map(evaluador(perfil, faltan).map((r) => [r.zona, r]));
+      for (const z of faltan) {
+        const r = porId.get(z.id);
+        if (!r) continue;
+        let deZona = cache.get(z);
+        if (!deZona) cache.set(z, (deZona = new Map()));
+        deZona.set(k, congelar(r));
+      }
+    }
+    return zonas.flatMap((z) => cache.get(z)?.get(k) ?? []);
+  };
+}
+
+function congelar<T>(valor: T): T {
+  if (valor && typeof valor === "object" && !Object.isFrozen(valor)) {
+    Object.freeze(valor);
+    for (const v of Object.values(valor)) congelar(v);
+  }
+  return valor;
+}
 
 /**
  * Corre la normativa y los evaluadores de los factores que aplican al perfil (peso > 0) y entrega

@@ -116,7 +116,7 @@ TarjetaDescartada · Marketplace ──► GET /api/avisos → locales con Sello
 ```
 
 ### Análisis en vivo, refinar y comparar (diseño 2026-12-06)
-- **En vivo:** la pantalla principal consume `/api/analizar/stream` (`components/vivo/`): barra de etapas con cuenta regresiva, revelado del top en el mapa (ondas, destello del veto, alza 3D) y, al final, la tarjeta de comparación. Contrato de eventos en `docs/CONTRATOS.md`.
+- **En vivo:** la pantalla principal consume `/api/analizar/stream` (`components/vivo/`): barra de etapas con cuenta regresiva (el resultado aparece apenas termina el Explicador; la Deliberación llega después en su propio evento y la pestaña Debate dice «deliberando»), revelado del top en el mapa (ondas, destello del veto, alza 3D) y, al final, la tarjeta de comparación. Contrato de eventos en `docs/CONTRATOS.md`.
 - **Refinar:** cada mensaje después de un resultado se manda con `historial` (máx. 5). El Intérprete combina todo y manda lo más reciente. «Nueva búsqueda» borra el historial.
 - **Comparar:** si el usuario nombra una comuna, su preferencia manda en el top; si la mejor zona del motor está en otra comuna, llega `comparacion` y el mapa dibuja un arco hacia ella.
 - **Sin comuna ni ubicación:** se analizan **todas** las comunas cargadas y se muestra la de la #1 (antes era solo Providencia).

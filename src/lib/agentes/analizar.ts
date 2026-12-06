@@ -36,7 +36,9 @@ export interface Analisis {
 export type EventoEtapa =
   | { tipo: "perfil"; perfil: PerfilConUbicacion; zonasPorAnalizar: number; comunas: ComunaUBI[] }
   | { tipo: "motor"; ms: number; zonas: number }
-  | { tipo: "ranking"; resultado: Omit<ResultadoAnalisis, "explicacion" | "deliberacion"> };
+  | { tipo: "ranking"; resultado: Omit<ResultadoAnalisis, "explicacion" | "deliberacion"> }
+  /** El Explicador terminó antes que la Deliberación: el resultado ya se puede mostrar sin esperarla. */
+  | { tipo: "explicacion"; resultado: ResultadoAnalisis };
 
 export interface OpcionesAnalisis {
   /** Mensajes anteriores del usuario en la misma búsqueda (refinar), del más antiguo al más reciente. */
@@ -80,11 +82,19 @@ export async function analizar(texto: string, deps: DependenciasAnalisis, opcion
   };
   if (opciones.alEtapa) avisar({ tipo: "ranking", resultado: perfil.ubicacion ? parcial : sinExplicacion(recortarEvidencia({ ...parcial, explicacion: SIN_EXPLICACION })) });
 
-  const [{ explicacion, ...explicador }, delib] = await Promise.all([
-    explicar({ perfil, top, descartadas, zonas: zonasVisibles }, { llm: deps.llm }),
-    deliberar({ perfil, top, zonas: zonasVisibles }, { llm: deps.llm }),
-  ]);
+  // Explicador y Deliberación corren en paralelo. Si el Explicador termina primero, el resultado se
+  // avisa de inmediato (evento «explicacion») y la Deliberación llega después: no bloquea el mapa ni el top.
+  let deliberacionLista = false;
+  const promesaDelib = deliberar({ perfil, top, zonas: zonasVisibles }, { llm: deps.llm }).finally(() => {
+    deliberacionLista = true;
+  });
+  promesaDelib.catch(() => {}); // si el Explicador falla primero, el rechazo no queda sin manejar
+  const { explicacion, ...explicador } = await explicar({ perfil, top, descartadas, zonas: zonasVisibles }, { llm: deps.llm });
   const resultado: ResultadoAnalisis = { ...parcial, explicacion };
+  if (opciones.alEtapa && !deliberacionLista) {
+    avisar({ tipo: "explicacion", resultado: perfil.ubicacion ? resultado : recortarEvidencia(resultado) });
+  }
+  const delib = await promesaDelib;
   if (delib.deliberacion) resultado.deliberacion = delib.deliberacion;
   return {
     resultado: perfil.ubicacion ? resultado : recortarEvidencia(resultado),

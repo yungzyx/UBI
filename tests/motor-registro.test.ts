@@ -48,13 +48,42 @@ describe("registro de evaluadores", () => {
 
   it("usa los evaluadores reales en todas las dimensiones", () => {
     expect(evaluadores.normativa).toBe(evaluarNormativa);
-    expect(evaluadores.demanda).toBe(evaluarDemandaCenso);
     expect(evaluadores.competencia).toBe(evaluarCompetenciaOsm);
-    expect(evaluadores.costo).toBe(evaluarCostoSii);
     expect(evaluadores.atractores).toBe(evaluarAtractores);
-    expect(evaluadores.acceso_metro).toBe(evaluarAccesoMetroGtfs);
-    expect(evaluadores.acceso_buses).toBe(evaluarAccesoBusesGtfs);
     expect(evaluadores.acceso_vehicular).toBe(evaluarAccesoVehicular);
+  });
+
+  it("los factores con caché por zona entregan lo mismo que el evaluador real, también la segunda vez", () => {
+    const zonas = ZONAS_PROVIDENCIA.slice(0, 40);
+    const conPresupuesto = { ...PERFIL_RESTAURANTE, presupuestoArriendoMensualCLP: 1_500_000 };
+    const pares: [Evaluador, Evaluador][] = [
+      [evaluadores.demanda, evaluarDemandaCenso],
+      [evaluadores.costo, evaluarCostoSii],
+      [evaluadores.acceso_metro, evaluarAccesoMetroGtfs],
+      [evaluadores.acceso_buses, evaluarAccesoBusesGtfs],
+    ];
+    for (const [conCache, real] of pares) {
+      for (const perfil of [PERFIL_RESTAURANTE, conPresupuesto]) {
+        const esperado = real(perfil, zonas);
+        expect(conCache(perfil, zonas)).toEqual(esperado);
+        expect(conCache(perfil, zonas)).toEqual(esperado);
+        expect(conCache(perfil, zonas.slice(5, 9))).toEqual(esperado.slice(5, 9));
+      }
+    }
+  });
+
+  it("la caché de Demanda distingue radio y públicos", () => {
+    const zonas = ZONAS_PROVIDENCIA.slice(0, 10);
+    const conRadio = (radioM: number) => ({
+      ...PERFIL_RESTAURANTE,
+      factores: {
+        ...PERFIL_RESTAURANTE.factores!,
+        parametros: { ...PERFIL_RESTAURANTE.factores?.parametros, demanda: { publicos: ["adultos_jovenes"], radioM } },
+      },
+    });
+    for (const perfil of [conRadio(400), conRadio(1200), PERFIL_RESTAURANTE]) {
+      expect(evaluadores.demanda(perfil, zonas)).toEqual(evaluarDemandaCenso(perfil, zonas));
+    }
   });
 
   it("entrega un resultado por zona y dimensión, con la normativa como ResultadoNormativa", () => {

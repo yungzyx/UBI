@@ -36,6 +36,10 @@ describe("esEventoFinal", () => {
     expect(esEventoFinal({ tipo: "pregunta" })).toBe(true);
     expect(esEventoFinal({ tipo: "error", planB: false })).toBe(true);
   });
+  it("con la Deliberación pendiente, el resultado no cierra: la cierra su propio evento", () => {
+    expect(esEventoFinal({ tipo: "resultado", deliberacionPendiente: true })).toBe(false);
+    expect(esEventoFinal({ tipo: "deliberacion" })).toBe(true);
+  });
   it("sigue leyendo si el error trae un resultado del plan B, y en las etapas", () => {
     expect(esEventoFinal({ tipo: "error", planB: true })).toBe(false);
     expect(esEventoFinal({ tipo: "inicio" })).toBe(false);

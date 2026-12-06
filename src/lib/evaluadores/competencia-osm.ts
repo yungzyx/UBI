@@ -79,20 +79,39 @@ export function girosCompetidores(perfil: PerfilCompetencia): string[] {
   return [...new Set(etiquetas.flatMap((t) => girosPorEtiqueta.get(t) ?? []))].sort();
 }
 
+// Locales de cada combinación de giros, en el orden del archivo: se filtran una vez y no en cada zona.
+const porGiros = new Map<string, LocalOsm[]>();
+function localesDeGiros(giros: string[]): LocalOsm[] {
+  const clave = giros.join(",");
+  let lista = porGiros.get(clave);
+  if (!lista) {
+    lista = localesOsm.locales.filter((l) => l.giros.some((g) => giros.includes(g)));
+    porGiros.set(clave, lista);
+  }
+  return lista;
+}
+
 /** Locales de los giros dentro del entorno de la zona. */
 export function competidoresEnEntorno(giro: string | string[], zona: Pick<Zona, "id" | "geometria">): LocalOsm[] {
   const giros = Array.isArray(giro) ? giro : [giro];
   const area = entorno(zona);
   const [minX, minY, maxX, maxY] = turf.bbox(area);
-  return localesOsm.locales.filter((l) => {
-    if (!l.giros.some((g) => giros.includes(g))) return false;
+  return localesDeGiros(giros).filter((l) => {
     const [x, y] = l.coordenadas;
     if (x < minX || x > maxX || y < minY || y > maxY) return false;
     return turf.booleanPointInPolygon(l.coordenadas, area);
   });
 }
 
-const hectareas = (f: Feature<Polygon | MultiPolygon>) => turf.area(f) / 10_000;
+const areas = new WeakMap<Feature<Polygon | MultiPolygon>, number>();
+function hectareas(f: Feature<Polygon | MultiPolygon>): number {
+  let ha = areas.get(f);
+  if (ha === undefined) {
+    ha = turf.area(f) / 10_000;
+    areas.set(f, ha);
+  }
+  return ha;
+}
 
 /** Densidad de competidores (locales/ha) en el entorno de la zona. */
 function densidad(giro: string | string[], zona: Pick<Zona, "id" | "geometria">): number {

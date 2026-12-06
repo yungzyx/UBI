@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import type { EtapaVivo, EventoVivo } from "@/lib/agentes/endpoint-stream";
 import type { ComunaUBI } from "@/lib/comunas";
-import type { Perfil, ResultadoAnalisis } from "@/lib/types";
+import type { Deliberacion, Perfil, ResultadoAnalisis } from "@/lib/types";
 import { esEventoFinal, partirLineas } from "./ndjson";
 
 export type ResultadoParcial = Omit<ResultadoAnalisis, "explicacion" | "deliberacion">;
@@ -40,6 +40,8 @@ export interface OpcionesEnVivo {
   onResultado: (resultado: ResultadoAnalisis, texto: string) => void;
   /** Llega el ranking (antes de los textos): momento de quitar el resultado anterior. */
   onParcial?: (parcial: ResultadoParcial) => void;
+  /** La Deliberación llegó después del resultado (ver `deliberando`). */
+  onDeliberacion?: (deliberacion: Deliberacion) => void;
 }
 
 interface CuerpoError {
@@ -76,18 +78,22 @@ function avisoDe422(cuerpo: CuerpoError, citado: string): AvisoChat | null {
  * Análisis en vivo contra POST /api/analizar/stream. Cada mensaje después de un resultado refina la
  * búsqueda: se envía con los mensajes anteriores (`historial`) y el Intérprete los combina.
  */
-export function useAnalisisEnVivo({ onResultado, onParcial }: OpcionesEnVivo) {
+export function useAnalisisEnVivo({ onResultado, onParcial, onDeliberacion }: OpcionesEnVivo) {
   const [vivo, setVivo] = useState<EstadoEnVivo>(VACIO);
   const [historial, setHistorial] = useState<string[]>([]);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [aviso, setAviso] = useState<AvisoChat | null>(null);
+  /** El resultado ya está a la vista y la Deliberación del top todavía no llega. */
+  const [deliberando, setDeliberando] = useState(false);
   const controladorRef = useRef<AbortController | null>(null);
   const historialRef = useRef<string[]>([]);
   const onResultadoRef = useRef(onResultado);
   onResultadoRef.current = onResultado;
   const onParcialRef = useRef(onParcial);
   onParcialRef.current = onParcial;
+  const onDeliberacionRef = useRef(onDeliberacion);
+  onDeliberacionRef.current = onDeliberacion;
 
   const enviar = useCallback(async (entrada: string) => {
     const texto = entrada.trim();
@@ -99,6 +105,7 @@ export function useAnalisisEnVivo({ onResultado, onParcial }: OpcionesEnVivo) {
     setCargando(true);
     setError(null);
     setAviso(null);
+    setDeliberando(false);
     const inicio = Date.now();
     setVivo({ ...VACIO, etapa: "interprete", inicio, finEstimado: inicio + 8000 });
 
@@ -131,9 +138,15 @@ export function useAnalisisEnVivo({ onResultado, onParcial }: OpcionesEnVivo) {
         case "resultado": {
           guardarEnHistorial();
           setVivo((v) => ({ ...v, etapa: "listo", finEstimado: ahora }));
+          setDeliberando(e.deliberacionPendiente === true);
+          setCargando(false); // con la Deliberación pendiente el stream sigue abierto, pero ya se puede refinar
           onResultadoRef.current(e.resultado, texto);
           break;
         }
+        case "deliberacion":
+          setDeliberando(false);
+          if (e.deliberacion) onDeliberacionRef.current?.(e.deliberacion);
+          break;
         case "pregunta":
           guardarEnHistorial();
           setVivo(VACIO);
@@ -173,6 +186,7 @@ export function useAnalisisEnVivo({ onResultado, onParcial }: OpcionesEnVivo) {
       const lector = respuesta.body.pipeThrough(new TextDecoderStream()).getReader();
       let buffer = "";
       let terminado = false;
+      let conResultado = false;
       while (!terminado) {
         const { value, done } = await lector.read();
         if (done) break;
@@ -181,12 +195,16 @@ export function useAnalisisEnVivo({ onResultado, onParcial }: OpcionesEnVivo) {
         for (const linea of lineas) {
           const evento = JSON.parse(linea) as EventoVivo;
           aplicar(evento, texto);
+          if (evento.tipo === "resultado") conResultado = true;
           if (esEventoFinal(evento)) terminado = true;
         }
       }
-      if (!terminado) throw new Error("El análisis se cortó antes de terminar. Inténtalo otra vez.");
+      // Si el corte llega después del resultado, solo falta la Deliberación: el análisis ya está a la vista.
+      if (!terminado && conResultado) setDeliberando(false);
+      else if (!terminado) throw new Error("El análisis se cortó antes de terminar. Inténtalo otra vez.");
     } catch (e) {
       if (controlador.signal.aborted) return;
+      setDeliberando(false);
       setVivo(VACIO);
       setError(
         e instanceof TypeError
@@ -208,7 +226,8 @@ export function useAnalisisEnVivo({ onResultado, onParcial }: OpcionesEnVivo) {
     setError(null);
     setAviso(null);
     setCargando(false);
+    setDeliberando(false);
   }, []);
 
-  return { vivo, historial, cargando, error, aviso, enviar, nuevaBusqueda };
+  return { vivo, historial, cargando, error, aviso, deliberando, enviar, nuevaBusqueda };
 }

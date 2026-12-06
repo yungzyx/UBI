@@ -122,7 +122,8 @@ Reglas: los pasos, requisitos, plazos y costos salen solo de `data/tramites.json
   - `{ tipo: "inicio", etapas: ["interprete","motor","textos"], estimacionMs }`
   - `{ tipo: "perfil", perfil, zonasPorAnalizar, comunas, estimacionRestanteMs }`
   - `{ tipo: "ranking", resultado: ResultadoAnalisis sin explicacion ni deliberacion, estimacionRestanteMs }` (el mapa ya puede armar el top)
-  - `{ tipo: "resultado", resultado: ResultadoAnalisis, planB? }` (último evento)
+  - `{ tipo: "resultado", resultado: ResultadoAnalisis, planB?, deliberacionPendiente? }` (último evento, salvo con `deliberacionPendiente: true`: el Explicador terminó antes que la Deliberación y el resultado llega sin `deliberacion`)
+  - `{ tipo: "deliberacion", deliberacion?: Deliberacion }`: solo después de un resultado con `deliberacionPendiente`; cierra el stream y la UI la suma al resultado a la vista. No se adelanta para los textos exactos de los casos del demo (pueden terminar en el plan B)
   - `{ tipo: "error", mensaje, planB, bloqueado? }` (último evento si `planB` es `false`)
   - `{ tipo: "pregunta", mensaje, sugerencias }`: UBI necesita una aclaración (Guardián: `falta_contexto`, `fuera_de_cobertura`, `varios_negocios`; o la revisión de coherencia del perfil). Llega después de `inicio` y cierra el stream; la UI muestra la pregunta y manda la respuesta con este mensaje en `historial`.
 - Plan B (`?planB=1`, `UBI_PLAN_B` o caída del LLM): repite los 4 eventos del caché con pausas de 0,6 / 1,2 / 1,5 s. Para trabajar la UI sin backend, usar `?planB=1`.

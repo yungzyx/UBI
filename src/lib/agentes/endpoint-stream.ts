@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { comunaDeZona, type ComunaUBI } from "@/lib/comunas";
 import type { PerfilConUbicacion } from "@/lib/motor";
-import type { ResultadoAnalisis } from "@/lib/types";
+import type { Deliberacion, ResultadoAnalisis } from "@/lib/types";
 import { analizar, type DependenciasAnalisis } from "./analizar";
 import { respuestaBloqueo, type OpcionesEndpoint } from "./endpoint";
 import { BloqueoGuardian } from "./guardian";
@@ -29,7 +29,10 @@ export type EventoVivo =
   | { tipo: "inicio"; etapas: EtapaVivo[]; estimacionMs: number }
   | { tipo: "perfil"; perfil: PerfilConUbicacion; zonasPorAnalizar: number; comunas: ComunaUBI[]; estimacionRestanteMs: number }
   | { tipo: "ranking"; resultado: ResultadoParcial; estimacionRestanteMs: number }
-  | { tipo: "resultado"; resultado: ResultadoAnalisis; planB?: string }
+  /** Con `deliberacionPendiente`, la Deliberación llega después en su propio evento (y ese cierra el stream). */
+  | { tipo: "resultado"; resultado: ResultadoAnalisis; planB?: string; deliberacionPendiente?: true }
+  /** La Deliberación del top, cuando terminó después del Explicador. Sin `deliberacion` si no la hubo. */
+  | { tipo: "deliberacion"; deliberacion?: Deliberacion }
   | { tipo: "error"; mensaje: string; planB: boolean; bloqueado?: boolean }
   /** UBI pregunta antes de buscar: la UI muestra la pregunta y manda la respuesta con este mensaje en el historial. */
   | { tipo: "pregunta"; mensaje: string; sugerencias: string[] };
@@ -95,6 +98,9 @@ export async function atenderAnalizarStream(
         const interprete = conLLM ? ESTIMACION.interpreteLLM : ESTIMACION.sinLLM;
         const textos = conLLM ? ESTIMACION.textosLLM : ESTIMACION.sinLLM;
         const zonasTotal = (await deps.obtenerZonas()).length;
+        // Un texto de los casos del demo puede terminar en el plan B si cae el LLM: ese espera el resultado completo.
+        const puedeAdelantar = !casoExacto(texto, casos);
+        let adelantado = false;
         enviar({ tipo: "inicio", etapas: ETAPAS_VIVO, estimacionMs: Math.round(interprete + zonasTotal * msPorZona + textos) });
 
         const analisis = await analizar(texto, deps, {
@@ -104,11 +110,25 @@ export async function atenderAnalizarStream(
               enviar({ ...e, estimacionRestanteMs: Math.round(e.zonasPorAnalizar * msPorZona + textos) });
             } else if (e.tipo === "motor") {
               if (e.zonas > 0) msPorZona = Math.max(0.2, e.ms / e.zonas);
-            } else {
+            } else if (e.tipo === "ranking") {
               enviar({ tipo: "ranking", resultado: e.resultado, estimacionRestanteMs: textos });
+            } else if (puedeAdelantar) {
+              enviar({ tipo: "resultado", resultado: e.resultado, deliberacionPendiente: true });
+              adelantado = true;
             }
           },
+        }).catch((e: unknown) => {
+          // Si ya se mostró el resultado, una falla de la Deliberación solo la deja fuera.
+          if (!adelantado) throw e;
+          console.error("[analizar/stream] falló la deliberación después del resultado", e);
+          return null;
         });
+        if (adelantado) {
+          const deliberacion = analisis?.resultado.deliberacion;
+          enviar(deliberacion ? { tipo: "deliberacion", deliberacion } : { tipo: "deliberacion" });
+          return;
+        }
+        if (!analisis) return;
         const motivo = analisis.interprete.motivoFallback;
         const caso = motivo === "sin-llm" || motivo === "error-llm" ? casoExacto(texto, casos) : undefined;
         enviar(caso ? { tipo: "resultado", resultado: caso.resultado, planB: "llm-caido" } : { tipo: "resultado", resultado: analisis.resultado });

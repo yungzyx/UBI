@@ -32,6 +32,34 @@ describe("POST /api/analizar/stream", () => {
     expect(final.resultado.explicacion.porZona.length).toBeGreaterThan(0);
   }, 120_000);
 
+  it("si la Deliberación tarda más que el Explicador, el resultado llega antes y la Deliberación en su propio evento", async () => {
+    // El Explicador responde al tiro (plantilla); la Deliberación espera 300 ms y también cae a plantilla.
+    const llm = llmFalso(async (p) => {
+      if (p.sistema.includes("Deliberación")) await new Promise((r) => setTimeout(r, 300));
+      return "no es json";
+    });
+    const res = await atenderAnalizarStream(pedir({ texto: "Una cafetería cerca del Metro Manuel Montt" }), { ...dependenciasDemo(), llm });
+    const evs = await eventos(res);
+    expect(evs.map((e) => e.tipo)).toEqual(["inicio", "perfil", "ranking", "resultado", "deliberacion"]);
+    const [, , , final, delib] = evs;
+    if (final.tipo !== "resultado" || delib.tipo !== "deliberacion") throw new Error("orden");
+    expect(final.deliberacionPendiente).toBe(true);
+    expect(final.resultado.deliberacion).toBeUndefined();
+    expect(final.resultado.top.length).toBeGreaterThan(0);
+    expect(delib.deliberacion?.intervenciones.length).toBeGreaterThan(0);
+  }, 120_000);
+
+  it("un texto de los casos del demo espera el resultado completo (puede terminar en el plan B)", async () => {
+    const caso = CASOS_DEMO.find((c) => c.id === "restaurante-metro")!;
+    const llm = llmFalso(async (p) => {
+      if (p.sistema.includes("Deliberación")) await new Promise((r) => setTimeout(r, 300));
+      return "no es json";
+    });
+    const evs = await eventos(await atenderAnalizarStream(pedir({ texto: caso.texto }), { ...dependenciasDemo(), llm }));
+    expect(evs.map((e) => e.tipo)).not.toContain("deliberacion");
+    expect(evs.at(-1)?.tipo).toBe("resultado");
+  }, 120_000);
+
   it("refinar con historial: la comuna del mensaje más reciente manda", async () => {
     const res = await atenderAnalizarStream(
       pedir({ texto: "prefiero Providencia", historial: ["Quiero abrir una cafetería en Ñuñoa"] }),
