@@ -1,5 +1,5 @@
 import { distance } from "@turf/turf";
-import type { Evaluador, Evidencia, Fuente, Perfil, ResultadoEvaluador, Zona } from "../types";
+import type { Evaluador, Evidencia, FactorId, Fuente, Perfil, ResultadoEvaluador, Zona } from "../types";
 import { datosNegocios, type DatosNegocios } from "./osm-datos";
 
 /** Puntaje cuando no hay base de comparación (el análisis no eligió etiquetas, o hay una sola zona). */
@@ -50,7 +50,7 @@ export interface ConteoNegocios {
 }
 
 export interface ConfigConteo {
-  dimension: "competencia" | "atractores";
+  dimension: FactorId;
   /** Sustantivo de la evidencia, ej. "Competidores". */
   nombre: string;
   leer: (perfil: Perfil) => ConteoNegocios | undefined;
