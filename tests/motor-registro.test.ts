@@ -6,13 +6,13 @@ import {
   DIMENSIONES,
   esResultadoNormativa,
   evaluadores,
-  evaluarConMocks,
   evaluarZonas,
   FUENTE_MOCK,
   normalizarPesos,
   sumaPonderada,
 } from "@/lib/motor";
-import { evaluarAccesibilidad, evaluarCompetencia, evaluarCosto } from "@/lib/evaluadores";
+import { evaluarAccesibilidad, evaluarCompetencia, evaluarCosto, evaluarDemanda } from "@/lib/evaluadores";
+import { evaluarNormativa } from "@/lib/normativa";
 import { zonasMock } from "@/lib/mock";
 import {
   ARTICULO_UPR_ER,
@@ -32,16 +32,12 @@ describe("registro de evaluadores", () => {
     expect(Object.keys(evaluadores).sort()).toEqual([...DIMENSIONES].sort());
   });
 
-  it("usa los evaluadores reales de competencia, costo y accesibilidad", () => {
+  it("usa los evaluadores reales en todas las dimensiones", () => {
+    expect(evaluadores.normativa).toBe(evaluarNormativa);
+    expect(evaluadores.demanda).toBe(evaluarDemanda);
     expect(evaluadores.competencia).toBe(evaluarCompetencia);
     expect(evaluadores.costo).toBe(evaluarCosto);
     expect(evaluadores.accesibilidad).toBe(evaluarAccesibilidad);
-  });
-
-  it("normativa y demanda siguen en mock: coinciden con evaluarConMocks", () => {
-    const rs = evaluarZonas(PERFIL_RESTAURANTE, zonasMock);
-    const mocks = evaluarConMocks(PERFIL_RESTAURANTE, zonasMock);
-    for (const d of ["normativa", "demanda"]) expect(porDimension(rs, d)).toEqual(porDimension(mocks, d));
   });
 
   it("entrega un resultado por zona y dimensión, con la normativa como ResultadoNormativa", () => {

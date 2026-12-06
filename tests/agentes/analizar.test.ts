@@ -4,6 +4,7 @@ import type { DependenciasAnalisis } from "@/lib/agentes/analizar";
 import { CASOS_DEMO_TEXTOS } from "@/lib/agentes/casos-demo";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
 import { zonasMock } from "@/lib/mock";
+import { zonasProvidencia } from "@/lib/zonas";
 import { atenderAnalizar } from "@/lib/agentes/endpoint";
 import { ErrorLLM, type PeticionLLM } from "@/lib/agentes/llm";
 import { buscarCaso, CASOS_DEMO } from "@/lib/agentes/plan-b";
@@ -68,7 +69,7 @@ describe("atenderAnalizar", () => {
       const r = dependenciasDemo().analizarZonas(perfil, zonas);
       const [primera, ...resto] = r.todas;
       const ambigua = { ...primera, normativa: { ...primera.normativa, permitido: "ambiguo" as const } };
-      return { ...r, todas: [ambigua, ...resto], top: resto.slice(0, 3) };
+      return { ...r, todas: [ambigua, ...resto], top: resto.filter((z) => z.normativa.permitido === true).slice(0, 3) };
     };
     const r = await leer(await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps({ analizarZonas })));
     expect(r.top.every((z) => z.normativa.permitido === true)).toBe(true);
@@ -87,8 +88,8 @@ describe("atenderAnalizar", () => {
       return base.analizarZonas(perfil, zonas);
     };
     const r = await leer(await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps({ llm: crearLlm(), analizarZonas })));
-    expect(evaluadas).toEqual([zonasMock.map((z) => z.id)]);
-    expect(r.zonas).toEqual(zonasMock);
+    expect(evaluadas).toEqual([zonasProvidencia().map((z) => z.id)]);
+    expect(r.zonas).toEqual(zonasProvidencia());
     const ids = new Set(r.zonas.map((z) => z.id));
     for (const z of [...r.todas, ...r.descartadas]) expect(ids.has(z.zona)).toBe(true);
   });

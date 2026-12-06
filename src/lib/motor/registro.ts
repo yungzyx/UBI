@@ -7,8 +7,8 @@ import type {
   ResultadoNormativa,
   Zona,
 } from "@/lib/types";
-import { evaluarAccesibilidad, evaluarCompetencia, evaluarCosto } from "@/lib/evaluadores";
-import { crearEvaluadorMock, crearEvaluadorNormativaMock } from "./evaluadores-mock";
+import { evaluarAccesibilidad, evaluarCompetencia, evaluarCosto, evaluarDemanda } from "@/lib/evaluadores";
+import { evaluarNormativa } from "@/lib/normativa";
 
 /**
  * Evaluador de la normativa: es un `Evaluador`, pero promete `ResultadoNormativa`
@@ -29,13 +29,12 @@ export const DIMENSIONES: readonly Dimension[] = [
 ];
 
 /**
- * Registro de evaluadores del motor, uno por dimensión. Competencia, costo y accesibilidad
- * ya son los reales (src/lib/evaluadores/); normativa y demanda siguen en mock hasta que
- * entren sus evaluadores (ubi#6 y ubi#7): se cambia la línea de cada dimensión.
+ * Registro de evaluadores del motor, uno por dimensión, todos reales: normativa
+ * (src/lib/normativa/) y los cuatro departamentos (src/lib/evaluadores/).
  */
 export const evaluadores: RegistroEvaluadores = {
-  normativa: crearEvaluadorNormativaMock(),
-  demanda: crearEvaluadorMock("demanda"),
+  normativa: evaluarNormativa,
+  demanda: evaluarDemanda,
   competencia: evaluarCompetencia,
   costo: evaluarCosto,
   accesibilidad: evaluarAccesibilidad,
