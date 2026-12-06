@@ -12,7 +12,7 @@ import type { EvaluadorNormativa } from "./registro";
 /**
  * Evaluadores mock: deterministas, cumplen `Evaluador` y marcan todo como dato de ejemplo.
  * Sirven para los tests del motor y como Plan B del demo mientras no estén los evaluadores
- * reales (UBIA-9). No usar sus cifras como datos reales.
+ * reales. No usar sus cifras como datos reales.
  */
 
 export const FUENTE_MOCK: Fuente = {

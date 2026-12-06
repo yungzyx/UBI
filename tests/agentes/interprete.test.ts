@@ -113,7 +113,7 @@ describe("fallback determinista", () => {
     expect(r.perfil.giro).toBe("restaurante");
   });
 
-  it("usa por defecto la comuna y el giro del demo (YUN-3)", () => {
+  it("usa por defecto la comuna y el giro del demo", () => {
     expect(CONFIG_DEMO).toMatchObject({ comuna: "Providencia", giroPorDefecto: "restaurante" });
     expect(interpretarSinLLM("Busco un local para mi negocio").giro).toBe("restaurante");
   });
