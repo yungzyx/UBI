@@ -340,7 +340,7 @@ No se agregan features grandes. El impacto ahora sale de que el jurado **vea** l
 
 | Orden | Qué | Persona | Por qué |
 | --- | --- | --- | --- |
-| 1 | **Pendientes 5 y 8:** UI de la deliberación y secuencia del veto | 3 | Son el diferenciador (Creatividad) y el momento whoa (Impacto). El backend y el mock están listos. Hoy el jurado no ve ninguno |
+| 1 | **Pendientes 5 y 8:** UI de la deliberación (✅ 5) y secuencia del veto | 3 | Son el diferenciador (Creatividad) y el momento whoa (Impacto). El backend y el mock están listos. Hoy el jurado no ve ninguno |
 | 2 | ✅ **W1:** whoa robusto con `posicionSinFiltro` | 2 | Hoy la descartada gana por 66,4 contra 66,2 y depende de los pesos del LLM. Con el puesto que habría tenido, el veto funciona siempre |
 | 3 | **F3 mínimo:** filas «comercio minorista» y «servicios» en `prc-usos.json`, con su artículo | 1 | Si el jurado escribe «tienda de zapatos», hoy el top sale vacío y se cae la promesa central |
 | 4 | **Pendiente 9:** deploy en Vercel | 4 | Sin URL no hay QA ni video (pendiente 12) |
@@ -356,7 +356,7 @@ No se agregan features grandes. El impacto ahora sale de que el jurado **vea** l
 | 2 | ✅ Hecho: `ui/marketplace` integrada, Sello real y panel montado en «Ver locales» | 3 · UI | — |
 | 3 | ✅ Hecho: `feat/cableado-final` integrada (recorte con `finalistas`, plan B regenerado con LLM) | 2 · Agentes | — |
 | 4 | ✅ Hecho: `Deliberacion` en `types.ts` y CONTRATOS, `agentes/deliberacion.ts`, `ResultadoAnalisis.deliberacion`, mock y 3 casos del plan B regenerados con LLM | 2 · Agentes | — |
-| 5 | UI de la deliberación: tarjetas por departamento que entran en secuencia (Motion) | 3 · UI | Se ve con el mock y con la API real |
+| 5 | ✅ Hecho (persona 2): `porque/Deliberacion.tsx` en el detalle de cada zona del top: una tarjeta por departamento con su postura (color + ícono + texto), peso, citas plegables y el moderador al final; entran en secuencia con CSS (sin `motion`) y respetan `prefers-reduced-motion`. Avisa si el texto vino de plantilla | 3 · UI | — |
 | 6 | Radar del vector `puntajes` por zona (Motion) | 3 · UI | En el detalle de cada zona del top |
 | 7 | Mapa animado: las zonas se pintan por departamento antes del color final | 3 · UI | Animación de menos de 3 s, desactivable |
 | 8 | Secuencia del veto con GSAP: la mejor `puntajeSinFiltro` se ilumina, se apaga en rojo y aparece el artículo | 3 · UI | Funciona con el caso `restaurante-metro` |

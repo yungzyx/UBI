@@ -2,6 +2,7 @@
 
 import type { ResultadoAnalisis } from "@/lib/types";
 import { EvidenciaEvaluador } from "./EvidenciaEvaluador";
+import { DeliberacionZona } from "./Deliberacion";
 import { ListaFuentes } from "./ListaFuentes";
 import { TarjetaDescartada } from "./TarjetaDescartada";
 import {
@@ -89,11 +90,13 @@ function DetalleRankeada({
   zonaId,
   infoZonas,
   onVerLocales,
+  onSeleccionar,
 }: {
   resultado: ResultadoAnalisis;
   zonaId: string;
   infoZonas: Record<string, InfoZona>;
   onVerLocales: (zonaIds: string[]) => void;
+  onSeleccionar: (zona: string) => void;
 }) {
   const encontrada = buscarZona(resultado, zonaId);
   if (!encontrada || encontrada.tipo !== "rankeada") return null;
@@ -149,6 +152,16 @@ function DetalleRankeada({
           No hay explicación redactada para esta zona; abajo están los datos de cada evaluador con sus fuentes.
         </p>
       )}
+
+      {resultado.deliberacion && enTop ? (
+        <DeliberacionZona
+          deliberacion={resultado.deliberacion}
+          perfil={resultado.perfil}
+          zona={zonaId}
+          nombreGanadora={nombreDe(infoZonas, resultado.deliberacion.resumen.zonaGanadora)}
+          onSeleccionar={onSeleccionar}
+        />
+      ) : null}
 
       <h3 className={estilos.tituloSeccion}>Puntaje por factor</h3>
       <ul className={estilos.dimensiones}>
@@ -222,6 +235,7 @@ export function PanelPorque({
           zonaId={seleccionada.datos.zona}
           infoZonas={infoZonas}
           onVerLocales={onVerLocales}
+          onSeleccionar={onSeleccionar}
         />
       ) : (
         <p className={estilos.textoTenue}>Selecciona una zona en el mapa o en el ranking para ver su porqué.</p>
