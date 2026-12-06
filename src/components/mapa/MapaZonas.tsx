@@ -349,7 +349,7 @@ export default function MapaZonas({
         requestAnimationFrame(ordenarEtiquetas);
         mapa.on("moveend", ordenarEtiquetas);
 
-        // Al final de la ola, las comunas sin normativa verificada se apagan a gris: se ven, pero UBI no busca ahí.
+        // Al final de la ola, el nombre de las comunas con normativa inferida (datos sintetizados) queda más tenue.
         const terminarEntrada = () => {
           for (const f of comunas) {
             const id = f.properties.comuna;
@@ -702,7 +702,7 @@ export default function MapaZonas({
               <i className={estilos.puntoVerificada} aria-hidden /> {cobertura.verificadas} comunas con Plan Regulador verificado
             </span>
             <span>
-              <i className={estilos.puntoPendiente} aria-hidden /> {cobertura.pendientes} más, próximamente
+              <i className={estilos.puntoPendiente} aria-hidden /> {cobertura.pendientes} más con normativa referencial (datos sintetizados)
             </span>
           </div>
         ) : null}

@@ -5,7 +5,7 @@ import { atenderAnalizarStream, type EventoVivo } from "@/lib/agentes/endpoint-s
 import type { DependenciasAnalisis } from "@/lib/agentes/analizar";
 import { interpretarSinLLM } from "@/lib/agentes/interprete";
 import { resolverUbicacion } from "@/lib/agentes/lugares";
-import { NOMBRES_COMUNAS_UBI, preguntaDe } from "@/lib/agentes/seguridad";
+import { NOMBRES_COMUNAS_UBI, NOMBRES_COMUNAS_VERIFICADAS, preguntaDe } from "@/lib/agentes/seguridad";
 import { llmFalso } from "./llm-falso";
 
 const perfilDe = (texto: string) => interpretarSinLLM(texto);
@@ -62,21 +62,20 @@ describe("revisarCoherencia: comuna y lugar", () => {
   });
 });
 
-describe("revisarCoherencia: comunas sin normativa verificada", () => {
-  it("nombrar una comuna sin verificar en el mensaje actual → pregunta con las comunas verificadas", () => {
+describe("revisarCoherencia: comunas con normativa inferida (datos sintetizados)", () => {
+  it("nombrar una comuna sin ordenanza verificada (Puente Alto) pasa: UBI busca ahí y Normativa lo rotula", () => {
     const texto = "Quiero abrir una panadería en Puente Alto";
     const perfil = perfilDe(texto);
     expect(perfil.comuna).toBe("puente-alto");
     const r = revisarCoherencia(perfil, texto);
-    expect(r.pregunta?.mensaje).toContain("Puente Alto");
-    expect(r.pregunta?.mensaje).toContain("Plan Regulador verificado");
-    expect(r.pregunta?.sugerencias).toEqual(NOMBRES_COMUNAS_UBI.map((n) => `En ${n}`));
+    expect(r.pregunta).toBeUndefined();
+    expect(r.perfil.comuna).toBe("puente-alto");
   });
 
-  it("si la comuna sin verificar viene de un mensaje anterior, se descarta y sigue", () => {
+  it("la comuna de un mensaje anterior se conserva al refinar", () => {
     const r = revisarCoherencia(perfilDe("Quiero abrir una panadería en Puente Alto"), "Para familias jóvenes");
     expect(r.pregunta).toBeUndefined();
-    expect(r.perfil.comuna).toBeUndefined();
+    expect(r.perfil.comuna).toBe("puente-alto");
   });
 
   it("una comuna verificada que no es predeterminada (Maipú) pasa", () => {
@@ -102,8 +101,9 @@ describe("resolverUbicacion: la estación sin la palabra «metro»", () => {
 });
 
 describe("preguntas del Guardián", () => {
-  it("fuera_de_cobertura ofrece las comunas cargadas; varios_negocios pide elegir uno", () => {
-    expect(preguntaDe("fuera_de_cobertura")?.sugerencias).toEqual(NOMBRES_COMUNAS_UBI.map((n) => `En ${n}`));
+  it("fuera_de_cobertura ofrece las comunas verificadas; varios_negocios pide elegir uno", () => {
+    expect(preguntaDe("fuera_de_cobertura")?.sugerencias).toEqual(NOMBRES_COMUNAS_VERIFICADAS.map((n) => `En ${n}`));
+    expect(NOMBRES_COMUNAS_UBI).toContain("Puente Alto"); // el Guardián conoce todas las comunas cargadas
     expect(preguntaDe("varios_negocios")?.mensaje).toContain("un negocio a la vez");
     expect(preguntaDe("bloquear")).toBeNull();
   });

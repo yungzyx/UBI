@@ -1,4 +1,4 @@
-import { COMUNAS_UBI, COMUNAS_VERIFICADAS } from "@/lib/comunas";
+import { COMUNAS_UBI, COMUNAS_VERIFICADAS, LISTA_COMUNAS } from "@/lib/comunas";
 
 /**
  * Capa de seguridad contra prompt injection (AGENTS.md §4, S1). Filtro de código que corre antes de
@@ -48,8 +48,10 @@ export interface PreguntaUBI {
   sugerencias: string[];
 }
 
-/** Nombres de las comunas donde UBI busca (normativa verificada), para el prompt del Guardián y la pregunta de cobertura. */
-export const NOMBRES_COMUNAS_UBI = COMUNAS_VERIFICADAS.map((c) => COMUNAS_UBI[c].nombre);
+/** Nombres de las comunas cargadas (UBI busca en todas), para el prompt del Guardián. */
+export const NOMBRES_COMUNAS_UBI = LISTA_COMUNAS.map((c) => COMUNAS_UBI[c].nombre);
+/** Las que tienen la normativa leída de su ordenanza: son las que ofrece la pregunta de cobertura. */
+export const NOMBRES_COMUNAS_VERIFICADAS = COMUNAS_VERIFICADAS.map((c) => COMUNAS_UBI[c].nombre);
 
 function enumerar(nombres: string[]): string {
   return nombres.length > 1 ? `${nombres.slice(0, -1).join(", ")} y ${nombres.at(-1)}` : (nombres[0] ?? "");
@@ -62,8 +64,8 @@ export function preguntaDe(veredicto: VeredictoSeguridad["veredicto"]): Pregunta
       return { mensaje: PREGUNTA_GIRO, sugerencias: SUGERENCIAS_GIRO };
     case "fuera_de_cobertura":
       return {
-        mensaje: `Por ahora UBI tiene datos de ${enumerar(NOMBRES_COMUNAS_UBI)}. ¿En cuál quieres buscar?`,
-        sugerencias: NOMBRES_COMUNAS_UBI.map((n) => `En ${n}`),
+        mensaje: `Por ahora UBI cubre ${NOMBRES_COMUNAS_UBI.length} comunas del Gran Santiago. Con el Plan Regulador verificado: ${enumerar(NOMBRES_COMUNAS_VERIFICADAS)}. ¿En cuál quieres buscar?`,
+        sugerencias: NOMBRES_COMUNAS_VERIFICADAS.map((n) => `En ${n}`),
       };
     case "varios_negocios":
       return { mensaje: "UBI analiza un negocio a la vez. ¿Con cuál quieres partir?", sugerencias: [] };

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { analizar } from "@/lib/agentes/analizar";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
-import { COMUNAS_UBI, LISTA_COMUNAS } from "@/lib/comunas";
+import { COMUNAS_PREDETERMINADAS, COMUNAS_UBI, LISTA_COMUNAS, comunaDeZona, esComunaVerificada } from "@/lib/comunas";
 import { FACTORES } from "@/lib/factores";
 import { zonasDeComuna } from "@/lib/zonas";
 
@@ -18,6 +18,8 @@ describe("recorte de evidencia sin ubicación", { timeout: 90_000 }, () => {
     expect(resultado.perfil).not.toHaveProperty("ubicacion");
     expect(resultado.zonas.length).toBeGreaterThan(1000);
     expect(Buffer.byteLength(JSON.stringify(resultado))).toBeLessThan(LIMITE_SIN_UBICACION);
+    // Sin comuna ni lugar, la búsqueda se queda en las comunas predeterminadas (las del demo).
+    for (const z of resultado.zonas) expect(COMUNAS_PREDETERMINADAS).toContain(comunaDeZona(z.id));
 
     const destacada = resultado.explicacion.descartadaDestacada?.zona;
     const conservar = new Set([...resultado.finalistas, ...(destacada ? [destacada] : [])]);
@@ -50,6 +52,14 @@ describe("recorte de evidencia sin ubicación", { timeout: 90_000 }, () => {
     const { resultado } = await analizar(`${TEXTO_SIN_UBICACION} en ${nombre}`, { ...dependenciasDemo(), llm: null });
     expect(resultado.zonas.length).toBeGreaterThan(zonasDeComuna(grande).length / 2);
     expect(Buffer.byteLength(JSON.stringify(resultado))).toBeLessThan(LIMITE_COMUNA_MAS_GRANDE);
+  });
+
+  it("una comuna con normativa inferida (datos sintetizados), nombrada por el usuario, también se analiza", async () => {
+    expect(esComunaVerificada("vitacura")).toBe(false);
+    const { resultado } = await analizar(`${TEXTO_SIN_UBICACION} en Vitacura`, { ...dependenciasDemo(), llm: null });
+    expect(resultado.perfil).toMatchObject({ comuna: "vitacura" });
+    const enVitacura = resultado.zonas.filter((z) => comunaDeZona(z.id) === "vitacura");
+    expect(enVitacura.length).toBeGreaterThan(zonasDeComuna("vitacura").length / 2);
   });
 
   it("con ubicación no recorta", async () => {
