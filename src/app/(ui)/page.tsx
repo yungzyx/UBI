@@ -1,9 +1,10 @@
-import type { FeatureCollection, MultiPolygon } from "geojson";
-import limite from "@data/osm/limite.json";
-import { PantallaPrincipal } from "./PantallaPrincipal";
+import type { FeatureCollection, MultiPolygon, Polygon } from "geojson";
+import contornos from "@data/comunas-contorno.json";
+import { PantallaPrincipal, type ContornoComuna } from "./PantallaPrincipal";
 
-const contornoComuna = (limite as FeatureCollection<MultiPolygon>).features[0]?.geometry;
+// Contorno de cada comuna cargada (scripts/datos/contornos-comunas.ts): al entrar se ve toda la región.
+const contornosComunas = contornos as FeatureCollection<Polygon | MultiPolygon, ContornoComuna>;
 
 export default function Home() {
-  return <PantallaPrincipal contornoComuna={contornoComuna} />;
+  return <PantallaPrincipal contornos={contornosComunas} />;
 }

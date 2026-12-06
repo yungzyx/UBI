@@ -14,6 +14,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatearNumero } from "@/components/porque/formato";
 import { ETIQUETA_FACTOR, FACTORES } from "@/lib/factores";
+import { comunaDeZona } from "@/lib/comunas";
 import type { FactorId, ResultadoAnalisis } from "@/lib/types";
 import type { EstadoVeto, FaseVeto } from "@/components/veto/SecuenciaVeto";
 import { animarRevelado, dibujarComparacion } from "@/components/vivo/revelado";
@@ -23,8 +24,15 @@ import { LeyendaMapa } from "./LeyendaMapa";
 import estilos from "./MapaZonas.module.css";
 import type { PasoPintura } from "./usePinturaFactores";
 
+/** Propiedades de cada contorno de data/comunas-contorno.json. */
+export interface ContornoComuna {
+  comuna: string;
+  nombre: string;
+}
+
 export interface MapaZonasProps {
-  contornoComuna?: Polygon | MultiPolygon;
+  /** Contorno de cada comuna cargada: el mapa parte mostrando toda la región. */
+  contornos?: FeatureCollection<Polygon | MultiPolygon, ContornoComuna>;
   resultado: ResultadoAnalisis | null;
   seleccion: string | null;
   onSeleccionar: (zona: string) => void;
@@ -227,7 +235,7 @@ function construirCapa(resultado: ResultadoAnalisis | null) {
 }
 
 export default function MapaZonas({
-  contornoComuna,
+  contornos,
   resultado,
   seleccion,
   onSeleccionar,
@@ -243,7 +251,9 @@ export default function MapaZonas({
   const seleccionarRef = useRef(onSeleccionar);
   const saltarPinturaRef = useRef(onSaltarPintura);
   const elementosMarcaRef = useRef(new Map<string, HTMLElement>());
-  const contornoRef = useRef(contornoComuna);
+  const contornosRef = useRef(contornos);
+  const limitesRegionRef = useRef<LngLatBoundsLike | null>(null);
+  const etiquetasComunaRef = useRef<HTMLElement[]>([]);
   const limitesResultadoRef = useRef<LngLatBoundsLike | null>(null);
   const faseVetoAnteriorRef = useRef<FaseVeto | null>(null);
   const [listo, setListo] = useState(false);
@@ -262,8 +272,10 @@ export default function MapaZonas({
   useEffect(() => {
     const contenedor = contenedorRef.current;
     if (!contenedor) return;
-    const contorno = contornoRef.current;
-    const limites = contorno ? limitesDe([contorno]) : null;
+    const comunas = contornosRef.current?.features ?? [];
+    const limites = comunas.length > 0 ? limitesDe(comunas.map((f) => f.geometry)) : null;
+    limitesRegionRef.current = limites;
+    const reducido = movimientoReducido();
     const mapa = new MapaMapLibre({
       container: contenedor,
       style: {
@@ -290,15 +302,49 @@ export default function MapaZonas({
     });
     mapa.addControl(new NavigationControl({ showCompass: false }), "top-right");
 
+    // Entrada: la cámara parte un poco más lejos y se acerca a la región mientras aparecen las comunas.
+    const camara = limites ? mapa.cameraForBounds(limites, { padding: margenEncuadre(contenedor) }) : undefined;
+    if (camara && !reducido) {
+      mapa.jumpTo({ center: camara.center, zoom: (camara.zoom ?? 11) - 0.9 });
+      mapa.once("load", () => mapa.easeTo({ center: camara.center, zoom: camara.zoom, duration: 1800, easing: suave }));
+    }
+
     mapa.on("load", () => {
       mapa.addImage(RAYADO, crearRayado());
-      if (contorno) {
-        mapa.addSource("comuna", { type: "geojson", data: { type: "Feature", geometry: contorno, properties: {} } });
-        mapa.addLayer({
-          id: "comuna-borde",
-          type: "line",
-          source: "comuna",
-          paint: { "line-color": "#1e3a8a", "line-width": 2.5, "line-opacity": 0.8, "line-dasharray": [3, 2] },
+      if (comunas.length > 0) {
+        mapa.addSource("comunas", { type: "geojson", data: { type: "FeatureCollection", features: comunas } });
+        // Una capa por comuna, para que aparezcan una tras otra (cada una con su retardo de transición).
+        comunas.forEach((f, i) => {
+          const filtro: ExpressionSpecification = ["==", ["get", "comuna"], f.properties.comuna];
+          const transicion = { duration: reducido ? 0 : 700, delay: reducido ? 0 : 250 + i * 220 };
+          mapa.addLayer({
+            id: `comuna-relleno-${f.properties.comuna}`,
+            type: "fill",
+            source: "comunas",
+            filter: filtro,
+            paint: { "fill-color": "#1e3a8a", "fill-opacity": 0, "fill-opacity-transition": transicion },
+          });
+          mapa.addLayer({
+            id: `comuna-borde-${f.properties.comuna}`,
+            type: "line",
+            source: "comunas",
+            filter: filtro,
+            paint: {
+              "line-color": "#1e3a8a",
+              "line-width": 2.5,
+              "line-opacity": 0,
+              "line-opacity-transition": transicion,
+              "line-dasharray": [3, 2],
+            },
+          });
+        });
+        etiquetasComunaRef.current = comunas.map((f, i) => {
+          const etiqueta = document.createElement("div");
+          etiqueta.className = estilos.etiquetaComuna;
+          etiqueta.textContent = f.properties.nombre;
+          etiqueta.style.animationDelay = `${reducido ? 0 : 450 + i * 220}ms`;
+          new Marker({ element: etiqueta }).setLngLat(centroDe(f.geometry)).addTo(mapa);
+          return etiqueta;
         });
       }
       mapa.addSource("zonas", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
@@ -428,8 +474,8 @@ export default function MapaZonas({
       mapa.resize();
       clearTimeout(espera);
       espera = setTimeout(() => {
-        const limitesResultado = limitesResultadoRef.current;
-        if (limitesResultado) mapa.fitBounds(limitesResultado, { padding: margenEncuadre(contenedor), duration: 400, maxZoom: 15 });
+        const limitesActuales = limitesResultadoRef.current ?? limitesRegionRef.current;
+        if (limitesActuales) mapa.fitBounds(limitesActuales, { padding: margenEncuadre(contenedor), duration: 400, maxZoom: 15 });
       }, 150);
     });
     observador.observe(contenedor);
@@ -462,9 +508,22 @@ export default function MapaZonas({
     if (!mapa || !listo) return;
     (mapa.getSource("zonas") as GeoJSONSource | undefined)?.setData(coleccion);
     const limites = limitesDe(coleccion.features.map((f) => f.geometry));
+    const habiaResultado = limitesResultadoRef.current !== null;
     limitesResultadoRef.current = limites;
     mapa.resize();
-    if (limites) mapa.fitBounds(limites, { padding: margenEncuadre(mapa.getContainer()), duration: 900, maxZoom: 15 });
+    const reducido = movimientoReducido();
+    // Con resultado, la cámara vuela a sus zonas; sin él (nueva búsqueda), vuelve a la región completa.
+    const padding = margenEncuadre(mapa.getContainer());
+    if (limites) {
+      mapa.fitBounds(limites, { padding, duration: reducido ? 0 : 1500, easing: suave, maxZoom: 15 });
+    } else if (habiaResultado && limitesRegionRef.current) {
+      // De vuelta a la región: sin la inclinación 3D que dejó el revelado del análisis.
+      const camara = mapa.cameraForBounds(limitesRegionRef.current, { padding });
+      if (camara) mapa.easeTo({ ...camara, pitch: 0, bearing: 0, duration: reducido ? 0 : 1500, easing: suave });
+    }
+    const comunas = contornosRef.current?.features ?? [];
+    resaltarComuna(mapa, comunas, resultado ? comunaMostrada(resultado) : null);
+    for (const etiqueta of etiquetasComunaRef.current) etiqueta.classList.toggle(estilos.etiquetaOculta, resultado !== null);
 
     const elementos = elementosMarcaRef.current;
     const creadas = marcas.map((marca) => {
@@ -618,6 +677,38 @@ export default function MapaZonas({
       ) : null}
     </div>
   );
+}
+
+/** Sale rápido y llega suave (ease-out cúbico), para que la cámara «aterrice». */
+function suave(t: number): number {
+  return 1 - (1 - t) ** 3;
+}
+
+/** Punto para la etiqueta: el promedio de los vértices del anillo exterior más grande. */
+function centroDe(geometria: Polygon | MultiPolygon): [number, number] {
+  const anillos = geometria.type === "Polygon" ? [geometria.coordinates[0]] : geometria.coordinates.map((p) => p[0]);
+  const anillo = anillos.reduce((a, b) => ((b?.length ?? 0) > (a?.length ?? 0) ? b : a)) ?? [];
+  const [lng, lat] = anillo.reduce(([x, y], [px, py]) => [x + (px ?? 0), y + (py ?? 0)], [0, 0]);
+  return [lng / Math.max(anillo.length, 1), lat / Math.max(anillo.length, 1)];
+}
+
+/** Comuna que muestra el resultado: la pedida, o la de la #1 (sin comuna se analizan todas). */
+function comunaMostrada(resultado: ResultadoAnalisis): string | null {
+  const pedida = (resultado.perfil as { comuna?: string }).comuna;
+  if (pedida) return pedida;
+  const primera = resultado.top[0]?.zona ?? resultado.zonas[0]?.id;
+  return primera ? comunaDeZona(primera) : null;
+}
+
+/** Sin resultado se ven todas las comunas; con resultado, la mostrada queda marcada y las demás se atenúan. */
+function resaltarComuna(mapa: MapaMapLibre, comunas: Feature<Polygon | MultiPolygon, ContornoComuna>[], activa: string | null) {
+  for (const f of comunas) {
+    const id = f.properties.comuna;
+    if (!mapa.getLayer(`comuna-borde-${id}`)) continue;
+    const esActiva = activa === null || activa === id;
+    mapa.setPaintProperty(`comuna-borde-${id}`, "line-opacity", esActiva ? 0.85 : 0.3);
+    mapa.setPaintProperty(`comuna-relleno-${id}`, "fill-opacity", activa === null ? 0.05 : 0);
+  }
 }
 
 function movimientoReducido(): boolean {

@@ -13,9 +13,12 @@ import { BotonMicrofono } from "@/components/voz";
 import { BarraEtapas } from "@/components/vivo/BarraEtapas";
 import { TarjetaComparacion } from "@/components/vivo/TarjetaComparacion";
 import { useAnalisisEnVivo } from "@/components/vivo/useAnalisisEnVivo";
-import type { MultiPolygon, Polygon } from "geojson";
+import type { FeatureCollection, MultiPolygon, Polygon } from "geojson";
+import type { ContornoComuna } from "@/components/mapa/MapaZonas";
 import type { Deliberacion, ResultadoAnalisis } from "@/lib/types";
 import { SlotMarketplace } from "./SlotMarketplace";
+
+export type { ContornoComuna };
 import estilos from "./PantallaPrincipal.module.css";
 
 const MapaZonas = dynamic(() => import("@/components/mapa/MapaZonas"), {
@@ -24,7 +27,8 @@ const MapaZonas = dynamic(() => import("@/components/mapa/MapaZonas"), {
 });
 
 export interface PantallaPrincipalProps {
-  contornoComuna?: Polygon | MultiPolygon;
+  /** Contorno de cada comuna cargada: el mapa parte mostrando toda la región. */
+  contornos?: FeatureCollection<Polygon | MultiPolygon, ContornoComuna>;
   slotMicrofono?: SlotMicrofono;
 }
 
@@ -79,7 +83,7 @@ const microfonoPorDefecto: SlotMicrofono = ({ setTexto, enviar, deshabilitado })
   />
 );
 
-export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPorDefecto }: PantallaPrincipalProps) {
+export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefecto }: PantallaPrincipalProps) {
   const [texto, setTexto] = useState("");
   const [resultado, setResultado] = useState<ResultadoAnalisis | null>(null);
   const [seleccion, setSeleccion] = useState<string | null>(null);
@@ -205,7 +209,7 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
         {/* El mapa es la capa base y ocupa toda la pantalla. */}
         <section className={estilos.capaMapa}>
           <MapaZonas
-            contornoComuna={contornoComuna}
+            contornos={contornos}
             resultado={resultado}
             seleccion={seleccion}
             onSeleccionar={setSeleccion}

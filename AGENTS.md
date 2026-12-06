@@ -280,6 +280,7 @@ export interface ParametrosFactores {
 | Dato | Archivo | Fuente |
 | --- | --- | --- |
 | Zonas de análisis | `data/zonas.geojson` | Censo 2024 INE (manzanas) × capa PRC MINVU; calles OSM para los nombres |
+| Contorno de cada comuna cargada (vista de la región al entrar) | `data/comunas-contorno.json` | Calculado de los centroides de `data/zonas.geojson` (envolvente cóncava suavizada); se regenera con `bun scripts/datos/contornos-comunas.ts` |
 | Polígonos del PRC (478) | `data/prc-zonas.geojson` | MINVU, IDE SMA, capa 425 (2019) |
 | Usos permitidos por zona y giro (12 giros) | `data/prc-usos.json` | Ordenanza Local refundida del PRC de Providencia, mayo 2025, cuadros 32 a 38. **Escrito y verificado a mano** |
 | Población y hogares por zona | `data/demanda-ine.json` | Censo 2024 INE, leído de la réplica de SENAPRED (ArcGIS), no del archivo oficial |
