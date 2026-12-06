@@ -8,6 +8,7 @@ import type {
   Evidencia,
   Fuente,
   Perfil,
+  PlanTramites,
   ResultadoAnalisis,
   ResultadoEvaluador,
   ResultadoNormativa,
@@ -18,6 +19,7 @@ import type {
 import resultadoMock from "../data/mock/resultado-analisis.json";
 import avisosMock from "../data/mock/avisos.json";
 import zonasMock from "../data/mock/zonas.json";
+import planTramitesMock from "../data/mock/plan-tramites.json";
 
 const lngLat = z.tuple([z.number(), z.number()]);
 const posicion = z.array(z.number()).min(2);
@@ -155,6 +157,46 @@ const avisoConSello: z.ZodType<AvisoConSello> = z.strictObject({
   calce: puntaje,
 });
 
+const condicionNegocio = z.enum(["vende_alcohol", "elabora_alimentos", "vende_alimentos_envasados", "atiende_publico", "obras_o_cambio_destino", "publicidad_exterior"]);
+const conFuente = z.strictObject({ texto: z.string().min(1), fuente });
+const planTramites: z.ZodType<PlanTramites> = z.strictObject({
+  zona: z.string(),
+  giroNormativa: z.string().optional(),
+  normativa: z.strictObject({
+    permitido: z.union([z.boolean(), z.literal("ambiguo")]),
+    razon: z.string().min(1),
+    articulo: z.string().optional(),
+    fuente: z.array(fuente).min(1),
+  }),
+  condiciones: z.array(z.strictObject({ id: condicionNegocio, estado: z.enum(["si", "no", "a_confirmar"]), justificacion: z.string().min(1) })).length(6),
+  pasos: z.array(
+    z.strictObject({
+      id: z.string(),
+      nombre: z.string(),
+      institucion: z.string(),
+      paraQue: z.string(),
+      requisitos: z.array(z.string()),
+      dondeSeHace: z.strictObject({ canal: z.enum(["en_linea", "presencial"]), url: z.string().optional() }),
+      dependeDe: z.array(z.string()),
+      activadoPor: z.strictObject({
+        condiciones: z.array(condicionNegocio).optional(),
+        girosNormativa: z.array(z.string()).optional(),
+        siempre: z.literal(true).optional(),
+      }),
+      plazo: conFuente.optional(),
+      costo: conFuente.optional(),
+      fuente,
+      aplica: z.enum(["si", "puede_aplicar"]),
+      porque: z.string().min(1),
+      explicacion: z.string().optional(),
+    }),
+  ),
+  soluciones: z.array(z.strictObject({ problema: z.string().min(1), propuesta: z.string().min(1), citas: z.array(fuente).min(1) })),
+  consultaDOM: z.strictObject({ texto: z.string().min(1), citas: z.array(fuente).min(1) }).optional(),
+  advertencia: z.literal("Guía referencial: la confirmación final corresponde a la municipalidad y a cada institución"),
+  origen: z.enum(["llm", "plantilla"]),
+});
+
 const esMock = (f: Fuente) => /mock/i.test(f.nombre) && /dato de ejemplo/i.test(f.nombre);
 
 describe("mocks de data/mock", () => {
@@ -226,5 +268,18 @@ describe("mocks de data/mock", () => {
   it("avisos.json trae 5 avisos de ejemplo ordenados por calce y en zonas conocidas", () => {
     expect(avisos.map((a) => a.calce)).toEqual([...avisos.map((a) => a.calce)].sort((a, b) => b - a));
     for (const a of avisos) expect(ids.has(a.zona)).toBe(true);
+  });
+  it("plan-tramites.json cumple PlanTramites, en una zona conocida, ordenado por dependencias y con fuentes mock", () => {
+    const plan = planTramites.parse(planTramitesMock);
+    expect(ids.has(plan.zona)).toBe(true);
+    const orden = plan.pasos.map((p) => p.id);
+    for (const p of plan.pasos) for (const d of p.dependeDe) if (orden.includes(d)) expect(orden.indexOf(d)).toBeLessThan(orden.indexOf(p.id));
+    const fuentes = [
+      ...plan.normativa.fuente,
+      ...plan.pasos.flatMap((p) => [p.fuente, ...(p.plazo ? [p.plazo.fuente] : []), ...(p.costo ? [p.costo.fuente] : [])]),
+      ...plan.soluciones.flatMap((s) => s.citas),
+      ...(plan.consultaDOM?.citas ?? []),
+    ];
+    for (const f of fuentes) expect(esMock(f)).toBe(true);
   });
 });

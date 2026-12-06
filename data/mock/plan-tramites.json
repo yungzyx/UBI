@@ -1,0 +1,261 @@
+{
+  "zona": "hex-nunoa-01",
+  "giroNormativa": "cafeteria",
+  "normativa": {
+    "permitido": true,
+    "razon": "La zona Z-3 permite cafeterías (dato de ejemplo).",
+    "articulo": "Art. 10 (dato de ejemplo)",
+    "fuente": [
+      {
+        "nombre": "PRC Ñuñoa, Ordenanza Local (mock) dato de ejemplo",
+        "detalle": "Art. 10, Ordenanza Local PRC Ñuñoa (dato de ejemplo), zona Z-3",
+        "fecha": "2026-12-05"
+      }
+    ]
+  },
+  "condiciones": [
+    {
+      "id": "vende_alcohol",
+      "estado": "a_confirmar",
+      "justificacion": "No dijiste si venderás alcohol: confírmalo."
+    },
+    {
+      "id": "elabora_alimentos",
+      "estado": "si",
+      "justificacion": "Una cafetería con pastelería elabora alimentos."
+    },
+    {
+      "id": "vende_alimentos_envasados",
+      "estado": "a_confirmar",
+      "justificacion": "No se puede afirmar con lo que describiste: confírmalo."
+    },
+    {
+      "id": "atiende_publico",
+      "estado": "si",
+      "justificacion": "Un local comercial abierto a clientes atiende público."
+    },
+    {
+      "id": "obras_o_cambio_destino",
+      "estado": "si",
+      "justificacion": "Dijiste que vas a remodelar el local."
+    },
+    {
+      "id": "publicidad_exterior",
+      "estado": "no",
+      "justificacion": "No mencionaste letreros hacia la calle."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "inicio_actividades",
+      "nombre": "Inicio de actividades (mock)",
+      "institucion": "SII (mock)",
+      "paraQue": "Registra el negocio para poder emitir boletas (dato de ejemplo).",
+      "requisitos": [
+        "RUT del titular"
+      ],
+      "dondeSeHace": {
+        "canal": "en_linea"
+      },
+      "dependeDe": [],
+      "activadoPor": {
+        "siempre": true
+      },
+      "fuente": {
+        "nombre": "Trámites Ñuñoa (mock) dato de ejemplo",
+        "detalle": "Inicio de actividades (mock)",
+        "fecha": "2026-12-06"
+      },
+      "aplica": "si",
+      "porque": "Aplica a todo negocio que abre un local.",
+      "explicacion": "Primero registra tu negocio: sin esto no puedes emitir boletas (dato de ejemplo)."
+    },
+    {
+      "id": "informaciones_previas",
+      "nombre": "Certificado de informaciones previas (mock)",
+      "institucion": "DOM Ñuñoa (mock)",
+      "paraQue": "Informa las normas urbanísticas del predio (dato de ejemplo).",
+      "requisitos": [
+        "Dirección del local"
+      ],
+      "dondeSeHace": {
+        "canal": "en_linea"
+      },
+      "dependeDe": [],
+      "activadoPor": {
+        "siempre": true
+      },
+      "fuente": {
+        "nombre": "Trámites Ñuñoa (mock) dato de ejemplo",
+        "detalle": "Certificado de informaciones previas (mock)",
+        "fecha": "2026-12-06"
+      },
+      "aplica": "si",
+      "porque": "Aplica a todo negocio que abre un local.",
+      "explicacion": "Te dice qué normas rigen el predio antes de firmar (dato de ejemplo)."
+    },
+    {
+      "id": "resolucion_sanitaria",
+      "nombre": "Resolución sanitaria (mock)",
+      "institucion": "SEREMI de Salud (mock)",
+      "paraQue": "Autoriza el local para elaborar alimentos (dato de ejemplo).",
+      "requisitos": [
+        "Plano del local"
+      ],
+      "dondeSeHace": {
+        "canal": "en_linea"
+      },
+      "dependeDe": [
+        "inicio_actividades"
+      ],
+      "activadoPor": {
+        "condiciones": [
+          "elabora_alimentos",
+          "vende_alimentos_envasados"
+        ]
+      },
+      "fuente": {
+        "nombre": "Trámites Ñuñoa (mock) dato de ejemplo",
+        "detalle": "Resolución sanitaria (mock)",
+        "fecha": "2026-12-06"
+      },
+      "aplica": "si",
+      "porque": "Aplica porque tu negocio elabora alimentos.",
+      "explicacion": "Como preparas pastelería, el local debe estar autorizado para elaborar alimentos (dato de ejemplo)."
+    },
+    {
+      "id": "obra_menor",
+      "nombre": "Permiso de obra menor (mock)",
+      "institucion": "DOM Ñuñoa (mock)",
+      "paraQue": "Autoriza obras menores en el local (dato de ejemplo).",
+      "requisitos": [
+        "Planos del local"
+      ],
+      "dondeSeHace": {
+        "canal": "presencial"
+      },
+      "dependeDe": [
+        "informaciones_previas"
+      ],
+      "activadoPor": {
+        "condiciones": [
+          "obras_o_cambio_destino"
+        ]
+      },
+      "fuente": {
+        "nombre": "Trámites Ñuñoa (mock) dato de ejemplo",
+        "detalle": "Permiso de obra menor (mock)",
+        "fecha": "2026-12-06"
+      },
+      "aplica": "si",
+      "porque": "Aplica porque tu negocio hace obras o cambia el destino del local.",
+      "explicacion": "Si vas a remodelar, pide este permiso antes de empezar (dato de ejemplo)."
+    },
+    {
+      "id": "patente_comercial",
+      "nombre": "Patente comercial (mock)",
+      "institucion": "Municipalidad de Ñuñoa (mock)",
+      "paraQue": "Autoriza la actividad comercial en el local (dato de ejemplo).",
+      "requisitos": [
+        "Inicio de actividades",
+        "Resolución sanitaria"
+      ],
+      "dondeSeHace": {
+        "canal": "en_linea"
+      },
+      "dependeDe": [
+        "inicio_actividades",
+        "resolucion_sanitaria",
+        "informaciones_previas"
+      ],
+      "activadoPor": {
+        "siempre": true
+      },
+      "plazo": {
+        "texto": "10 días hábiles (dato de ejemplo)",
+        "fuente": {
+          "nombre": "Trámites Ñuñoa (mock) dato de ejemplo",
+          "detalle": "plazo patente comercial",
+          "fecha": "2026-12-06"
+        }
+      },
+      "fuente": {
+        "nombre": "Trámites Ñuñoa (mock) dato de ejemplo",
+        "detalle": "Patente comercial (mock)",
+        "fecha": "2026-12-06"
+      },
+      "aplica": "si",
+      "porque": "Aplica a todo negocio que abre un local.",
+      "explicacion": "Es el permiso municipal para abrir; se pide con los pasos anteriores listos (dato de ejemplo)."
+    },
+    {
+      "id": "patente_alcoholes",
+      "nombre": "Patente de alcoholes (mock)",
+      "institucion": "Municipalidad de Ñuñoa (mock)",
+      "paraQue": "Autoriza vender bebidas alcohólicas (dato de ejemplo).",
+      "requisitos": [
+        "Patente comercial"
+      ],
+      "dondeSeHace": {
+        "canal": "presencial"
+      },
+      "dependeDe": [
+        "patente_comercial"
+      ],
+      "activadoPor": {
+        "condiciones": [
+          "vende_alcohol"
+        ]
+      },
+      "fuente": {
+        "nombre": "Trámites Ñuñoa (mock) dato de ejemplo",
+        "detalle": "Patente de alcoholes (mock)",
+        "fecha": "2026-12-06"
+      },
+      "aplica": "puede_aplicar",
+      "porque": "Puede aplicar si tu negocio vende bebidas alcohólicas: confírmalo.",
+      "explicacion": "Solo si vas a vender alcohol (dato de ejemplo)."
+    }
+  ],
+  "soluciones": [
+    {
+      "problema": "Vender alcohol suma trámites propios.",
+      "propuesta": "Revisa los pasos que activa la venta de alcohol. Si no vas a vender alcohol, esos pasos no aplican y tu apertura es más simple.",
+      "citas": [
+        {
+          "nombre": "Trámites Ñuñoa (mock) dato de ejemplo",
+          "detalle": "Patente de alcoholes (mock)",
+          "fecha": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "problema": "Tu negocio puede requerir obras o un cambio de destino del local.",
+      "propuesta": "Antes de invertir en obras, pregunta a la DOM si el local requiere permiso de obra o cambio de destino; puedes usar la consulta de abajo.",
+      "citas": [
+        {
+          "nombre": "PRC Ñuñoa, Ordenanza Local (mock) dato de ejemplo",
+          "detalle": "Art. 10, Ordenanza Local PRC Ñuñoa (dato de ejemplo), zona Z-3",
+          "fecha": "2026-12-05"
+        },
+        {
+          "nombre": "Trámites Ñuñoa (mock) dato de ejemplo",
+          "detalle": "Permiso de obra menor (mock)",
+          "fecha": "2026-12-06"
+        }
+      ]
+    }
+  ],
+  "consultaDOM": {
+    "texto": "Señores Dirección de Obras Municipales de Ñuñoa:\nQuiero instalar un negocio de cafetería en Plaza Ñuñoa (zona ficticia) (zona PRC Z-3).\nSegún la tabla de usos del Plan Regulador: «La zona Z-3 permite cafeterías (dato de ejemplo).»\nLes pido confirmar si el uso de suelo permite este giro en esa dirección y si el local requiere permiso de obra o cambio de destino.\nQuedo atento a su respuesta.",
+    "citas": [
+      {
+        "nombre": "PRC Ñuñoa, Ordenanza Local (mock) dato de ejemplo",
+        "detalle": "Art. 10, Ordenanza Local PRC Ñuñoa (dato de ejemplo), zona Z-3",
+        "fecha": "2026-12-05"
+      }
+    ]
+  },
+  "advertencia": "Guía referencial: la confirmación final corresponde a la municipalidad y a cada institución",
+  "origen": "plantilla"
+}

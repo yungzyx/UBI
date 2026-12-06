@@ -55,12 +55,13 @@ export interface VeredictoSeguridad {
 // (no viene si bloqueó el filtro de código o si se sirvió el plan B forzado).
 ```
 
-## Contrato propuesto: Trámites (pendientes T1-T3 de AGENTS.md, aún NO está en `types.ts`)
-La persona 2 lo agrega a `types.ts` y a este archivo en el mismo commit que el mock. La persona 3 puede construir la UI contra esta forma desde ya.
+## Trámites (`POST /api/tramites`, T2 de AGENTS.md; tipos en `types.ts`)
+Código: `src/lib/tramites/` (carga y valida `data/tramites.json`, `seleccionarPasos`: elige por `activadoPor` y ordena por `dependeDe`), `src/lib/agentes/tramites.ts` (Gestor de trámites) y `src/lib/agentes/endpoint-tramites.ts`. Mock: `data/mock/plan-tramites.json`.
 ```ts
 export type CondicionNegocio =
   | "vende_alcohol" | "elabora_alimentos" | "vende_alimentos_envasados"
   | "atiende_publico" | "obras_o_cambio_destino" | "publicidad_exterior";
+export type EstadoCondicion = "si" | "no" | "a_confirmar";
 
 export interface Tramite {                      // fila de data/tramites.json, verificada a mano
   id: string;                                   // ej. "patente_comercial"
@@ -75,26 +76,31 @@ export interface Tramite {                      // fila de data/tramites.json, v
   costo?: { texto: string; fuente: Fuente };    // solo con fuente
   fuente: Fuente;
 }
+// data/tramites.json: { version, comuna, datoDeEjemplo, advertencia?, tramites: Tramite[] } (se valida con Zod al cargar)
 
 export interface PasoTramite extends Tramite {
-  aplica: "si" | "puede_aplicar";               // puede_aplicar = su condición quedó "a_confirmar"
+  aplica: "si" | "puede_aplicar";               // siempre / giro / condición «si» → "si"; condición «a_confirmar» → "puede_aplicar"
   porque: string;                               // lo escribe el código: qué condición o giro lo activa
-  explicacion?: string;                         // la redacta el Gestor, solo con los datos del trámite
+  explicacion?: string;                         // la redacta el Gestor, solo con los datos del trámite; respaldo: paraQue
 }
 
 export interface PlanTramites {
   zona: string;
   giroNormativa?: string;
-  condiciones: { id: CondicionNegocio; estado: "si" | "no" | "a_confirmar"; justificacion: string }[];
-  pasos: PasoTramite[];                         // ordenados por dependencias
+  normativa: { permitido: true | false | "ambiguo"; razon: string; articulo?: string; fuente: Fuente[] };   // dictamen del código para la zona
+  condiciones: { id: CondicionNegocio; estado: EstadoCondicion; justificacion: string }[];   // las 6, en orden fijo
+  pasos: PasoTramite[];                         // orden topológico estable por dependeDe; si la zona es "ambiguo", primero los de la DOM
   soluciones: { problema: string; propuesta: string; citas: Fuente[] }[];   // zona prohibida/ambigua, local con otro uso, alcohol
-  consultaDOM?: { texto: string; citas: Fuente[] };                        // borrador, si la zona es "ambiguo" o hay cambio de destino
+  consultaDOM?: { texto: string; citas: Fuente[] };                        // borrador, si la zona es "ambiguo" o hay obras / cambio de destino
   advertencia: "Guía referencial: la confirmación final corresponde a la municipalidad y a cada institución";
   origen: "llm" | "plantilla";
 }
-// POST /api/tramites { perfil: Perfil; zona: string; avisoId?: string } → PlanTramites
+// POST /api/tramites { perfil: Perfil; zona: string; avisoId?: string; alternativas?: { id: string; nombre?: string }[] } → PlanTramites
+//   `alternativas`: zonas cercanas del ranking donde el giro sí está permitido (la UI las pasa; van en la solución si la zona está prohibida o es ambigua).
+//   400: cuerpo inválido, zona o aviso inexistente · 422: { error, bloqueado: true, veredicto } si perfil.textoOriginal o descripcionGiro traen una inyección
+//   503: data/tramites.json todavía no existe · Headers: x-ubi-origen-tramites = origen, x-ubi-seguridad.
 ```
-Reglas: los pasos, requisitos, plazos y costos salen solo de `data/tramites.json`; el LLM detecta condiciones (lista cerrada) y redacta `explicacion`, `soluciones` y `consultaDOM`, validados contra los datos.
+Reglas: los pasos, requisitos, plazos y costos salen solo de `data/tramites.json`; la normativa de la zona la calcula el código con `perfil.factores.giroNormativa` (si no está en `prc-usos.json`, «ambiguo»). El LLM detecta condiciones (lista cerrada; no puede bajar a «no» lo que implica el giro: bar/botillería → alcohol, restaurante/cafetería/panadería → elabora alimentos) y redacta `explicacion`, `soluciones` y `consultaDOM`. Cada texto se valida: cifras y palabras de plazo o costo solo si están en los datos, sin URLs ni fuga del prompt; lo que no valida vuelve a plantilla, pieza por pieza. Sin LLM: condiciones «a_confirmar» salvo las que implica el giro y `atiende_publico` «si».
 
 ## Tipos
 ```ts

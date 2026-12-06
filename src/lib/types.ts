@@ -150,3 +150,46 @@ export interface AvisoConSello extends Aviso {
   sello: SelloUBI;
   calce: number;                                // 0-100, calce con el perfil
 }
+
+/** Condiciones del negocio que activan trámites (lista cerrada; AGENTS.md §4, Trámites). */
+export type CondicionNegocio =
+  | "vende_alcohol"
+  | "elabora_alimentos"
+  | "vende_alimentos_envasados"
+  | "atiende_publico"
+  | "obras_o_cambio_destino"
+  | "publicidad_exterior";
+
+export type EstadoCondicion = "si" | "no" | "a_confirmar";
+
+export interface Tramite {                      // fila de data/tramites.json, verificada a mano
+  id: string;                                   // ej. "patente_comercial"
+  nombre: string;
+  institucion: string;                          // "Municipalidad de Providencia", "SII", "SEREMI de Salud RM", "DOM"
+  paraQue: string;
+  requisitos: string[];
+  dondeSeHace: { canal: "en_linea" | "presencial"; url?: string };
+  dependeDe: string[];                          // ids de trámites que van antes
+  activadoPor: { condiciones?: CondicionNegocio[]; girosNormativa?: string[]; siempre?: true };
+  plazo?: { texto: string; fuente: Fuente };    // solo con fuente
+  costo?: { texto: string; fuente: Fuente };    // solo con fuente
+  fuente: Fuente;
+}
+
+export interface PasoTramite extends Tramite {
+  aplica: "si" | "puede_aplicar";               // puede_aplicar = su condición quedó "a_confirmar"
+  porque: string;                               // lo escribe el código: qué condición o giro lo activa
+  explicacion?: string;                         // la redacta el Gestor, solo con los datos del trámite
+}
+
+export interface PlanTramites {
+  zona: string;
+  giroNormativa?: string;
+  normativa: { permitido: true | false | "ambiguo"; razon: string; articulo?: string; fuente: Fuente[] };   // dictamen del código para la zona
+  condiciones: { id: CondicionNegocio; estado: EstadoCondicion; justificacion: string }[];
+  pasos: PasoTramite[];                         // ordenados por dependencias (si la zona es "ambiguo", primero los de la DOM)
+  soluciones: { problema: string; propuesta: string; citas: Fuente[] }[];   // zona prohibida/ambigua, local con otro uso, alcohol
+  consultaDOM?: { texto: string; citas: Fuente[] };                        // borrador, si la zona es "ambiguo" o hay cambio de destino
+  advertencia: "Guía referencial: la confirmación final corresponde a la municipalidad y a cada institución";
+  origen: "llm" | "plantilla";
+}
