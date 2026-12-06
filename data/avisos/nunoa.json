@@ -4326,6 +4326,116 @@
    },
    "fechaPublicacion": "20/09/2026",
    "codigoAviso": "122091576"
+  },
+  {
+   "id": "chilepropiedades-f8eb5861e16f",
+   "portal": "chilepropiedades",
+   "tipo": "local",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/nunoa/local-comercial/av-irarrazaval-250/137795145",
+   "titulo": "Arrienda Local Metro Irarrazaval 99 M2 UF 83 Ñuñoa",
+   "direccion": "Ñuñoa, Av. Irarrázaval 250",
+   "comuna": "Ñuñoa",
+   "coordenadas": [
+    -70.623812,
+    -33.455183
+   ],
+   "origenCoordenadas": "aviso",
+   "superficieM2": 99,
+   "precioPublicado": {
+    "monto": 83,
+    "moneda": "UF"
+   },
+   "precioArriendoMensualCLP": 3442943,
+   "gastosComunesCLP": null,
+   "descripcion": "Arrienda. Excelente oportunidad local de 98,93 en UF 82,8, más 18,28 m2 de altillo, con gastos comunes de 0,02 UF/m2/mes, estacionamiento UF3, con ubicación estratégica en la comuna de Ñuñoa, dentro de placa comercial de edificio residencial de alta densidad. Emplazado cercano a Metro Irarrázaval y Avenida Bustamante hacia el sur. Conectividad inmediata con las comunas de Providencia, Ñuñoa y Santiago Centro. La placa comercial cuenta con fachadas vidriadas que otorgan gran visualización, amplias veredas, flexibilidad de rubros y servicios de marca reconocidas que promueven de una forma simple la interacción entre la demanda de los distintos usuarios. Su entorno cuenta con variados servicios como; comercio, restaurantes, bancos, entre otros. Su ubicación es privilegiada con excelente conectividad. Excelente vitrina comercial. Alto flujo peatonal y vehicular.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/007ea1a8-73a2-4f12-a545-1f1ac3701922.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/0930f241-81aa-4797-b9ce-263cc069b604.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/8bb5a3ce-a47c-47ad-81f1-8203266615e0.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/5ea060bc-9326-4fca-8454-e75a3f5ab739.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/4b1335eb-7d73-48f9-bb91-683bf6d5d18b.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/edb52b19-a328-40bd-b26f-1f3c55e8fe31.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/489bc068-5630-4aef-8469-ee083b4741f3.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/2963cbe0-0cc8-4d8e-92f5-cb399ec14dc3.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/231518b5-b7bf-4118-9ef5-75df66ad1a10.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/8758a86e-d3d8-4397-81f5-e62be5dc7d79.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/1beb492d-cef5-4646-ba81-c1a433216381.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/9d5992a2-6061-476f-883b-858ad2e59a05.jpeg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/d8a02428-9b85-4640-ae17-612c287912a7.jpeg"
+   ],
+   "contacto": {
+    "publicador": "Bello Propiedades - Gestión Inmobiliaria",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/5863837/bello-propiedades-gestion-inmobiliaria/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/nunoa/local-comercial/av-irarrazaval-250/137795145"
+   },
+   "fechaPublicacion": "17/09/2026",
+   "codigoAviso": "137795145"
+  },
+  {
+   "id": "chilepropiedades-3b9e5cf4791d",
+   "portal": "chilepropiedades",
+   "tipo": "local",
+   "url": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/nunoa/local-comercial/diagonal-oriente-antonio-varas-manuel-montt/137526489",
+   "titulo": "Local Comercial en Arriendo en Diagonal Oriente / Antonio Varas /...",
+   "direccion": "Ñuñoa, Diagonal oriente / antonio varas / manuel montt",
+   "comuna": "Ñuñoa",
+   "coordenadas": null,
+   "origenCoordenadas": null,
+   "superficieM2": 192,
+   "precioPublicado": {
+    "monto": 1990769,
+    "moneda": "CLP"
+   },
+   "precioArriendoMensualCLP": 1990769,
+   "gastosComunesCLP": null,
+   "descripcion": "Ideal para oficinas profesionales y servicios. Casa de dos pisos sobre Av. Diagonal Oriente, de alto tráfico. Transporte público a la puerta, conexión directa con avenidas principales. Cercano a restaurantes y comercios de Av. Manuel Montt y Av. Pedro de Valdivia. Pisos de porcelanato en primer nivel y segundo nivel con hermosos pisos de madera.. 192 M2 construidos / 299 M2 de terreno. Antejardín, estacionamiento para dos vehículos, posibilidad de aumentar a tres. PRIMER PISO: Hall de acceso, 3 privados, 2 baños, área libre (ideal para sala de ventas o recepción), amplia cocina para equiparla según las necesidades del usuario. SEGUNDO PISO: hall de distribución, 2 amplios privados con capacidad para varios puestos de trabajo, 1 baño. Agua caliente por calefont.",
+   "fotos": [
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/e0342567-8812-41b1-915f-8863495ca08d-1789561932693.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/32426f38-731d-453c-a04b-d4c01ea46c70-1789561935315.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/6fac2e1f-0139-498a-b77b-b12fb78334ca-1789561937433.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/357c6b0d-3328-4b51-9323-103c6fae3261-1789561940053.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/1756b80f-d2c4-4c31-bb2e-8b477f8c353b-1789561942686.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/b989155f-08c8-4596-989b-0170e53a3928-1789561945282.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/1df9d4f9-8ce1-4884-a409-ddc54ee84505-1789561947630.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/c03f0c78-306f-4fef-8188-b70905fe0d2f-1789561950245.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/86fafb92-ba53-4cd1-b14e-a49b8be072e2-1789561952874.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/52d8290d-e1e8-4c24-b488-0fc89a8dd647-1789561955573.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/964f17e7-fe32-4983-a273-2465e32e9238-1789561958161.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/697d1434-f5e2-4051-abae-0d65f972575a-1789561959997.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/29108b86-4b35-4095-baf2-11ff63c3781b-1789561961924.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/3b81bd10-8f7c-418b-b6cf-2df1948e1529-1789561963862.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/ad141fd6-86e5-4683-bcfc-56291d5b6d1b-1789561965803.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/cf6e32f7-3097-4cca-8f60-df04b2416a68-1789561967814.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/f24f2d97-dc59-4532-adf7-1b7c05ae1daf-1789561969851.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/d1db7303-16d7-4227-8275-b70ec3316d26-1789561971764.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/6683feed-31b7-4063-a699-f0df63b4fea5-1789561973556.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/e87e68f1-26ba-4bf3-a38f-c74191520c48-1789561975357.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/8a948815-3088-46f5-b6ac-bddaa01f4816-1789561977389.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/f4bae1e4-7950-47cc-81fe-b46964bd9127-1789561979572.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/5014c4dd-8fbe-48a6-b836-6eb363378107-1789561981853.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/234b5be6-00d8-4604-b91e-36642e91bae9-1789561984142.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/dcf93b02-2198-45cb-8155-e0e736d6bdb3-1789561986267.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/2c98eba2-a054-4a76-b3ad-dd7ea67bcbc8-1789561988485.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/9e54ea51-05d2-463a-bfe2-5bfea8bcaab2-1789561990836.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/e9b604a3-d3a8-4576-b620-9a7b1be241dc-1789561993182.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/8a5a0ca8-23b4-4426-9a0e-af1b458ed91d-1789561995093.jpg",
+    "https://chilepropiedades.cl/imagenes/publicacion/arriendo-mensual/local-comercial/nunoa/2/f59a304b-14c0-40a9-accb-734703b9ef72-1789561997073.jpg"
+   ],
+   "contacto": {
+    "publicador": "Constance Durandeau",
+    "tipoPublicador": "corredora",
+    "urlPublicador": "https://chilepropiedades.cl/ver-corredora/6081184/sucursal-el-bosque-sur/0",
+    "telefono": null,
+    "email": null,
+    "whatsappUrl": null,
+    "urlAviso": "https://chilepropiedades.cl/ver-publicacion/arriendo-mensual/nunoa/local-comercial/diagonal-oriente-antonio-varas-manuel-montt/137526489"
+   },
+   "fechaPublicacion": "16/09/2026",
+   "codigoAviso": "137526489"
   }
  ]
 }

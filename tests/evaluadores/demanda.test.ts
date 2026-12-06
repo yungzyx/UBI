@@ -13,7 +13,7 @@ import { PUBLICOS } from "@/lib/agentes/config";
 import { zonasProvidencia } from "@/lib/normativa/grilla";
 
 describe("datos", () => {
-  it("las manzanas suman la población censada de Providencia y las edades cuadran", () => {
+  it("las manzanas suman la población censada de Providencia y Ñuñoa y las edades cuadran", () => {
     const t = { n_per: 0, edades: 0 };
     for (const m of manzanasCenso.features) {
       const p = m.properties;
@@ -22,8 +22,8 @@ describe("datos", () => {
         t.edades += p[v] ?? 0;
       }
     }
-    expect(manzanasCenso.features.length).toBe(881);
-    expect(t.n_per).toBe(142_742);
+    expect(manzanasCenso.features.length).toBe(881 + 1_323);
+    expect(t.n_per).toBe(142_742 + 239_730);
     expect(t.edades).toBe(t.n_per);
     expect(manzanasCenso.fuente.nombre).toContain("Censo");
   });

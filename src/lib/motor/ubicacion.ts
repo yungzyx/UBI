@@ -1,4 +1,5 @@
 import { distance } from "@turf/turf";
+import type { ComunaUBI } from "@/lib/comunas";
 import type { Perfil, Zona } from "@/lib/types";
 
 /** Forma acordada para `Perfil.ubicacion` (ubi#21). Se reemplaza por el tipo de types.ts cuando llegue a main. */
@@ -9,7 +10,8 @@ export interface Ubicacion {
   radioM: number;
 }
 
-export type PerfilConUbicacion = Perfil & { ubicacion?: Ubicacion };
+/** `comuna`: la que nombra el usuario («en Ñuñoa»); sin ubicación, el análisis se acota a ella. */
+export type PerfilConUbicacion = Perfil & { ubicacion?: Ubicacion; comuna?: ComunaUBI };
 
 export const RADIO_UBICACION_M = 800;
 

@@ -1,4 +1,5 @@
 import { elegirFinalistas, zonasEnRadio, type PerfilConUbicacion } from "@/lib/motor";
+import { COMUNA_POR_DEFECTO, comunaDeZona } from "@/lib/comunas";
 import type { Perfil, ResultadoAnalisis, Zona, ZonaDescartada, ZonaRankeada } from "@/lib/types";
 import type { ConfigDemo } from "./config";
 import { deliberar, type ResultadoDeliberacion } from "./deliberacion";
@@ -82,12 +83,20 @@ export function recortarEvidencia(resultado: ResultadoAnalisis): ResultadoAnalis
   };
 }
 
-/** Zonas dentro del radio de la ubicación; si ninguna cae dentro, se ignora la ubicación y se evalúan todas. */
+/**
+ * Zonas a analizar. Con ubicación: las del radio, de cualquier comuna cargada (un radio puede cruzar el
+ * límite comunal). Sin ubicación, o si ninguna zona cae en el radio: todas las de la comuna que nombra
+ * el usuario, o las de la comuna por defecto (Providencia).
+ */
 function acotarAlRadio(perfil: PerfilConUbicacion, zonas: Zona[]): { perfil: PerfilConUbicacion; zonas: Zona[] } {
-  const enRadio = zonasEnRadio(perfil, zonas);
-  if (enRadio.length > 0) return { perfil, zonas: enRadio };
-  console.warn(`[analizar] sin zonas a ${perfil.ubicacion?.radioM} m de ${perfil.ubicacion?.referencia}: se ignora la ubicación`);
+  if (perfil.ubicacion) {
+    const enRadio = zonasEnRadio(perfil, zonas);
+    if (enRadio.length > 0) return { perfil, zonas: enRadio };
+    console.warn(`[analizar] sin zonas a ${perfil.ubicacion.radioM} m de ${perfil.ubicacion.referencia}: se ignora la ubicación`);
+  }
   const sinUbicacion = { ...perfil };
   delete sinUbicacion.ubicacion;
-  return { perfil: sinUbicacion, zonas };
+  const comuna = perfil.comuna ?? COMUNA_POR_DEFECTO;
+  const deLaComuna = zonas.filter((z) => comunaDeZona(z.id) === comuna);
+  return { perfil: sinUbicacion, zonas: deLaComuna.length > 0 ? deLaComuna : zonas };
 }

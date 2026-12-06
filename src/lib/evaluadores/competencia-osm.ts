@@ -1,7 +1,7 @@
 import * as turf from "@turf/turf";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
 import aglomeracionJson from "../../../data/competencia/aglomeracion.json";
-import localesJson from "../../../data/competencia/providencia-osm.json";
+import { osmUBI as localesJson } from "./datos-comunas";
 import { catalogo, giroPorId } from "@/lib/normativa/giros";
 import { zonasProvidencia } from "@/lib/normativa/grilla";
 import { aligerarEvidencia } from "./evidencia-ligera";

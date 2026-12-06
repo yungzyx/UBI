@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { evaluarNormativa, tablaUsos } from "@/lib/normativa";
+import { COMUNAS_UBI, comunaDeZona } from "@/lib/comunas";
+import { normalizarTexto } from "./config";
 import type { TablaTramites } from "@/lib/tramites";
 import type { Aviso, Perfil, Zona } from "@/lib/types";
 import type { LLM } from "./llm";
@@ -65,6 +67,11 @@ export async function atenderTramites(req: Request, deps: DependenciasTramites):
 
   const zona = deps.obtenerZonas().find((z) => z.id === idZona);
   if (!zona) return error(400, `La zona ${idZona} no existe.`);
+  // La guía de trámites es de una municipalidad: no se ofrece la de otra comuna.
+  const comunaZona = COMUNAS_UBI[comunaDeZona(zona.id)].nombre;
+  if (normalizarTexto(comunaZona) !== normalizarTexto(tabla.comuna)) {
+    return error(409, `La guía de trámites está cargada solo para ${tabla.comuna}. Para una zona de ${comunaZona}, consulta a su municipalidad.`);
+  }
 
   let aviso: Aviso | undefined;
   if (avisoId) {

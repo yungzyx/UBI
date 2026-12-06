@@ -28,11 +28,11 @@ describe("datos de OSM", () => {
     expect(localesOsm.fuente.nombre).toContain("OpenStreetMap");
   });
 
-  it("los locales caen dentro de Providencia (caja aproximada)", () => {
+  it("los locales caen dentro de Providencia o Ñuñoa (caja aproximada de ambas)", () => {
     for (const { coordenadas: [x, y] } of localesOsm.locales) {
       expect(x).toBeGreaterThan(-70.65);
-      expect(x).toBeLessThan(-70.57);
-      expect(y).toBeGreaterThan(-33.46);
+      expect(x).toBeLessThan(-70.565);
+      expect(y).toBeGreaterThan(-33.48);
       expect(y).toBeLessThan(-33.40);
     }
   });

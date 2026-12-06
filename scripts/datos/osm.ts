@@ -1,22 +1,34 @@
-// Precarga OpenStreetMap para Providencia: una sola consulta a Overpass, guardada en data/osm/.
+// Precarga OpenStreetMap para las comunas de scripts/datos/comunas.ts (hoy Providencia y Ñuñoa): una sola
+// consulta a Overpass sobre la unión de sus límites más un buffer, guardada en data/osm/.
 // Uso: node scripts/datos/osm.ts [--refrescar]
 // La respuesta cruda queda en scripts/datos/.cache-osm/ (no se commitea) y se reutiliza si existe.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Feature, FeatureCollection, LineString, MultiPolygon, Point, Position } from "geojson";
+import { COMUNAS } from "./comunas.ts";
 
 const RAIZ = join(import.meta.dirname, "..", "..");
 const SALIDA = join(RAIZ, "data", "osm");
 const CACHE = join(import.meta.dirname, ".cache-osm");
-const CRUDO = join(CACHE, "overpass-providencia.json");
+const LISTA = Object.values(COMUNAS);
+const CRUDO = join(CACHE, `overpass-${LISTA.map((c) => c.slug).join("-")}.json`);
 const ENDPOINT = "https://overpass-api.de/api/interpreter";
 const BUFFER_M = 500;
 
 const GASTRONOMIA = "^(restaurant|fast_food|cafe|bar|pub|food_court)$";
 const VIAS = "^(trunk|primary|secondary)$";
 
-export const CONSULTA = `[out:json][timeout:180];
-rel["boundary"="administrative"]["admin_level"="8"]["name"="Providencia"]["dpachile:id"="13123"]->.r;
+/** "Providencia y Ñuñoa" / "13123 y 13120": para los textos de fuente. */
+const NOMBRES = LISTA.map((c) => c.nombre).join(" y ");
+const CODIGOS = LISTA.map((c) => c.cut).join(" y ");
+const RELACIONES = LISTA.map(
+  (c) => `  rel["boundary"="administrative"]["admin_level"="8"]["name"="${c.nombre}"]["dpachile:id"="${c.cut}"];`,
+).join("\n");
+
+export const CONSULTA = `[out:json][timeout:240];
+(
+${RELACIONES}
+)->.r;
 .r map_to_area->.a;
 (
   nwr["amenity"~"${GASTRONOMIA}"](area.a);
@@ -69,7 +81,8 @@ function validar(texto: string): RespuestaOverpass | undefined {
     return undefined;
   }
   if (datos.remark || !Array.isArray(datos.elements)) return undefined;
-  if (!datos.elements.some((e) => e.type === "relation" && e.tags?.boundary === "administrative")) return undefined;
+  const limites = datos.elements.filter((e) => e.type === "relation" && e.tags?.boundary === "administrative");
+  if (!LISTA.every((c) => limites.some((e) => e.tags?.["dpachile:id"] === String(c.cut)))) return undefined;
   return datos;
 }
 
@@ -118,14 +131,14 @@ function cerrarAnillos(tramos: Position[][]): Position[][] {
   return anillos;
 }
 
-function limite(rel: ElementoOsm): Feature<MultiPolygon> {
+function limite(rel: ElementoOsm, comuna: string): Feature<MultiPolygon> {
   const tramos = (rel: ElementoOsm, rol: string) =>
     (rel.members ?? []).filter((m) => m.type === "way" && m.role === rol && m.geometry).map((m) => m.geometry!.map(pos));
   const externos = cerrarAnillos(tramos(rel, "outer"));
   if (tramos(rel, "inner").length) throw new Error("el límite trae anillos interiores: revisar");
   return {
     type: "Feature",
-    properties: { osm: `relation/${rel.id}`, nombre: rel.tags?.name, adminLevel: rel.tags?.admin_level },
+    properties: { osm: `relation/${rel.id}`, nombre: rel.tags?.name, adminLevel: rel.tags?.admin_level, comuna },
     geometry: { type: "MultiPolygon", coordinates: externos.map((a) => [a]) },
   };
 }
@@ -152,7 +165,13 @@ function coleccion<G extends Point | LineString | MultiPolygon>(features: (Featu
 const crudo = await descargar();
 const elementos = crudo.elements;
 const relaciones = elementos.filter((e) => e.type === "relation" && e.tags?.boundary === "administrative");
-if (relaciones.length !== 1) throw new Error(`se esperaba 1 límite comunal y llegaron ${relaciones.length}`);
+if (relaciones.length !== LISTA.length) throw new Error(`se esperaban ${LISTA.length} límites comunales y llegaron ${relaciones.length}`);
+// Un feature por comuna, en el orden de COMUNAS (Providencia primero: la UI dibuja features[0]).
+const limites: Feature<MultiPolygon>[] = LISTA.map((c) => {
+  const rel = relaciones.find((e) => e.tags?.["dpachile:id"] === String(c.cut));
+  if (!rel) throw new Error(`falta el límite de ${c.nombre} (${c.cut})`);
+  return limite(rel, c.slug);
+});
 const tags = (e: ElementoOsm) => e.tags ?? {};
 const esGastro = (e: ElementoOsm) => new RegExp(GASTRONOMIA).test(tags(e).amenity ?? "");
 const esMetroEntrada = (e: ElementoOsm) => tags(e).railway === "subway_entrance";
@@ -189,7 +208,7 @@ const vias = coleccion<LineString>(
 
 const fecha = crudo.osm3s?.timestamp_osm_base ?? new Date().toISOString();
 const archivos = {
-  "limite.json": coleccion([limite(relaciones[0])]),
+  "limite.json": { type: "FeatureCollection", features: limites } as FeatureCollection<MultiPolygon>,
   "gastronomia.json": gastronomia,
   "metro.json": metro,
   "paraderos.json": paraderos,
@@ -198,12 +217,13 @@ const archivos = {
 const meta = {
   fuente: {
     nombre: "OpenStreetMap vía Overpass API",
-    detalle: `Providencia (relación admin_level=8, código comunal 13123) más ${BUFFER_M} m alrededor del límite; © colaboradores de OpenStreetMap, ODbL`,
+    detalle: `${NOMBRES} (relaciones admin_level=8, códigos comunales ${CODIGOS}) más ${BUFFER_M} m alrededor de sus límites; © colaboradores de OpenStreetMap, ODbL`,
     url: "https://www.openstreetmap.org/copyright",
     fecha,
   },
   endpoint: ENDPOINT,
   bufferMetros: BUFFER_M,
+  comunas: LISTA.map((c) => ({ slug: c.slug, nombre: c.nombre, cut: c.cut })),
   consulta: CONSULTA,
   archivos: Object.fromEntries(Object.entries(archivos).map(([k, v]) => [k, v.features.length])),
 };

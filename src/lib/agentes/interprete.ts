@@ -7,7 +7,8 @@ import type { PerfilConUbicacion } from "@/lib/motor";
 import type { FactorId, FactoresPerfil, ParametrosFactores } from "@/lib/types";
 import { CONFIG_DEMO, normalizarTexto, type ConfigDemo } from "./config";
 import { ErrorLLM, extraerJSON, type LLM } from "./llm";
-import { resolverUbicacion } from "./lugares";
+import { resolverComuna, resolverUbicacion } from "./lugares";
+import { LISTA_COMUNAS, type ComunaUBI } from "@/lib/comunas";
 
 /** Radio por defecto de atractores y competencia cuando la IA no elige uno. */
 export const RADIO_POR_DEFECTO_M = 400;
@@ -52,6 +53,7 @@ export const PerfilSchema = z.strictObject({
       radioM: z.number().positive(),
     })
     .optional(),
+  comuna: z.enum(LISTA_COMUNAS as [ComunaUBI, ...ComunaUBI[]]).optional(),
   textoOriginal: z.string(),
 }) satisfies z.ZodType<PerfilConUbicacion>;
 
@@ -185,6 +187,7 @@ export function perfilDesdeLLM(
       pesos: normalizarPesos(pesos),
       factores: { parametros, justificacion, ...(giroNormativa ? { giroNormativa } : {}), origen: "llm" },
       ubicacion: s.referenciaUbicacion?.trim() ? resolverUbicacion(s.referenciaUbicacion) : resolverUbicacion(texto),
+      comuna: resolverComuna(texto),
       textoOriginal: texto,
     }),
   );
@@ -216,6 +219,7 @@ export function interpretarSinLLM(texto: string, config: ConfigDemo = CONFIG_DEM
         origen: "generico",
       },
       ubicacion: resolverUbicacion(texto),
+      comuna: resolverComuna(texto),
       textoOriginal: texto,
     }),
   );
@@ -224,6 +228,7 @@ export function interpretarSinLLM(texto: string, config: ConfigDemo = CONFIG_DEM
 function limpiar(perfil: PerfilConUbicacion): PerfilConUbicacion {
   const copia = { ...perfil };
   if (copia.ubicacion === undefined) delete copia.ubicacion;
+  if (copia.comuna === undefined) delete copia.comuna;
   if (copia.presupuestoArriendoMensualCLP === undefined) delete copia.presupuestoArriendoMensualCLP;
   if (copia.superficieMinM2 === undefined) delete copia.superficieMinM2;
   return copia;

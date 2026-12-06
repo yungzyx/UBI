@@ -1,7 +1,10 @@
-import datos from "@data/demo-cache/lugares-providencia.json";
+import providencia from "@data/demo-cache/lugares-providencia.json";
+import nunoa from "@data/demo-cache/lugares-nunoa.json";
 import { RADIO_UBICACION_M, type Ubicacion } from "@/lib/motor";
 import type { Fuente } from "@/lib/types";
 import { normalizarTexto } from "./config";
+
+export type ComunaLugar = "providencia" | "nunoa";
 
 export interface Lugar {
   id: string;
@@ -10,10 +13,15 @@ export interface Lugar {
   lat: number;
   lng: number;
   alias: string[];
+  /** Comuna del lugar (las estaciones del buffer se asignan a la comuna más cercana). */
+  comuna?: ComunaLugar;
   fuente: Fuente;
 }
 
-export const LUGARES = datos.lugares as Lugar[];
+/** Gazetteer de todas las comunas (data/demo-cache/lugares-*.json, generados por generar-lugares.ts). */
+export const LUGARES = [...providencia.lugares, ...nunoa.lugares] as Lugar[];
+
+const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** Lugar del gazetteer cuyo alias más largo aparece en el texto como palabras completas. */
 export function buscarLugar(texto: string, lugares: Lugar[] = LUGARES): Lugar | undefined {
@@ -22,12 +30,36 @@ export function buscarLugar(texto: string, lugares: Lugar[] = LUGARES): Lugar | 
   for (const lugar of lugares) {
     for (const alias of lugar.alias) {
       if (alias.length <= (mejor?.largo ?? 0)) continue;
-      if (new RegExp(`(^|[^a-z0-9])${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(t)) {
+      if (new RegExp(`(^|[^a-z0-9])${escapar(alias)}([^a-z0-9]|$)`).test(t)) {
         mejor = { lugar, largo: alias.length };
       }
     }
   }
   return mejor?.lugar;
+}
+
+/** Cómo se escribe cada comuna (normalizado: sin tildes y con «ñ» → «n»). */
+const NOMBRES_COMUNA: Record<ComunaLugar, string[]> = {
+  providencia: ["providencia"],
+  nunoa: ["nunoa"],
+};
+
+/**
+ * Comuna nombrada en el texto («Ñuñoa», «Nunoa», «ñuñoa», «Providencia»), como palabra completa.
+ * Si nombra más de una, la primera mencionada; si no nombra ninguna, undefined.
+ */
+export function resolverComuna(texto: string): ComunaLugar | undefined {
+  const t = normalizarTexto(texto ?? "");
+  let primera: { comuna: ComunaLugar; pos: number } | undefined;
+  for (const [comuna, nombres] of Object.entries(NOMBRES_COMUNA) as [ComunaLugar, string[]][]) {
+    for (const nombre of nombres) {
+      const m = new RegExp(`(^|[^a-z0-9])${escapar(nombre)}([^a-z0-9]|$)`).exec(t);
+      if (!m) continue;
+      const pos = m.index + m[1].length;
+      if (!primera || pos < primera.pos) primera = { comuna, pos };
+    }
+  }
+  return primera?.comuna;
 }
 
 /** Resuelve una referencia a coordenadas con el gazetteer; sin calce no hay ubicación. */

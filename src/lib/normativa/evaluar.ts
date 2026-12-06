@@ -1,7 +1,8 @@
 import type { Evaluador, Perfil, ResultadoNormativa, Zona } from "../types";
 import type { TablaUsos } from "./esquema";
 import { consultarRegla, DERIVAR_DOM, nombreGiro, puntajeNormativa, type Dictamen } from "./regla";
-import { tablaUsos } from "./tabla";
+import { comunaDeZona } from "../comunas";
+import { tablasUsos } from "./tabla";
 
 const ETIQUETA = { true: "permitido", false: "prohibido", ambiguo: "ambiguo" } as const;
 
@@ -42,4 +43,21 @@ export function crearEvaluadorNormativa(tabla: TablaUsos) {
   return evaluar satisfies Evaluador;
 }
 
-export const evaluarNormativa = crearEvaluadorNormativa(tablaUsos);
+const evaluadoresPorComuna = Object.fromEntries(
+  Object.entries(tablasUsos).map(([comuna, tabla]) => [comuna, crearEvaluadorNormativa(tabla)]),
+) as Record<keyof typeof tablasUsos, ReturnType<typeof crearEvaluadorNormativa>>;
+
+/**
+ * Evaluador de normativa del motor: cada zona se juzga con la tabla de usos del PRC de su comuna
+ * (la comuna sale del id de la zona). Devuelve los resultados en el orden de `zonas`.
+ */
+export const evaluarNormativa = ((perfil: Perfil, zonas: Zona[]): ResultadoNormativa[] => {
+  const porId = new Map<string, ResultadoNormativa>();
+  const grupos = new Map<keyof typeof tablasUsos, Zona[]>();
+  for (const z of zonas) {
+    const c = comunaDeZona(z.id);
+    grupos.set(c, [...(grupos.get(c) ?? []), z]);
+  }
+  for (const [c, zs] of grupos) for (const r of evaluadoresPorComuna[c](perfil, zs)) porId.set(r.zona, r);
+  return zonas.map((z) => porId.get(z.id)!);
+}) satisfies Evaluador;

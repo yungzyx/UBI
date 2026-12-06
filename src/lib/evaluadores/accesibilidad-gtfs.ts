@@ -1,6 +1,6 @@
 import * as turf from "@turf/turf";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
-import transporteJson from "../../../data/accesibilidad/providencia-transporte.json";
+import { transporteUBI as transporteJson } from "./datos-comunas";
 import { zonasProvidencia } from "@/lib/normativa/grilla";
 import { aligerarEvidencia } from "./evidencia-ligera";
 import { percentil } from "./percentil";

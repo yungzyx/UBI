@@ -1,5 +1,5 @@
 import * as turf from "@turf/turf";
-import sueloJson from "../../../data/costo/providencia-suelo.json";
+import { sueloUBI as sueloJson } from "./datos-comunas";
 import { zonasProvidencia } from "@/lib/normativa/grilla";
 import { aligerarEvidencia } from "./evidencia-ligera";
 import { percentil } from "./percentil";

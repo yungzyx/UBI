@@ -23,7 +23,7 @@ describe("datos del GTFS", () => {
   it("cada parada tiene servicios y coordenadas en Santiago oriente", () => {
     for (const p of transporte.paradas) {
       expect(p.servicios.length, p.id).toBeGreaterThan(0);
-      expect(p.coordenadas[1]).toBeGreaterThan(-33.48);
+      expect(p.coordenadas[1]).toBeGreaterThan(-33.49); // Providencia y Ñuñoa + 1 km
       expect(p.coordenadas[1]).toBeLessThan(-33.38);
     }
   });

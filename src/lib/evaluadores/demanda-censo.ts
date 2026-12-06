@@ -1,6 +1,6 @@
 import * as turf from "@turf/turf";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
-import manzanasJson from "../../../data/demanda/providencia-manzanas.json";
+import { censoUBI as manzanasJson } from "./datos-comunas";
 import publicosJson from "../../../data/demanda/publicos.json";
 import { aligerarEvidencia } from "./evidencia-ligera";
 import { percentil } from "./percentil";

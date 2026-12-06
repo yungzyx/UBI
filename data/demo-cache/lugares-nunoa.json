@@ -1,0 +1,964 @@
+{
+  "comuna": "Ñuñoa",
+  "consultaOverpass": "[out:json][timeout:60];\nrel[\"boundary\"=\"administrative\"][\"admin_level\"=\"8\"][\"name\"=\"Ñuñoa\"][\"dpachile:id\"=\"13120\"]->.r;\n.r map_to_area->.a;\n(\n  nwr[\"name\"~\"^(Plaza Ñuñoa|Estadio Nacional Julio Martínez Prádanos|Plaza Egaña|Parque Juan XXIII|Plaza Zañartu|Plaza Sucre)$\"](area.a);\n  nwr[\"place\"~\"^(neighbourhood|quarter)$\"](area.a);\n);\nout center tags;",
+  "lugares": [
+    {
+      "id": "node/1363217828",
+      "nombre": "Metro Monseñor Eyzaguirre",
+      "tipo": "metro",
+      "lng": -70.613519,
+      "lat": -33.453194,
+      "alias": [
+        "metro monsenor eyzaguirre",
+        "estacion monsenor eyzaguirre",
+        "estacion de metro monsenor eyzaguirre",
+        "estacion del metro monsenor eyzaguirre"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:26:18Z"
+      }
+    },
+    {
+      "id": "node/1894898784",
+      "nombre": "Metro Chile España",
+      "tipo": "metro",
+      "lng": -70.598142,
+      "lat": -33.454908,
+      "alias": [
+        "metro chile espana",
+        "estacion chile espana",
+        "estacion de metro chile espana",
+        "estacion del metro chile espana"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:26:18Z"
+      }
+    },
+    {
+      "id": "node/1894900066",
+      "nombre": "Metro Villa Frei",
+      "tipo": "metro",
+      "lng": -70.581483,
+      "lat": -33.45467,
+      "alias": [
+        "metro villa frei",
+        "estacion villa frei",
+        "estacion de metro villa frei",
+        "estacion del metro villa frei"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:26:18Z"
+      }
+    },
+    {
+      "id": "node/252981541",
+      "nombre": "Metro Príncipe de Gales",
+      "tipo": "metro",
+      "lng": -70.57315,
+      "lat": -33.439205,
+      "alias": [
+        "metro principe de gales",
+        "estacion principe de gales",
+        "estacion de metro principe de gales",
+        "estacion del metro principe de gales"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:26:18Z"
+      }
+    },
+    {
+      "id": "node/252981546",
+      "nombre": "Metro Simón Bolívar",
+      "tipo": "metro",
+      "lng": -70.571926,
+      "lat": -33.446184,
+      "alias": [
+        "metro simon bolivar",
+        "estacion simon bolivar",
+        "estacion de metro simon bolivar",
+        "estacion del metro simon bolivar"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:26:18Z"
+      }
+    },
+    {
+      "id": "node/253295184",
+      "nombre": "Metro Rodrigo de Araya",
+      "tipo": "metro",
+      "lng": -70.622264,
+      "lat": -33.477817,
+      "alias": [
+        "metro rodrigo de araya",
+        "estacion rodrigo de araya",
+        "estacion de metro rodrigo de araya",
+        "estacion del metro rodrigo de araya"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:26:18Z"
+      }
+    },
+    {
+      "id": "node/256372838",
+      "nombre": "Metro Los Orientales",
+      "tipo": "metro",
+      "lng": -70.573924,
+      "lat": -33.462618,
+      "alias": [
+        "metro los orientales",
+        "estacion los orientales",
+        "estacion de metro los orientales",
+        "estacion del metro los orientales"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:26:18Z"
+      }
+    },
+    {
+      "id": "node/256372848",
+      "nombre": "Metro Grecia",
+      "tipo": "metro",
+      "lng": -70.576503,
+      "lat": -33.469534,
+      "alias": [
+        "metro grecia",
+        "estacion grecia",
+        "estacion de metro grecia",
+        "estacion del metro grecia"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:26:18Z"
+      }
+    },
+    {
+      "id": "node/3932022758",
+      "nombre": "Metro Estadio Nacional",
+      "tipo": "metro",
+      "lng": -70.606218,
+      "lat": -33.462381,
+      "alias": [
+        "metro estadio nacional",
+        "estacion estadio nacional",
+        "estacion de metro estadio nacional",
+        "estacion del metro estadio nacional"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:26:18Z"
+      }
+    },
+    {
+      "id": "node/615092336",
+      "nombre": "Metro Ñuble",
+      "tipo": "metro",
+      "lng": -70.624757,
+      "lat": -33.467363,
+      "alias": [
+        "metro nuble",
+        "estacion nuble",
+        "estacion de metro nuble",
+        "estacion del metro nuble"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:26:18Z"
+      }
+    },
+    {
+      "id": "node/6506316374",
+      "nombre": "Metro Irarrázaval",
+      "tipo": "metro",
+      "lng": -70.628315,
+      "lat": -33.455053,
+      "alias": [
+        "metro irarrazaval",
+        "estacion irarrazaval",
+        "estacion de metro irarrazaval",
+        "estacion del metro irarrazaval"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:26:18Z"
+      }
+    },
+    {
+      "id": "node/6506316376",
+      "nombre": "Metro Ñuñoa",
+      "tipo": "metro",
+      "lng": -70.604972,
+      "lat": -33.454189,
+      "alias": [
+        "metro nunoa",
+        "estacion nunoa",
+        "estacion de metro nunoa",
+        "estacion del metro nunoa"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:26:18Z"
+      }
+    },
+    {
+      "id": "node/6506316379",
+      "nombre": "Metro Plaza Egaña",
+      "tipo": "metro",
+      "lng": -70.570823,
+      "lat": -33.453494,
+      "alias": [
+        "metro plaza egana",
+        "estacion plaza egana",
+        "estacion de metro plaza egana",
+        "estacion del metro plaza egana"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Estaciones de Metro (station=subway) de data/osm/metro.json",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:26:18Z"
+      }
+    },
+    {
+      "id": "node/11800026152",
+      "nombre": "Barrio Bernardo O'Higgins",
+      "tipo": "barrio",
+      "lat": -33.472971,
+      "lng": -70.616482,
+      "alias": [
+        "barrio bernardo o'higgins"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/11800026149",
+      "nombre": "Barrio Doctor Luis Bisquert",
+      "tipo": "barrio",
+      "lat": -33.465309,
+      "lng": -70.603864,
+      "alias": [
+        "barrio doctor luis bisquert"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/11779179036",
+      "nombre": "Barrio Eusebio Lillo",
+      "tipo": "barrio",
+      "lat": -33.455819,
+      "lng": -70.611447,
+      "alias": [
+        "barrio eusebio lillo"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/12033924034",
+      "nombre": "Barrio Guillermo Franke",
+      "tipo": "barrio",
+      "lat": -33.448962,
+      "lng": -70.616643,
+      "alias": [
+        "barrio guillermo franke"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/7080440296",
+      "nombre": "Barrio Italia",
+      "tipo": "barrio",
+      "lat": -33.448458,
+      "lng": -70.624531,
+      "alias": [
+        "barrio italia"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/12154611132",
+      "nombre": "Barrio Javiera Carrera",
+      "tipo": "barrio",
+      "lat": -33.455234,
+      "lng": -70.623499,
+      "alias": [
+        "barrio javiera carrera"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/12154611130",
+      "nombre": "Barrio José Pedro Alessandri",
+      "tipo": "barrio",
+      "lat": -33.467435,
+      "lng": -70.598414,
+      "alias": [
+        "barrio jose pedro alessandri"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/12154611133",
+      "nombre": "Barrio Micalvi",
+      "tipo": "barrio",
+      "lat": -33.45702,
+      "lng": -70.576211,
+      "alias": [
+        "barrio micalvi"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/11779179033",
+      "nombre": "Barrio Montenegro",
+      "tipo": "barrio",
+      "lat": -33.451127,
+      "lng": -70.586325,
+      "alias": [
+        "barrio montenegro"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/12154611131",
+      "nombre": "Barrio Parque del Deporte",
+      "tipo": "barrio",
+      "lat": -33.464491,
+      "lng": -70.610648,
+      "alias": [
+        "barrio parque del deporte"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/11781631657",
+      "nombre": "Barrio Parque Juan XXIII",
+      "tipo": "barrio",
+      "lat": -33.460362,
+      "lng": -70.588324,
+      "alias": [
+        "barrio parque juan xxiii"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/14145460797",
+      "nombre": "Barrio Parque San Eugenio",
+      "tipo": "barrio",
+      "lat": -33.466842,
+      "lng": -70.623556,
+      "alias": [
+        "barrio parque san eugenio"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/11811899300",
+      "nombre": "Barrio Plaza Egaña",
+      "tipo": "barrio",
+      "lat": -33.453141,
+      "lng": -70.57117,
+      "alias": [
+        "barrio plaza egana"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/11779179032",
+      "nombre": "Barrio Plaza Ñuñoa",
+      "tipo": "barrio",
+      "lat": -33.45472,
+      "lng": -70.59365,
+      "alias": [
+        "barrio plaza nunoa"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/12030032597",
+      "nombre": "Barrio Plaza Sucre",
+      "tipo": "barrio",
+      "lat": -33.448415,
+      "lng": -70.609987,
+      "alias": [
+        "barrio plaza sucre"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/11800026151",
+      "nombre": "Barrio Plaza Zañartu",
+      "tipo": "barrio",
+      "lat": -33.472505,
+      "lng": -70.60432,
+      "alias": [
+        "barrio plaza zanartu"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/12428829193",
+      "nombre": "Barrio Pucará",
+      "tipo": "barrio",
+      "lat": -33.446128,
+      "lng": -70.57758,
+      "alias": [
+        "barrio pucara"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/11779179035",
+      "nombre": "Barrio Suárez Mujica",
+      "tipo": "barrio",
+      "lat": -33.45741,
+      "lng": -70.614182,
+      "alias": [
+        "barrio suarez mujica"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/13702842386",
+      "nombre": "Barrio Suboficiales de Caballería",
+      "tipo": "barrio",
+      "lat": -33.45262,
+      "lng": -70.610801,
+      "alias": [
+        "barrio suboficiales de caballeria"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/11779179034",
+      "nombre": "Barrio Villaseca",
+      "tipo": "barrio",
+      "lat": -33.449907,
+      "lng": -70.602218,
+      "alias": [
+        "barrio villaseca"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/10863898519",
+      "nombre": "Conjunto Elías de la Cruz",
+      "tipo": "barrio",
+      "lat": -33.455451,
+      "lng": -70.618124,
+      "alias": [
+        "conjunto elias de la cruz"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/13703577221",
+      "nombre": "Conjunto Empart",
+      "tipo": "barrio",
+      "lat": -33.459692,
+      "lng": -70.622584,
+      "alias": [
+        "conjunto empart"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "way/28092600",
+      "nombre": "Estadio Nacional Julio Martínez Prádanos",
+      "tipo": "hito",
+      "lat": -33.464475,
+      "lng": -70.610632,
+      "alias": [
+        "estadio nacional julio martinez pradanos",
+        "estadio nacional"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/14145460796",
+      "nombre": "La Portada de Ñuñoa",
+      "tipo": "barrio",
+      "lat": -33.468878,
+      "lng": -70.623686,
+      "alias": [
+        "la portada de nunoa"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/3129315675",
+      "nombre": "Los Adoquines",
+      "tipo": "barrio",
+      "lat": -33.438529,
+      "lng": -70.579131,
+      "alias": [
+        "los adoquines"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "way/93167011",
+      "nombre": "Parque Juan XXIII",
+      "tipo": "hito",
+      "lat": -33.460961,
+      "lng": -70.588476,
+      "alias": [
+        "parque juan xxiii"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "way/301276875",
+      "nombre": "Plaza Egaña",
+      "tipo": "hito",
+      "lat": -33.452942,
+      "lng": -70.571321,
+      "alias": [
+        "plaza egana"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "way/23591946",
+      "nombre": "Plaza Ñuñoa",
+      "tipo": "hito",
+      "lat": -33.456089,
+      "lng": -70.593713,
+      "alias": [
+        "plaza nunoa"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "way/241299116",
+      "nombre": "Plaza Sucre",
+      "tipo": "hito",
+      "lat": -33.448399,
+      "lng": -70.610026,
+      "alias": [
+        "plaza sucre"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "way/24742595",
+      "nombre": "Plaza Zañartu",
+      "tipo": "hito",
+      "lat": -33.472679,
+      "lng": -70.60591,
+      "alias": [
+        "plaza zanartu"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/7503984818",
+      "nombre": "Población Empleados Públicos y Periodistas Chile-España",
+      "tipo": "barrio",
+      "lat": -33.452318,
+      "lng": -70.599314,
+      "alias": [
+        "poblacion empleados publicos y periodistas chile-espana"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/11800026150",
+      "nombre": "Población Rosita Renard",
+      "tipo": "barrio",
+      "lat": -33.469577,
+      "lng": -70.603897,
+      "alias": [
+        "poblacion rosita renard"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/12154611129",
+      "nombre": "Villa Exequiel González Cortés",
+      "tipo": "barrio",
+      "lat": -33.469589,
+      "lng": -70.618921,
+      "alias": [
+        "villa exequiel gonzalez cortes"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/2961650579",
+      "nombre": "Villa Frei",
+      "tipo": "barrio",
+      "lat": -33.456731,
+      "lng": -70.582898,
+      "alias": [
+        "villa frei"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/4438221163",
+      "nombre": "Villa Lo Plaza",
+      "tipo": "barrio",
+      "lat": -33.468976,
+      "lng": -70.587584,
+      "alias": [
+        "villa lo plaza"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/11781895944",
+      "nombre": "Villa Los Alerces",
+      "tipo": "barrio",
+      "lat": -33.47183,
+      "lng": -70.594117,
+      "alias": [
+        "villa los alerces"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/4438191184",
+      "nombre": "Villa Los Jardines",
+      "tipo": "barrio",
+      "lat": -33.471869,
+      "lng": -70.584274,
+      "alias": [
+        "villa los jardines"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/11811899299",
+      "nombre": "Villa Los Presidentes",
+      "tipo": "barrio",
+      "lat": -33.467433,
+      "lng": -70.591603,
+      "alias": [
+        "villa los presidentes"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/1690644226",
+      "nombre": "Villa Olímpica",
+      "tipo": "barrio",
+      "lat": -33.463504,
+      "lng": -70.619705,
+      "alias": [
+        "villa olimpica"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/11197017879",
+      "nombre": "Villa Rebeca Matte",
+      "tipo": "barrio",
+      "lat": -33.469155,
+      "lng": -70.61547,
+      "alias": [
+        "villa rebeca matte"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    },
+    {
+      "id": "node/12154611128",
+      "nombre": "Villa Salvador Cruz Gana",
+      "tipo": "barrio",
+      "lat": -33.46718,
+      "lng": -70.618287,
+      "alias": [
+        "villa salvador cruz gana"
+      ],
+      "comuna": "nunoa",
+      "fuente": {
+        "nombre": "OpenStreetMap vía Overpass API",
+        "detalle": "Barrios (place=neighbourhood|quarter), parques e hitos con nombre dentro de Ñuñoa; © colaboradores de OpenStreetMap, ODbL",
+        "url": "https://www.openstreetmap.org/copyright",
+        "fecha": "2026-12-06T05:33:15Z"
+      }
+    }
+  ]
+}

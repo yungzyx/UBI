@@ -1,4 +1,5 @@
-// Precarga de OpenStreetMap con TODOS los negocios y servicios de Providencia (+500 m), para que el
+// Precarga de OpenStreetMap con TODOS los negocios y servicios de las comunas de scripts/datos/comunas.ts
+// (hoy Providencia y Ñuñoa, unión de ambas +500 m), para que el
 // evaluador de Competencia funcione con cualquier giro (no solo gastronomía).
 // Uso: node scripts/datos/osm-negocios.ts [--refrescar]
 // Salida: data/osm/negocios.json (puntos con su etiqueta principal "clave=valor") y data/osm/negocios-meta.json
@@ -6,13 +7,17 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Feature, FeatureCollection, Point } from "geojson";
+import { COMUNAS } from "./comunas.ts";
 
 const RAIZ = join(import.meta.dirname, "..", "..");
 const SALIDA = join(RAIZ, "data", "osm");
 const CACHE = join(import.meta.dirname, ".cache-osm");
-const CRUDO = join(CACHE, "overpass-negocios-providencia.json");
+const LISTA = Object.values(COMUNAS);
+const CRUDO = join(CACHE, `overpass-negocios-${LISTA.map((c) => c.slug).join("-")}.json`);
 const ENDPOINT = "https://overpass-api.de/api/interpreter";
 const BUFFER_M = 500;
+const NOMBRES = LISTA.map((c) => c.nombre).join(" y ");
+const CODIGOS = LISTA.map((c) => c.cut).join(" y ");
 
 /** Claves OSM que describen un negocio o servicio. El orden define la etiqueta principal de cada punto. */
 export const CLAVES = ["shop", "amenity", "healthcare", "craft", "office", "leisure", "tourism"] as const;
@@ -30,8 +35,10 @@ const EXCLUIDOS: Record<string, RegExp> = {
   healthcare: /^(yes)$/,
 };
 
-export const CONSULTA = `[out:json][timeout:240];
-rel["boundary"="administrative"]["admin_level"="8"]["name"="Providencia"]["dpachile:id"="13123"]->.r;
+export const CONSULTA = `[out:json][timeout:300];
+(
+${LISTA.map((c) => `  rel["boundary"="administrative"]["admin_level"="8"]["name"="${c.nombre}"]["dpachile:id"="${c.cut}"];`).join("\n")}
+)->.r;
 .r map_to_area->.a;
 (
 ${CLAVES.map((k) => `  nwr["${k}"](area.a);\n  nwr["${k}"](around.r:${BUFFER_M});`).join("\n")}
@@ -130,12 +137,13 @@ const fecha = crudo.osm3s?.timestamp_osm_base ?? new Date().toISOString();
 const meta = {
   fuente: {
     nombre: "OpenStreetMap vía Overpass API",
-    detalle: `Negocios y servicios (${CLAVES.join(", ")}) de Providencia (código comunal 13123) más ${BUFFER_M} m alrededor del límite; © colaboradores de OpenStreetMap, ODbL`,
+    detalle: `Negocios y servicios (${CLAVES.join(", ")}) de ${NOMBRES} (códigos comunales ${CODIGOS}) más ${BUFFER_M} m alrededor de sus límites; © colaboradores de OpenStreetMap, ODbL`,
     url: "https://www.openstreetmap.org/copyright",
     fecha,
   },
   endpoint: ENDPOINT,
   bufferMetros: BUFFER_M,
+  comunas: LISTA.map((c) => ({ slug: c.slug, nombre: c.nombre, cut: c.cut })),
   consulta: CONSULTA,
   total: features.length,
   etiquetas,

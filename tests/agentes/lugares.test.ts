@@ -4,8 +4,10 @@ import { buscarLugar, LUGARES, resolverUbicacion } from "@/lib/agentes/lugares";
 
 describe("gazetteer de Providencia", () => {
   it("cada lugar trae coordenadas en Providencia, alias y fuente con fecha", () => {
-    expect(LUGARES.length).toBeGreaterThan(20);
-    for (const l of LUGARES) {
+    // LUGARES junta todas las comunas; aquí se revisan solo los de Providencia (Ñuñoa: lugares-nunoa.test.ts).
+    const providencia = LUGARES.filter((l) => l.comuna === "providencia");
+    expect(providencia.length).toBeGreaterThan(20);
+    for (const l of providencia) {
       expect(l.lat).toBeGreaterThan(-33.46);
       expect(l.lat).toBeLessThan(-33.40);
       expect(l.lng).toBeGreaterThan(-70.65);
