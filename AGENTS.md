@@ -32,7 +32,7 @@ Ejes del brief que ataca UBI: **Normativa urbana** (¿está permitido mi giro aq
 | Peso | Criterio | Cómo gana puntos UBI |
 | --- | --- | --- |
 | **35%** | **Impacto** | Usuario concreto (una pyme real), dolor claro (elegir mal un local es la inversión más cara y riesgosa), antes y después visible. |
-| **25%** | **Creatividad** | Las herramientas de geomarketing existentes cruzan demografía y competencia; **ninguna verifica si el Plan Regulador permite el giro en ese lugar**. Esa capa normativa es el diferenciador y va al centro del pitch. |
+| **25%** | **Creatividad** | Unas herramientas cruzan demografía y competencia (geomarketing), y otras muestran los usos que permite el PRC (2IT, zonificacion.cl, trámites municipales). **Ninguna une las dos cosas con locales disponibles donde el giro está permitido, en un flujo pensado para la pyme.** Esa unión, con la capa normativa al centro, es el diferenciador del pitch. (Corregido el sáb 20:49 con la investigación de UBIA-7: drive://project-ubi/pitch/competencia.md) |
 | **25%** | **Funcionalidad** | Flujo completo en vivo: objetivo hablado o escrito → análisis → ranking en mapa → explicación con fuentes → locales disponibles. Sin pasos simulados en el camino principal. Plan B ensayado. |
 | **15%** | **Complejidad técnica** | Cruce real de 3 o más fuentes, cálculos espaciales propios, filtro normativo desde el PRC, motor de puntaje ponderado. No es «un chat sobre un PDF». |
 
@@ -44,7 +44,7 @@ Impacto + Funcionalidad = 60%: un flujo terminado le gana a una visión grande a
 
 - **Nombre:** UBI.
 - **En una frase:** una plataforma donde cualquier empresa, desde un almacén hasta una cadena, describe lo que quiere lograr y un sistema de agentes le recomienda el mejor lugar para instalarse, explica con datos reales por qué y la conecta con locales disponibles donde su giro está permitido.
-- **Usuario del demo:** el dueño de una pyme que quiere abrir un local en la comuna del demo. Giro del demo: **[POR CONFIRMAR]** (sugerencias: cafetería, panadería o jardín infantil; elegir uno cuyo uso de suelo esté claramente definido en el PRC).
+- **Usuario del demo:** el dueño de una pyme que quiere abrir un local en la comuna del demo. Giro del demo: **restaurante** (decidido el sáb 20:43 por UBIA-11 con datos verificados: en Providencia la cafetería sin alcohol y el jardín infantil se permiten en todas las zonas y no generan el momento whoa).
 - **Problema:** la información para elegir dónde instalarse existe, pero está repartida entre el Censo, el SII, los planes reguladores, los municipios y el mercado inmobiliario. Una pyme no puede cruzarla y decide a ciegas, arriesgando su inversión o arrendando un local donde su giro ni siquiera está permitido.
 - **Solución:** el usuario cuenta sus objetivos por chat o por voz; agentes especializados evalúan cada zona candidata; el motor entrega un ranking de ubicaciones con el porqué de cada una y sus fuentes, y muestra los locales disponibles en esas zonas.
 - **Propuesta de valor:**
@@ -52,7 +52,7 @@ Impacto + Funcionalidad = 60%: un flujo terminado le gana a una visión grande a
   - Pyme: reducir el riesgo de equivocarse en la inversión más cara del negocio.
   - Grande: evaluar decenas de ubicaciones en minutos, con criterios explícitos y auditables.
   - Propietarios y corredores: arrendar más rápido a empresas cuyo giro ya fue verificado como compatible con el local.
-- **Comuna del demo:** **[POR CONFIRMAR]** (UNA comuna; criterios: PRC vigente publicado y legible, buena cobertura en OSM, mezcla de zonas residenciales y comerciales).
+- **Comuna del demo:** **Providencia**. PRC: Ordenanza Local refundida de mayo de 2025, con el plano en la capa MINVU ArcGIS. Momento whoa: Barrio Barros Borgoño (zona UpR/Er), Art. 6.2.14, cuadro 34, que prohíbe los restaurantes salvo como complemento de hotel. Las zonas ZUSP salen como "ambiguo" y se derivan a la DOM. Detalle: drive://captain-dev-lizama/handoffs/comuna-giro.md
 - **Marketplace:** definido en la sección 5.
 - **Qué queda fuera del demo:** pagos reales (solo modo de prueba), los tres tamaños de empresa a la vez, más de una comuna, más de un giro, cuentas de usuario, publicación de avisos por parte de propietarios (los avisos del demo se precargan).
 
