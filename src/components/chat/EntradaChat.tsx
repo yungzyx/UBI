@@ -2,6 +2,7 @@
 
 import type { KeyboardEvent, ReactNode } from "react";
 import { CASOS_DEMO_TEXTOS } from "@/lib/agentes/casos-demo";
+import type { AvisoChat } from "@/components/vivo/useAnalisisEnVivo";
 import estilos from "./EntradaChat.module.css";
 
 /** Nombre corto de cada caso de ejemplo; el texto que entra al campo es el exacto del caso. */
@@ -32,6 +33,8 @@ export interface EntradaChatProps {
   error: string | null;
   onReintentar?: () => void;
   slotMicrofono?: SlotMicrofono;
+  /** Respuesta de UBI que no es un análisis: una pregunta o un rechazo, con el mensaje del usuario al que responde. */
+  aviso?: AvisoChat | null;
 }
 
 export function EntradaChat({
@@ -42,7 +45,9 @@ export function EntradaChat({
   error,
   onReintentar,
   slotMicrofono,
+  aviso,
 }: EntradaChatProps) {
+  const pregunta = aviso?.tipo === "pregunta";
   const vacio = texto.trim().length === 0;
   const microfono =
     typeof slotMicrofono === "function"
@@ -64,16 +69,36 @@ export function EntradaChat({
         if (!cargando && !vacio) onEnviar(texto);
       }}
     >
-      <label htmlFor="texto-negocio" className={estilos.etiqueta}>
-        ¿Qué negocio quieres abrir?
+      {/* Con una pregunta pendiente, la burbuja de UBI hace de título y el campo es la respuesta. */}
+      <label htmlFor="texto-negocio" className={pregunta ? "solo-lectores" : estilos.etiqueta}>
+        {pregunta ? "Tu respuesta" : "¿Qué negocio quieres abrir?"}
       </label>
+      {aviso && !cargando ? (
+        <div className={estilos.aviso} data-tipo={aviso.tipo} role="status">
+          {aviso.citado ? <p className={estilos.avisoCitado}>«{aviso.citado}»</p> : null}
+          <p className={estilos.avisoMensaje}>{aviso.mensaje}</p>
+          {aviso.sugerencias.length > 0 ? (
+            <div className={estilos.avisoSugerencias} role="group" aria-label="Respuestas rápidas">
+              {aviso.sugerencias.map((sugerencia) => (
+                <button key={sugerencia} type="button" className={estilos.ejemplo} onClick={() => onEnviar(sugerencia)}>
+                  {sugerencia}
+                </button>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
       <textarea
         id="texto-negocio"
         className={estilos.textarea}
         value={texto}
         onChange={(evento) => onTextoChange(evento.target.value)}
         onKeyDown={alPresionarTecla}
-        placeholder="Ej.: Quiero abrir un local para familias jóvenes, con un arriendo de hasta 1,5 millones y al menos 50 m²."
+        placeholder={
+          pregunta
+            ? "Ej.: una peluquería de barrio"
+            : "Ej.: Quiero abrir un local para familias jóvenes, con un arriendo de hasta 1,5 millones y al menos 50 m²."
+        }
         rows={4}
         disabled={cargando}
       />

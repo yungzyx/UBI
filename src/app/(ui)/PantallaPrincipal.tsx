@@ -98,7 +98,7 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
     setVerComparacion(true);
     guardarSesion(enviado, datos);
   }, []);
-  const { vivo, historial, cargando, error, enviar: enviarEnVivo, nuevaBusqueda } = useAnalisisEnVivo({
+  const { vivo, historial, cargando, error, aviso, enviar: enviarEnVivo, nuevaBusqueda } = useAnalisisEnVivo({
     onResultado: alResultado,
     onParcial: limpiarResultado,
   });
@@ -142,6 +142,11 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
     setSeleccion(guardado.resultado.top[0]?.zona ?? guardado.resultado.todas[0]?.zona ?? null);
   }, []);
 
+  // UBI preguntó qué negocio es: el campo queda vacío para la respuesta (el mensaje ya está en el historial).
+  useEffect(() => {
+    if (aviso?.tipo === "pregunta") setTexto("");
+  }, [aviso]);
+
   const reintentar = useCallback(() => {
     void enviar(ultimoIntentoRef.current || texto);
   }, [enviar, texto]);
@@ -171,11 +176,13 @@ export function PantallaPrincipal({ contornoComuna, slotMicrofono = microfonoPor
             error={error}
             onReintentar={reintentar}
             slotMicrofono={slotMicrofono}
+            aviso={aviso}
           />
           {historial.length > 0 ? (
             <div className={estilos.refinar}>
               <span>
-                Refinando tu búsqueda · {historial.length} {historial.length === 1 ? "mensaje" : "mensajes"}
+                {resultado ? "Refinando tu búsqueda" : "Tu búsqueda"} · {historial.length}{" "}
+                {historial.length === 1 ? "mensaje" : "mensajes"}
               </span>
               <button type="button" onClick={empezarDeNuevo}>
                 Nueva búsqueda

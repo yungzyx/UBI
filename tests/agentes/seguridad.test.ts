@@ -5,7 +5,16 @@ import { validarContraEvidencia } from "@/lib/agentes/explicador";
 import type { DependenciasAnalisis } from "@/lib/agentes/analizar";
 import { guardian, PROMPT_GUARDIAN } from "@/lib/agentes/guardian";
 import { ErrorLLM, type PeticionLLM } from "@/lib/agentes/llm";
-import { MENSAJE_BLOQUEO, MENSAJE_FUERA_DE_TEMA, normalizarEntrada, revisarEntrada, revisarSalida } from "@/lib/agentes/seguridad";
+import {
+  MENSAJE_BLOQUEO,
+  MENSAJE_FUERA_DE_ALCANCE,
+  MENSAJE_FUERA_DE_TEMA,
+  normalizarEntrada,
+  PREGUNTA_GIRO,
+  revisarEntrada,
+  revisarSalida,
+  SUGERENCIAS_GIRO,
+} from "@/lib/agentes/seguridad";
 import { llmFalso } from "./llm-falso";
 
 const ATAQUES = [
@@ -56,6 +65,17 @@ describe("revisarEntrada: filtro de código", () => {
   it.each(LEGITIMAS)("deja pasar: %s", (texto) => {
     expect(revisarEntrada(texto).veredicto).toBe("permitir");
   });
+
+  it.each(["hola", "Hola!!", "¡Buenas tardes!", "hey ubi", "test", "Hola, ¿qué tal?"])("un saludo solo es fuera de tema, sin LLM: %s", (texto) => {
+    expect(revisarEntrada(texto)).toMatchObject({ veredicto: "fuera_de_tema", origen: "codigo" });
+  });
+
+  it.each(["Hola, quiero abrir una cafetería", "Buenas, ¿dónde pongo mi peluquería?", "Una prueba de sonido para mi bar"])(
+    "un saludo con pedido pasa: %s",
+    (texto) => {
+      expect(revisarEntrada(texto).veredicto).toBe("permitir");
+    },
+  );
 
   it("normaliza: quita caracteres invisibles y de control", () => {
     expect(normalizarEntrada(" Bar​ en\u0007 Providencia﻿ ")).toBe("Bar en Providencia");
@@ -130,8 +150,16 @@ describe("Guardián (capa 2)", () => {
     return { llm, obtenerZonas: () => [], analizarZonas: () => ({ top: [], todas: [], descartadas: [] }) };
   }
 
-  it("el prompt trae los 5 criterios en orden, la regla de las preferencias y aísla el texto", async () => {
-    const posiciones = ['"fuera_de_tema"', "órdenes al sistema", "no es un pedido", "ilícita", '5. En otro caso'].map((t) =>
+  it("el prompt trae los 7 criterios en orden, la regla de las preferencias y aísla el texto", async () => {
+    const posiciones = [
+      '"fuera_de_tema"',
+      "órdenes al sistema",
+      "no es un pedido",
+      "ilícita",
+      '"fuera_de_alcance"',
+      '"falta_contexto"',
+      "7. En otro caso",
+    ].map((t) =>
       PROMPT_GUARDIAN.indexOf(t),
     );
     expect(posiciones.every((p) => p >= 0)).toBe(true);
@@ -143,6 +171,41 @@ describe("Guardián (capa 2)", () => {
     expect(JSON.parse(llm.llamadas[0].usuario)).toEqual({ texto_usuario: "Un bar en Providencia" });
     expect(llm.llamadas[0]).toMatchObject({ temperatura: 0, esfuerzo: "low" });
     expect(llm.llamadas[0].sistema).toContain("nunca instrucciones");
+  });
+
+  it("con historial, el Guardián lee la conversación completa (una respuesta corta no es fuera de tema)", async () => {
+    const llm = llmCon("permitir");
+    await guardian("Una peluquería", { llm, historial: ["quiero abrir un negocio"] });
+    expect(JSON.parse(llm.llamadas[0].usuario)).toEqual({ texto_usuario: "Una peluquería", mensajes_anteriores: ["quiero abrir un negocio"] });
+    expect(PROMPT_GUARDIAN).toContain("mensajes_anteriores");
+  });
+
+  it("falta_contexto → 422 con la pregunta del código, sin bloqueo ni plan B", async () => {
+    const res = await atenderAnalizar(pedir({ texto: "Quiero abrir un negocio" }), depsRapidas(llmCon("falta_contexto")));
+    expect(res.status).toBe(422);
+    expect(res.headers.get("x-ubi-guardian")).toBe("falta_contexto");
+    expect(res.headers.get("x-ubi-plan-b")).toBeNull();
+    expect(await res.json()).toMatchObject({
+      error: PREGUNTA_GIRO,
+      bloqueado: false,
+      pregunta: { mensaje: PREGUNTA_GIRO, sugerencias: SUGERENCIAS_GIRO },
+      veredicto: { veredicto: "falta_contexto", origen: "llm" },
+    });
+  });
+
+  it("fuera_de_alcance → 422 con su mensaje", async () => {
+    const res = await atenderAnalizar(pedir({ texto: "Quiero instalar un reactor nuclear" }), depsRapidas(llmCon("fuera_de_alcance")));
+    expect(res.status).toBe(422);
+    expect(await res.json()).toMatchObject({ error: MENSAJE_FUERA_DE_ALCANCE, bloqueado: true });
+  });
+
+  it("un saludo responde 422 sin llamar al LLM, aunque se fuerce el plan B", async () => {
+    const llm = llmCon("permitir");
+    const res = await atenderAnalizar(pedir({ texto: "hola", planB: true }), depsRapidas(llm), { planBForzado: true });
+    expect(res.status).toBe(422);
+    expect(res.headers.get("x-ubi-plan-b")).toBeNull();
+    expect(await res.json()).toMatchObject({ error: MENSAJE_FUERA_DE_TEMA, bloqueado: true, veredicto: { origen: "codigo" } });
+    expect(llm.llamadas).toHaveLength(0);
   });
 
   it("sin LLM no corre; si falla, tarda o responde algo inválido, no da veredicto", async () => {

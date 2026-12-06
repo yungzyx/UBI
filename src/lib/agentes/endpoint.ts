@@ -2,7 +2,14 @@ import { z } from "zod";
 import { analizar, type DependenciasAnalisis } from "./analizar";
 import { buscarCaso, CASOS_DEMO, casoExacto, type CasoDemo } from "./plan-b";
 import { BloqueoGuardian } from "./guardian";
-import { mensajeSeguridad, normalizarEntrada, revisarEntrada, type VeredictoSeguridad } from "./seguridad";
+import {
+  mensajeSeguridad,
+  normalizarEntrada,
+  PREGUNTA_GIRO,
+  revisarEntrada,
+  SUGERENCIAS_GIRO,
+  type VeredictoSeguridad,
+} from "./seguridad";
 
 const CuerpoSchema = z.object({
   texto: z.string().trim().min(1).max(2000),
@@ -83,9 +90,19 @@ export async function atenderAnalizar(
   }
 }
 
+/**
+ * 422 sin análisis. Con `falta_contexto` no es un bloqueo: UBI pregunta qué negocio es y la UI guarda
+ * el mensaje en el historial para combinarlo con la respuesta (`pregunta` trae el texto y las sugerencias).
+ */
 export function respuestaBloqueo(veredicto: VeredictoSeguridad, origenGuardian?: string): Response {
+  const pregunta = veredicto.veredicto === "falta_contexto";
   return Response.json(
-    { error: mensajeSeguridad(veredicto), bloqueado: true, veredicto },
+    {
+      error: mensajeSeguridad(veredicto),
+      bloqueado: !pregunta,
+      veredicto,
+      ...(pregunta ? { pregunta: { mensaje: PREGUNTA_GIRO, sugerencias: SUGERENCIAS_GIRO } } : {}),
+    },
     {
       status: 422,
       headers: {

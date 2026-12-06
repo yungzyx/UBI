@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import type { EtapaVivo, EventoVivo } from "@/lib/agentes/endpoint-stream";
 import type { ComunaUBI } from "@/lib/comunas";
 import type { Perfil, ResultadoAnalisis } from "@/lib/types";
-import { partirLineas } from "./ndjson";
+import { esEventoFinal, partirLineas } from "./ndjson";
 
 export type ResultadoParcial = Omit<ResultadoAnalisis, "explicacion" | "deliberacion">;
 export type EtapaUI = EtapaVivo | "listo";
@@ -20,6 +20,19 @@ export interface EstadoEnVivo {
   finEstimado: number | null;
 }
 
+/**
+ * Respuesta de UBI que no es un análisis: una pregunta (no sabe qué negocio es; el mensaje queda en el
+ * historial y la respuesta se combina con él) o un rechazo (saludo, fuera de tema, fuera de alcance o
+ * bloqueo de seguridad). Los textos los escribe el código del servidor, nunca el LLM.
+ */
+export interface AvisoChat {
+  tipo: "pregunta" | "rechazo";
+  mensaje: string;
+  sugerencias: string[];
+  /** El mensaje del usuario al que responde. */
+  citado: string;
+}
+
 const VACIO: EstadoEnVivo = { etapa: null, perfil: null, parcial: null, zonasPorAnalizar: null, comunas: [], inicio: null, finEstimado: null };
 const MAX_HISTORIAL = 5;
 
@@ -29,13 +42,34 @@ export interface OpcionesEnVivo {
   onParcial?: (parcial: ResultadoParcial) => void;
 }
 
-async function describirError(respuesta: Response): Promise<string> {
+interface CuerpoError {
+  error?: unknown;
+  mensaje?: unknown;
+  pregunta?: { mensaje?: unknown; sugerencias?: unknown };
+}
+
+async function leerCuerpo(respuesta: Response): Promise<CuerpoError> {
   try {
-    const cuerpo = (await respuesta.json()) as { error?: unknown; mensaje?: unknown };
-    if (typeof cuerpo.mensaje === "string") return cuerpo.mensaje;
-    if (typeof cuerpo.error === "string") return cuerpo.error;
-  } catch {}
-  return `El servidor respondió con el código ${respuesta.status}.`;
+    return (await respuesta.json()) as CuerpoError;
+  } catch {
+    return {};
+  }
+}
+
+function describirError(cuerpo: CuerpoError, status: number): string {
+  if (typeof cuerpo.mensaje === "string") return cuerpo.mensaje;
+  if (typeof cuerpo.error === "string") return cuerpo.error;
+  return `El servidor respondió con el código ${status}.`;
+}
+
+/** Un 422 no es un error: el servidor pregunta qué negocio es o explica por qué no analiza el texto. */
+function avisoDe422(cuerpo: CuerpoError, citado: string): AvisoChat | null {
+  const p = cuerpo.pregunta;
+  if (p && typeof p.mensaje === "string") {
+    const sugerencias = Array.isArray(p.sugerencias) ? p.sugerencias.filter((x): x is string => typeof x === "string") : [];
+    return { tipo: "pregunta", mensaje: p.mensaje, sugerencias, citado };
+  }
+  return typeof cuerpo.error === "string" ? { tipo: "rechazo", mensaje: cuerpo.error, sugerencias: [], citado } : null;
 }
 
 /**
@@ -47,6 +81,7 @@ export function useAnalisisEnVivo({ onResultado, onParcial }: OpcionesEnVivo) {
   const [historial, setHistorial] = useState<string[]>([]);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [aviso, setAviso] = useState<AvisoChat | null>(null);
   const controladorRef = useRef<AbortController | null>(null);
   const historialRef = useRef<string[]>([]);
   const onResultadoRef = useRef(onResultado);
@@ -63,8 +98,15 @@ export function useAnalisisEnVivo({ onResultado, onParcial }: OpcionesEnVivo) {
     const previos = historialRef.current.slice(-MAX_HISTORIAL);
     setCargando(true);
     setError(null);
+    setAviso(null);
     const inicio = Date.now();
     setVivo({ ...VACIO, etapa: "interprete", inicio, finEstimado: inicio + 8000 });
+
+    // El mensaje queda en el historial: tras un resultado (refinar) o tras una pregunta (la respuesta se combina con él).
+    const guardarEnHistorial = () => {
+      historialRef.current = [...previos, texto].slice(-MAX_HISTORIAL - 1);
+      setHistorial(historialRef.current);
+    };
 
     const aplicar = (e: EventoVivo, texto: string) => {
       const ahora = Date.now();
@@ -87,14 +129,21 @@ export function useAnalisisEnVivo({ onResultado, onParcial }: OpcionesEnVivo) {
           onParcialRef.current?.(e.resultado);
           break;
         case "resultado": {
-          historialRef.current = [...previos, texto].slice(-MAX_HISTORIAL - 1);
-          setHistorial(historialRef.current);
+          guardarEnHistorial();
           setVivo((v) => ({ ...v, etapa: "listo", finEstimado: ahora }));
           onResultadoRef.current(e.resultado, texto);
           break;
         }
+        case "pregunta":
+          guardarEnHistorial();
+          setVivo(VACIO);
+          setAviso({ tipo: "pregunta", mensaje: e.mensaje, sugerencias: e.sugerencias, citado: texto });
+          break;
         case "error":
-          setError(e.mensaje);
+          // Si no viene un resultado del plan B detrás, el error es el final del stream.
+          if (!e.planB) setVivo(VACIO);
+          if (e.bloqueado) setAviso({ tipo: "rechazo", mensaje: e.mensaje, sugerencias: [], citado: texto });
+          else setError(e.mensaje);
           break;
       }
     };
@@ -109,7 +158,18 @@ export function useAnalisisEnVivo({ onResultado, onParcial }: OpcionesEnVivo) {
         body: JSON.stringify(previos.length ? { texto, historial: previos } : { texto }),
         signal: controlador.signal,
       });
-      if (!respuesta.ok || !respuesta.body) throw new Error(await describirError(respuesta));
+      if (respuesta.status === 422) {
+        const cuerpo = await leerCuerpo(respuesta);
+        const avisoServidor = avisoDe422(cuerpo, texto);
+        if (avisoServidor) {
+          if (avisoServidor.tipo === "pregunta") guardarEnHistorial();
+          setVivo(VACIO);
+          setAviso(avisoServidor);
+          return;
+        }
+        throw new Error(describirError(cuerpo, respuesta.status));
+      }
+      if (!respuesta.ok || !respuesta.body) throw new Error(describirError(await leerCuerpo(respuesta), respuesta.status));
       const lector = respuesta.body.pipeThrough(new TextDecoderStream()).getReader();
       let buffer = "";
       let terminado = false;
@@ -121,7 +181,7 @@ export function useAnalisisEnVivo({ onResultado, onParcial }: OpcionesEnVivo) {
         for (const linea of lineas) {
           const evento = JSON.parse(linea) as EventoVivo;
           aplicar(evento, texto);
-          if (evento.tipo === "resultado") terminado = true;
+          if (esEventoFinal(evento)) terminado = true;
         }
       }
       if (!terminado) throw new Error("El análisis se cortó antes de terminar. Inténtalo otra vez.");
@@ -146,8 +206,9 @@ export function useAnalisisEnVivo({ onResultado, onParcial }: OpcionesEnVivo) {
     setHistorial([]);
     setVivo(VACIO);
     setError(null);
+    setAviso(null);
     setCargando(false);
   }, []);
 
-  return { vivo, historial, cargando, error, enviar, nuevaBusqueda };
+  return { vivo, historial, cargando, error, aviso, enviar, nuevaBusqueda };
 }

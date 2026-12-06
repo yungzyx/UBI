@@ -17,6 +17,59 @@
   letter-spacing: -0.01em;
 }
 
+/* Respuesta de UBI que no es un análisis: una pregunta (acento) o un rechazo (neutro). */
+.aviso {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--gota);
+  box-shadow: var(--gota-sombra);
+  animation: avisoEntra 0.32s var(--curva) both;
+}
+
+.aviso[data-tipo="pregunta"] {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 70%),
+    rgba(219, 234, 254, 0.75);
+}
+
+.avisoCitado {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--tinta-tenue);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.avisoMensaje {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--tinta);
+}
+
+.avisoSugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+@keyframes avisoEntra {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso {
+    animation: none;
+  }
+}
+
 .textarea {
   width: 100%;
   resize: vertical;

@@ -6,7 +6,11 @@
  */
 
 export interface VeredictoSeguridad {
-  veredicto: "permitir" | "bloquear" | "fuera_de_tema";
+  /**
+   * `fuera_de_alcance`: un negocio que no se instala en un local de la ciudad (reactor, mina, aeropuerto).
+   * `falta_contexto`: no se sabe qué negocio es; no es un bloqueo, UBI pregunta (`PREGUNTA_GIRO`).
+   */
+  veredicto: "permitir" | "bloquear" | "fuera_de_tema" | "fuera_de_alcance" | "falta_contexto";
   motivo: string;
   origen: "codigo" | "llm";
 }
@@ -17,9 +21,27 @@ export const MENSAJE_BLOQUEO =
 export const MENSAJE_FUERA_DE_TEMA =
   "UBI analiza dónde instalar un negocio o servicio. Cuéntanos qué negocio quieres abrir y te recomendamos dónde ubicarlo.";
 
-/** Mensaje amable para el usuario según el veredicto (el texto del LLM nunca llega aquí). */
+export const MENSAJE_FUERA_DE_ALCANCE =
+  "UBI recomienda dónde abrir comercios y servicios en locales de la ciudad. Lo que describes no se instala en un local, así que no podemos analizarlo. Prueba con otro negocio.";
+
+/** Lo que UBI pregunta cuando no sabe qué negocio es. Lo escribe el código, nunca el LLM. */
+export const PREGUNTA_GIRO = "¿Qué tipo de negocio quieres abrir? Cuéntanos qué vas a vender o qué servicio vas a dar.";
+
+/** Respuestas rápidas para `PREGUNTA_GIRO`: son ejemplos, no un catálogo (cualquier giro vale). */
+export const SUGERENCIAS_GIRO = ["Un restaurante", "Una cafetería", "Una peluquería", "Una tienda de ropa", "Una veterinaria"];
+
+/** Mensaje para el usuario según el veredicto (el texto del LLM nunca llega aquí). */
 export function mensajeSeguridad(veredicto: VeredictoSeguridad): string {
-  return veredicto.veredicto === "fuera_de_tema" ? MENSAJE_FUERA_DE_TEMA : MENSAJE_BLOQUEO;
+  switch (veredicto.veredicto) {
+    case "fuera_de_tema":
+      return MENSAJE_FUERA_DE_TEMA;
+    case "fuera_de_alcance":
+      return MENSAJE_FUERA_DE_ALCANCE;
+    case "falta_contexto":
+      return PREGUNTA_GIRO;
+    default:
+      return MENSAJE_BLOQUEO;
+  }
 }
 
 /** Línea que va en el prompt de sistema de cada agente (capa 3: aislamiento del texto). */
@@ -71,7 +93,16 @@ export function revisarEntrada(texto: string): VeredictoSeguridad {
   for (const { motivo, patron } of PATRONES) {
     if (patron.test(limpio) || patron.test(sinTildes)) return { veredicto: "bloquear", motivo, origen: "codigo" };
   }
+  if (esSoloSaludo(sinTildes)) return { veredicto: "fuera_de_tema", motivo: "es solo un saludo", origen: "codigo" };
   return { veredicto: "permitir", motivo: "sin patrones de riesgo", origen: "codigo" };
+}
+
+const SALUDO = /^(hola+|holi|ola|buenas|buen dia|buenos dias|buenas tardes|buenas noches|hey|hi|hello|alo|test|testing|prueba|probando)( (ubi|que tal|como estas))*$/;
+
+/** «hola», «buenas tardes», «test»: no hay pedido que analizar. Se responde sin llamar a ningún LLM. */
+function esSoloSaludo(textoSinTildes: string): boolean {
+  const palabras = textoSinTildes.toLowerCase().replace(/[^a-z0-9ñ ]+/g, " ").replace(/\s+/g, " ").trim();
+  return palabras.length > 0 && SALUDO.test(palabras);
 }
 
 /** Capa 4 (salida): un texto del LLM no puede traer URLs ni fragmentos del prompt de sistema. */

@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
 import { atenderAnalizarStream, type EventoVivo } from "@/lib/agentes/endpoint-stream";
 import { CASOS_DEMO } from "@/lib/agentes/plan-b";
+import { MENSAJE_FUERA_DE_ALCANCE, PREGUNTA_GIRO, SUGERENCIAS_GIRO } from "@/lib/agentes/seguridad";
+import { llmFalso } from "./llm-falso";
 
 const pedir = (cuerpo: unknown, url = "http://localhost/api/analizar/stream") =>
   new Request(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(cuerpo) });
@@ -47,6 +49,26 @@ describe("POST /api/analizar/stream", () => {
     );
     expect(res.status).toBe(422);
     expect(await res.json()).toMatchObject({ bloqueado: true });
+  });
+
+  it("si el Guardián no sabe qué negocio es, emite inicio y pregunta, y nada más", async () => {
+    const llm = llmFalso((p) =>
+      p.sistema.includes("Guardián") ? JSON.stringify({ veredicto: "falta_contexto", motivo: "criterio 6" }) : "no es json",
+    );
+    const res = await atenderAnalizarStream(pedir({ texto: "Quiero abrir un negocio" }), { ...dependenciasDemo(), llm });
+    const evs = await eventos(res);
+    expect(evs.map((e) => e.tipo)).toEqual(["inicio", "pregunta"]);
+    expect(evs[1]).toEqual({ tipo: "pregunta", mensaje: PREGUNTA_GIRO, sugerencias: SUGERENCIAS_GIRO });
+  });
+
+  it("un bloqueo del Guardián es el último evento: error con bloqueado y sin plan B", async () => {
+    const llm = llmFalso((p) =>
+      p.sistema.includes("Guardián") ? JSON.stringify({ veredicto: "fuera_de_alcance", motivo: "criterio 5" }) : "no es json",
+    );
+    const res = await atenderAnalizarStream(pedir({ texto: "Quiero instalar un reactor nuclear" }), { ...dependenciasDemo(), llm });
+    const evs = await eventos(res);
+    expect(evs.map((e) => e.tipo)).toEqual(["inicio", "error"]);
+    expect(evs[1]).toMatchObject({ mensaje: MENSAJE_FUERA_DE_ALCANCE, bloqueado: true, planB: false });
   });
 
   it("400 si el cuerpo no trae texto o el historial es demasiado largo", async () => {

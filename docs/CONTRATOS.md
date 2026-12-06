@@ -45,15 +45,18 @@ Si dos personas tocan el mismo archivo: `git pull --rebase` antes de subir y res
 ## Seguridad (`src/lib/agentes/seguridad.ts`, S1 de AGENTS.md)
 ```ts
 export interface VeredictoSeguridad {
-  veredicto: "permitir" | "bloquear" | "fuera_de_tema";
+  veredicto: "permitir" | "bloquear" | "fuera_de_tema" | "fuera_de_alcance" | "falta_contexto";
   motivo: string;                     // corto, para el log y el mensaje; nunca repite el texto del usuario
   origen: "codigo" | "llm";           // filtro de código o Guardián
 }
-// POST /api/analizar bloqueado → 422 { error: string; bloqueado: true; veredicto: VeredictoSeguridad }
-// error: MENSAJE_BLOQUEO, o MENSAJE_FUERA_DE_TEMA si veredicto = "fuera_de_tema" (mensajeSeguridad()).
+// POST /api/analizar sin análisis → 422 { error: string; bloqueado: boolean; veredicto: VeredictoSeguridad; pregunta? }
+// error (mensajeSeguridad()): MENSAJE_BLOQUEO, MENSAJE_FUERA_DE_TEMA (también para un saludo solo, sin LLM),
+// MENSAJE_FUERA_DE_ALCANCE o PREGUNTA_GIRO. Con "falta_contexto": bloqueado: false y
+// pregunta: { mensaje: PREGUNTA_GIRO; sugerencias: string[] } (la UI guarda el mensaje en el historial).
 // Header: x-ubi-seguridad = veredicto. Nunca se sirve el plan B para un texto bloqueado.
 // Guardián (src/lib/agentes/guardian.ts, capa 2): corre en paralelo con el Intérprete; su motivo público
-// lo fija el código. Header x-ubi-guardian = "permitir" | "bloquear" | "fuera_de_tema" | "sin-llm" | "error"
+// lo fija el código; recibe { texto_usuario, mensajes_anteriores? }. Header x-ubi-guardian = "permitir" | "bloquear" |
+// "fuera_de_tema" | "fuera_de_alcance" | "falta_contexto" | "sin-llm" | "error"
 // (no viene si bloqueó el filtro de código o si se sirvió el plan B forzado).
 ```
 
@@ -112,7 +115,8 @@ Reglas: los pasos, requisitos, plazos y costos salen solo de `data/tramites.json
   - `{ tipo: "perfil", perfil, zonasPorAnalizar, comunas, estimacionRestanteMs }`
   - `{ tipo: "ranking", resultado: ResultadoAnalisis sin explicacion ni deliberacion, estimacionRestanteMs }` (el mapa ya puede armar el top)
   - `{ tipo: "resultado", resultado: ResultadoAnalisis, planB? }` (último evento)
-  - `{ tipo: "error", mensaje, planB, bloqueado? }`
+  - `{ tipo: "error", mensaje, planB, bloqueado? }` (último evento si `planB` es `false`)
+  - `{ tipo: "pregunta", mensaje, sugerencias }`: el Guardián no sabe qué negocio es (`falta_contexto`). Llega después de `inicio` y cierra el stream; la UI muestra la pregunta y manda la respuesta con este mensaje en `historial`.
 - Plan B (`?planB=1`, `UBI_PLAN_B` o caída del LLM): repite los 4 eventos del caché con pausas de 0,6 / 1,2 / 1,5 s. Para trabajar la UI sin backend, usar `?planB=1`.
 - Cliente: `src/components/vivo/useAnalisisEnVivo.ts` (estado de etapas, historial y `nuevaBusqueda`).
 

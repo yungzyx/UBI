@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatearRestante, partirLineas, progresoEstimado } from "@/components/vivo/ndjson";
+import { esEventoFinal, formatearRestante, partirLineas, progresoEstimado } from "@/components/vivo/ndjson";
 
 describe("partirLineas", () => {
   it("devuelve las líneas completas y guarda el pedazo incompleto", () => {
@@ -27,5 +27,18 @@ describe("progresoEstimado", () => {
     expect(progresoEstimado(0, 0, 10_000)).toBe(0);
     expect(progresoEstimado(5_000, 0, 10_000)).toBe(0.5);
     expect(progresoEstimado(20_000, 0, 10_000)).toBe(0.95);
+  });
+});
+
+describe("esEventoFinal", () => {
+  it("cierra con el resultado, la pregunta o un error sin plan B detrás", () => {
+    expect(esEventoFinal({ tipo: "resultado" })).toBe(true);
+    expect(esEventoFinal({ tipo: "pregunta" })).toBe(true);
+    expect(esEventoFinal({ tipo: "error", planB: false })).toBe(true);
+  });
+  it("sigue leyendo si el error trae un resultado del plan B, y en las etapas", () => {
+    expect(esEventoFinal({ tipo: "error", planB: true })).toBe(false);
+    expect(esEventoFinal({ tipo: "inicio" })).toBe(false);
+    expect(esEventoFinal({ tipo: "ranking" })).toBe(false);
   });
 });

@@ -47,7 +47,7 @@ export async function analizar(texto: string, deps: DependenciasAnalisis, opcion
   // El Guardián (capa 2) corre en paralelo con el Intérprete: no suma latencia al camino feliz.
   const [{ perfil: interpretado, ...interprete }, guardia] = await Promise.all([
     interpretar(texto, { llm: deps.llm, config: deps.config, historial: opciones.historial }),
-    guardian(texto, { llm: deps.llm }),
+    guardian(texto, { llm: deps.llm, historial: opciones.historial }),
   ]);
   // Solo bloquea un veredicto válido del LLM; si falló, decide el filtro de código (ya pasó).
   if (guardia.veredicto && guardia.veredicto.veredicto !== "permitir") throw new BloqueoGuardian(guardia.veredicto);

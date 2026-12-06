@@ -6,7 +6,7 @@ import { analizar, type DependenciasAnalisis } from "./analizar";
 import { respuestaBloqueo, type OpcionesEndpoint } from "./endpoint";
 import { BloqueoGuardian } from "./guardian";
 import { buscarCaso, CASOS_DEMO, casoExacto, type CasoDemo } from "./plan-b";
-import { mensajeSeguridad, normalizarEntrada, revisarEntrada } from "./seguridad";
+import { mensajeSeguridad, normalizarEntrada, PREGUNTA_GIRO, revisarEntrada, SUGERENCIAS_GIRO } from "./seguridad";
 
 /**
  * POST /api/analizar/stream: el mismo análisis que /api/analizar, pero contado en vivo. Responde
@@ -14,7 +14,8 @@ import { mensajeSeguridad, normalizarEntrada, revisarEntrada } from "./seguridad
  * el mapa y muestre un tiempo estimado en vez de dejar al usuario esperando.
  *
  * Eventos, en orden: inicio → perfil → ranking → resultado. Si algo falla a mitad de camino: error
- * (y, si hay caso del plan B para ese texto, su resultado). Un texto bloqueado por seguridad
+ * (y, si hay caso del plan B para ese texto, su resultado). Si el Guardián no sabe qué negocio es:
+ * inicio → pregunta (y nada más). Un texto bloqueado por seguridad
  * responde 422 en JSON antes de abrir el stream, igual que /api/analizar.
  */
 
@@ -28,7 +29,9 @@ export type EventoVivo =
   | { tipo: "perfil"; perfil: PerfilConUbicacion; zonasPorAnalizar: number; comunas: ComunaUBI[]; estimacionRestanteMs: number }
   | { tipo: "ranking"; resultado: ResultadoParcial; estimacionRestanteMs: number }
   | { tipo: "resultado"; resultado: ResultadoAnalisis; planB?: string }
-  | { tipo: "error"; mensaje: string; planB: boolean; bloqueado?: boolean };
+  | { tipo: "error"; mensaje: string; planB: boolean; bloqueado?: boolean }
+  /** No se sabe qué negocio es: la UI muestra la pregunta y manda la respuesta con este mensaje en el historial. */
+  | { tipo: "pregunta"; mensaje: string; sugerencias: string[] };
 
 const CuerpoSchema = z.object({
   texto: z.string().trim().min(1).max(2000),
@@ -109,6 +112,10 @@ export async function atenderAnalizarStream(
         const caso = motivo === "sin-llm" || motivo === "error-llm" ? casoExacto(texto, casos) : undefined;
         enviar(caso ? { tipo: "resultado", resultado: caso.resultado, planB: "llm-caido" } : { tipo: "resultado", resultado: analisis.resultado });
       } catch (e) {
+        if (e instanceof BloqueoGuardian && e.veredicto.veredicto === "falta_contexto") {
+          enviar({ tipo: "pregunta", mensaje: PREGUNTA_GIRO, sugerencias: SUGERENCIAS_GIRO });
+          return;
+        }
         if (e instanceof BloqueoGuardian) {
           console.warn("[analizar/stream] bloqueado por el Guardián:", e.veredicto.veredicto);
           enviar({ tipo: "error", mensaje: mensajeSeguridad(e.veredicto), planB: false, bloqueado: true });
