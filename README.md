@@ -38,10 +38,10 @@ El proveedor es **Inkling 2 Mini** de Velum Labs, compatible con la API de OpenA
 
 | Variable | Uso |
 | --- | --- |
-| `LLM_API_KEY` | Clave del proveedor. Sin ella, el Intérprete y el Explicador usan su fallback determinista (palabras clave y plantilla). |
+| `LLM_API_KEY` | Clave del proveedor. Sin ella, el Intérprete usa su fallback determinista por palabras clave. |
 | `LLM_PROVIDER` | `openai` (cualquier API compatible con OpenAI, el default) o `anthropic`. |
-| `LLM_BASE_URL` | Base URL de la API (opcional; por defecto `https://inkling.velum.sh/v1`). |
-| `LLM_MODEL` | Modelo (opcional; si va vacío se usa `inkling-2-mini`). |
+| `LLM_BASE_URL` | Base URL de la API. En `.env.example` viene la de Inkling (`https://inkling.velum.sh/v1`); si va vacía, el código usa `https://api.openai.com/v1`. |
+| `LLM_MODEL` | Modelo. En `.env.example` viene `inkling-2-mini`; si va vacío, el código usa `gpt-4o-mini`. |
 
 ## Estructura
 

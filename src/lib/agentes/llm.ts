@@ -4,11 +4,11 @@ export const PROVEEDOR_POR_DEFECTO: ProveedorLLM = "openai";
 
 const MODELO_POR_DEFECTO: Record<ProveedorLLM, string> = {
   anthropic: "claude-sonnet-4-5",
-  openai: "inkling-2-mini",
+  openai: "gpt-4o-mini",
 };
 
 const TIMEOUT_POR_DEFECTO_MS = 30_000;
-const BASE_URL_OPENAI_POR_DEFECTO = "https://inkling.velum.sh/v1";
+const BASE_URL_OPENAI_POR_DEFECTO = "https://api.openai.com/v1";
 
 export interface PeticionLLM {
   sistema: string;
