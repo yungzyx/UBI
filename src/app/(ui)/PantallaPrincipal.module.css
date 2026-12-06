@@ -82,20 +82,18 @@
   box-shadow: var(--vidrio-sombra);
 }
 
+/* Logo de la marca (public/marca/ubi-logo-claro.svg, copia de docs/marca/). */
 .logo {
-  display: grid;
-  place-items: center;
-  height: 2rem;
-  padding: 0 0.7rem;
-  border-radius: 999px;
-  background: var(--tinta);
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  display: block;
+  flex: none;
+  width: auto;
+  height: 1.9rem;
+  margin-left: 0.45rem;
 }
 
 .lema {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--linea);
   font-size: 0.8rem;
   line-height: 1.25;
   color: var(--tinta-suave);
