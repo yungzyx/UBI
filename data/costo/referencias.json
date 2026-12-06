@@ -1,142 +1,131 @@
 {
-  "tipo": "arriendo",
-  "descripcion": "Arriendo mensual por m² de los avisos",
-  "unidad": "CLP/m² al mes",
-  "datoDeEjemplo": true,
+  "tipo": "avaluo",
+  "descripcion": "Valor unitario del suelo del área homogénea del SII",
+  "unidad": "CLP/m² de terreno",
+  "datoDeEjemplo": false,
   "fuente": {
-    "nombre": "Avisos precargados de UBI (precios: dato de ejemplo)",
-    "detalle": "data/avisos.geojson, arriendo mensual dividido por la superficie",
-    "fecha": "2026-12-05"
+    "nombre": "SII Mapas vía Croma",
+    "detalle": "Avalúo fiscal SEGUNDO SEMESTRE DE 2026, valor unitario del área homogénea de 13 roles muestreados de Providencia",
+    "url": "https://docs.usecroma.com/guides/chile/sii-mapas",
+    "fecha": "2026-12-06"
   },
-  "superficieReferenciaM2": 78,
   "puntos": [
     {
-      "id": "aviso-prov-01",
+      "id": "rol 15103-86-1",
       "coordenadas": [
-        -70.613316,
-        -33.425626
+        -70.63494,
+        -33.435226
       ],
-      "valorM2": 25263
+      "valorM2": 556153,
+      "detalle": "XMM053, EDUCACION Y CULTURA"
     },
     {
-      "id": "aviso-prov-02",
+      "id": "rol 15103-91-1",
       "coordenadas": [
-        -70.617678,
-        -33.428772
+        -70.630975,
+        -33.433563
       ],
-      "valorM2": 23571
+      "valorM2": 556153,
+      "detalle": "XMM053, HABITACIONAL"
     },
     {
-      "id": "aviso-prov-03",
+      "id": "rol 15103-101-1",
       "coordenadas": [
-        -70.61757,
-        -33.427432
+        -70.626733,
+        -33.431094
       ],
-      "valorM2": 22414
+      "valorM2": 726357,
+      "detalle": "CMM055, HABITACIONAL"
     },
     {
-      "id": "aviso-prov-04",
+      "id": "rol 15103-186-1",
       "coordenadas": [
-        -70.613136,
-        -33.42697
+        -70.635398,
+        -33.434595
       ],
-      "valorM2": 24167
+      "valorM2": 687601,
+      "detalle": "CMM056, HOTEL, MOTEL"
     },
     {
-      "id": "aviso-prov-05",
+      "id": "rol 15103-191-1",
       "coordenadas": [
-        -70.613104,
-        -33.426075
+        -70.630481,
+        -33.432926
       ],
-      "valorM2": 24118
+      "valorM2": 680100,
+      "detalle": "HMM057, COMERCIO"
     },
     {
-      "id": "aviso-prov-06",
+      "id": "rol 15103-196-1",
       "coordenadas": [
-        -70.607809,
-        -33.422356
+        -70.62964,
+        -33.431913
       ],
-      "valorM2": 24219
+      "valorM2": 680100,
+      "detalle": "HMM057, HABITACIONAL"
     },
     {
-      "id": "aviso-prov-07",
+      "id": "rol 15103-286-1",
       "coordenadas": [
-        -70.6123,
-        -33.426757
+        -70.635695,
+        -33.433069
       ],
-      "valorM2": 24545
+      "valorM2": 687601,
+      "detalle": "CMM056, COMERCIO"
     },
     {
-      "id": "aviso-prov-08",
+      "id": "rol 15103-511-1",
       "coordenadas": [
-        -70.616064,
-        -33.426579
+        -70.62294,
+        -33.431111
       ],
-      "valorM2": 25714
+      "valorM2": 675099,
+      "detalle": "XMM017, CULTO"
     },
     {
-      "id": "aviso-prov-09",
+      "id": "rol 15103-881-1",
       "coordenadas": [
-        -70.61664,
-        -33.426738
+        -70.632824,
+        -33.444387
       ],
-      "valorM2": 22115
+      "valorM2": 611340,
+      "detalle": "XMM001, HABITACIONAL"
     },
     {
-      "id": "aviso-prov-10",
+      "id": "rol 15103-891-1",
       "coordenadas": [
-        -70.611023,
-        -33.421828
+        -70.627917,
+        -33.442836
       ],
-      "valorM2": 25000
+      "valorM2": 460068,
+      "detalle": "XBB007, OFICINA"
     },
     {
-      "id": "aviso-prov-11",
+      "id": "rol 15103-901-1",
       "coordenadas": [
-        -70.6101,
-        -33.422812
+        -70.630883,
+        -33.447024
       ],
-      "valorM2": 23333
+      "valorM2": 611340,
+      "detalle": "XMM001, TRANSPORTE Y TELEC."
     },
     {
-      "id": "aviso-prov-12",
+      "id": "rol 15103-911-1",
       "coordenadas": [
-        -70.609971,
-        -33.421048
+        -70.628378,
+        -33.446226
       ],
-      "valorM2": 25000
+      "valorM2": 460068,
+      "detalle": "XBB007, HABITACIONAL"
     },
     {
-      "id": "aviso-prov-13",
+      "id": "rol 15103-931-1",
       "coordenadas": [
-        -70.616007,
-        -33.424735
+        -70.631264,
+        -33.449071
       ],
-      "valorM2": 24444
-    },
-    {
-      "id": "aviso-prov-14",
-      "coordenadas": [
-        -70.617328,
-        -33.43054
-      ],
-      "valorM2": 18125
-    },
-    {
-      "id": "aviso-prov-15",
-      "coordenadas": [
-        -70.616617,
-        -33.432865
-      ],
-      "valorM2": 18750
-    },
-    {
-      "id": "aviso-prov-16",
-      "coordenadas": [
-        -70.617934,
-        -33.430969
-      ],
-      "valorM2": 14615
+      "valorM2": 611340,
+      "detalle": "XMM001, HABITACIONAL"
     }
   ]
 }

@@ -1,9 +1,10 @@
-// Precarga las referencias de costo del evaluador en data/costo/referencias.json.
+// Precarga las referencias de costo del evaluador en data/costo/. El evaluador usa referencias.json
+// (SII vía Croma) y, en las zonas sin roles cerca, referencias-avisos.json.
 // Uso:
-//   node scripts/datos/costo.ts avisos [ruta]   plan B: arriendo por m² de los avisos
+//   node scripts/datos/costo.ts avisos [ruta]   respaldo: arriendo por m² de los avisos → data/costo/referencias-avisos.json
 //                                               (por defecto data/avisos.geojson; acepta también un arreglo de Aviso)
-//   CROMA_API_KEY=... node scripts/datos/costo.ts croma [--llamadas 300] [--max-manzana 3000]
-//                                               plan A: avalúo SII vía Croma, muestreo de roles de Providencia
+//   CROMA_API_KEY=... node scripts/datos/costo.ts croma [--llamadas 300] [--desde 1] [--max-manzana 3000]
+//                                               principal: avalúo SII vía Croma, muestreo de roles de Providencia → data/costo/referencias.json
 // El modo croma guarda cada rol consultado en data/costo/croma-roles.json y no vuelve a
 // consultar los que ya están ahí (cada consulta gasta créditos).
 import { existsSync } from "node:fs";
@@ -11,7 +12,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 
 const DATA = join(import.meta.dirname, "..", "..", "data");
-const SALIDA = join(DATA, "costo", "referencias.json");
+const SALIDA_CROMA = join(DATA, "costo", "referencias.json");
+const SALIDA_AVISOS = join(DATA, "costo", "referencias-avisos.json");
 const ROLES = join(DATA, "costo", "croma-roles.json");
 const COMUNA_SII = "15103";
 const hoy = () => new Date().toISOString().slice(0, 10);
@@ -97,9 +99,13 @@ export function referenciasDesdeAvisos(json: unknown, origen: string, fecha = ho
 }
 
 export function referenciasDesdeCroma(roles: RolCroma[], fecha = hoy()): DatosCosto {
-  const validos = roles.filter(
-    (r) => r.encontrado && r.lat != null && r.lng != null && r.valorUnitarioM2 != null && r.valorUnitarioM2 > 0,
-  );
+  const valorPorArea = new Map<string, number>();
+  for (const r of roles) {
+    if (r.areaHomogenea && r.valorUnitarioM2 != null && r.valorUnitarioM2 > 0) valorPorArea.set(r.areaHomogenea, r.valorUnitarioM2);
+  }
+  const valorDe = (r: RolCroma) =>
+    r.valorUnitarioM2 != null && r.valorUnitarioM2 > 0 ? r.valorUnitarioM2 : r.areaHomogenea ? valorPorArea.get(r.areaHomogenea) : undefined;
+  const validos = roles.filter((r) => r.encontrado && r.lat != null && r.lng != null && valorDe(r) !== undefined);
   const periodo = validos.find((r) => r.periodo)?.periodo;
   return {
     tipo: "avaluo",
@@ -115,7 +121,7 @@ export function referenciasDesdeCroma(roles: RolCroma[], fecha = hoy()): DatosCo
     puntos: validos.map((r) => ({
       id: `rol ${r.rol}`,
       coordenadas: [r.lng as number, r.lat as number],
-      valorM2: Math.round(r.valorUnitarioM2 as number),
+      valorM2: Math.round(valorDe(r) as number),
       detalle: [r.areaHomogenea, r.destino].filter(Boolean).join(", ") || undefined,
     })),
   };
@@ -146,14 +152,14 @@ async function consultarRol(key: string, manzana: number, predio: number): Promi
       manzana,
       predio,
       encontrado: data.found && p != null,
-      direccion: p?.address,
-      destino: p?.land_use,
-      lat: p?.latitude,
-      lng: p?.longitude,
-      avaluoTotal: p?.appraisal_total,
-      areaHomogenea: p?.homogeneous_area?.code,
-      valorUnitarioM2: p?.homogeneous_area?.unit_value,
-      periodo: p?.valuation_period,
+      direccion: p?.address ?? null,
+      destino: p?.land_use ?? null,
+      lat: p?.latitude ?? null,
+      lng: p?.longitude ?? null,
+      avaluoTotal: p?.appraisal_total ?? null,
+      areaHomogenea: p?.homogeneous_area?.code ?? null,
+      valorUnitarioM2: p?.homogeneous_area?.unit_value ?? null,
+      periodo: p?.valuation_period ?? null,
       consultado: hoy(),
     };
   }
@@ -165,11 +171,12 @@ async function modoCroma() {
   if (!key) throw new Error("Falta CROMA_API_KEY en el entorno");
   const llamadas = argumento("--llamadas", 300);
   const maxManzana = argumento("--max-manzana", 3000);
+  const desde = argumento("--desde", 1);
   const roles: RolCroma[] = existsSync(ROLES) ? JSON.parse(await readFile(ROLES, "utf8")) : [];
   const hechos = new Set(roles.map((r) => `${r.manzana}-${r.predio}`));
-  const paso = Math.max(1, Math.floor(maxManzana / llamadas));
+  const paso = Math.max(1, Math.floor((maxManzana - desde + 1) / llamadas));
   let usadas = 0;
-  for (let manzana = 1; manzana <= maxManzana && usadas < llamadas; manzana += paso) {
+  for (let manzana = desde; manzana <= maxManzana && usadas < llamadas; manzana += paso) {
     if (hechos.has(`${manzana}-1`)) continue;
     roles.push(await consultarRol(key, manzana, 1));
     usadas++;
@@ -183,16 +190,18 @@ async function main() {
   const [modo, ruta] = process.argv.slice(2);
   await mkdir(join(DATA, "costo"), { recursive: true });
   let datos: DatosCosto;
+  let salida = SALIDA_CROMA;
   if (modo === "avisos") {
+    salida = SALIDA_AVISOS;
     const origen = ruta ?? join(DATA, "avisos.geojson");
     datos = referenciasDesdeAvisos(JSON.parse(await readFile(origen, "utf8")), relative(join(DATA, ".."), origen));
   } else if (modo === "croma") {
     datos = await modoCroma();
   } else {
-    throw new Error("Uso: node scripts/datos/costo.ts avisos [ruta] | croma [--llamadas N] [--max-manzana N]");
+    throw new Error("Uso: node scripts/datos/costo.ts avisos [ruta] | croma [--llamadas N] [--desde N] [--max-manzana N]");
   }
-  await writeFile(SALIDA, JSON.stringify(datos, null, 2) + "\n");
-  console.log(`escrito data/costo/referencias.json: ${datos.tipo}, ${datos.puntos.length} puntos`);
+  await writeFile(salida, JSON.stringify(datos, null, 2) + "\n");
+  console.log(`escrito ${relative(join(DATA, ".."), salida)}: ${datos.tipo}, ${datos.puntos.length} puntos`);
 }
 
 if (import.meta.main) await main();

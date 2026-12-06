@@ -5,6 +5,7 @@ import { zonasMock } from "@/lib/mock";
 import {
   crearEvaluadorCosto,
   datosCosto,
+  datosCostoAvisos,
   evaluarCosto,
   PUNTAJE_NEUTRO,
   type DatosCosto,
@@ -128,6 +129,36 @@ describe("evaluador de Costo", () => {
   });
 });
 
+describe("evaluador de Costo con varias fuentes", () => {
+  const sii: DatosCosto = {
+    tipo: "avaluo",
+    descripcion: "Valor unitario del suelo",
+    unidad: "CLP/m² de terreno",
+    datoDeEjemplo: false,
+    fuente: { nombre: "SII de prueba", fecha },
+    puntos: [
+      { id: "r1", coordenadas: [-70.58, -33.42], valorM2: 500000 },
+      { id: "r2", coordenadas: [-70.56, -33.42], valorM2: 700000 },
+    ],
+  };
+  const evaluar = crearEvaluadorCosto([sii, datosArriendo]);
+
+  it("usa la primera fuente con referencias cerca y cae a la siguiente si no hay", () => {
+    const r = porZona(evaluar(perfil, zonas));
+    expect(r.cara).toMatchObject({ puntaje: 100, fuente: [sii.fuente] });
+    expect(r.media).toMatchObject({ puntaje: 0, fuente: [sii.fuente] });
+    expect(r.barata).toMatchObject({ puntaje: 95, fuente: [datosArriendo.fuente] });
+    expect(r.barata.evidencia[0].dato).toContain("dato de ejemplo");
+  });
+
+  it("sin referencias en ninguna fuente queda neutra y lo dice por cada fuente", () => {
+    const r = porZona(evaluar(perfil, zonas)).lejana;
+    expect(r.puntaje).toBe(PUNTAJE_NEUTRO);
+    expect(r.evidencia.map((e) => e.valor)).toEqual(["sin dato", "sin dato"]);
+    expect(r.fuente).toEqual([sii.fuente, datosArriendo.fuente]);
+  });
+});
+
 describe("scripts/datos/costo.ts", () => {
   it("convierte avisos (GeoJSON o arreglo) en arriendo por m²", () => {
     const aviso = { id: "x", superficieM2: 50, precioArriendoMensualCLP: 1_000_000 };
@@ -140,13 +171,19 @@ describe("scripts/datos/costo.ts", () => {
 
   it("convierte roles de Croma en valor unitario por m² y descarta los sin dato", () => {
     const base: RolCroma = { rol: "15103-1-1", manzana: 1, predio: 1, encontrado: true, lat: -33.43, lng: -70.61, valorUnitarioM2: 350000, areaHomogenea: "HCA001", periodo: "SEGUNDO SEMESTRE DE 2026", consultado: fecha };
-    const d = referenciasDesdeCroma([base, { ...base, rol: "15103-2-1", encontrado: false }, { ...base, rol: "15103-3-1", valorUnitarioM2: null }], fecha);
+    const d = referenciasDesdeCroma([base, { ...base, rol: "15103-2-1", encontrado: false }, { ...base, rol: "15103-3-1", valorUnitarioM2: null, areaHomogenea: null }], fecha);
     expect(d).toMatchObject({ tipo: "avaluo", datoDeEjemplo: false, fuente: { nombre: "SII Mapas vía Croma", fecha } });
     expect(d.puntos).toEqual([{ id: "rol 15103-1-1", coordenadas: [-70.61, -33.43], valorM2: 350000, detalle: "HCA001" }]);
   });
+
+  it("completa el valor unitario nulo con el de otro rol de la misma área homogénea", () => {
+    const base: RolCroma = { rol: "15103-1-1", manzana: 1, predio: 1, encontrado: true, lat: -33.43, lng: -70.61, valorUnitarioM2: 350000, areaHomogenea: "HCA001", consultado: fecha };
+    const d = referenciasDesdeCroma([base, { ...base, rol: "15103-4-1", valorUnitarioM2: null }, { ...base, rol: "15103-5-1", valorUnitarioM2: null, areaHomogenea: "OTRA" }], fecha);
+    expect(d.puntos.map((p) => [p.id, p.valorM2])).toEqual([["rol 15103-1-1", 350000], ["rol 15103-4-1", 350000]]);
+  });
 });
 
-describe("data/costo/referencias.json", () => {
+describe("data/costo/referencias.json y referencias-avisos.json", () => {
   const fuente = z.strictObject({ nombre: z.string().min(1), detalle: z.string().optional(), url: z.string().optional(), fecha: z.iso.date() });
   const esquema = z.strictObject({
     tipo: z.enum(["arriendo", "avaluo"]),
@@ -158,9 +195,9 @@ describe("data/costo/referencias.json", () => {
     puntos: z.array(z.strictObject({ id: z.string().min(1), coordenadas: z.tuple([z.number(), z.number()]), valorM2: z.number().positive(), detalle: z.string().optional() })).min(1),
   });
 
-  it("cumple el esquema y los avisos quedan marcados como dato de ejemplo", () => {
-    const d = esquema.parse(datosCosto);
-    if (d.tipo === "arriendo") expect(d.datoDeEjemplo).toBe(true);
+  it("cumplen el esquema: SII vía Croma como principal y avisos marcados como dato de ejemplo", () => {
+    expect(esquema.parse(datosCosto)).toMatchObject({ tipo: "avaluo", datoDeEjemplo: false, fuente: { nombre: "SII Mapas vía Croma" } });
+    expect(esquema.parse(datosCostoAvisos)).toMatchObject({ tipo: "arriendo", datoDeEjemplo: true });
   });
 
   it("el evaluador por defecto corre sobre cualquier Zona[]", () => {
