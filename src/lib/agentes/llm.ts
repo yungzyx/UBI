@@ -4,10 +4,11 @@ export const PROVEEDOR_POR_DEFECTO: ProveedorLLM = "openai";
 
 const MODELO_POR_DEFECTO: Record<ProveedorLLM, string> = {
   anthropic: "claude-sonnet-4-5",
-  openai: "gpt-4o-mini",
+  openai: "inkling-2-mini",
 };
 
-const TIMEOUT_POR_DEFECTO_MS = 15_000;
+const TIMEOUT_POR_DEFECTO_MS = 30_000;
+const BASE_URL_OPENAI_POR_DEFECTO = "https://inkling.velum.sh/v1";
 
 export interface PeticionLLM {
   sistema: string;
@@ -39,9 +40,10 @@ export function crearLLM(env: Env = process.env): LLM | null {
   if (!apiKey) return null;
   const proveedor = (env.LLM_PROVIDER?.trim() || PROVEEDOR_POR_DEFECTO) as ProveedorLLM;
   const modelo = env.LLM_MODEL?.trim() || MODELO_POR_DEFECTO[proveedor];
+  const baseUrl = env.LLM_BASE_URL?.trim() || undefined;
   const timeoutMs = Number(env.LLM_TIMEOUT_MS) || TIMEOUT_POR_DEFECTO_MS;
-  if (proveedor === "anthropic") return crearAnthropic(apiKey, modelo, timeoutMs, env.LLM_BASE_URL);
-  if (proveedor === "openai") return crearOpenAI(apiKey, modelo, timeoutMs, env.LLM_BASE_URL);
+  if (proveedor === "anthropic") return crearAnthropic(apiKey, modelo, timeoutMs, baseUrl);
+  if (proveedor === "openai") return crearOpenAI(apiKey, modelo, timeoutMs, baseUrl);
   throw new Error(`LLM_PROVIDER desconocido: ${proveedor}`);
 }
 
@@ -55,7 +57,7 @@ function crearAnthropic(apiKey: string, modelo: string, timeoutMs: number, baseU
         { "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
         {
           model: modelo,
-          max_tokens: p.maxTokens ?? 1024,
+          max_tokens: p.maxTokens ?? 4096,
           temperature: p.temperatura ?? 0,
           system: p.sistema,
           messages: [{ role: "user", content: p.usuario }],
@@ -74,7 +76,7 @@ function crearAnthropic(apiKey: string, modelo: string, timeoutMs: number, baseU
 }
 
 function crearOpenAI(apiKey: string, modelo: string, timeoutMs: number, baseUrl?: string): LLM {
-  const url = `${baseUrl?.replace(/\/$/, "") || "https://api.openai.com/v1"}/chat/completions`;
+  const url = `${baseUrl?.replace(/\/$/, "") || BASE_URL_OPENAI_POR_DEFECTO}/chat/completions`;
   return {
     nombre: `openai:${modelo}`,
     async completar(p) {
@@ -83,7 +85,7 @@ function crearOpenAI(apiKey: string, modelo: string, timeoutMs: number, baseUrl?
         { authorization: `Bearer ${apiKey}` },
         {
           model: modelo,
-          max_tokens: p.maxTokens ?? 1024,
+          max_tokens: p.maxTokens ?? 4096,
           temperature: p.temperatura ?? 0,
           messages: [
             { role: "system", content: p.sistema },

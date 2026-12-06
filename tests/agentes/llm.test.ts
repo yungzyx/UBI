@@ -37,13 +37,13 @@ describe("crearLLM", () => {
     expect(new Headers(init.headers).get("authorization")).toBe("Bearer clave-de-prueba");
   });
 
-  it("con LLM_MODEL y LLM_BASE_URL vacíos usa los defaults, y OpenAI es el proveedor por defecto", async () => {
+  it("con LLM_MODEL y LLM_BASE_URL vacíos usa Inkling 2 Mini, y OpenAI-compatible es el proveedor por defecto", async () => {
     const fetchFalso = fetchOpenAI();
     const llm = crearLLM({ LLM_API_KEY: "clave-de-prueba", LLM_MODEL: " ", LLM_BASE_URL: "" });
     await llm!.completar({ sistema: "s", usuario: "u" });
     const [url, init] = fetchFalso.mock.calls[0];
-    expect(url).toBe("https://api.openai.com/v1/chat/completions");
-    expect(JSON.parse(String(init.body)).model).toBe("gpt-4o-mini");
-    expect(llm!.nombre).toBe("openai:gpt-4o-mini");
+    expect(url).toBe("https://inkling.velum.sh/v1/chat/completions");
+    expect(JSON.parse(String(init.body))).toMatchObject({ model: "inkling-2-mini", max_tokens: 4096 });
+    expect(llm!.nombre).toBe("openai:inkling-2-mini");
   });
 });

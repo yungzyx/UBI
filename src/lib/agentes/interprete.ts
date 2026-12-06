@@ -60,13 +60,14 @@ export async function interpretar(texto: string, opciones: OpcionesInterprete): 
     const respuesta = await opciones.llm.completar({
       sistema: promptSistema(config),
       usuario: texto,
-      maxTokens: 600,
+      maxTokens: 4096,
       temperatura: 0,
     });
     return { perfil: perfilDesdeLLM(extraerJSON(respuesta), texto, config), origen: "llm" };
   } catch (e) {
     const motivo: MotivoFallback =
       e instanceof ErrorLLM && e.tipo !== "json" ? "error-llm" : "salida-invalida";
+    console.warn(`[interprete] fallback (${motivo}): ${(e as Error).message}`);
     return {
       perfil: interpretarSinLLM(texto, config),
       origen: "fallback",

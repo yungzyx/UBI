@@ -34,13 +34,14 @@ CI (GitHub Actions) corre `install`, `typecheck`, `test` y `build` en cada PR.
 
 ### LLM (Intérprete y Explicador)
 
-El proveedor es compatible con la API de OpenAI (`/chat/completions`). Se configura en `.env`:
+El proveedor es **Inkling 2 Mini** de Velum Labs, compatible con la API de OpenAI (`POST /v1/chat/completions`, `Authorization: Bearer <key>`). La key (`rk_live_...`) sale de «Cupones» en platform.hackinfrafuturo.cl. Se configura en `.env`:
 
 | Variable | Uso |
 | --- | --- |
-| `LLM_API_KEY` | Clave del proveedor. Sin ella, `/api/analizar` funciona con el fallback determinista y el Plan B. |
-| `LLM_BASE_URL` | Base URL de la API compatible con OpenAI (opcional; por defecto `https://api.openai.com/v1`). |
-| `LLM_MODEL` | Modelo a usar (opcional; si va vacío se usa el default de `src/lib/agentes/llm.ts`). |
+| `LLM_API_KEY` | Clave del proveedor. Sin ella, el Intérprete y el Explicador usan su fallback determinista (palabras clave y plantilla). |
+| `LLM_PROVIDER` | `openai` (cualquier API compatible con OpenAI, el default) o `anthropic`. |
+| `LLM_BASE_URL` | Base URL de la API (opcional; por defecto `https://inkling.velum.sh/v1`). |
+| `LLM_MODEL` | Modelo (opcional; si va vacío se usa `inkling-2-mini`). |
 
 ## Estructura
 
