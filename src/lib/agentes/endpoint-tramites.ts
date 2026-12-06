@@ -1,8 +1,7 @@
 import { z } from "zod";
-import { evaluarNormativa, tablaUsos } from "@/lib/normativa";
+import { evaluarNormativa, tablasUsos } from "@/lib/normativa";
 import { COMUNAS_UBI, comunaDeZona } from "@/lib/comunas";
-import { normalizarTexto } from "./config";
-import type { TablaTramites } from "@/lib/tramites";
+import { tablaParaComuna, type TablaTramites } from "@/lib/tramites";
 import type { Aviso, Perfil, Zona } from "@/lib/types";
 import type { LLM } from "./llm";
 import { MENSAJE_BLOQUEO, normalizarEntrada, revisarEntrada } from "./seguridad";
@@ -64,16 +63,14 @@ export async function atenderTramites(req: Request, deps: DependenciasTramites):
     }
   }
 
-  const tabla = deps.obtenerTabla();
-  if (!tabla) return error(503, "La tabla de trámites todavía no está disponible.");
+  const tablaBase = deps.obtenerTabla();
+  if (!tablaBase) return error(503, "La tabla de trámites todavía no está disponible.");
 
   const zona = deps.obtenerZonas().find((z) => z.id === idZona);
   if (!zona) return error(400, `La zona ${idZona} no existe.`);
-  // La guía de trámites es de una municipalidad: no se ofrece la de otra comuna.
-  const comunaZona = COMUNAS_UBI[comunaDeZona(zona.id)].nombre;
-  if (normalizarTexto(comunaZona) !== normalizarTexto(tabla.comuna)) {
-    return error(409, `La guía de trámites está cargada solo para ${tabla.comuna}. Para una zona de ${comunaZona}, consulta a su municipalidad.`);
-  }
+  // La guía está verificada para una comuna; en las demás, los trámites municipales van en su versión general.
+  const comunaZona = comunaDeZona(zona.id);
+  const tabla = tablaParaComuna(tablaBase, COMUNAS_UBI[comunaZona].nombre);
 
   let aviso: Aviso | undefined;
   if (avisoId) {
@@ -91,7 +88,7 @@ export async function atenderTramites(req: Request, deps: DependenciasTramites):
       parametros: {},
       justificacion: {},
       origen: "llm",
-      ...(giroNormativa && tablaUsos.giros.some((g) => g.codigo === giroNormativa) ? { giroNormativa } : {}),
+      ...(giroNormativa && tablasUsos[comunaZona].giros.some((g) => g.codigo === giroNormativa) ? { giroNormativa } : {}),
     },
   } as unknown as Perfil;
 

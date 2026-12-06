@@ -295,3 +295,45 @@ describe("validarTexto: no habla del sistema", () => {
     expect(validarTexto("Antes de arrendar, consulta a la DOM si tu giro está permitido.", "", 350)).toEqual([]);
   });
 });
+
+describe("trámites en comunas sin guía verificada", () => {
+  it("tablaParaComuna deja los nacionales, generaliza los municipales y saca los propios de Providencia", async () => {
+    const { cargarTablaTramites, tablaParaComuna } = await import("@/lib/tramites");
+    const base = cargarTablaTramites()!;
+    expect(tablaParaComuna(base, "Providencia")).toBe(base);
+    const nunoa = tablaParaComuna(base, "Ñuñoa");
+    expect(nunoa.comuna).toBe("Ñuñoa");
+    const porId = new Map(nunoa.tramites.map((t) => [t.id, t]));
+    expect(porId.get("inicio_actividades")).toEqual(base.tramites.find((t) => t.id === "inicio_actividades"));
+    expect(porId.has("informe_actividades_no_residenciales")).toBe(false);
+    const patente = porId.get("patente_comercial")!;
+    expect(patente.institucion).toMatch(/^Municipalidad de Ñuñoa/);
+    expect(patente).toMatchObject({ dondeSeHace: { canal: "consultar" }, referencia: "Providencia" });
+    expect(patente.costo).toBeUndefined();
+    expect(patente.plazo).toBeUndefined();
+    for (const t of nunoa.tramites) {
+      if (t.ambito === "municipal") expect(JSON.stringify([t.institucion, t.paraQue, t.requisitos, t.dondeSeHace])).not.toMatch(/providencia/i);
+      for (const d of t.dependeDe) expect(porId.has(d)).toBe(true);
+    }
+  });
+});
+
+describe("POST /api/tramites en otra comuna", () => {
+  it("200 con el plan de Ñuñoa: municipalidad de Ñuñoa y trámites nacionales", async () => {
+    const { zonasDeComuna } = await import("@/lib/zonas");
+    const { cargarTablaTramites } = await import("@/lib/tramites");
+    const zona = zonasDeComuna("nunoa")[0];
+    const res = await atenderTramites(
+      new Request("http://localhost/api/tramites", {
+        method: "POST",
+        body: JSON.stringify({ perfil: perfil("restaurante", "Quiero abrir un restaurante"), zona: zona.id }),
+      }),
+      { llm: null, obtenerZonas: () => zonasDeComuna("nunoa"), obtenerTabla: cargarTablaTramites },
+    );
+    expect(res.status).toBe(200);
+    const plan = (await res.json()) as PlanTramites;
+    const patente = plan.pasos.find((p) => p.id === "patente_comercial")!;
+    expect(patente.institucion).toMatch(/Ñuñoa/);
+    expect(plan.pasos.some((p) => p.id === "inicio_actividades")).toBe(true);
+  });
+});

@@ -44,6 +44,12 @@ const tramite = z
     plazo: conFuente.optional(),
     costo: conFuente.optional(),
     fuente,
+    ambito: z.enum(["nacional", "municipal"]),
+    general: z
+      .object({ institucion: z.string().min(1), paraQue: z.string().min(1).optional(), requisitos: z.array(z.string().min(1)) })
+      .strict()
+      .optional(),
+    soloEnComuna: z.literal(true).optional(),
   })
   .strict();
 
@@ -94,5 +100,13 @@ describe("data/tramites.json", () => {
   it("hay trámites que todo negocio necesita y otros que se activan por condición", () => {
     expect(datos.tramites.some((t) => t.activadoPor.siempre)).toBe(true);
     expect(datos.tramites.some((t) => t.activadoPor.condiciones?.includes("vende_alcohol"))).toBe(true);
+  });
+
+  it("los municipales tienen versión general sin datos de Providencia, o son propios de la comuna", () => {
+    for (const t of datos.tramites.filter((x) => x.ambito === "municipal")) {
+      expect(Boolean(t.general) !== Boolean(t.soloEnComuna), t.id).toBe(true);
+      const texto = JSON.stringify(t.general ?? {});
+      expect(texto, t.id).not.toMatch(/providencia|catastro\./i);
+    }
   });
 });

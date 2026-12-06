@@ -82,12 +82,16 @@ export interface Tramite {                      // fila de data/tramites.json, v
   institucion: string;                          // "Municipalidad de Providencia", "SII", "SEREMI de Salud RM", "DOM"
   paraQue: string;
   requisitos: string[];
-  dondeSeHace: { canal: "en_linea" | "presencial"; url?: string };
+  dondeSeHace: { canal: "en_linea" | "presencial" | "consultar"; url?: string }; // consultar: canal no verificado en esa comuna
   dependeDe: string[];                          // ids de trámites que van antes
   activadoPor: { condiciones?: CondicionNegocio[]; girosNormativa?: string[]; siempre?: true };
   plazo?: { texto: string; fuente: Fuente };    // solo con fuente
   costo?: { texto: string; fuente: Fuente };    // solo con fuente
   fuente: Fuente;
+  ambito?: "nacional" | "municipal";            // nacional: igual en todas las comunas (SII, SEREMI RM)
+  general?: { institucion: string; paraQue?: string; requisitos: string[] }; // municipal: versión para comunas sin guía verificada
+  soloEnComuna?: true;                          // propio de la comuna de la tabla (no se ofrece en otras)
+  referencia?: string;                          // en un paso generalizado: comuna cuya guía sirvió de referencia
 }
 // data/tramites.json: { version, comuna, datoDeEjemplo, advertencia?, tramites: Tramite[] } (se valida con Zod al cargar)
 
@@ -109,6 +113,9 @@ export interface PlanTramites {
   origen: "llm" | "plantilla";
 }
 // POST /api/tramites { perfil: Perfil; zona: string; avisoId?: string; alternativas?: { id: string; nombre?: string }[] } → PlanTramites
+// La tabla está verificada para Providencia. En otra comuna (tablaParaComuna): los nacionales quedan iguales; los
+// municipales usan `general` («Municipalidad de <comuna>, …», canal "consultar", sin plazo ni costo, con `referencia`);
+// los `soloEnComuna` no se ofrecen. Ya no hay 409 por comuna.
 //   `alternativas`: zonas cercanas del ranking donde el giro sí está permitido (la UI las pasa; van en la solución si la zona está prohibida o es ambigua).
 //   400: cuerpo inválido, zona o aviso inexistente · 422: { error, bloqueado: true, veredicto } si perfil.textoOriginal o descripcionGiro traen una inyección
 //   503: data/tramites.json todavía no existe · Headers: x-ubi-origen-tramites = origen, x-ubi-seguridad.

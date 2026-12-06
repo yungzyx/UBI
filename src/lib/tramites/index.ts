@@ -47,7 +47,7 @@ export const TramiteSchema: z.ZodType<Tramite> = z.object({
   institucion: z.string().min(1),
   paraQue: z.string().min(1),
   requisitos: z.array(z.string()),
-  dondeSeHace: z.object({ canal: z.enum(["en_linea", "presencial"]), url: z.string().optional() }),
+  dondeSeHace: z.object({ canal: z.enum(["en_linea", "presencial", "consultar"]), url: z.string().optional() }),
   dependeDe: z.array(z.string()),
   activadoPor: z.object({
     condiciones: z.array(z.enum(CONDICIONES as [CondicionNegocio, ...CondicionNegocio[]])).optional(),
@@ -57,6 +57,12 @@ export const TramiteSchema: z.ZodType<Tramite> = z.object({
   plazo: ConFuenteSchema.optional(),
   costo: ConFuenteSchema.optional(),
   fuente: FuenteSchema,
+  ambito: z.enum(["nacional", "municipal"]).optional(),
+  general: z
+    .object({ institucion: z.string().min(1), paraQue: z.string().min(1).optional(), requisitos: z.array(z.string().min(1)) })
+    .optional(),
+  soloEnComuna: z.literal(true).optional(),
+  referencia: z.string().optional(),
 });
 
 export const TablaTramitesSchema = z.object({
@@ -79,6 +85,39 @@ export function cargarTablaTramites(): TablaTramites | undefined {
     cache = TablaTramitesSchema.parse(JSON.parse(readFileSync(join(process.cwd(), "data", "tramites.json"), "utf8")));
   }
   return cache;
+}
+
+/**
+ * Tabla de trámites para una comuna. La tabla está verificada para `tabla.comuna`; para otra comuna:
+ * - los trámites nacionales (SII, SEREMI de Salud RM) quedan iguales;
+ * - los municipales usan su versión `general` (institución de esa municipalidad, sin URL, plazo ni costo
+ *   de la comuna verificada) y llevan `referencia` para que la UI diga de dónde salen los requisitos;
+ * - los `soloEnComuna` y los municipales sin `general` no se ofrecen.
+ */
+export function tablaParaComuna(tabla: TablaTramites, comuna: string): TablaTramites {
+  const norm = (t: string) => t.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
+  if (norm(comuna) === norm(tabla.comuna)) return tabla;
+  const tramites = tabla.tramites.flatMap((t): Tramite[] => {
+    if (t.ambito === "nacional") return [t];
+    if (t.soloEnComuna || !t.general) return [];
+    const { plazo: _plazo, costo: _costo, general, ...resto } = t;
+    return [
+      {
+        ...resto,
+        institucion: `Municipalidad de ${comuna}, ${general.institucion}`,
+        paraQue: general.paraQue ?? t.paraQue,
+        requisitos: general.requisitos,
+        dondeSeHace: { canal: "consultar" },
+        referencia: tabla.comuna,
+      },
+    ];
+  });
+  const ids = new Set(tramites.map((t) => t.id));
+  return {
+    ...tabla,
+    comuna,
+    tramites: tramites.map((t) => ({ ...t, dependeDe: t.dependeDe.filter((d) => ids.has(d)) })),
+  };
 }
 
 export type Condiciones = Partial<Record<CondicionNegocio, EstadoCondicion>>;

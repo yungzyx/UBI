@@ -60,7 +60,12 @@ function Paso({ paso, n }: { paso: PasoTramite; n: number }) {
           {paso.aplica === "puede_aplicar" ? <span className={estilos.chipPuede}>Puede aplicar</span> : null}
         </p>
         <p className={estilos.institucion}>
-          {paso.institucion} · {paso.dondeSeHace.canal === "en_linea" ? "en línea" : "presencial"}
+          {paso.institucion} ·{" "}
+          {paso.dondeSeHace.canal === "en_linea"
+            ? "en línea"
+            : paso.dondeSeHace.canal === "presencial"
+              ? "presencial"
+              : "consulta dónde y cómo se pide"}
           {paso.dondeSeHace.url ? (
             <>
               {" · "}
@@ -72,6 +77,12 @@ function Paso({ paso, n }: { paso: PasoTramite; n: number }) {
         </p>
         <p className={estilos.texto}>{paso.explicacion ?? paso.paraQue}</p>
         <p className={estilos.porque}>{paso.porque}</p>
+        {paso.referencia ? (
+          <p className={estilos.referencia}>
+            Trámite municipal: requisitos de referencia según la guía de {paso.referencia}. Esta municipalidad puede
+            pedir otros y fija sus propios plazos y costos.
+          </p>
+        ) : null}
         <details className={estilos.detalles}>
           <summary>Requisitos y fuente</summary>
           {paso.requisitos.length > 0 ? (

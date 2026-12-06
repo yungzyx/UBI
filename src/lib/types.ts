@@ -215,12 +215,20 @@ export interface Tramite {                      // fila de data/tramites.json, v
   institucion: string;                          // "Municipalidad de Providencia", "SII", "SEREMI de Salud RM", "DOM"
   paraQue: string;
   requisitos: string[];
-  dondeSeHace: { canal: "en_linea" | "presencial"; url?: string };
+  dondeSeHace: { canal: "en_linea" | "presencial" | "consultar"; url?: string }; // consultar: canal no verificado en esa comuna
   dependeDe: string[];                          // ids de trámites que van antes
   activadoPor: { condiciones?: CondicionNegocio[]; girosNormativa?: string[]; siempre?: true };
   plazo?: { texto: string; fuente: Fuente };    // solo con fuente
   costo?: { texto: string; fuente: Fuente };    // solo con fuente
   fuente: Fuente;
+  /** nacional: igual en todas las comunas (SII, SEREMI RM); municipal: lo da cada municipalidad. */
+  ambito?: "nacional" | "municipal";
+  /** Municipal: versión para las comunas sin guía verificada (sin datos propios de la comuna de la tabla). */
+  general?: { institucion: string; paraQue?: string; requisitos: string[] };
+  /** Trámite propio de la comuna de la tabla: no se ofrece en otras. */
+  soloEnComuna?: true;
+  /** Si el paso viene de la versión general: la comuna cuya guía verificada sirvió de referencia. */
+  referencia?: string;
 }
 
 export interface PasoTramite extends Tramite {
