@@ -3,9 +3,9 @@
   flex-direction: column;
   gap: 0.55rem;
   padding: 1rem 1.1rem;
-  border-radius: var(--radio);
+  border-radius: var(--radio-isla);
   background: var(--panel);
-  box-shadow: var(--sombra);
+  box-shadow: var(--isla);
 }
 
 .etiqueta {
@@ -117,7 +117,7 @@
   gap: 0.5rem;
   padding: 0.65rem 1.1rem;
   border: none;
-  border-radius: 10px;
+  border-radius: 999px;
   background: var(--acento);
   color: #fff;
   font-weight: 700;

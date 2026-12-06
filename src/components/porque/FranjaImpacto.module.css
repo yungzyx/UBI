@@ -1,6 +1,6 @@
 .franja {
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
+  border-radius: var(--radio-isla);
+  box-shadow: var(--isla);
   background: var(--panel);
   padding: 0.6rem 0.7rem;
 }

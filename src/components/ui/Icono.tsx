@@ -11,6 +11,7 @@ const TRAZOS = {
   enContra: "M12 5v14M6 13l6 6 6-6",
   neutral: "M5 12h14",
   afuera: "M8 16L16 8M9.5 8H16v6.5",
+  flecha: "M5 12h14M13 6l6 6-6 6",
   repetir: "M19 12a7 7 0 11-2.05-4.95M19 4.5V8h-3.5",
   info: "M12 11v5.5M12 7.5v.01M12 21a9 9 0 100-18 9 9 0 000 18z",
 } as const;

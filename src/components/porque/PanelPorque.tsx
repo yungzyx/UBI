@@ -178,6 +178,9 @@ function DetalleRankeada({
 
       <button type="button" className={estilos.botonLocales} onClick={() => onVerLocales([zonaId])}>
         Ver locales disponibles
+        <span className={estilos.botonIcono} aria-hidden>
+          <Icono nombre="flecha" />
+        </span>
       </button>
 
       <PlanTramites perfil={resultado.perfil} zona={zonaId} alternativas={alternativasDe(resultado, infoZonas)} />

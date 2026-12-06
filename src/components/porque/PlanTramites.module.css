@@ -9,12 +9,19 @@
   min-height: 44px;
   padding: 0.7rem 1rem;
   border: 1.5px solid var(--acento);
-  border-radius: 10px;
+  border-radius: 999px;
   background: var(--panel);
   color: var(--acento);
+  transition:
+    transform 0.35s var(--curva),
+    background-color 0.2s var(--curva);
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
+}
+
+.botonPrincipal:active {
+  transform: scale(0.98);
 }
 
 .botonPrincipal:hover {
