@@ -1,0 +1,83 @@
+{
+  "fuentes": {
+    "oguc": {
+      "nombre": "OGUC (D.S. 47/1992 MINVU), artículo 2.1.33",
+      "detalle": "Clases de equipamiento. Texto vigente, última versión 02-10-2026 (Decreto 68)",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=8201",
+      "fecha": "2026-12-05"
+    },
+    "sii": {
+      "nombre": "SII, códigos de actividad económica (CIIU4.CL 2012)",
+      "detalle": "data/giros/sii-actividades.json",
+      "url": "https://www.sii.cl/ayudas/ayudas_por_servicios/1956-codigos-1959.html",
+      "fecha": "2026-12-05"
+    },
+    "osm": {
+      "nombre": "OpenStreetMap Wiki, Map Features",
+      "url": "https://wiki.openstreetmap.org/wiki/Map_features",
+      "fecha": "2026-12-05"
+    }
+  },
+  "clases": {
+    "cientifico": "Científico",
+    "comercio": "Comercio",
+    "culto_cultura": "Culto y Cultura",
+    "deporte": "Deporte",
+    "educacion": "Educación",
+    "esparcimiento": "Esparcimiento",
+    "salud": "Salud",
+    "seguridad": "Seguridad",
+    "servicios": "Servicios",
+    "social": "Social"
+  },
+  "notaClases": "Art. 2.1.33 OGUC: los servicios artesanales y profesionales se entienden siempre incluidos en cualquier uso de suelo destinado a equipamiento; los demás servicios también, salvo prohibición expresa del IPT.",
+  "giros": [
+    { "id": "restaurante", "nombre": "Restaurante", "sinonimos": ["restorán", "restoran", "picada", "comida"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "restaurantes", "sii": ["561000"], "osm": ["amenity=restaurant"] },
+    { "id": "comida_rapida", "nombre": "Comida rápida", "sinonimos": ["fast food", "sanguchería", "completos", "pizzería"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "fuentes de soda", "sii": ["561000"], "osm": ["amenity=fast_food"] },
+    { "id": "cafeteria", "nombre": "Cafetería", "sinonimos": ["café", "coffee shop", "cafe"], "clase": "comercio", "asimilacion": "interpretacion", "textoOguc": "restaurantes, fuentes de soda (la OGUC no nombra cafeterías)", "sii": ["561000"], "osm": ["amenity=cafe"] },
+    { "id": "heladeria", "nombre": "Heladería", "sinonimos": ["helados"], "clase": "comercio", "asimilacion": "interpretacion", "textoOguc": "fuentes de soda y similares", "sii": ["561000"], "osm": ["amenity=ice_cream"] },
+    { "id": "bar", "nombre": "Bar", "sinonimos": ["pub", "cervecería", "bar de vinos"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "bares", "sii": ["563009"], "osm": ["amenity=bar", "amenity=pub"] },
+    { "id": "discoteca", "nombre": "Discoteca", "sinonimos": ["disco", "club nocturno", "night club"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "discotecas", "sii": ["563001"], "osm": ["amenity=nightclub"] },
+    { "id": "panaderia", "nombre": "Panadería y pastelería", "sinonimos": ["panadería", "pastelería", "amasandería"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["472105"], "osm": ["shop=bakery", "shop=pastry"] },
+    { "id": "almacen", "nombre": "Almacén o minimarket", "sinonimos": ["almacén", "minimarket", "botillería de barrio", "negocio"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["472101"], "osm": ["shop=convenience"] },
+    { "id": "supermercado", "nombre": "Supermercado", "sinonimos": ["súper", "hipermercado"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "supermercados", "sii": ["471100"], "osm": ["shop=supermarket"] },
+    { "id": "botilleria", "nombre": "Botillería", "sinonimos": ["licorería", "venta de alcohol"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["472200"], "osm": ["shop=alcohol"] },
+    { "id": "carniceria", "nombre": "Carnicería", "sinonimos": ["carnes"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["472102"], "osm": ["shop=butcher"] },
+    { "id": "verduleria", "nombre": "Verdulería", "sinonimos": ["frutas y verduras"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["472103"], "osm": ["shop=greengrocer"] },
+    { "id": "farmacia", "nombre": "Farmacia", "sinonimos": ["droguería"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["477201"], "osm": ["amenity=pharmacy", "shop=chemist"] },
+    { "id": "ropa", "nombre": "Tienda de ropa", "sinonimos": ["vestuario", "boutique", "moda"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["477102"], "osm": ["shop=clothes"] },
+    { "id": "zapateria", "nombre": "Zapatería", "sinonimos": ["calzado"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["477101"], "osm": ["shop=shoes"] },
+    { "id": "ferreteria", "nombre": "Ferretería", "sinonimos": ["materiales de construcción"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales (ver también Circular DDU 485, que asimila ferretería a Comercio)", "sii": ["475201"], "osm": ["shop=hardware", "shop=doityourself"] },
+    { "id": "libreria", "nombre": "Librería", "sinonimos": ["libros", "papelería"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["476101", "476103"], "osm": ["shop=books", "shop=stationery"] },
+    { "id": "optica", "nombre": "Óptica", "sinonimos": ["lentes"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["477393"], "osm": ["shop=optician"] },
+    { "id": "mascotas", "nombre": "Tienda de mascotas", "sinonimos": ["pet shop", "alimento para mascotas"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["477391"], "osm": ["shop=pet"] },
+    { "id": "floreria", "nombre": "Florería", "sinonimos": ["flores", "vivero"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["477397"], "osm": ["shop=florist", "shop=garden_centre"] },
+    { "id": "cosmetica", "nombre": "Perfumería y cosmética", "sinonimos": ["cosméticos", "perfumería"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["477203"], "osm": ["shop=cosmetics", "shop=perfumery"] },
+    { "id": "tecnologia", "nombre": "Tienda de tecnología", "sinonimos": ["computación", "celulares", "electrónica"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["474100", "474200"], "osm": ["shop=computer", "shop=mobile_phone", "shop=electronics"] },
+    { "id": "bicicletas", "nombre": "Tienda de bicicletas", "sinonimos": ["bicicletería"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["476302"], "osm": ["shop=bicycle"] },
+    { "id": "joyeria", "nombre": "Joyería", "sinonimos": ["relojería", "bisutería"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["477394"], "osm": ["shop=jewelry", "shop=watches"] },
+    { "id": "muebles", "nombre": "Mueblería", "sinonimos": ["muebles", "decoración"], "clase": "comercio", "asimilacion": "explicita", "textoOguc": "locales comerciales", "sii": ["475901"], "osm": ["shop=furniture"] },
+    { "id": "taller_mecanico", "nombre": "Taller mecánico", "sinonimos": ["mecánico", "servicio automotor"], "clase": "comercio", "asimilacion": "interpretacion", "textoOguc": "estaciones o centros de servicio automotor; algunos PRC lo tratan como taller o actividad productiva, verificar en la ordenanza", "sii": ["452002"], "osm": ["shop=car_repair"] },
+    { "id": "lavado_autos", "nombre": "Lavado de autos", "sinonimos": ["car wash", "lavaautos"], "clase": "comercio", "asimilacion": "interpretacion", "textoOguc": "estaciones o centros de servicio automotor", "sii": ["452001"], "osm": ["amenity=car_wash"] },
+    { "id": "peluqueria", "nombre": "Peluquería y estética", "sinonimos": ["barbería", "salón de belleza", "manicure"], "clase": "servicios", "asimilacion": "interpretacion", "textoOguc": "servicios (la OGUC no nombra peluquerías)", "sii": ["960200"], "osm": ["shop=hairdresser", "shop=beauty"] },
+    { "id": "lavanderia", "nombre": "Lavandería", "sinonimos": ["tintorería", "lavaseco"], "clase": "servicios", "asimilacion": "interpretacion", "textoOguc": "servicios (la OGUC no nombra lavanderías)", "sii": ["960100"], "osm": ["shop=laundry", "shop=dry_cleaning"] },
+    { "id": "reparaciones", "nombre": "Servicio técnico y reparaciones", "sinonimos": ["reparación de celulares", "zapatero", "servicio técnico"], "clase": "servicios", "asimilacion": "explicita", "textoOguc": "servicios artesanales, tales como reparación de objetos diversos", "sii": ["951100", "951200", "952100", "952300", "952900"], "osm": ["craft=electronics_repair", "shop=shoe_repair"] },
+    { "id": "oficina", "nombre": "Oficina profesional", "sinonimos": ["consultora", "estudio de abogados", "contabilidad", "agencia", "coworking"], "clase": "servicios", "asimilacion": "explicita", "textoOguc": "oficinas", "sii": ["691001", "692000", "702000", "711001", "731001"], "osm": ["office=lawyer", "office=accountant", "office=company", "amenity=coworking_space"] },
+    { "id": "centro_medico", "nombre": "Centro médico o dental", "sinonimos": ["consulta médica", "dentista", "clínica dental", "kinesiología"], "clase": "servicios", "asimilacion": "explicita", "textoOguc": "centros médicos o dentales", "sii": ["862021", "862022", "862031", "862032", "869092"], "osm": ["amenity=doctors", "amenity=dentist", "healthcare=physiotherapist"] },
+    { "id": "veterinaria", "nombre": "Veterinaria", "sinonimos": ["clínica veterinaria"], "clase": "servicios", "asimilacion": "interpretacion", "textoOguc": "servicios (la OGUC no nombra veterinarias)", "sii": ["750001", "750002"], "osm": ["amenity=veterinary"] },
+    { "id": "banco", "nombre": "Banco o financiera", "sinonimos": ["sucursal bancaria", "caja de compensación"], "clase": "servicios", "asimilacion": "explicita", "textoOguc": "bancos, financieras", "sii": ["641910", "649201", "649203"], "osm": ["amenity=bank"] },
+    { "id": "notaria", "nombre": "Notaría", "sinonimos": [], "clase": "servicios", "asimilacion": "explicita", "textoOguc": "notarías", "sii": ["691002"], "osm": ["office=notary"] },
+    { "id": "corredora_propiedades", "nombre": "Corredora de propiedades", "sinonimos": ["inmobiliaria"], "clase": "servicios", "asimilacion": "explicita", "textoOguc": "oficinas", "sii": ["682000"], "osm": ["office=estate_agent"] },
+    { "id": "clinica", "nombre": "Clínica u hospital", "sinonimos": ["hospital", "policlínico", "consultorio"], "clase": "salud", "asimilacion": "explicita", "textoOguc": "hospitales, clínicas, policlínicos, consultorios", "sii": ["861020", "861010", "862010"], "osm": ["amenity=hospital", "amenity=clinic"] },
+    { "id": "gimnasio", "nombre": "Gimnasio", "sinonimos": ["gym", "crossfit", "estudio de yoga", "pilates"], "clase": "deporte", "asimilacion": "explicita", "textoOguc": "gimnasios", "sii": ["931109"], "osm": ["leisure=fitness_centre"] },
+    { "id": "spa", "nombre": "Spa, sauna o masajes", "sinonimos": ["sauna", "baño turco", "masajes"], "clase": "deporte", "asimilacion": "explicita", "textoOguc": "saunas, baños turcos", "sii": ["960902"], "osm": ["leisure=sauna", "shop=massage"] },
+    { "id": "jardin_infantil", "nombre": "Jardín infantil o sala cuna", "sinonimos": ["sala cuna", "preescolar", "kínder"], "clase": "educacion", "asimilacion": "explicita", "textoOguc": "prebásica", "sii": ["850021"], "osm": ["amenity=kindergarten"] },
+    { "id": "colegio", "nombre": "Colegio", "sinonimos": ["escuela", "liceo"], "clase": "educacion", "asimilacion": "explicita", "textoOguc": "básica, media", "sii": ["850022"], "osm": ["amenity=school"] },
+    { "id": "academia", "nombre": "Academia o centro de capacitación", "sinonimos": ["preuniversitario", "instituto de idiomas", "escuela de música"], "clase": "educacion", "asimilacion": "explicita", "textoOguc": "centros de capacitación", "sii": ["854901", "854909", "854200"], "osm": ["amenity=language_school", "amenity=music_school", "amenity=training"] },
+    { "id": "cine_teatro", "nombre": "Cine o teatro", "sinonimos": ["sala de espectáculos", "auditorio"], "clase": "culto_cultura", "asimilacion": "explicita", "textoOguc": "cines, teatros, salas de concierto o espectáculos", "sii": ["591400", "900001"], "osm": ["amenity=cinema", "amenity=theatre"] },
+    { "id": "galeria_arte", "nombre": "Galería de arte o centro cultural", "sinonimos": ["centro cultural", "museo"], "clase": "culto_cultura", "asimilacion": "explicita", "textoOguc": "centros culturales, museos, galerías de arte", "sii": ["910200", "949903"], "osm": ["shop=art", "amenity=arts_centre", "tourism=museum"] },
+    { "id": "iglesia", "nombre": "Templo o iglesia", "sinonimos": ["iglesia", "templo", "sinagoga", "mezquita"], "clase": "culto_cultura", "asimilacion": "explicita", "textoOguc": "templos, sinagogas, mezquitas", "sii": ["949100"], "osm": ["amenity=place_of_worship"] },
+    { "id": "juegos", "nombre": "Sala de juegos", "sinonimos": ["arcade", "juegos electrónicos", "pool", "bowling"], "clase": "esparcimiento", "asimilacion": "explicita", "textoOguc": "juegos electrónicos o mecánicos", "sii": ["932901", "931102"], "osm": ["leisure=amusement_arcade", "leisure=bowling_alley"] },
+    { "id": "sede_social", "nombre": "Sede social o club", "sinonimos": ["junta de vecinos", "club social"], "clase": "social", "asimilacion": "explicita", "textoOguc": "sedes de juntas de vecinos, clubes sociales", "sii": ["949902"], "osm": ["amenity=community_centre", "club=social"] }
+  ]
+}

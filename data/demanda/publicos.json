@@ -1,0 +1,56 @@
+{
+  "nota": "Cada público objetivo del Intérprete se mide con variables de la base manzana-entidad del Censo 2024 (INE). El Censo cuenta dónde VIVE la gente: los públicos que se mueven de día (oficinistas, turistas) no se pueden medir con él y quedan sin dato hasta tener otra fuente. Los nombres de variable son los del INE.",
+  "publicoPorDefecto": "residentes",
+  "publicos": {
+    "residentes": {
+      "nombre": "Residentes",
+      "unidad": "personas",
+      "variables": [
+        "n_per"
+      ],
+      "descripcion": "Personas censadas que viven en la zona."
+    },
+    "familias_jovenes": {
+      "nombre": "Familias con hijos",
+      "unidad": "hogares",
+      "variables": [
+        "n_hog_menores"
+      ],
+      "descripcion": "Hogares con presencia de menores de edad (variable n_hog_menores del INE)."
+    },
+    "ninos": {
+      "nombre": "Niños y niñas de 0 a 13 años",
+      "unidad": "personas",
+      "variables": [
+        "n_edad_0_5",
+        "n_edad_6_13"
+      ],
+      "descripcion": "Personas de 0 a 13 años que viven en la zona."
+    },
+    "estudiantes": {
+      "nombre": "Estudiantes de educación superior",
+      "unidad": "personas",
+      "variables": [
+        "n_asistencia_superior"
+      ],
+      "descripcion": "Personas que asisten a educación superior y viven en la zona (variable n_asistencia_superior del INE).",
+      "limitacion": "El Censo solo cuenta a quienes viven en la zona, no a quienes llegan a estudiar a ella."
+    },
+    "adultos_mayores": {
+      "nombre": "Personas de 60 años o más",
+      "unidad": "personas",
+      "variables": [
+        "n_edad_60_mas"
+      ],
+      "descripcion": "Personas de 60 años o más que viven en la zona."
+    },
+    "trabajadores_oficina": {
+      "nombre": "Trabajadores de oficina",
+      "sinDato": "El Censo 2024 cuenta a las personas donde viven, no donde trabajan. Medir la población que trabaja en la zona de día requiere otra fuente (por ejemplo, viajes de la Encuesta Origen-Destino)."
+    },
+    "turistas": {
+      "nombre": "Turistas y visitantes",
+      "sinDato": "El Censo 2024 no mide población flotante ni visitantes."
+    }
+  }
+}

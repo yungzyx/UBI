@@ -1,0 +1,29 @@
+{
+  "nota": "Efecto de tener locales del mismo giro cerca. «penaliza»: el cliente compra lo que tiene más a mano (bienes de conveniencia), así que cada competidor le quita clientes. «favorece»: el cliente compara antes de elegir (bienes de comparación) o va a un polo gastronómico o nocturno, así que el grupo atrae más gente de la que reparte. La clasificación de cada giro es interpretación de UBI a partir de las fuentes; un giro que no aparece aquí usa el efecto por defecto.",
+  "fuentes": [
+    {
+      "nombre": "Hidalgo, Castañer y Sevtsuk (2020), The amenity mix of urban neighborhoods, Habitat International 106",
+      "detalle": "Agrupación competitiva: se observa en bienes de comparación (restaurantes, ropa, zapatos); los bienes de conveniencia (almacenes, botillerías) no tienden a agruparse.",
+      "url": "https://doi.org/10.1016/j.habitatint.2020.102205",
+      "fecha": "2020-08-18"
+    },
+    {
+      "nombre": "Kickert y vom Hofe (2017), On both sides of the Atlantic, downtown shops need to stick together to survive, LSE USAPP",
+      "detalle": "En Detroit y La Haya (1911-2011), los locales agrupados cierran menos; resultados preliminares (no significativos por tamaño de muestra) indican que el efecto es más fuerte en bienes de comparación (moda, arte) que en bienes diarios.",
+      "url": "https://researchonline.lse.ac.uk/id/eprint/84724/1/usappblog-2017-09-27-on-both-sides-of-the-atlantic-downtown-shops.pdf",
+      "fecha": "2017-09-27"
+    }
+  ],
+  "efectoPorDefecto": "penaliza",
+  "giros": {
+    "restaurante": { "efecto": "favorece", "razon": "Polo gastronómico: el cliente compara cartas y precios antes de elegir." },
+    "bar": { "efecto": "favorece", "razon": "Polo de vida nocturna: el público va al barrio, no a un local." },
+    "discoteca": { "efecto": "favorece", "razon": "Polo de vida nocturna: el público va al barrio, no a un local." },
+    "ropa": { "efecto": "favorece", "razon": "Bien de comparación: el cliente recorre varias tiendas antes de comprar." },
+    "zapateria": { "efecto": "favorece", "razon": "Bien de comparación: el cliente recorre varias tiendas antes de comprar." },
+    "joyeria": { "efecto": "favorece", "razon": "Bien de comparación de compra poco frecuente." },
+    "muebles": { "efecto": "favorece", "razon": "Bien de comparación de compra poco frecuente." },
+    "tecnologia": { "efecto": "favorece", "razon": "Bien de comparación: precios y modelos se comparan entre tiendas." },
+    "galeria_arte": { "efecto": "favorece", "razon": "Bien de comparación: el arte se recorre en circuito de galerías." }
+  }
+}

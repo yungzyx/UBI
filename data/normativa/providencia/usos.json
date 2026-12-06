@@ -1,0 +1,167 @@
+{
+  "fuente": {
+    "nombre": "PRC de Providencia 2007, Ordenanza Local",
+    "detalle": "Título 6, Capítulo 6.2, cuadros 32 a 38. Texto según la Ordenanza Local Refundida (Asesoría Urbana, mayo 2025, documento de trabajo no oficial), que incluye las modificaciones 1 a 8; versión oficial en Ley Chile, Decreto 131 Exento de 2007.",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=257749",
+    "fecha": "2025-05-29"
+  },
+  "fuenteRefundido": "https://www.providencia.cl/provi/site/docs/20260105/20260105103237/ordenanza_refundida.pdf",
+  "notas": [
+    "Las actividades en cursiva de cada cuadro están asociadas a patentes de alcohol (Ley 19.925).",
+    "Los monumentos e inmuebles de conservación histórica pueden admitir usos adicionales (art. 6.1.09) y los predios especiales en zona UR, otros (art. 6.1.08). No están en esta tabla.",
+    "Las zonas de uso de suelo patrimonial (ZUSP, arts. 6.2.21 a 6.2.24) no están en la capa del MINVU ni en esta tabla.",
+    "La confirmación final de un uso corresponde a la Dirección de Obras Municipales (DOM)."
+  ],
+  "actividades": {
+    "compraventa": { "uso": "Comercio", "texto": "compraventa de mercaderías y elementos diversos tales como bazar, paquetería, librería, boutique, ferreterías, almacén, frutas y verduras, farmacias, tiendas de vestuario y calzado, tiendas especializadas" },
+    "cafeteria": { "uso": "Comercio", "texto": "salones de té y cafeterías" },
+    "fuente_soda": { "uso": "Comercio", "texto": "fuentes de soda" },
+    "restaurante": { "uso": "Comercio", "texto": "restaurantes diurnos y nocturnos" },
+    "bar": { "uso": "Comercio", "texto": "cantinas, bares, pubs y tabernas" },
+    "discoteca": { "uso": "Comercio", "texto": "salones de baile o discotecas" },
+    "automotor": { "uso": "Comercio", "texto": "estaciones o centros de servicio automotor, centros de lavado de automóviles" },
+    "botilleria": { "uso": "Comercio", "texto": "depósito de bebidas alcohólicas (botillerías)" },
+    "minimarket": { "uso": "Comercio", "texto": "minimarket o minimercado" },
+    "supermercado": { "uso": "Comercio", "texto": "supermercados" },
+    "servicios_personales": { "uso": "Servicios", "texto": "centros de pago, salones de belleza, lavasecos, tintorerías, servicios artesanales" },
+    "oficinas": { "uso": "Servicios", "texto": "oficinas, agencias" },
+    "notarias": { "uso": "Servicios", "texto": "notarías, correos" },
+    "bancos": { "uso": "Servicios", "texto": "instituciones de salud previsional, instituciones financieras, cajas de compensación, administradoras de fondos de pensiones, compañías de seguros, bancos" },
+    "centros_medicos": { "uso": "Servicios", "texto": "centros médicos, dentales, de estética, laboratorios médicos, locales de tatuajes" },
+    "veterinaria": { "uso": "Salud", "texto": "consultas o clínicas veterinarias" },
+    "hospitales": { "uso": "Salud", "texto": "hospitales, clínicas" },
+    "gimnasio": { "uso": "Deporte", "texto": "gimnasios" },
+    "spa": { "uso": "Deporte", "texto": "saunas, piscinas, SPA" },
+    "jardin": { "uso": "Educación", "texto": "salas cuna, jardines infantiles" },
+    "colegio": { "uso": "Educación", "texto": "establecimientos de educación básica, media, diferenciales o especiales" },
+    "academias": { "uso": "Educación", "texto": "institutos de idiomas, centros de formación o capacitación, academias e institutos profesionales en carreras u oficios artísticos, preuniversitarios, educación de adultos" },
+    "cultos": { "uso": "Culto y Cultura", "texto": "capillas, oratorios, iglesias, sinagogas, mezquitas, templos, parroquias" },
+    "cultura": { "uso": "Culto y Cultura", "texto": "bibliotecas, galerías de arte, museos" },
+    "cines": { "uso": "Culto y Cultura", "texto": "cines y teatros" },
+    "juegos": { "uso": "Esparcimiento", "texto": "juegos electrónicos, juegos mecánicos" },
+    "sede_social": { "uso": "Social", "texto": "sedes de juntas de vecinos, centros de madres, centros del adulto mayor, centros de la juventud, centros integrales de desarrollo social" },
+    "panaderia": { "uso": "Actividades productivas", "texto": "talleres artesanales de producción, panaderías, pastelerías" },
+    "taller_mecanico": { "uso": "Actividades productivas", "texto": "talleres mecánicos de mantención o reparación" }
+  },
+  "giros": {
+    "restaurante": { "actividad": "restaurante", "asimilacion": "literal" },
+    "comida_rapida": { "actividad": "fuente_soda", "asimilacion": "interpretacion", "nota": "La ordenanza no nombra la comida rápida; se asimila a «fuentes de soda»." },
+    "cafeteria": { "actividad": "cafeteria", "asimilacion": "literal" },
+    "heladeria": { "actividad": "fuente_soda", "asimilacion": "interpretacion", "nota": "La ordenanza no nombra heladerías; se asimila a «fuentes de soda»." },
+    "bar": { "actividad": "bar", "asimilacion": "literal" },
+    "discoteca": { "actividad": "discoteca", "asimilacion": "literal" },
+    "panaderia": { "actividad": "panaderia", "asimilacion": "literal", "nota": "En Providencia las panaderías y pastelerías son actividades productivas, no comercio." },
+    "almacen": { "actividad": "compraventa", "asimilacion": "literal", "nota": "«almacén» está en la lista de compraventa; un minimarket se rige además por «minimarket o minimercado»." },
+    "supermercado": { "actividad": "supermercado", "asimilacion": "literal" },
+    "botilleria": { "actividad": "botilleria", "asimilacion": "literal" },
+    "carniceria": { "actividad": "compraventa", "asimilacion": "interpretacion", "nota": "Se asimila a «tiendas especializadas»." },
+    "verduleria": { "actividad": "compraventa", "asimilacion": "literal" },
+    "farmacia": { "actividad": "compraventa", "asimilacion": "literal" },
+    "ropa": { "actividad": "compraventa", "asimilacion": "literal" },
+    "zapateria": { "actividad": "compraventa", "asimilacion": "literal" },
+    "ferreteria": { "actividad": "compraventa", "asimilacion": "literal" },
+    "libreria": { "actividad": "compraventa", "asimilacion": "literal" },
+    "optica": { "actividad": "compraventa", "asimilacion": "interpretacion", "nota": "Se asimila a «tiendas especializadas»." },
+    "mascotas": { "actividad": "compraventa", "asimilacion": "interpretacion", "nota": "Se asimila a «tiendas especializadas»." },
+    "floreria": { "actividad": "compraventa", "asimilacion": "interpretacion", "nota": "Se asimila a «tiendas especializadas»." },
+    "cosmetica": { "actividad": "compraventa", "asimilacion": "interpretacion", "nota": "Se asimila a «tiendas especializadas»." },
+    "tecnologia": { "actividad": "compraventa", "asimilacion": "interpretacion", "nota": "Se asimila a «tiendas especializadas»." },
+    "bicicletas": { "actividad": "compraventa", "asimilacion": "interpretacion", "nota": "Se asimila a «tiendas especializadas»." },
+    "joyeria": { "actividad": "compraventa", "asimilacion": "interpretacion", "nota": "Se asimila a «tiendas especializadas»." },
+    "muebles": { "actividad": "compraventa", "asimilacion": "interpretacion", "nota": "Se asimila a «tiendas especializadas»." },
+    "taller_mecanico": { "actividad": "taller_mecanico", "asimilacion": "literal", "nota": "En Providencia los talleres mecánicos son actividades productivas." },
+    "lavado_autos": { "actividad": "automotor", "asimilacion": "literal" },
+    "peluqueria": { "actividad": "servicios_personales", "asimilacion": "literal", "nota": "«salones de belleza»." },
+    "lavanderia": { "actividad": "servicios_personales", "asimilacion": "literal", "nota": "«lavasecos, tintorerías»." },
+    "reparaciones": { "actividad": "servicios_personales", "asimilacion": "literal", "nota": "«servicios artesanales»." },
+    "oficina": { "actividad": "oficinas", "asimilacion": "literal" },
+    "centro_medico": { "actividad": "centros_medicos", "asimilacion": "literal" },
+    "veterinaria": { "actividad": "veterinaria", "asimilacion": "literal" },
+    "banco": { "actividad": "bancos", "asimilacion": "literal" },
+    "notaria": { "actividad": "notarias", "asimilacion": "literal" },
+    "corredora_propiedades": { "actividad": "oficinas", "asimilacion": "interpretacion", "nota": "Se asimila a «oficinas, agencias»." },
+    "clinica": { "actividad": "hospitales", "asimilacion": "literal" },
+    "gimnasio": { "actividad": "gimnasio", "asimilacion": "literal", "nota": "Las salas de pilates y yoga son Servicios en esta ordenanza y tienen otra regla." },
+    "spa": { "actividad": "spa", "asimilacion": "literal" },
+    "jardin_infantil": { "actividad": "jardin", "asimilacion": "literal" },
+    "colegio": { "actividad": "colegio", "asimilacion": "literal" },
+    "academia": { "actividad": "academias", "asimilacion": "literal" },
+    "cine_teatro": { "actividad": "cines", "asimilacion": "literal" },
+    "galeria_arte": { "actividad": "cultura", "asimilacion": "literal" },
+    "iglesia": { "actividad": "cultos", "asimilacion": "literal" },
+    "juegos": { "actividad": "juegos", "asimilacion": "literal" },
+    "sede_social": { "actividad": "sede_social", "asimilacion": "literal" }
+  },
+  "zonas": {
+    "UR": {
+      "nombre": "Zona de uso residencial",
+      "articulo": "6.2.12", "cuadro": "32",
+      "permitidas": ["jardin", "sede_social"],
+      "condicionadas": {
+        "cafeteria": "Solo salones de té y cafeterías sin patente de alcohol."
+      },
+      "prohibidas": ["compraventa", "fuente_soda", "restaurante", "bar", "discoteca", "automotor", "botilleria", "minimarket", "supermercado", "servicios_personales", "oficinas", "notarias", "bancos", "centros_medicos", "veterinaria", "hospitales", "gimnasio", "spa", "colegio", "academias", "cultos", "cultura", "cines", "juegos", "panaderia", "taller_mecanico"]
+    },
+    "UpR y Er": {
+      "nombre": "Zona de uso preferentemente residencial y de equipamiento restringido",
+      "articulo": "6.2.14", "cuadro": "34",
+      "permitidas": ["compraventa", "fuente_soda", "servicios_personales", "oficinas", "notarias", "bancos", "centros_medicos", "jardin", "colegio", "cultos", "cultura", "cines", "sede_social", "panaderia"],
+      "condicionadas": {
+        "cafeteria": "Sin patente de alcohol; con patente de alcohol solo como complemento de hoteles.",
+        "minimarket": "Solo sin patente de alcohol.",
+        "restaurante": "Solo como complemento de hoteles.",
+        "academias": "Solo academias e institutos profesionales en carreras u oficios artísticos; institutos de idiomas, centros de capacitación y preuniversitarios están prohibidos."
+      },
+      "prohibidas": ["bar", "discoteca", "automotor", "botilleria", "supermercado", "veterinaria", "hospitales", "gimnasio", "spa", "juegos", "taller_mecanico"]
+    },
+    "UpR y E": {
+      "nombre": "Zona de uso preferentemente residencial y de equipamiento",
+      "articulo": "6.2.15", "cuadro": "35",
+      "permitidas": ["compraventa", "cafeteria", "fuente_soda", "restaurante", "minimarket", "servicios_personales", "oficinas", "notarias", "bancos", "centros_medicos", "veterinaria", "hospitales", "gimnasio", "spa", "jardin", "colegio", "academias", "cultos", "cultura", "cines", "juegos", "sede_social", "panaderia"],
+      "condicionadas": {},
+      "prohibidas": ["bar", "discoteca", "automotor", "botilleria", "supermercado", "taller_mecanico"]
+    },
+    "UpR y E-CC": {
+      "nombre": "Subzona de uso preferentemente residencial y de equipamiento culto y cultura",
+      "articulo": "6.2.15", "cuadro": "35 bis",
+      "permitidas": ["jardin", "cultos", "cultura", "cines", "sede_social"],
+      "condicionadas": {
+        "cafeteria": "Solo salones de té y cafeterías sin patente de alcohol."
+      },
+      "prohibidas": ["compraventa", "fuente_soda", "restaurante", "bar", "discoteca", "automotor", "botilleria", "minimarket", "supermercado", "servicios_personales", "oficinas", "notarias", "bancos", "centros_medicos", "veterinaria", "hospitales", "gimnasio", "spa", "colegio", "academias", "juegos", "panaderia", "taller_mecanico"]
+    },
+    "UpR y ECr": {
+      "nombre": "Zona de uso preferentemente residencial y de equipamiento comercial restringido",
+      "articulo": "6.2.16", "cuadro": "36",
+      "permitidas": ["compraventa", "cafeteria", "fuente_soda", "restaurante", "bar", "botilleria", "minimarket", "supermercado", "servicios_personales", "oficinas", "notarias", "bancos", "centros_medicos", "veterinaria", "gimnasio", "spa", "jardin", "colegio", "academias", "cultos", "cultura", "cines", "juegos", "sede_social", "panaderia"],
+      "condicionadas": {},
+      "prohibidas": ["discoteca", "automotor", "hospitales", "taller_mecanico"]
+    },
+    "UpEC": {
+      "nombre": "Zona de uso preferentemente de equipamiento comercial",
+      "articulo": "6.2.17", "cuadro": "37",
+      "permitidas": ["compraventa", "cafeteria", "fuente_soda", "restaurante", "bar", "botilleria", "minimarket", "servicios_personales", "oficinas", "notarias", "centros_medicos", "veterinaria", "gimnasio", "spa", "jardin", "colegio", "cultos", "cultura", "cines", "juegos", "sede_social", "panaderia"],
+      "condicionadas": {
+        "bancos": "Bancos solo acompañados de otros servicios o comercios abiertos a público."
+      },
+      "prohibidas": ["discoteca", "automotor", "supermercado", "hospitales", "academias", "taller_mecanico"]
+    },
+    "UpAp e Ir": {
+      "nombre": "Zona de uso preferentemente de actividades productivas e industria restringida",
+      "articulo": "6.2.18", "cuadro": "38",
+      "permitidas": ["compraventa", "cafeteria", "fuente_soda", "restaurante", "bar", "botilleria", "minimarket", "supermercado", "servicios_personales", "oficinas", "notarias", "bancos", "centros_medicos", "gimnasio", "spa", "jardin", "colegio", "cultos", "cultura", "cines", "juegos", "sede_social", "panaderia"],
+      "condicionadas": {
+        "taller_mecanico": "Solo como complemento a compra, venta o arriendo de vehículos y ubicados en subterráneos."
+      },
+      "prohibidas": ["discoteca", "automotor", "veterinaria", "hospitales", "academias"]
+    }
+  },
+  "zonasSinTabla": {
+    "ZE": "Zona Especial Ex-CCU: usos generales del art. 6.2.20, sin cuadro de actividades específicas.",
+    "ZEMoI": "Zona de Equipamiento Metropolitano o Intercomunal: se rige también por el PRMS.",
+    "ZIM": "Zona de Interés Metropolitano: se rige también por el PRMS.",
+    "AVC": "Área Verde Complementaria: art. 6.2.19 y art. 2.1.31 OGUC.",
+    "Espacio Público": "Art. 2.1.30 OGUC.",
+    "parques_y_plazas": "Parques y plazas (PqC, PqI, PqI(p), PqM, Pqac, PzC, PzV, Pzt): área verde o espacio público, no admiten locales comerciales."
+  }
+}
