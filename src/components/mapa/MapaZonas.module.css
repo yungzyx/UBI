@@ -477,3 +477,30 @@
     box-shadow: inset 0 1px 0 var(--linea);
   }
 }
+
+/* Top 3 como medallas: oro, plata y bronce (el color viene en --medalla). */
+.medalla {
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.75), transparent 46%), var(--medalla, #0f172a);
+  color: #1f2937;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 0 0 2px var(--medalla, #0f172a),
+    0 3px 10px rgba(15, 23, 42, 0.4);
+}
+
+.medalla.marcaActiva {
+  border-color: #fff;
+  box-shadow:
+    0 0 0 3px #0f172a,
+    0 4px 14px rgba(15, 23, 42, 0.45);
+}
+
+/* Nombre de una comuna del top 3 con resultado a la vista. */
+.etiquetaActiva {
+  padding: 0.3rem 0.75rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.45);
+  color: #1e3a8a;
+  font-size: 0.875rem;
+  font-weight: 800;
+}

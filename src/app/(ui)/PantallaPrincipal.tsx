@@ -4,7 +4,6 @@ import { AnimatePresence, MotionConfig } from "motion/react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EntradaChat, type SlotMicrofono } from "@/components/chat/EntradaChat";
-import { usePinturaFactores } from "@/components/mapa/usePinturaFactores";
 import { PerfilInterpretado } from "@/components/perfil/PerfilInterpretado";
 import type { InfoZona } from "@/components/porque/modelo";
 import { PanelPorque } from "@/components/porque/PanelPorque";
@@ -117,9 +116,8 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
     onDeliberacion: alDeliberacion,
   });
 
-  // El mapa se pinta departamento por departamento. La UI solo muestra zonas elegibles por el Plan
-  // Regulador: no hay secuencia de veto ni zonas descartadas a la vista.
-  const pintura = usePinturaFactores(resultado);
+  // Con resultado, el mapa muestra solo el top 3 elegible por el Plan Regulador, como medallas, y
+  // remarca sus comunas: sin mapa de calor, sin pintura por departamento ni zonas descartadas.
 
   const infoZonas = useMemo(() => {
     const info: Record<string, InfoZona> = {};
@@ -211,8 +209,6 @@ export function PantallaPrincipal({ contornos, slotMicrofono = microfonoPorDefec
             seleccion={seleccion}
             onSeleccionar={setSeleccion}
             cargando={cargando && !vivo.etapa}
-            pintura={pintura.paso}
-            onSaltarPintura={pintura.saltar}
             revelado={cargando ? vivo.parcial : null}
             enVivo={cargando && vivo.etapa !== null}
           />

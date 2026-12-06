@@ -24,7 +24,8 @@ interface Props {
 const FUENTE = "revelado";
 const CAPAS = ["revelado-relleno", "revelado-borde", "revelado-3d"] as const;
 const COLOR: Record<Tipo, string> = { candidata: "#38bdf8", descartada: "#ef4444", top: "#f97316" };
-const COLOR_PUESTO = ["#f97316", "#fb923c", "#fdba74"];
+/** Oro, plata y bronce, como las medallas del mapa (COLOR_MEDALLA en MapaZonas). */
+const COLOR_PUESTO = ["#d4a017", "#9ca3af", "#b06a3b"];
 
 const DUR_ONDAS = 1700;
 const DUR_VETO = 800;
@@ -131,7 +132,18 @@ function iniciarRevelado(mapa: MapaMapLibre, parcial: ResultadoParcial, { reduci
     id: "revelado-relleno",
     type: "fill",
     source: FUENTE,
-    paint: { "fill-color": ["match", ["get", "tipo"], "top", COLOR.top, "descartada", COLOR.descartada, COLOR.candidata], "fill-opacity": 0 },
+    paint: {
+      "fill-color": [
+        "match",
+        ["get", "tipo"],
+        "top",
+        ["match", ["get", "puesto"], 1, COLOR_PUESTO[0], 2, COLOR_PUESTO[1], COLOR_PUESTO[2]],
+        "descartada",
+        COLOR.descartada,
+        COLOR.candidata,
+      ],
+      "fill-opacity": 0,
+    },
   });
   mapa.addLayer({
     id: "revelado-borde",

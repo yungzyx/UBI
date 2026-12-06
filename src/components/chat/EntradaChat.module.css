@@ -51,10 +51,11 @@
   color: var(--tinta);
 }
 
-.avisoSugerencias {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
+.avisoAyuda {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--tinta-suave, #64748b);
 }
 
 @keyframes avisoEntra {

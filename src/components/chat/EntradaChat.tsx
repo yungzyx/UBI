@@ -1,6 +1,6 @@
 "use client";
 
-import type { KeyboardEvent, ReactNode } from "react";
+import { useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { CASOS_DEMO_TEXTOS } from "@/lib/agentes/casos-demo";
 import type { AvisoChat } from "@/components/vivo/useAnalisisEnVivo";
 import estilos from "./EntradaChat.module.css";
@@ -48,6 +48,11 @@ export function EntradaChat({
   aviso,
 }: EntradaChatProps) {
   const pregunta = aviso?.tipo === "pregunta";
+  const campoRef = useRef<HTMLTextAreaElement>(null);
+  // UBI pidió más contexto: el cursor queda en el campo para responder en el mismo chat.
+  useEffect(() => {
+    if (pregunta && !cargando) campoRef.current?.focus();
+  }, [pregunta, cargando, aviso]);
   const vacio = texto.trim().length === 0;
   const microfono =
     typeof slotMicrofono === "function"
@@ -77,18 +82,12 @@ export function EntradaChat({
         <div className={estilos.aviso} data-tipo={aviso.tipo} role="status">
           {aviso.citado ? <p className={estilos.avisoCitado}>«{aviso.citado}»</p> : null}
           <p className={estilos.avisoMensaje}>{aviso.mensaje}</p>
-          {aviso.sugerencias.length > 0 ? (
-            <div className={estilos.avisoSugerencias} role="group" aria-label="Respuestas rápidas">
-              {aviso.sugerencias.map((sugerencia) => (
-                <button key={sugerencia} type="button" className={estilos.ejemplo} onClick={() => onEnviar(sugerencia)}>
-                  {sugerencia}
-                </button>
-              ))}
-            </div>
-          ) : null}
+          {/* Sin respuestas predeterminadas: UBI pide más contexto y espera la respuesta escrita aquí mismo. */}
+          {pregunta ? <p className={estilos.avisoAyuda}>Respóndele con tus palabras aquí abajo; UBI lo suma a lo que ya contaste.</p> : null}
         </div>
       ) : null}
       <textarea
+        ref={campoRef}
         id="texto-negocio"
         className={estilos.textarea}
         value={texto}
@@ -96,7 +95,7 @@ export function EntradaChat({
         onKeyDown={alPresionarTecla}
         placeholder={
           pregunta
-            ? "Ej.: una peluquería de barrio"
+            ? "Escribe tu respuesta…"
             : "Ej.: Quiero abrir un local para familias jóvenes, con un arriendo de hasta 1,5 millones y al menos 50 m²."
         }
         rows={4}
@@ -115,11 +114,14 @@ export function EntradaChat({
               <span className={estilos.spinner} aria-hidden />
               Analizando…
             </>
+          ) : pregunta ? (
+            "Responder"
           ) : (
             "Analizar zonas"
           )}
         </button>
       </div>
+      {pregunta ? null : (
       <div className={estilos.ejemplos} role="group" aria-label="Ejemplos para probar">
         {EJEMPLOS.map((caso) => (
           <button
@@ -135,6 +137,7 @@ export function EntradaChat({
           </button>
         ))}
       </div>
+      )}
       {cargando ? (
         <p className="solo-lectores" role="status">
           Analizando zonas con el Plan Regulador y tus factores…
