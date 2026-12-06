@@ -34,10 +34,22 @@ const zonaRankeada = z.strictObject({
   resultados: z.array(resultadoEvaluador),
 });
 const zonaDescartada = z.strictObject({ zona: z.string(), normativa: resultadoNormativa, puntajeSinFiltro: puntaje });
+const posicion = z.array(z.number()).min(2);
+const zona = z.strictObject({
+  id: z.string(),
+  nombre: z.string().optional(),
+  geometria: z.union([
+    z.strictObject({ type: z.literal("Polygon"), coordinates: z.array(z.array(posicion)).min(1) }),
+    z.strictObject({ type: z.literal("MultiPolygon"), coordinates: z.array(z.array(z.array(posicion))).min(1) }),
+  ]),
+  centroide: z.tuple([z.number(), z.number()]),
+  zonaPRC: z.string().optional(),
+});
 const cita = z.strictObject({ zona: z.string(), texto: z.string().min(1), citas: z.array(fuente).min(1) });
 
 export const ResultadoAnalisisSchema = z.strictObject({
   perfil: PerfilSchema,
+  zonas: z.array(zona).min(1),
   top: z.array(zonaRankeada).max(3),
   todas: z.array(zonaRankeada),
   descartadas: z.array(zonaDescartada),

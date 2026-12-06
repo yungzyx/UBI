@@ -27,5 +27,5 @@ export async function analizar(texto: string, deps: DependenciasAnalisis): Promi
   const zonas = await deps.obtenerZonas();
   const { top, todas, descartadas } = deps.analizarZonas(perfil, zonas);
   const { explicacion, ...explicador } = await explicar({ perfil, top, descartadas, zonas }, { llm: deps.llm });
-  return { resultado: { perfil, top, todas, descartadas, explicacion }, interprete, explicador };
+  return { resultado: { perfil, zonas, top, todas, descartadas, explicacion }, interprete, explicador };
 }

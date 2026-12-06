@@ -3,6 +3,7 @@ import { POST } from "@/app/api/analizar/route";
 import type { DependenciasAnalisis } from "@/lib/agentes/analizar";
 import { CASOS_DEMO_TEXTOS } from "@/lib/agentes/casos-demo";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
+import { zonasMock } from "@/lib/mock";
 import { atenderAnalizar } from "@/lib/agentes/endpoint";
 import { ErrorLLM, type PeticionLLM } from "@/lib/agentes/llm";
 import { buscarCaso, CASOS_DEMO } from "@/lib/agentes/plan-b";
@@ -73,6 +74,23 @@ describe("atenderAnalizar", () => {
     expect(r.top.every((z) => z.normativa.permitido === true)).toBe(true);
     expect(r.todas.some((z) => z.normativa.permitido === "ambiguo")).toBe(true);
     expect(r.explicacion.porZona.map((p) => p.zona)).toEqual(r.top.map((z) => z.zona));
+  });
+
+  it.each([
+    ["con LLM", () => llmFalso(respuestaFalsa)],
+    ["en el fallback", () => null],
+  ])("%s devuelve en zonas todas las zonas evaluadas, con su geometría", async (_caso, crearLlm) => {
+    const evaluadas: string[][] = [];
+    const base = dependenciasDemo();
+    const analizarZonas: DependenciasAnalisis["analizarZonas"] = (perfil, zonas) => {
+      evaluadas.push(zonas.map((z) => z.id));
+      return base.analizarZonas(perfil, zonas);
+    };
+    const r = await leer(await atenderAnalizar(pedir({ texto: TEXTO_LIBRE }), deps({ llm: crearLlm(), analizarZonas })));
+    expect(evaluadas).toEqual([zonasMock.map((z) => z.id)]);
+    expect(r.zonas).toEqual(zonasMock);
+    const ids = new Set(r.zonas.map((z) => z.id));
+    for (const z of [...r.todas, ...r.descartadas]) expect(ids.has(z.zona)).toBe(true);
   });
 
   it("sin LLM y con un texto nuevo corre el fallback completo", async () => {
@@ -163,6 +181,7 @@ describe("Plan B: data/demo-cache", () => {
     for (const caso of CASOS_DEMO) {
       const r = ResultadoAnalisisSchema.parse(caso.resultado);
       expect(r.perfil.textoOriginal).toBe(caso.texto);
+      expect(r.zonas.map((z) => z.id)).toEqual(zonasMock.map((z) => z.id));
       expect(r.explicacion.porZona.length).toBeGreaterThan(0);
     }
   });
