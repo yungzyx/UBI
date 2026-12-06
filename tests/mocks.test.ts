@@ -3,6 +3,7 @@ import { z } from "zod";
 import { FACTORES } from "@/lib/factores";
 import type {
   AvisoConSello,
+  Deliberacion,
   FactorId,
   Evidencia,
   Fuente,
@@ -106,6 +107,20 @@ const zonaDescartada: z.ZodType<ZonaDescartada> = z.strictObject({
 
 const cita = z.strictObject({ zona: z.string(), texto: z.string(), citas: z.array(fuente) });
 
+const deliberacion: z.ZodType<Deliberacion> = z.strictObject({
+  intervenciones: z.array(
+    z.strictObject({
+      departamento: dimension,
+      zona: z.string(),
+      postura: z.enum(["a_favor", "en_contra", "neutral"]),
+      texto: z.string().min(1),
+      citas: z.array(fuente).min(1),
+    }),
+  ),
+  resumen: z.strictObject({ zonaGanadora: z.string(), texto: z.string().min(1), citas: z.array(fuente).min(1) }),
+  origen: z.enum(["llm", "plantilla", "mixto"]),
+});
+
 const resultadoAnalisis: z.ZodType<ResultadoAnalisis> = z.strictObject({
   perfil,
   zonas: z.array(zona),
@@ -114,6 +129,7 @@ const resultadoAnalisis: z.ZodType<ResultadoAnalisis> = z.strictObject({
   descartadas: z.array(zonaDescartada),
   finalistas: z.array(z.string()).max(8),
   explicacion: z.strictObject({ porZona: z.array(cita), descartadaDestacada: cita.optional() }),
+  deliberacion: deliberacion.optional(),
 });
 
 const avisoConSello: z.ZodType<AvisoConSello> = z.strictObject({
@@ -191,6 +207,18 @@ describe("mocks de data/mock", () => {
     ];
     expect(fuentes.length).toBeGreaterThan(0);
     for (const f of fuentes) expect(esMock(f)).toBe(true);
+  });
+
+  it("resultado-analisis.json trae una deliberación del top con todos los departamentos elegidos", () => {
+    const d = resultado.deliberacion!;
+    const top = resultado.top.map((r) => r.zona);
+    expect(d.resumen.zonaGanadora).toBe(top[0]);
+    const elegidos = FACTORES.filter((f) => resultado.perfil.pesos[f] > 0);
+    for (const zonaId of top) {
+      const deptos = d.intervenciones.filter((i) => i.zona === zonaId).map((i) => i.departamento);
+      expect(new Set(deptos)).toEqual(new Set([...elegidos, "normativa"]));
+    }
+    for (const f of [...d.intervenciones.flatMap((i) => i.citas), ...d.resumen.citas]) expect(esMock(f)).toBe(true);
   });
 
   it("avisos.json trae 5 avisos de ejemplo ordenados por calce y en zonas conocidas", () => {

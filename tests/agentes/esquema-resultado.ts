@@ -48,6 +48,15 @@ const zona = z.strictObject({
 });
 const cita = z.strictObject({ zona: z.string(), texto: z.string().min(1), citas: z.array(fuente).min(1) });
 
+const postura = z.enum(["a_favor", "en_contra", "neutral"]);
+const deliberacion = z.strictObject({
+  intervenciones: z
+    .array(z.strictObject({ departamento: dimension, zona: z.string(), postura, texto: z.string().min(1), citas: z.array(fuente).min(1) }))
+    .min(1),
+  resumen: z.strictObject({ zonaGanadora: z.string(), texto: z.string().min(1), citas: z.array(fuente).min(1) }),
+  origen: z.enum(["llm", "plantilla", "mixto"]),
+});
+
 export const ResultadoAnalisisSchema = z.strictObject({
   perfil: PerfilSchema,
   zonas: z.array(zona).min(1),
@@ -56,4 +65,5 @@ export const ResultadoAnalisisSchema = z.strictObject({
   descartadas: z.array(zonaDescartada),
   finalistas: z.array(z.string()).max(8),
   explicacion: z.strictObject({ porZona: z.array(cita), descartadaDestacada: cita.optional() }),
+  deliberacion: deliberacion.optional(),
 }) satisfies z.ZodType<ResultadoAnalisis>;

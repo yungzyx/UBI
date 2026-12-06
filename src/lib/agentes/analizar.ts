@@ -1,6 +1,7 @@
 import { elegirFinalistas, zonasEnRadio, type PerfilConUbicacion } from "@/lib/motor";
 import type { Perfil, ResultadoAnalisis, Zona, ZonaDescartada, ZonaRankeada } from "@/lib/types";
 import type { ConfigDemo } from "./config";
+import { deliberar, type ResultadoDeliberacion } from "./deliberacion";
 import { explicar, type ResultadoExplicador } from "./explicador";
 import { interpretar, type ResultadoInterprete } from "./interprete";
 import type { LLM } from "./llm";
@@ -21,15 +22,29 @@ export interface Analisis {
   resultado: ResultadoAnalisis;
   interprete: Omit<ResultadoInterprete, "perfil">;
   explicador: Omit<ResultadoExplicador, "explicacion">;
+  deliberacion: { origen: NonNullable<ResultadoAnalisis["deliberacion"]>["origen"] | "sin-top"; problemas: string[] };
 }
 
 export async function analizar(texto: string, deps: DependenciasAnalisis): Promise<Analisis> {
   const { perfil: interpretado, ...interprete } = await interpretar(texto, { llm: deps.llm, config: deps.config });
   const { perfil, zonas } = acotarAlRadio(interpretado, await deps.obtenerZonas());
   const { top, todas, descartadas } = deps.analizarZonas(perfil, zonas);
-  const { explicacion, ...explicador } = await explicar({ perfil, top, descartadas, zonas }, { llm: deps.llm });
-  const resultado = { perfil, zonas, top, todas, descartadas, finalistas: elegirFinalistas(todas), explicacion };
-  return { resultado: perfil.ubicacion ? resultado : recortarEvidencia(resultado), interprete, explicador };
+  const [{ explicacion, ...explicador }, delib] = await Promise.all([
+    explicar({ perfil, top, descartadas, zonas }, { llm: deps.llm }),
+    deliberar({ perfil, top, zonas }, { llm: deps.llm }),
+  ]);
+  const resultado: ResultadoAnalisis = { perfil, zonas, top, todas, descartadas, finalistas: elegirFinalistas(todas), explicacion };
+  if (delib.deliberacion) resultado.deliberacion = delib.deliberacion;
+  return {
+    resultado: perfil.ubicacion ? resultado : recortarEvidencia(resultado),
+    interprete,
+    explicador,
+    deliberacion: resumenDeliberacion(delib),
+  };
+}
+
+function resumenDeliberacion(r: ResultadoDeliberacion): Analisis["deliberacion"] {
+  return { origen: r.deliberacion?.origen ?? "sin-top", problemas: r.problemas };
 }
 
 /**

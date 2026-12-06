@@ -19,8 +19,8 @@ Orientación para repartirse el trabajo, no permisos: cualquiera puede tocar cua
 Si dos personas tocan el mismo archivo: `git pull --rebase` antes de subir y resolver el conflicto conservando ambos cambios.
 
 ## Flujo de datos
-- `POST /api/analizar { texto, planB? }` → Intérprete → `Perfil` (+ `ubicacion`, ver abajo) → zonas en el radio → evaluadores → motor → Explicador → `ResultadoAnalisis`.
-  - Headers de la respuesta: `x-ubi-origen-perfil` y `x-ubi-origen-explicacion` (LLM o respaldo), `x-ubi-plan-b` y `x-ubi-caso` cuando se sirvió el plan B.
+- `POST /api/analizar { texto, planB? }` → Intérprete → `Perfil` (+ `ubicacion`, ver abajo) → zonas en el radio → evaluadores → motor → Explicador y Deliberación (en paralelo) → `ResultadoAnalisis`.
+  - Headers de la respuesta: `x-ubi-origen-perfil`, `x-ubi-origen-explicacion` y `x-ubi-origen-deliberacion` (LLM o respaldo), `x-ubi-plan-b` y `x-ubi-caso` cuando se sirvió el plan B.
 - `GET /api/avisos?giro=&zonas=id1,id2&radio=&presupuesto=&superficieMin=` → `AvisoConSello[]`, ordenados por `calce`. Con `radio` (m) incluye también los avisos a esa distancia o menos del centroide de las zonas pedidas. `giro` es una fila de la tabla de usos (`Perfil.factores.giroNormativa`).
 
 ## Catálogo de factores
@@ -32,24 +32,13 @@ Si dos personas tocan el mismo archivo: `git pull --rebase` antes de subir y res
 ## Tipos fuera de `types.ts`
 - `PerfilConUbicacion = Perfil & { ubicacion?: { referencia, lat, lng, radioM } }`, en `src/lib/motor/ubicacion.ts`. El Intérprete la llena con un lugar de `data/demo-cache/lugares-providencia.json`, y `analizarZonas` evalúa solo las zonas a `radioM`. Si ninguna cae dentro, se ignora la ubicación.
 
-## Contrato propuesto: Deliberación (pendiente 4 de AGENTS.md, aún NO está en `types.ts`)
-La persona 2 lo agrega a `types.ts` y a este archivo en el mismo commit que el mock. La persona 3 puede construir la UI contra esta forma desde ya.
-```ts
-export interface IntervencionAgente {
-  departamento: Dimension;            // incluye "normativa" para explicar el veto
-  zona: string;                       // Zona.id de una de `ResultadoAnalisis.finalistas`
-  postura: "a_favor" | "en_contra" | "neutral";
-  texto: string;                      // solo con la evidencia de ese departamento
-  citas: Fuente[];
-}
-export interface Deliberacion {
-  intervenciones: IntervencionAgente[];
-  resumen: { zonaGanadora: string; texto: string; citas: Fuente[] };   // moderador
-  origen: "llm" | "plantilla";
-}
-// ResultadoAnalisis.deliberacion?: Deliberacion   (opcional: la UI debe funcionar sin ella)
-```
-Reglas: la deliberación no cambia `puntajes`, `puntajeFinal` ni el orden. Las cifras se validan contra la evidencia, igual que en el Explicador.
+## Deliberación (`ResultadoAnalisis.deliberacion`, en `src/lib/agentes/deliberacion.ts`)
+- Se arma sobre las 3 zonas del `top` (todas son `finalistas`). Por zona, en orden: una `IntervencionAgente` por departamento elegido (`factoresElegidos(perfil.pesos)`, de mayor a menor peso) que tenga evidencia, y al final una de `"normativa"`. Después, el `resumen` del moderador con `zonaGanadora = top[0].zona`.
+- **La postura la decide el código** con el percentil de `puntajes`: `a_favor` ≥ 60, `en_contra` ≤ 40, `neutral` entre medio. Normativa: `a_favor` si está permitido.
+- El LLM (temperatura 0) solo redacta `texto`. Cada departamento cita solo su evidencia (la de su zona o la del mismo factor en otra zona del top, para comparar). El código valida cifras, fuentes y que no hable de normativa, igual que en el Explicador. El texto de normativa lo escribe el código.
+- Lo que no valida cae a la plantilla por intervención o por resumen (`origen: "mixto"`). Sin LLM o si falla, todo sale con plantilla. Hay caché en memoria por la entrada exacta.
+- No cambia `puntajes`, `puntajeFinal` ni el orden. Si el top está vacío no hay `deliberacion`, y la UI debe funcionar sin ella.
+- Header de `/api/analizar`: `x-ubi-origen-deliberacion` (`llm`, `mixto`, `plantilla` o `sin-top`).
 
 ## Tipos
 ```ts
@@ -151,6 +140,22 @@ export interface Explicacion {
   descartadaDestacada?: { zona: string; texto: string; citas: Fuente[] };
 }
 
+export type Postura = "a_favor" | "en_contra" | "neutral";
+
+export interface IntervencionAgente {
+  departamento: Dimension;                      // un factor elegido (peso > 0) o "normativa"
+  zona: string;                                 // Zona.id de una zona del top (que está entre los finalistas)
+  postura: Postura;                             // la decide el código con el percentil de `puntajes`, no el LLM
+  texto: string;                                // solo con la evidencia de ese departamento
+  citas: Fuente[];
+}
+
+export interface Deliberacion {
+  intervenciones: IntervencionAgente[];         // por zona del top, en orden; dentro, departamentos de mayor a menor peso y al final normativa
+  resumen: { zonaGanadora: string; texto: string; citas: Fuente[] };   // moderador: por qué gana la #1
+  origen: "llm" | "plantilla" | "mixto";
+}
+
 export interface ResultadoAnalisis {
   perfil: Perfil;
   zonas: Zona[];                                // geometrías de todas las zonas evaluadas (para el mapa)
@@ -159,6 +164,7 @@ export interface ResultadoAnalisis {
   descartadas: ZonaDescartada[];
   finalistas: string[];                         // ids de las primeras 8 permitidas (top incluido): base de la deliberación
   explicacion: Explicacion;
+  deliberacion?: Deliberacion;                  // opcional: no existe si el top está vacío; la UI debe funcionar sin ella
 }
 
 export interface Aviso {

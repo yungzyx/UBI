@@ -1929,5 +1929,231 @@
         }
       ]
     }
+  },
+  "deliberacion": {
+    "intervenciones": [
+      {
+        "departamento": "demanda",
+        "zona": "hex-nunoa-02",
+        "postura": "a_favor",
+        "texto": "Hogares con niños menores de 6 años: 348 hogares (Censo 2024 INE (mock) dato de ejemplo). Juega a favor: en este factor la zona está entre las mejores de las analizadas.",
+        "citas": [
+          {
+            "nombre": "Censo 2024 INE (mock) dato de ejemplo",
+            "detalle": "Manzanas censales agregadas al hexágono",
+            "fecha": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "departamento": "competencia",
+        "zona": "hex-nunoa-02",
+        "postura": "a_favor",
+        "texto": "Cafeterías en radio de 500 m: 3 locales (OpenStreetMap (mock) dato de ejemplo). Juega a favor: en este factor la zona está entre las mejores de las analizadas.",
+        "citas": [
+          {
+            "nombre": "OpenStreetMap (mock) dato de ejemplo",
+            "detalle": "Cafeterías (amenity=cafe) en radio de 500 m",
+            "fecha": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "departamento": "costo",
+        "zona": "hex-nunoa-02",
+        "postura": "a_favor",
+        "texto": "Arriendo comercial mediano: 29.040 CLP/m² mes (Avisos de arriendo comercial (mock) dato de ejemplo). Juega a favor: en este factor la zona está entre las mejores de las analizadas.",
+        "citas": [
+          {
+            "nombre": "Avisos de arriendo comercial (mock) dato de ejemplo",
+            "detalle": "Mediana de precio por m² en la zona",
+            "fecha": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "departamento": "acceso_metro",
+        "zona": "hex-nunoa-02",
+        "postura": "a_favor",
+        "texto": "Paraderos y estaciones a menos de 400 m: 10 paraderos (GTFS Red Movilidad (mock) dato de ejemplo). Juega a favor: en este factor la zona está entre las mejores de las analizadas.",
+        "citas": [
+          {
+            "nombre": "GTFS Red Movilidad (mock) dato de ejemplo",
+            "detalle": "Paraderos y estaciones de Metro a menos de 400 m",
+            "fecha": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "departamento": "normativa",
+        "zona": "hex-nunoa-02",
+        "postura": "a_favor",
+        "texto": "La zona Z-2 admite comercio y servicios de escala vecinal, que incluye cafeterías (Art. 8, Ordenanza Local (dato de ejemplo)). La confirmación final corresponde a la DOM.",
+        "citas": [
+          {
+            "nombre": "PRC Ñuñoa, Ordenanza Local (mock) dato de ejemplo",
+            "detalle": "Zona Z-2, cuadro de usos de suelo",
+            "fecha": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "departamento": "demanda",
+        "zona": "hex-nunoa-01",
+        "postura": "a_favor",
+        "texto": "Hogares con niños menores de 6 años: 377 hogares (Censo 2024 INE (mock) dato de ejemplo). Juega a favor: en este factor la zona está entre las mejores de las analizadas.",
+        "citas": [
+          {
+            "nombre": "Censo 2024 INE (mock) dato de ejemplo",
+            "detalle": "Manzanas censales agregadas al hexágono",
+            "fecha": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "departamento": "competencia",
+        "zona": "hex-nunoa-01",
+        "postura": "a_favor",
+        "texto": "Cafeterías en radio de 500 m: 4 locales (OpenStreetMap (mock) dato de ejemplo). Juega a favor: en este factor la zona está entre las mejores de las analizadas.",
+        "citas": [
+          {
+            "nombre": "OpenStreetMap (mock) dato de ejemplo",
+            "detalle": "Cafeterías (amenity=cafe) en radio de 500 m",
+            "fecha": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "departamento": "costo",
+        "zona": "hex-nunoa-01",
+        "postura": "a_favor",
+        "texto": "Arriendo comercial mediano: 30.300 CLP/m² mes (Avisos de arriendo comercial (mock) dato de ejemplo). Juega a favor: en este factor la zona está entre las mejores de las analizadas.",
+        "citas": [
+          {
+            "nombre": "Avisos de arriendo comercial (mock) dato de ejemplo",
+            "detalle": "Mediana de precio por m² en la zona",
+            "fecha": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "departamento": "acceso_metro",
+        "zona": "hex-nunoa-01",
+        "postura": "a_favor",
+        "texto": "Paraderos y estaciones a menos de 400 m: 11 paraderos (GTFS Red Movilidad (mock) dato de ejemplo). Juega a favor: en este factor la zona está entre las mejores de las analizadas.",
+        "citas": [
+          {
+            "nombre": "GTFS Red Movilidad (mock) dato de ejemplo",
+            "detalle": "Paraderos y estaciones de Metro a menos de 400 m",
+            "fecha": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "departamento": "normativa",
+        "zona": "hex-nunoa-01",
+        "postura": "a_favor",
+        "texto": "La zona Z-3 admite comercio y servicios de escala vecinal, que incluye cafeterías (Art. 8, Ordenanza Local (dato de ejemplo)). La confirmación final corresponde a la DOM.",
+        "citas": [
+          {
+            "nombre": "PRC Ñuñoa, Ordenanza Local (mock) dato de ejemplo",
+            "detalle": "Zona Z-3, cuadro de usos de suelo",
+            "fecha": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "departamento": "demanda",
+        "zona": "hex-nunoa-03",
+        "postura": "a_favor",
+        "texto": "Hogares con niños menores de 6 años: 320 hogares (Censo 2024 INE (mock) dato de ejemplo). Juega a favor: en este factor la zona está entre las mejores de las analizadas.",
+        "citas": [
+          {
+            "nombre": "Censo 2024 INE (mock) dato de ejemplo",
+            "detalle": "Manzanas censales agregadas al hexágono",
+            "fecha": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "departamento": "competencia",
+        "zona": "hex-nunoa-03",
+        "postura": "a_favor",
+        "texto": "Cafeterías en radio de 500 m: 2 locales (OpenStreetMap (mock) dato de ejemplo). Juega a favor: en este factor la zona está entre las mejores de las analizadas.",
+        "citas": [
+          {
+            "nombre": "OpenStreetMap (mock) dato de ejemplo",
+            "detalle": "Cafeterías (amenity=cafe) en radio de 500 m",
+            "fecha": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "departamento": "costo",
+        "zona": "hex-nunoa-03",
+        "postura": "a_favor",
+        "texto": "Arriendo comercial mediano: 27.600 CLP/m² mes (Avisos de arriendo comercial (mock) dato de ejemplo). Juega a favor: en este factor la zona está entre las mejores de las analizadas.",
+        "citas": [
+          {
+            "nombre": "Avisos de arriendo comercial (mock) dato de ejemplo",
+            "detalle": "Mediana de precio por m² en la zona",
+            "fecha": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "departamento": "acceso_metro",
+        "zona": "hex-nunoa-03",
+        "postura": "a_favor",
+        "texto": "Paraderos y estaciones a menos de 400 m: 8 paraderos (GTFS Red Movilidad (mock) dato de ejemplo). Juega a favor: en este factor la zona está entre las mejores de las analizadas.",
+        "citas": [
+          {
+            "nombre": "GTFS Red Movilidad (mock) dato de ejemplo",
+            "detalle": "Paraderos y estaciones de Metro a menos de 400 m",
+            "fecha": "2026-12-05"
+          }
+        ]
+      },
+      {
+        "departamento": "normativa",
+        "zona": "hex-nunoa-03",
+        "postura": "a_favor",
+        "texto": "La zona Z-4 admite comercio y servicios de escala vecinal, que incluye cafeterías (Art. 8, Ordenanza Local (dato de ejemplo)). La confirmación final corresponde a la DOM.",
+        "citas": [
+          {
+            "nombre": "PRC Ñuñoa, Ordenanza Local (mock) dato de ejemplo",
+            "detalle": "Zona Z-4, cuadro de usos de suelo",
+            "fecha": "2026-12-05"
+          }
+        ]
+      }
+    ],
+    "resumen": {
+      "zonaGanadora": "hex-nunoa-02",
+      "texto": "Irarrázaval Oriente (zona ficticia) gana la deliberación. Frente a Plaza Ñuñoa (zona ficticia), la respaldan Competencia y Costo. Plaza Ñuñoa (zona ficticia) queda mejor en Demanda y Acceso en Metro, pero con los pesos de tu perfil no alcanza a compensar. El orden no lo decide este debate: lo calcula el código con los pesos de tu perfil. (dato de ejemplo)",
+      "citas": [
+        {
+          "nombre": "Censo 2024 INE (mock) dato de ejemplo",
+          "detalle": "Manzanas censales agregadas al hexágono",
+          "fecha": "2026-12-05"
+        },
+        {
+          "nombre": "OpenStreetMap (mock) dato de ejemplo",
+          "detalle": "Cafeterías (amenity=cafe) en radio de 500 m",
+          "fecha": "2026-12-05"
+        },
+        {
+          "nombre": "Avisos de arriendo comercial (mock) dato de ejemplo",
+          "detalle": "Mediana de precio por m² en la zona",
+          "fecha": "2026-12-05"
+        },
+        {
+          "nombre": "GTFS Red Movilidad (mock) dato de ejemplo",
+          "detalle": "Paraderos y estaciones de Metro a menos de 400 m",
+          "fecha": "2026-12-05"
+        }
+      ]
+    },
+    "origen": "plantilla"
   }
 }

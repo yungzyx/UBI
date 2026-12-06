@@ -98,7 +98,7 @@ EntradaChat (texto, o voz → /api/voz) ──► POST /api/analizar { texto }
                                                    └ Accesibilidad evaluadores/accesibilidad.ts┘
                                                    → top 3, todas, descartadas
                                                 5. 🤖 Explicador   agentes/explicador.ts   texto por zona, solo con la evidencia
-                                                6. 🤖 Deliberación (PENDIENTE)              departamentos discuten el top
+                                                6. 🤖 Deliberación  agentes/deliberacion.ts departamentos discuten el top (en paralelo con 5)
 MapaZonas · PerfilInterpretado · PanelPorque ◄── ResultadoAnalisis (JSON)
 TarjetaDescartada · Marketplace ──► GET /api/avisos → locales con Sello UBI
 ```
@@ -108,7 +108,7 @@ TarjetaDescartada · Marketplace ──► GET /api/avisos → locales con Sello
 | --- | --- | --- | --- |
 | **Intérprete** | ✅ en `main` (cualquier giro) | Texto → `Perfil`: giro, público, presupuesto, superficie, **factores elegidos con peso, parámetros y justificación**, `giroNormativa` y ubicación de referencia (listado de lugares OSM en `agentes/lugares.ts`) | Las cifras solo se aceptan si están en el texto. Se valida con Zod. Sin LLM o si falla: reglas por palabras clave |
 | **Explicador** | ✅ en `main` | Redacta el porqué de cada zona del top | Solo puede usar la evidencia. El código valida cada cifra y cita. El dictamen normativo y la descartada los escribe el código. Si falla: plantilla |
-| **Deliberación** | 🔴 pendiente | Cada departamento argumenta a favor y en contra de cada finalista; un moderador resume por qué gana la #1 | No cambia ningún número ni el orden. Solo usa la evidencia. Temperatura 0, caché por (zona, giro), respaldo con plantilla |
+| **Deliberación** | ✅ en `main` | Cada departamento elegido argumenta sobre cada zona del top (3 finalistas) con su evidencia; un moderador resume por qué gana la #1. La postura (a favor ≥ 60, en contra ≤ 40, neutral) la fija el código con el percentil | No cambia ningún número ni el orden. Solo usa la evidencia, validada como en el Explicador. Temperatura 0, caché por entrada, respaldo con plantilla por intervención |
 
 Los evaluadores **no son agentes**: son funciones de código. El proveedor LLM es **Inkling 2 Mini** (Velum Labs, API compatible con OpenAI); ver el README.
 
@@ -279,7 +279,7 @@ export interface ParametrosFactores {
 - **Evaluadores reales:** Normativa (veto y Sello), Demanda, Atractores, Competencia, Costo y Acceso en Metro, bus y auto, todos parametrizados por el perfil.
 - **Motor:** veto, percentiles por departamento, suma ponderada, ambiguas fuera del top, finalistas, radio por ubicación y departamentos que fallan sin tumbar el análisis. Tests y regresión del caso whoa con datos reales.
 - **`feat/cableado-final` integrada:** casos de demo con ubicación y recorte de evidencia sin ubicación (respuesta bajo el límite de Vercel), con los finalistas como shortlist.
-- **Agentes:** Intérprete (con ubicación) y Explicador validado.
+- **Agentes:** Intérprete (con ubicación), Explicador validado y Deliberación del top (postura por código, texto del LLM validado, respaldo con plantilla).
 - **API:** `POST /api/analizar` completo con datos reales, plan B con 3 casos regenerados con LLM, CI.
 - **UI integrada (#11, #4, #16):** `/` con chat, perfil, mapa y panel del porqué contra `/api/analizar`; «Ver locales» abre el marketplace (`/api/avisos` con `data/avisos.geojson`, Sello real del PRC, avisos dentro de la zona o a 800 m o menos con `radio`) y la reserva simulada; micrófono ElevenLabs en el chat.
 
@@ -289,7 +289,7 @@ export interface ParametrosFactores {
 | 1 | ✅ Hecho: `ui/pantalla-principal` integrada y conectada a `/api/analizar` | 3 · UI | — |
 | 2 | ✅ Hecho: `ui/marketplace` integrada, Sello real y panel montado en «Ver locales» | 3 · UI | — |
 | 3 | ✅ Hecho: `feat/cableado-final` integrada (recorte con `finalistas`, plan B regenerado con LLM) | 2 · Agentes | — |
-| 4 | **Deliberación:** tipo `Deliberacion` en `types.ts` (ver CONTRATOS), módulo `agentes/deliberacion.ts`, campo en `ResultadoAnalisis`, mock en `data/mock/` y casos de plan B regenerados | 2 · Agentes | `/api/analizar` devuelve la deliberación del top, con respaldo sin LLM |
+| 4 | ✅ Hecho: `Deliberacion` en `types.ts` y CONTRATOS, `agentes/deliberacion.ts`, `ResultadoAnalisis.deliberacion`, mock y 3 casos del plan B regenerados con LLM | 2 · Agentes | — |
 | 5 | UI de la deliberación: tarjetas por departamento que entran en secuencia (Motion) | 3 · UI | Se ve con el mock y con la API real |
 | 6 | Radar del vector `puntajes` por zona (Motion) | 3 · UI | En el detalle de cada zona del top |
 | 7 | Mapa animado: las zonas se pintan por departamento antes del color final | 3 · UI | Animación de menos de 3 s, desactivable |

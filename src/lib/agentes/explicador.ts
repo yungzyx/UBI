@@ -195,7 +195,7 @@ function cifraPermitida(n: NumeroEnTexto, permitidos: number[]): boolean {
   });
 }
 
-function limpiarTexto(texto: string): string {
+export function limpiarTexto(texto: string): string {
   return texto
     .replace(/\s*\[(?:E\d+[,;\s]*)+\]/g, "")
     .replace(/\s+/g, " ")
@@ -218,13 +218,26 @@ function validarBorrador(borrador: BorradorLLM, ctx: ContextoZona): string[] {
     if (ref) citadas.push(ref);
     else errores.push(`cita fuera de la evidencia: ${id}`);
   }
-  const respaldo = citadas.map((r) => textoEvidencia(r.evidencia)).join(" | ");
+  errores.push(...validarContraEvidencia(texto, citadas.map((r) => r.evidencia), [ctx.nombre, ctx.zona, `#${ctx.puesto}`]));
+  return errores;
+}
+
+/**
+ * Valida un texto redactado por el LLM contra la evidencia que cita: toda cifra debe salir de esa
+ * evidencia, toda fuente nombrada debe estar entre las citadas y no puede hablar de normativa (la
+ * agrega el código). `identificadores` (nombres de zona, ids, «#1») se ignoran al buscar cifras.
+ * La usan el Explicador y la Deliberación.
+ */
+export function validarContraEvidencia(texto: string, citadas: Evidencia[], identificadores: string[]): string[] {
+  const errores: string[] = [];
+  const respaldo = citadas.map(textoEvidencia).join(" | ");
   const permitidos = [
-    ...extraerNumeros(citadas.map((r) => cifrasEvidencia(r.evidencia)).join(" | ")).flatMap((n) => n.valores),
-    ...citadas.flatMap(({ evidencia: e }) => (typeof e.valor === "number" ? [e.valor] : [])),
+    ...extraerNumeros(citadas.map(cifrasEvidencia).join(" | ")).flatMap((n) => n.valores),
+    ...citadas.flatMap((e) => (typeof e.valor === "number" ? [e.valor] : [])),
   ];
-  const textoSinIdentificadores = [ctx.nombre, ctx.zona, `#${ctx.puesto}`, ...citadas.map((r) => r.evidencia.fuente.fecha)]
+  const textoSinIdentificadores = [...identificadores, ...citadas.map((e) => e.fuente.fecha)]
     .filter(Boolean)
+    .sort((a, b) => b.length - a.length)
     .reduce((t, identificador) => t.split(identificador).join(" "), texto);
   for (const n of extraerNumeros(textoSinIdentificadores)) {
     if (!cifraPermitida(n, permitidos)) errores.push(`cifra fuera de la evidencia citada: ${n.token}`);
@@ -241,7 +254,7 @@ function validarBorrador(borrador: BorradorLLM, ctx: ContextoZona): string[] {
   return errores;
 }
 
-function frasesNormativa(n: ResultadoNormativa): string {
+export function frasesNormativa(n: ResultadoNormativa): string {
   const articulo = n.articulo ? ` (${n.articulo})` : "";
   const razon = n.razon.trim().replace(/\.$/, "");
   if (n.permitido === "ambiguo") return `Normativa: ${razon}${articulo}. La norma es ambigua: ${AVISO_DOM}`;
@@ -255,12 +268,12 @@ function finalizar(ctx: ContextoZona, cuerpo: string, ids: string[]): Entrada {
   return { zona: ctx.zona, texto: marcarEjemplo(texto, citas), citas };
 }
 
-function marcarEjemplo(texto: string, citas: Fuente[]): string {
+export function marcarEjemplo(texto: string, citas: Fuente[]): string {
   const hayEjemplo = citas.some((f) => normalizarTexto(f.nombre).includes(MARCA_EJEMPLO));
   return hayEjemplo && !normalizarTexto(texto).includes(MARCA_EJEMPLO) ? `${texto} (${MARCA_EJEMPLO})` : texto;
 }
 
-function deduplicar(fuentes: Fuente[]): Fuente[] {
+export function deduplicar(fuentes: Fuente[]): Fuente[] {
   const vistas = new Set<string>();
   return fuentes.filter((f) => {
     const clave = [f.nombre, f.detalle ?? "", f.url ?? "", f.fecha].join("|");
@@ -274,7 +287,7 @@ export function formatearValor(valor: number | string): string {
   return typeof valor === "number" ? valor.toLocaleString("es-CL", { maximumFractionDigits: 2 }) : valor;
 }
 
-function fraseEvidencia(e: Evidencia): string {
+export function fraseEvidencia(e: Evidencia): string {
   const unidad = e.unidad ? ` ${e.unidad}` : "";
   return `${e.dato}: ${formatearValor(e.valor)}${unidad} (${e.fuente.nombre})`;
 }

@@ -96,6 +96,22 @@ export interface Explicacion {
   descartadaDestacada?: { zona: string; texto: string; citas: Fuente[] };
 }
 
+export type Postura = "a_favor" | "en_contra" | "neutral";
+
+export interface IntervencionAgente {
+  departamento: Dimension;                      // un factor elegido (peso > 0) o "normativa"
+  zona: string;                                 // Zona.id de una zona del top (que está entre los finalistas)
+  postura: Postura;                             // la decide el código con el percentil de `puntajes`, no el LLM
+  texto: string;                                // solo con la evidencia de ese departamento
+  citas: Fuente[];
+}
+
+export interface Deliberacion {
+  intervenciones: IntervencionAgente[];         // por zona del top, en orden; dentro, departamentos de mayor a menor peso y al final normativa
+  resumen: { zonaGanadora: string; texto: string; citas: Fuente[] };   // moderador: por qué gana la #1
+  origen: "llm" | "plantilla" | "mixto";
+}
+
 export interface ResultadoAnalisis {
   perfil: Perfil;
   zonas: Zona[];                                // geometrías de todas las zonas evaluadas (para el mapa)
@@ -104,6 +120,7 @@ export interface ResultadoAnalisis {
   descartadas: ZonaDescartada[];
   finalistas: string[];                         // ids de las primeras 8 permitidas (top incluido): base de la deliberación
   explicacion: Explicacion;
+  deliberacion?: Deliberacion;                  // opcional: no existe si el top está vacío; la UI debe funcionar sin ella
 }
 
 export interface Aviso {

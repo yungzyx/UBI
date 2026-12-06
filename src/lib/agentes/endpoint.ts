@@ -43,20 +43,21 @@ export async function atenderAnalizar(
   }
 
   try {
-    const { resultado, interprete, explicador } = await analizar(texto, deps);
+    const { resultado, interprete, explicador, deliberacion } = await analizar(texto, deps);
     const llmCaido = interprete.motivoFallback === "sin-llm" || interprete.motivoFallback === "error-llm";
     if (llmCaido) {
       const caso = casoExacto(texto, casos);
       if (caso) return servirCaso(caso, "llm-caido");
     }
-    if (interprete.detalle || explicador.problemas.length > 0) {
-      console.warn("[analizar] fallback", { interprete, problemas: explicador.problemas });
+    if (interprete.detalle || explicador.problemas.length > 0 || deliberacion.problemas.length > 0) {
+      console.warn("[analizar] fallback", { interprete, problemas: explicador.problemas, deliberacion: deliberacion.problemas });
     }
     return Response.json(resultado, {
       headers: {
         ...SIN_CACHE,
         "x-ubi-origen-perfil": interprete.origen,
         "x-ubi-origen-explicacion": explicador.origen,
+        "x-ubi-origen-deliberacion": deliberacion.origen,
       },
     });
   } catch (e) {
@@ -75,6 +76,7 @@ function servirCaso(caso: CasoDemo, motivo: MotivoPlanB): Response {
       "x-ubi-caso": caso.id,
       "x-ubi-origen-perfil": caso.origen.perfil,
       "x-ubi-origen-explicacion": caso.origen.explicacion,
+      "x-ubi-origen-deliberacion": caso.origen.deliberacion ?? "sin-deliberacion",
     },
   });
 }

@@ -26,6 +26,20 @@ function respuestaFalsa(p: PeticionLLM): string {
       factores: { demanda: { peso: 0.4 }, competencia: { peso: 0.3, etiquetas: ["amenity=restaurant"] }, costo: { peso: 0.2 }, acceso_metro: { peso: 0.1 } },
     });
   }
+  if (p.sistema.includes("Deliberación")) {
+    const { zonas, turnos } = JSON.parse(p.usuario) as {
+      zonas: { nombre: string }[];
+      turnos: { id: string; zona: string; evidencia: { id: string; dato: string; valor: string | number }[] }[];
+    };
+    return JSON.stringify({
+      intervenciones: turnos.map((t) => ({
+        id: t.id,
+        texto: `${t.zona}: ${t.evidencia[0].dato.toLowerCase()}, ${t.evidencia[0].valor}.`,
+        citas: [t.evidencia[0].id],
+      })),
+      resumen: { texto: `${zonas[0].nombre} queda primera.`, citas: [turnos[0].evidencia[0].id] },
+    });
+  }
   const { zonas } = JSON.parse(p.usuario) as { zonas: { zona: string; nombre: string; evidencia: { id: string; dato: string; valor: string | number }[] }[] };
   return JSON.stringify({
     porZona: zonas.map((z) => ({
@@ -59,12 +73,15 @@ describe("atenderAnalizar", () => {
     const r = await leer(res);
     expect(res.headers.get("x-ubi-origen-perfil")).toBe("llm");
     expect(res.headers.get("x-ubi-origen-explicacion")).toBe("llm");
+    expect(res.headers.get("x-ubi-origen-deliberacion")).toBe("llm");
     expect(res.headers.get("x-ubi-plan-b")).toBeNull();
     expect(r.perfil).toMatchObject({ giro: "restaurante", textoOriginal: TEXTO_LIBRE, presupuestoArriendoMensualCLP: 900_000 });
     expect(r.top).toHaveLength(3);
     expect(r.explicacion.porZona.map((p) => p.zona)).toEqual(r.top.map((z) => z.zona));
     expect(r.explicacion.descartadaDestacada?.zona).toBe(r.descartadas[0].zona);
     expect(r.descartadas[0].puntajeSinFiltro).toBeGreaterThan(0);
+    expect(r.deliberacion?.resumen.zonaGanadora).toBe(r.top[0].zona);
+    expect(new Set(r.deliberacion?.intervenciones.map((i) => i.zona))).toEqual(new Set(r.top.map((z) => z.zona)));
   });
 
   it("las zonas con normativa ambigua quedan en todas pero no en el top", async () => {
@@ -103,6 +120,8 @@ describe("atenderAnalizar", () => {
     expect(res.headers.get("x-ubi-origen-perfil")).toBe("fallback");
     expect(res.headers.get("x-ubi-origen-explicacion")).toBe("plantilla");
     expect(r.perfil.textoOriginal).toBe(TEXTO_LIBRE);
+    expect(["plantilla", "sin-top"]).toContain(res.headers.get("x-ubi-origen-deliberacion"));
+    if (r.top.length > 0) expect(r.deliberacion?.origen).toBe("plantilla");
   });
 
   it.each([

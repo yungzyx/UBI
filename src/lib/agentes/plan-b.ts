@@ -8,7 +8,7 @@ export interface CasoDemo {
   id: string;
   texto: string;
   generadoEn: string;
-  origen: { perfil: string; explicacion: string };
+  origen: { perfil: string; explicacion: string; deliberacion?: string };
   resultado: ResultadoAnalisis;
 }
 
