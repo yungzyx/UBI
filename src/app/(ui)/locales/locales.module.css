@@ -1,0 +1,21 @@
+.pagina {
+  min-height: 100vh;
+  padding: 24px 16px 64px;
+  background: #fff;
+}
+
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.volver {
+  align-self: flex-start;
+  color: #4a5768;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.875rem;
+  text-decoration: none;
+}

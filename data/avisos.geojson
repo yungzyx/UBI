@@ -1,0 +1,405 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.613316,
+          -33.425626
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-01",
+        "direccion": "Av. Nueva Providencia 1901, Providencia",
+        "superficieM2": 95,
+        "precioArriendoMensualCLP": 2400000,
+        "usoActual": "Local comercial en primer piso",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+01+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora01@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpEC",
+        "fuenteDireccion": "OpenStreetMap way/297288247 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.617678,
+          -33.428772
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-02",
+        "direccion": "Av. Antonio Varas 91, Providencia",
+        "superficieM2": 70,
+        "precioArriendoMensualCLP": 1650000,
+        "usoActual": "Local comercial a la calle",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+02+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora02@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpEC",
+        "fuenteDireccion": "OpenStreetMap way/305180676 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.61757,
+          -33.427432
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-03",
+        "direccion": "Santa Beatriz 22, Providencia",
+        "superficieM2": 58,
+        "precioArriendoMensualCLP": 1300000,
+        "usoActual": "Local comercial a la calle",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+03+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora03@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpEC",
+        "fuenteDireccion": "OpenStreetMap way/302809241 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.613136,
+          -33.42697
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-04",
+        "direccion": "Marchant Pereira 221, Providencia",
+        "superficieM2": 120,
+        "precioArriendoMensualCLP": 2900000,
+        "usoActual": "Local en edificio comercial",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+04+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora04@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpEC",
+        "fuenteDireccion": "OpenStreetMap way/47836759 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.613104,
+          -33.426075
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-05",
+        "direccion": "Marchant Pereira 150, Providencia",
+        "superficieM2": 85,
+        "precioArriendoMensualCLP": 2050000,
+        "usoActual": "Local comercial en primer piso",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+05+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora05@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpEC",
+        "fuenteDireccion": "OpenStreetMap way/301969829 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.607809,
+          -33.422356
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-06",
+        "direccion": "Isidorita 177, Providencia",
+        "superficieM2": 64,
+        "precioArriendoMensualCLP": 1550000,
+        "usoActual": "Local comercial a la calle",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+06+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora06@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpEC",
+        "fuenteDireccion": "OpenStreetMap way/1089344814 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.6123,
+          -33.426757
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-07",
+        "direccion": "Alfredo Barros Errázuriz 1960, Providencia",
+        "superficieM2": 110,
+        "precioArriendoMensualCLP": 2700000,
+        "usoActual": "Local en edificio comercial",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+07+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora07@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpEC",
+        "fuenteDireccion": "OpenStreetMap way/162327353 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.616064,
+          -33.426579
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-08",
+        "direccion": "Av. Nueva Providencia 1650, Providencia",
+        "superficieM2": 140,
+        "precioArriendoMensualCLP": 3600000,
+        "usoActual": "Local comercial a la calle",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+08+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora08@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpEC",
+        "fuenteDireccion": "OpenStreetMap node/4597321190 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.61664,
+          -33.426738
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-09",
+        "direccion": "Antonio Bellet 31, Providencia",
+        "superficieM2": 52,
+        "precioArriendoMensualCLP": 1150000,
+        "usoActual": "Local comercial a la calle",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+09+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora09@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpEC",
+        "fuenteDireccion": "OpenStreetMap node/668438061 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.611023,
+          -33.421828
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-10",
+        "direccion": "Andrés de Fuenzalida 55, Providencia",
+        "superficieM2": 76,
+        "precioArriendoMensualCLP": 1900000,
+        "usoActual": "Local comercial en primer piso",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+10+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora10@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpEC",
+        "fuenteDireccion": "OpenStreetMap node/4471914998 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.6101,
+          -33.422812
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-11",
+        "direccion": "Av. Nueva Providencia 2169, Providencia",
+        "superficieM2": 45,
+        "precioArriendoMensualCLP": 1050000,
+        "usoActual": "Local comercial a la calle",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+11+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora11@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpEC",
+        "fuenteDireccion": "OpenStreetMap node/4471730393 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.609971,
+          -33.421048
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-12",
+        "direccion": "Nueva de Lyon 45, Providencia",
+        "superficieM2": 68,
+        "precioArriendoMensualCLP": 1700000,
+        "usoActual": "Local comercial a la calle",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+12+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora12@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpEC",
+        "fuenteDireccion": "OpenStreetMap node/5294620159 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.616007,
+          -33.424735
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-13",
+        "direccion": "La Concepción 120, Providencia",
+        "superficieM2": 90,
+        "precioArriendoMensualCLP": 2200000,
+        "usoActual": "Local comercial en esquina",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+13+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora13@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpEC",
+        "fuenteDireccion": "OpenStreetMap node/460315014 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.617328,
+          -33.43054
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-14",
+        "direccion": "General del Canto 306, Providencia",
+        "superficieM2": 80,
+        "precioArriendoMensualCLP": 1450000,
+        "usoActual": "Local comercial en casa adaptada",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+14+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora14@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpR y Er",
+        "fuenteDireccion": "OpenStreetMap node/11048926930 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.616617,
+          -33.432865
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-15",
+        "direccion": "Eliodoro Yáñez 1412, Providencia",
+        "superficieM2": 72,
+        "precioArriendoMensualCLP": 1350000,
+        "usoActual": "Local comercial a la calle",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+15+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora15@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpR y Er",
+        "fuenteDireccion": "OpenStreetMap node/10277054243 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.617934,
+          -33.430969
+        ]
+      },
+      "properties": {
+        "id": "aviso-prov-16",
+        "direccion": "Doctor Manuel Barros Borgoño 230, Providencia",
+        "superficieM2": 130,
+        "precioArriendoMensualCLP": 1900000,
+        "usoActual": "Casa adaptada a local",
+        "fotos": [
+          "https://placehold.co/800x600?text=Local+16+(dato+de+ejemplo)"
+        ],
+        "contacto": "corredora16@ejemplo.cl",
+        "datoDeEjemplo": true,
+        "zonaPRC": "UpR y Er",
+        "fuenteDireccion": "OpenStreetMap node/773394006 (addr:street + addr:housenumber), descargado 2026-12-05",
+        "fuenteZonaPRC": "MINVU IDE, servicio IPT/PRC_RM_Norte capa 21 «PRC_Providencia», punto en polígono, descargado 2026-12-05"
+      }
+    }
+  ]
+}

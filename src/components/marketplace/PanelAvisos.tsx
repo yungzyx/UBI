@@ -1,0 +1,92 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { AvisoConSello, Perfil } from "@/lib/types";
+import { etiquetaGiro } from "./giros";
+import { TarjetaAviso } from "./TarjetaAviso";
+import { parametrosPerfil } from "./urls";
+import s from "./marketplace.module.css";
+
+export interface PanelAvisosProps {
+  zonas: string[];
+  giro: string;
+  perfil?: Pick<Perfil, "presupuestoArriendoMensualCLP" | "superficieMinM2">;
+  titulo?: string;
+}
+
+type Estado =
+  | { tipo: "cargando" }
+  | { tipo: "error"; mensaje: string }
+  | { tipo: "listo"; avisos: AvisoConSello[] };
+
+export function PanelAvisos({ zonas, giro, perfil, titulo = "Locales disponibles" }: PanelAvisosProps) {
+  const [estado, setEstado] = useState<Estado>({ tipo: "cargando" });
+  const params = parametrosPerfil(giro, perfil);
+  if (zonas.length > 0) params.set("zonas", zonas.join(","));
+  const consulta = params.toString();
+
+  useEffect(() => {
+    const control = new AbortController();
+    setEstado({ tipo: "cargando" });
+    fetch(`/api/avisos?${consulta}`, { signal: control.signal })
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`Error ${r.status}`);
+        setEstado({ tipo: "listo", avisos: (await r.json()) as AvisoConSello[] });
+      })
+      .catch((e: unknown) => {
+        if (!control.signal.aborted) {
+          setEstado({ tipo: "error", mensaje: e instanceof Error ? e.message : "Error desconocido" });
+        }
+      });
+    return () => control.abort();
+  }, [consulta]);
+
+  const permitidos = estado.tipo === "listo" ? estado.avisos.filter((a) => a.sello.girosPermitidos.includes(giro)).length : 0;
+
+  return (
+    <section className={s.panel} aria-busy={estado.tipo === "cargando"}>
+      <header className={s.panelCabecera}>
+        <div>
+          <h2 className={s.panelTitulo}>{titulo}</h2>
+          <p className={s.panelBajada}>
+            Ordenados por calce con tu perfil. Cada aviso trae su Sello UBI:{" "}
+            {giro ? (
+              <>
+                si el Plan Regulador permite <strong>{etiquetaGiro(giro).toLowerCase()}</strong> en esa ubicación.
+              </>
+            ) : (
+              "los giros que el Plan Regulador permite en esa ubicación."
+            )}
+          </p>
+        </div>
+        {estado.tipo === "listo" && giro && (
+          <p className={s.panelConteo}>
+            <strong>{permitidos}</strong> de {estado.avisos.length} con tu giro permitido
+          </p>
+        )}
+      </header>
+
+      {estado.tipo === "cargando" && (
+        <div className={s.grilla}>
+          {[0, 1, 2].map((i) => (
+            <div key={i} className={s.esqueleto} />
+          ))}
+        </div>
+      )}
+      {estado.tipo === "error" && <p className={s.vacio}>No pudimos cargar los avisos ({estado.mensaje}).</p>}
+      {estado.tipo === "listo" && estado.avisos.length === 0 && (
+        <p className={s.vacio}>No hay locales publicados en estas zonas todavía.</p>
+      )}
+      {estado.tipo === "listo" && estado.avisos.length > 0 && (
+        <div className={s.grilla}>
+          {estado.avisos.map((aviso) => (
+            <TarjetaAviso key={aviso.id} aviso={aviso} giro={giro} perfil={perfil} />
+          ))}
+        </div>
+      )}
+      <p className={s.nota}>
+        Superficie, uso, precio, fotos y contacto son datos de ejemplo. No se publican avisos de portales.
+      </p>
+    </section>
+  );
+}
