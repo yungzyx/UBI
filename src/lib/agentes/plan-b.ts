@@ -12,7 +12,7 @@ export interface CasoDemo {
   resultado: ResultadoAnalisis;
 }
 
-export const CASOS_DEMO = [restauranteOficinas, restauranteMetro, restauranteBarato] as CasoDemo[];
+export const CASOS_DEMO = [restauranteOficinas, restauranteMetro, restauranteBarato] as unknown as CasoDemo[];
 
 const SIMILITUD_MINIMA = 0.5;
 

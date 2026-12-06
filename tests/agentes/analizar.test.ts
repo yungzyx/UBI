@@ -1,10 +1,12 @@
+import { statSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/analizar/route";
 import type { DependenciasAnalisis } from "@/lib/agentes/analizar";
 import { CASOS_DEMO_TEXTOS } from "@/lib/agentes/casos-demo";
 import { dependenciasDemo } from "@/lib/agentes/dependencias";
 import { zonasProvidencia } from "@/lib/zonas";
-import { analizarZonas } from "@/lib/motor";
+import { analizarZonas, zonasEnRadio } from "@/lib/motor";
 import { atenderAnalizar } from "@/lib/agentes/endpoint";
 import { ErrorLLM, type PeticionLLM } from "@/lib/agentes/llm";
 import { buscarCaso, CASOS_DEMO } from "@/lib/agentes/plan-b";
@@ -182,6 +184,8 @@ describe("Plan B: data/demo-cache", () => {
     for (const caso of CASOS_DEMO) {
       const r = ResultadoAnalisisSchema.parse(caso.resultado);
       expect(r.perfil.textoOriginal).toBe(caso.texto);
+      expect(r.perfil).toHaveProperty("ubicacion");
+      expect(r.zonas.map((z) => z.id)).toEqual(zonasEnRadio(r.perfil, zonasProvidencia()).map((z) => z.id));
       expect(r.explicacion.porZona.length).toBeGreaterThan(0);
     }
   });
@@ -197,6 +201,12 @@ describe("Plan B: data/demo-cache", () => {
       expect(r.descartadas.map((d) => [d.zona, d.puntajeSinFiltro])).toEqual(
         actual.descartadas.map((d) => [d.zona, d.puntajeSinFiltro]),
       );
+    }
+  });
+
+  it("cada archivo de caso pesa menos de 1,5 MB", () => {
+    for (const { id } of CASOS_DEMO_TEXTOS) {
+      expect(statSync(join(process.cwd(), "data", "demo-cache", `${id}.json`)).size).toBeLessThan(1.5 * 1024 * 1024);
     }
   });
 
