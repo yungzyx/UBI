@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { ResultadoAnalisis } from "@/lib/types";
-import { EvidenciaPlegada, FilaFactor } from "./EvidenciaEvaluador";
+import { EvidenciaPlegada, FilaFactor, fuenteCorta } from "./EvidenciaEvaluador";
 import { DeliberacionZona } from "./Deliberacion";
 import { FranjaImpacto } from "./FranjaImpacto";
 import { ListaFuentes } from "./ListaFuentes";
@@ -171,7 +171,14 @@ function DetalleRankeada({
       {explicacion ? (
         <div className={estilos.explicacion}>
           <p>{explicacion.texto}</p>
-          <ListaFuentes fuentes={explicacion.citas} titulo="Citas" />
+          {explicacion.citas.length > 0 ? (
+            <details className={estilos.plegable}>
+              <summary>
+                Fuentes · {[...new Set(explicacion.citas.map(fuenteCorta))].join(" · ")}
+              </summary>
+              <ListaFuentes fuentes={explicacion.citas} titulo="Citas" />
+            </details>
+          ) : null}
         </div>
       ) : (
         <p className={estilos.textoTenue}>

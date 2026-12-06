@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  frasesNormativa,
   AVISO_DOM,
   elegirDescartadaDestacada,
   explicar,
@@ -303,6 +304,18 @@ describe("elegirDescartadaDestacada", () => {
 
   it("no elige nada si no hay descartadas", () => {
     expect(elegirDescartadaDestacada([])).toBeUndefined();
+  });
+});
+
+describe("frasesNormativa", () => {
+  it("no repite el artículo si la razón ya lo trae", () => {
+    const base = { zona: "z1", dimension: "normativa" as const, puntaje: 100, evidencia: [], fuente: [], permitido: true as const };
+    expect(
+      frasesNormativa({ ...base, articulo: "Art. 6.2.16, cuadro 36", razon: "La zona ECr (Art. 6.2.16, cuadro 36) permite restaurantes." }),
+    ).toBe("Normativa: La zona ECr (Art. 6.2.16, cuadro 36) permite restaurantes.");
+    expect(frasesNormativa({ ...base, articulo: "Art. 6.2.16", razon: "Permite restaurantes" })).toBe(
+      "Normativa: Permite restaurantes (Art. 6.2.16).",
+    );
   });
 });
 

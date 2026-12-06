@@ -261,8 +261,8 @@ export function validarContraEvidencia(texto: string, citadas: Evidencia[], iden
 }
 
 export function frasesNormativa(n: ResultadoNormativa): string {
-  const articulo = n.articulo ? ` (${n.articulo})` : "";
   const razon = n.razon.trim().replace(/\.$/, "");
+  const articulo = n.articulo && !razon.includes(n.articulo) ? ` (${n.articulo})` : "";
   if (n.permitido === "ambiguo") return `Normativa: ${razon}${articulo}. La norma es ambigua: ${AVISO_DOM}`;
   return `Normativa: ${razon}${articulo}.`;
 }
