@@ -1,8 +1,10 @@
 # UBI × Velum · Reproducción de llamadas a Inkling 2 Mini
 
-[Descargar el script completo](https://raw.githubusercontent.com/yungzyx/UBI/main/scripts/velum/ubi-repro-inkling.ts) · [Ver el código](./ubi-repro-inkling.ts)
+**Usa la carpeta completa `scripts/velum/`.** El [script TypeScript](./ubi-repro-inkling.ts) contiene la configuración, las llamadas y las métricas. Necesita los cinco archivos de [`payloads/`](./payloads/) a su lado. No requiere instalar paquetes.
 
-Un archivo TypeScript, sin dependencias. Incluye las entradas completas del caso público [restaurante-oficinas](../../data/demo-cache/restaurante-oficinas.json), reconstruidas con los agentes de [a0afc1c](https://github.com/yungzyx/UBI/tree/a0afc1c313ff3bac6a41f5c467ddc334f11b0bd9/src/lib/agentes) del 6 de diciembre de 2026. Es una reproducción de carga. Los tiempos y tokens de ejecuciones nuevas se miden por separado de las pruebas originales.
+Las entradas del caso público [restaurante-oficinas](../../data/demo-cache/restaurante-oficinas.json) se reconstruyeron con los agentes de [a0afc1c](https://github.com/yungzyx/UBI/tree/a0afc1c313ff3bac6a41f5c467ddc334f11b0bd9/src/lib/agentes) del 6 de diciembre de 2026. Los tiempos y tokens de ejecuciones nuevas se miden por separado de las pruebas originales.
+
+Cada JSON contiene el prompt de sistema en fragmentos legibles (`system`) y los datos de entrada como objeto (`user`). El script une los fragmentos sin separador y serializa el objeto antes de enviar la solicitud. Los espacios y saltos de línea originales van incluidos en los fragmentos.
 
 ## Mostrar sin conexión
 
@@ -21,11 +23,11 @@ El [cliente original](../../src/lib/agentes/llm.ts) hacía POST a `https://inkli
 
 | Tanda | Agente | Bytes del cuerpo inicial | max_tokens | Temperatura | reasoning_effort | Timeout por intento |
 |---|---|---:|---:|---:|---|---:|
-| 1 | Intérprete | 17447 | 4096 | 0 | omitido | 30 s |
-| 1 | Guardián | 4237 | 1024 | 0 | low | 8 s |
-| 2 | Deliberación | 20611 | 8192 | 0 | low | 45 s |
-| 2 | Explicador | 18852 | 8192 | 0,2 | low | 45 s |
-| Opcional | Trámites | 13520 | 8192 | 0 | low | 45 s |
+| 1 | [Intérprete](payloads/interpreter.json) | 17447 | 4096 | 0 | omitido | 30 s |
+| 1 | [Guardián](payloads/guardian.json) | 4237 | 1024 | 0 | low | 8 s |
+| 2 | [Deliberación](payloads/deliberation.json) | 20611 | 8192 | 0 | low | 45 s |
+| 2 | [Explicador](payloads/explainer.json) | 18852 | 8192 | 0,2 | low | 45 s |
+| Opcional | [Trámites](payloads/permits.json) | 13520 | 8192 | 0 | low | 45 s |
 
 Los tamaños salen del modo local. `max_tokens` es el límite configurado. Cada tanda ejecuta sus llamadas en paralelo. La segunda usa el perfil y las zonas guardadas aunque falle la primera. Trámites se añade al final para la primera zona, sin aviso. En UBI se solicita aparte. Quedan fuera la interfaz, el cálculo geográfico, las cachés de UBI, las decisiones de bloqueo y las plantillas. Repetir exactamente el mismo cuerpo puede favorecer la caché del proveedor.
 
